@@ -213,7 +213,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Brigadeiro "10/9" como na home) e embaixo "Resultado de hoje" (extra: "Extra · jogar outro"); `faixaMin()` em tema.js reescreve o texto;
   sem a pílula de posição no grupo (`.fim-pos`) na faixa.
 - **Aviso do tempo de fora** (`#fora`, 28/11/2026, opção "A"): no minimalista, faixa de ponta a ponta presa acima das abas, tempo grande em
-  Doto e o nome do jogo embaixo, Descartar (`--m-tom`) e Registrar (cheio em tinta), contagem = linha de 1 px em cima; sem ícone, sombra nem vermelho.
+  Doto e o nome do jogo embaixo, Descartar e Registrar em `--m-tom`; a contagem fica no botão que acontece sozinho (Registrar; Descartar quando foi tempo demais),
+  que enche de tinta da esquerda para a direita em 7 s, como o aviso do Waze (`button.auto`, `data-t`); sem ícone, sombra nem vermelho.
 - **Estética quadrada** (28/11/2026, o dono escolheu tudo): no minimalista nada tem canto arredondado — botões e teclas, pílulas e seletores,
   bandejas e blocos, casas dos tabuleiros e botões redondos (fechar, compartilhar, convidar, os do Gerânio). Regra geral no fim de minimal.css;
   `quadra()` em tema.js zera rx/ry dos `<rect>` dos tabuleiros (não dos ícones); Eclipse (`R_OUT` 0) desenha reto no modo; o Cordel ficou com a trilha (abaixo). Continuam círculos só as formas: avatares, bolinhas de feito/estado, pontos (`i` vazio), letras do Gerânio, números do Novelo.

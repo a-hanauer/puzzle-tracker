@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=203"></script>
+<script src="comum/tema.js?v=204"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=159"></script>
@@ -1608,7 +1608,9 @@ function voltou() {
   el.innerHTML = (window.jogosMinimal?.on()   // minimalista (opção "A", 28/11/2026): o tempo grande em Doto e o jogo embaixo
       ? `<span class="fora-t"><b>${fmtTime(s)}</b><small>${escHTML(g.name)}${longo ? " · muito tempo" : ""}</small></span>`
       : `<span class="icon">${g.emoji}</span><span class="fora-t"><b>${escHTML(g.name)} · ${fmtTime(s)}</b><small>${longo ? "Muito tempo — registrar?" : "fora do app"}</small></span>`)
-    + `<button type="button" data-a="nao">Descartar</button><button type="button" class="pri" data-a="ok">Registrar</button>`
+    // o botão que acontece sozinho no fim da espera leva a contagem (minimalista: enche como o aviso do Waze, 28/11/2026)
+    + `<button type="button" data-a="nao" data-t="Descartar"${longo ? ` class="auto" style="--dur:${FORA_ESPERA}ms"` : ""}><span>Descartar</span></button>`
+    + `<button type="button" class="pri${longo ? "" : " auto"}" data-a="ok" data-t="Registrar"${longo ? "" : ` style="--dur:${FORA_ESPERA}ms"`}><span>Registrar</span></button>`
     + `<i class="fora-bar" style="animation-duration:${FORA_ESPERA}ms"></i>`;
   if (el.querySelector(".icon")) loadIcon(g, el.querySelector(".icon"));
   el.hidden = false;
