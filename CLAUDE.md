@@ -170,8 +170,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`vector-effect: non-scaling-stroke`). Ícones de 24 = traço 1,3 (≈ 1,2 px); glifos dos jogos (`GLIFOS`) com traço 1,1. Cordel calcula
   o traço da cápsula para dar 1,2 px na tela.
 - **Glifos dos jogos** (28/11/2026): o dono prefere os simples de antes (uma proposta nova inteira foi recusada). Só mudaram Novelo (bola
-  com a ponta do fio solta, para não parecer globo), Gerânio (pétalas soltas em volta do miolo) e Brigadeiro (o mesmo desenho, com o doce
-  assentado na forminha: arco que termina na borda dela).
+  com a ponta do fio solta, para não parecer globo), Gerânio (pétalas soltas em volta do miolo) e Brigadeiro (o mesmo desenho, os dois em contorno, com o
+  círculo mais baixo, entrando no trapézio).
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 
