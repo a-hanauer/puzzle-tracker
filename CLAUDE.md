@@ -212,6 +212,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Faixa de fim** (28/11/2026): no minimalista igual em todos os jogos (`.done-bar` e `.gh-fim-bar`): só o número em Doto ("3:15", "7/10",
   Brigadeiro "10/9" como na home) e embaixo "Resultado de hoje" (extra: "Extra · jogar outro"); `faixaMin()` em tema.js reescreve o texto;
   sem a pílula de posição no grupo (`.fim-pos`) na faixa.
+- **Aviso do tempo de fora** (`#fora`, 28/11/2026, opção "A"): no minimalista, faixa de ponta a ponta presa acima das abas, tempo grande em
+  Doto e o nome do jogo embaixo, Descartar (`--m-tom`) e Registrar (cheio em tinta), contagem = linha de 1 px em cima; sem ícone, sombra nem vermelho.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 

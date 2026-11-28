@@ -538,3 +538,12 @@ html[data-minimal] :is(#doneBar, .gh-fim-bar) .fim-pos { display: none !importan
 html[data-minimal] :is(.done-bar .txt, .gh-fim-bar .t) b:not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; font-size: 1.6rem !important; letter-spacing: .03em !important; line-height: 1.1 !important; }
 html[data-minimal] :is(.done-bar .txt, .gh-fim-bar .t) > span:not(#_) { font-family: var(--m-txt) !important; font-size: .8rem !important; font-weight: 400 !important; color: var(--m-sub) !important; }
 html[data-minimal] :is(.done-bar, .gh-fim-bar):not(#_) { padding-left: 16px !important; padding-right: 16px !important; }
+/* aviso do tempo dos jogos de fora (opção "A", 28/11/2026): faixa presa acima das abas, tempo grande em Doto, sem sombra nem vermelho */
+[data-minimal][data-jogo="painel"] .fora:not(#_) { left: 0; right: 0; max-width: none; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); border-radius: 0; box-shadow: none !important; animation: none !important;
+  background: var(--m-bg) !important; color: var(--m-ink) !important; border-top: 1px solid var(--m-hair); padding: 12px 16px; gap: 12px; }
+[data-minimal][data-jogo="painel"] .fora .fora-t b { font-family: var(--m-num) !important; font-weight: 900 !important; font-size: 1.6rem !important; line-height: 1.05; }
+[data-minimal][data-jogo="painel"] .fora .fora-t small { font-family: var(--m-txt); font-weight: 400; opacity: 1; color: var(--m-sub); font-size: .76rem; }
+[data-minimal][data-jogo="painel"] .fora button { height: 40px; padding: 0 14px; font-family: var(--m-txt); font-weight: 700; background: var(--m-tom) !important; color: var(--m-ink) !important; }
+[data-minimal][data-jogo="painel"] .fora button.pri { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+[data-minimal][data-jogo="painel"] .fora .fora-bar { top: -1px; bottom: auto; height: 1px; background: var(--m-ink) !important; }
+[data-minimal][data-jogo="painel"] .fora .icon { display: none !important; }
