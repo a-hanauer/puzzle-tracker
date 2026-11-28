@@ -128,24 +128,24 @@
     if (!mostrar || !g || g.dia !== hojeK() || !eu || typeof eu.valor !== "number") { if (box) box.remove(); return; }
     var lista = (g.res || []).filter(function (r) { return r.jogo === id && r.uid !== g.eu; });
     eu.uid = g.eu; eu.eu = true; lista.push(eu); lista.sort(ordem);
+    // 28/11/2026 (opção "B"): só aparece quando mais alguém do grupo já jogou; lista simples, título pequeno como o "Últimos 7 dias"
+    if (lista.length < 2) { if (box) box.remove(); return; }
     var pos = 0, linhas = lista.map(function (r, i) {
       if (i === 0 || ordem(lista[i - 1], r) !== 0) pos = i;
       var perdeu = r.tipo === "tries" && !r.won;
       return '<div class="fg-l' + (r.eu ? " eu" : "") + '"><span class="fg-p">' + (perdeu ? "·" : MED[pos] || (pos + 1) + "º") + '</span><span class="fg-n">' +
-        (r.eu ? "Você" : esc((g.nomes || {})[r.uid] || r.apelido || "?")) + (r.dica ? '<span class="fg-dc">💡 dica</span>' : "") + '</span><b>' + fmtR(r) + "</b></div>";
+        (r.eu ? "Você" : esc((g.nomes || {})[r.uid] || r.apelido || "?")) + (r.dica ? '<span class="fg-dc">dica</span>' : "") + '</span><b>' + fmtR(r) + "</b></div>";
     });
     var euPos = lista.findIndex(function (r) { return r.eu; }), minha = 0;
     for (var i = 0; i <= euPos; i++) if (i === 0 || ordem(lista[i - 1], lista[i]) !== 0) minha = i;
     var faltam = (g.membros || []).filter(function (u) { return u !== g.eu && !lista.some(function (r) { return r.uid === u; }); })
       .map(function (u) { return esc((g.nomes || {})[u] || "?"); });
-    var so = lista.length === 1;
-    var titulo = so ? "Primeiro do grupo hoje" : (eu.tipo === "tries" && !eu.won) ? "No grupo hoje" : (minha + 1) + "º de " + lista.length + " no grupo";
+    var titulo = ((eu.tipo === "tries" && !eu.won) ? "No grupo" : (minha + 1) + "º de " + lista.length + " no grupo") + " · " + esc(g.nome || "Seu grupo");
     if (!box) { box = document.createElement("div"); box.className = "fim-grupo"; }
     var ancora = subEl.parentNode.querySelector(".fim-rec") || subEl;
     ancora.after(box);
-    box.innerHTML = '<a class="fg-top" href="../#ranking"><span class="fg-med">' + (so ? "🏁" : (eu.tipo === "tries" && !eu.won) ? "👥" : MED[minha] || "👥") + '</span><span class="fg-tit">' + titulo +
-      '<small>' + esc(g.nome || "Seu grupo") + '</small></span><span class="fg-ver">Ranking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>' +
-      (so ? "" : '<div class="fg-lista">' + linhas.join("") + "</div>") +
+    box.innerHTML = '<a class="fg-top" href="../#ranking"><span class="fg-tit">' + titulo + '</span><span class="fg-ver">Ranking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>' +
+      '<div class="fg-lista">' + linhas.join("") + "</div>" +
       (faltam.length ? '<div class="fg-falta">' + (faltam.length === 1 ? faltam[0] + " ainda não jogou" : faltam.slice(0, -1).join(", ") + " e " + faltam[faltam.length - 1] + " ainda não jogaram") + "</div>" : "");
   };
 

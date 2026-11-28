@@ -492,3 +492,4 @@ html[data-minimal][data-jogo="azulejo"]:not(#_) { --tag-ink: var(--m-ink); --tag
 html[data-minimal][data-jogo="cruzadinha"]:not(#_) { --num: var(--m-sub); --fio: var(--m-ink); --barra-ink: var(--m-ink); --errada: var(--m-ink); }
 html[data-minimal][data-jogo="cortado"]:not(#_) { --sign: var(--m-sub); --sign-bg: transparent; }
 html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; box-shadow: none !important; border-color: var(--m-ink) !important; }   /* limite = casa cheia em tinta (era o miolo de pão creme, com letra marrom) */
+html[data-minimal] .fim-grupo:not(#_) { margin: 2px 0 14px; padding: 14px 4px 2px; }   /* grupo no fim: linha fina em cima, sem cartão */

@@ -75,7 +75,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - Amigos fora da página de ranking (09/11/2026): o painel guarda os resultados de hoje do 1º grupo em `jogosDoDia.grupo`
   (não vai para a nuvem). Com ele: no fim de cada jogo da casa, `grupoFim` (comum/recorde.js, chamado por `semanaFim`)
   mostra "Nº de M no grupo", o pódio do dia com 💡 e quem ainda não jogou, no mesmo cartão do bloco da semana, logo acima
-  dele; no painel, uma faixa embaixo do cartão de cada jogo (opção "A", 09/11/2026; fora do link, não apaga com o jogo feito):
+  dele (desde 28/11/2026, opção "B": só aparece quando mais alguém do grupo já jogou — sozinho, some; título pequeno "2º DE 3 NO GRUPO · FAMÍLIA"
+  + Ranking ›, lista posição/nome/resultado, quem falta numa linha; no minimalista sem cartão, linha fina em cima); no painel, uma faixa embaixo do cartão de cada jogo (opção "A", 09/11/2026; fora do link, não apaga com o jogo feito):
   depois de jogar, "🥇 1º de 2" + quem está perto ("Bia 3:40 💡" / "Bia lidera com 142 pts"); antes, quem jogou, o melhor e "sua vez ›" (toque = Ranking) e um pontinho no troféu quando há
   resultado novo de amigo (`jogosDoDia.rankVisto`). Toque num nome no ranking = perfil: sequência, duelo "Você × X"
   (Semana | Mês | Sempre; em cada jogo de cada dia que os dois terminaram), hoje lado a lado e recordes.
