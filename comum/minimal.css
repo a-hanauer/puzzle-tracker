@@ -312,7 +312,7 @@ html[data-minimal][data-jogo="5pila"] .tile.maybe:not(#_):not(#_):not(#_) { back
 [data-minimal][data-jogo="painel"] .resumo .fogo.zero::before { background: var(--m-sub); }
 [data-minimal][data-jogo="painel"] .resumo .gl-b { font-size: .69rem !important; top: -9px; left: -12px; }
 [data-minimal][data-jogo="painel"] .resumo .gl-b { background: var(--m-red); color: var(--m-on-red); }
-[data-minimal][data-jogo="painel"] .app-mark h1, [data-minimal][data-jogo="painel"] .page-head h1 { font-family: var(--m-num); font-weight: 900; letter-spacing: 0; }
+[data-minimal][data-jogo="painel"] .app-mark h1, [data-minimal][data-jogo="painel"] .page-head h1, [data-minimal][data-jogo="painel"] .x-top h1, [data-minimal][data-jogo="painel"] .ia-t b { font-family: var(--m-num); font-weight: 900; letter-spacing: 0; }
 [data-minimal][data-jogo="painel"] .tiles b, [data-minimal][data-jogo="painel"] .tile-n { font-family: var(--m-num) !important; font-weight: 900; }
 /* barra de abas: plana, presa embaixo, linha fina em cima; aba atual = ícone e nome em tinta com um traço vermelho em cima; sem encolher */
 [data-minimal][data-jogo="painel"] .tabbar, [data-minimal][data-jogo="painel"] .tabbar.min {
