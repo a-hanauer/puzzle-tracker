@@ -191,6 +191,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Contraste** (28/11/2026): no modo, `--accent`/`--bad` viram tinta (branca no escuro); botão com `color:#fff` fixo some. Regra em
   minimal.css troca o texto para `--m-bg` (inline `background:var(--bad|--accent)` e, no Sando, Enter, bolha "closer", botão do fim).
   Conferir com `proto/contraste.py` (abre cada página e cada bandeja nos dois temas e lista texto com contraste < 1,6).
+- **Seletor de dificuldade do extra** (`.gh-lv-pop`, 28/11/2026): no modo `--gh-surface` é transparente; a bandeja flutuante usa `--m-bg`
+  opaco com linha fina. Bandeja/menu que flutua sobre o tabuleiro nunca pode herdar fundo transparente.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

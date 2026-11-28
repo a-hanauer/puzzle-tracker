@@ -50,6 +50,7 @@ html[data-minimal] .gh-pill, html[data-minimal] .gh-btn, html[data-minimal] .gh-
 html[data-minimal] .gh-pill { padding-inline: 4px !important; }
 html[data-minimal] .gh-brand img { border-radius: 9px !important; background: none !important; }
 html[data-minimal] .gh-meta, html[data-minimal] .gh-info { color: var(--m-sub) !important; }
+html[data-minimal] .gh-lv-pop { background: var(--m-bg) !important; border: 1px solid var(--m-hair); box-shadow: none !important; }   /* seletor de dificuldade do extra: bandeja opaca (--gh-surface é transparente no modo) */
 html[data-minimal] .gh-switch { background: var(--m-tom) !important; border: 0 !important; }
 html[data-minimal] .gh-free input:checked + .gh-switch { background: var(--m-red) !important; border-color: var(--m-red) !important; }
 
