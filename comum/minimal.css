@@ -452,3 +452,5 @@ html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minim
 [data-minimal][data-jogo="painel"] .row .icon.min-ini:not(#_)::before { content: ""; position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; box-sizing: border-box;
   border: var(--m-t2) solid var(--m-ink); border-radius: 50%; }
 [data-minimal][data-jogo="painel"] .name:not(#_) { text-transform: uppercase; }   /* nomes da lista em caixa alta (28/11/2026) */
+/* fim de partida: sem a frase do tema no topo da bandeja ("Brigadeiros nas forminhas!"); só fica o "Não foi dessa vez" do Sando e do 5PILA (28/11/2026) */
+html[data-minimal] .modal .fim-title:not(.perdeu):not(#_) { display: none !important; }
