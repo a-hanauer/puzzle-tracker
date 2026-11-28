@@ -204,6 +204,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   borda (teclas de letra com canto de 8 px); ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta;
   vermelho nunca em botão, só estado (casa atual, certo, feito); desabilitado = mesma forma, apagado. Exceção escolhida pelo dono: o modo
   escolhido do Eclipse segue com contorno vermelho.
+- **Estatísticas e Ajustes** (28/11/2026, opção "B"): no minimalista, grupos e cartões (`.set-grupo`, `.gelo-card`, `.card`) sem caixa, só linha
+  fina em cima e embaixo, como a lista de jogos; números do topo (`.tile`) em `--m-tom`; chave ligada (`.set-sw`) cheia em tinta, sem vermelho.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

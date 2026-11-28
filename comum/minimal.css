@@ -503,3 +503,10 @@ html[data-minimal][data-jogo="5pila"] .wipe-btn:not(#_) { border: 0 !important; 
 html[data-minimal][data-jogo="5pila"] .linkbtn:not(#_) { color: var(--m-sub) !important; }
 html[data-minimal][data-jogo="painel"] .add-row:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc):not(#_) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
+/* Estatísticas e Ajustes (28/11/2026, opção "B"): grupos sem caixa, só linha fina em cima e embaixo, como a lista de jogos; números do topo em tom.
+   Chave ligada = cheia em tinta (vermelho só para estado dos jogos). */
+[data-minimal][data-jogo="painel"]:not(#_) :is(.set-grupo,.gelo-card,.card){border:0!important;border-top:1px solid var(--m-hair)!important;border-bottom:1px solid var(--m-hair)!important;border-radius:0!important;background:transparent!important}
+[data-minimal][data-jogo="painel"]:not(#_) .tile{border:0!important;background:var(--m-tom)!important}
+[data-minimal][data-jogo="painel"]:not(#_) .set-btn{border-color:var(--m-hair)!important}
+[data-minimal][data-jogo="painel"] .set-sw input:checked + i:not(#_){background:var(--m-ink)!important;border-color:var(--m-ink)!important}
+[data-minimal][data-jogo="painel"] .set-sw input:checked + i:not(#_)::after{background:var(--m-bg)!important}
