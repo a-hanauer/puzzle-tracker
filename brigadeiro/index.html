@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Brigadeiro">
 <title>BRIGADEIRO — incline a assadeira até cada doce cair na forminha</title>
 <link rel="icon" type="image/png" href="icon.png?v=1">
-<script src="../comum/tema.js?v=172"></script>
+<script src="../comum/tema.js?v=173"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=1">
@@ -88,17 +88,15 @@
   /* setas sozinhas em T invertido; Desfazer e Recomeçar ficam do outro lado da assadeira, longe do polegar */
   .tec [data-d="0"] { grid-column: 2; grid-row: 1; } .tec [data-d="3"] { grid-column: 1; grid-row: 2; }
   .tec [data-d="2"] { grid-column: 2; grid-row: 2; } .tec [data-d="1"] { grid-column: 3; grid-row: 2; }
-  .acoes { display: flex; justify-content: center; gap: 8px; margin: 2px 0 8px; }
-  .acoes button { position: relative; border: 0; height: 36px; padding: 0 13px; border-radius: 99px; background: var(--kb-bg); color: var(--kb-ink); cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; font: 700 .8rem/1 inherit; }
-  .acoes button::after { content: ""; position: absolute; inset: -4px 0; }   /* área de toque de 44 px */
-  .acoes button:active { transform: translateY(1px); }
-  .acoes button:disabled { opacity: .45; cursor: default; }
-  .acoes svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  /* Desfazer e Recomeçar nos cantos ao lado do ↑ (opção "A", 28/11/2026): sem fundo de tecla, ícone e nome, para não parecer seta */
+  .tec .acao { grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: transparent; color: var(--muted, var(--kb-ink));
+    font: inherit; font-size: .72rem; font-weight: 600; }
+  .tec #desfazBtn { grid-column: 1; } .tec #recomecaBtn { grid-column: 3; }
+  .tec .acao svg { width: 20px; height: 20px; }
 
   /* ---------- fim: os botões viram a faixa de resultado ---------- */
   .controls { display: none; padding-top: 12px; }
-  body.acabou .tec, body.acabou .status, body.acabou .acoes { display: none; }
+  body.acabou .tec, body.acabou .status { display: none; }
   body.acabou .controls { display: flex; }
   .prog { position: relative; overflow: hidden; flex: 1; height: 64px; border-radius: 16px; background: #3b2116; box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 8px 22px rgba(40, 20, 10, .3); }
   .done-bar { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 0 18px; margin: 0; border: 0; background: none;
@@ -143,10 +141,6 @@
 <div class="gh-meta"><span class="gh-info" id="dayInfo"></span><label class="gh-free" hidden><input type="checkbox" id="livreChk" autocomplete="off"></label></div>
 <div class="aviso" id="aviso" aria-live="polite"></div>
 
-<div class="acoes" id="acoes">
-  <button id="desfazBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Desfazer</button>
-  <button id="recomecaBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Recomeçar</button>
-</div>
 
 <div class="stage" id="stage"><svg id="tab" data-tabuleiro role="grid" aria-label="Assadeira com brigadeiros e forminhas"></svg></div>
 
@@ -154,8 +148,10 @@
   <div class="cups" id="cups" aria-label="Forminhas preenchidas"></div>
   <div class="cont" id="cont"></div>
 </div>
-<!-- setas como no teclado físico (inclinam a assadeira): ↑ / ← ↓ → -->
+<!-- setas como no teclado físico (inclinam a assadeira): Desfazer ↑ Recomeçar / ← ↓ → (opção "A", 28/11/2026) -->
 <div class="tec" id="tec">
+  <button class="acao" id="desfazBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Desfazer</span></button>
+  <button class="acao" id="recomecaBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Recomeçar</span></button>
   <button class="seta-btn" data-d="0" type="button" aria-label="Para cima"><svg viewBox="0 0 24 24" style="transform:rotate(0deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
   <button class="seta-btn" data-d="3" type="button" aria-label="Para a esquerda"><svg viewBox="0 0 24 24" style="transform:rotate(270deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
   <button class="seta-btn" data-d="2" type="button" aria-label="Para baixo"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>

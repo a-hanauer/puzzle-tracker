@@ -197,7 +197,7 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_
 [data-minimal][data-jogo="brigadeiro"] .m-forminha { fill: none; stroke: var(--m-sub); stroke-width: 2; stroke-dasharray: 5 6; }
 [data-minimal][data-jogo="brigadeiro"] .m-doce { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 3.5; }
 [data-minimal][data-jogo="brigadeiro"] .chegou .m-doce, [data-minimal][data-jogo="brigadeiro"] .m-doce.m-cheia { fill: var(--m-red); stroke: var(--m-red); }
-[data-minimal][data-jogo="brigadeiro"] .tec button, [data-minimal][data-jogo="brigadeiro"] .acoes button { background: var(--m-tom) !important; background-image: none !important; border: 0 !important; color: var(--m-ink) !important; }
+[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn { background: var(--m-tom) !important; background-image: none !important; border: 0 !important; color: var(--m-ink) !important; }
 [data-minimal][data-jogo="brigadeiro"] .tec .seta-btn.empurra { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 [data-minimal][data-jogo="brigadeiro"] .cont, [data-minimal][data-jogo="brigadeiro"] .aviso { color: var(--m-sub) !important; }
 [data-minimal][data-jogo="brigadeiro"] .cont b, [data-minimal][data-jogo="brigadeiro"] .aviso b { color: var(--m-ink) !important; font-family: var(--m-num) !important; }
@@ -390,8 +390,6 @@ html[data-minimal][data-jogo="5pila"] .row.falta { opacity: 1 !important; }
 /* Sando: balões da régua viram só o texto */
 [data-minimal][data-jogo="sando"] .bubble { border: 0 !important; background: transparent !important; font-family: var(--m-txt) !important; font-weight: 700; }
 /* Brigadeiro: Desfazer e Recomeçar só com ícone, como nos outros jogos */
-[data-minimal][data-jogo="brigadeiro"] .acoes button { font-size: 0 !important; background: transparent !important; width: 44px; height: 44px; padding: 0 !important; }
-[data-minimal][data-jogo="brigadeiro"] .acoes button svg { width: 20px !important; height: 20px !important; stroke-width: 1.8 !important; }
 [data-minimal][data-jogo="brigadeiro"] .placar svg, [data-minimal][data-jogo="brigadeiro"] .placar .mini { opacity: .9; }
 /* Gerânio: topo em duas linhas que cabem; começos em texto corrido */
 [data-minimal][data-jogo="geranio"] .rank b { font-family: var(--m-num) !important; font-weight: 900 !important; }
@@ -407,3 +405,5 @@ html[data-minimal] .min-ini:has(img) { border: 0 !important; width: auto !import
 /* ---------- padrão dos tabuleiros (28/11/2026): sem contorno do tabuleiro; casa = peça com linha fina de 1 px e canto ~7 px; vão ~4 px ---------- */
 html[data-minimal][data-jogo="5pila"] .tile:not(#_), html[data-minimal][data-jogo="sando"] .tile:not(#_) { border-radius: 7px !important; }
 html[data-minimal][data-jogo="5pila"] .cnt:not(#_) { border-radius: 7px; }
+[data-minimal][data-jogo="brigadeiro"] .tec .acao { background: transparent !important; color: var(--m-sub) !important; font-family: var(--m-txt) !important; font-weight: 400 !important; }
+[data-minimal][data-jogo="brigadeiro"] .tec .acao svg { stroke-width: 1.8 !important; }

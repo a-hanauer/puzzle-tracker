@@ -87,7 +87,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   - **Texto**: nada abaixo de 11 px (`.69rem`), fora as iniciais dentro das bolinhas.
   - **Nível**: sempre "nível N de 7" (painel, jogos, Sando e 5PILA; nada de "3/7" nem "Normal" na linha do dia).
   - **Desfazer e recomeçar**: os mesmos ícones em todos (desfazer = seta curva para trás; recomeçar = círculo anti-horário; nada de lixeira). Recomeçar sempre
-    dá para desfazer. Ponto Cruz tem Recomeçar ao lado de Anotar. No Brigadeiro os dois seguem em cima da assadeira, longe das setas (decisão anterior).
+    dá para desfazer. Ponto Cruz tem Recomeçar ao lado de Anotar. No Brigadeiro (opção "A", 28/11/2026) os dois ficam nos cantos ao lado do ↑
+    (`.tec .acao`, sem fundo de tecla, ícone + nome), como o teclado físico.
   - **Cabeçalho dos jogos**: mesmo topo (12 px + área segura) e laterais (16 px) em todos, inclusive Sando e 5PILA, para não pular ao trocar pela doca.
   - **Ajustes**: listas agrupadas do iOS (`.set-grupo`: um cartão por assunto, linhas `.set-btn` com ícone, texto `.tx` e seta; `.set-info` para linha só de leitura). Nada de link sublinhado solto.
   - **Seletor com muitos itens** (jogo das Estatísticas): fileira de ícones que rola (`.jg-rola`), não seletor segmentado.
