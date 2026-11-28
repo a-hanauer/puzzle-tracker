@@ -1388,7 +1388,7 @@ function statusText(g, p, isDone) {
   if (!p.finished) return `<span class="pl leve">${ST_ICON.meio}${p.tries}/${p.max}</span>`;
   const extra = (p.won && recordeHoje(g, p) ? ST_ICON.trofeu : "") + (p.dica ? ST_ICON.dica : "");
   if (p.pts != null) return `<span class="pl">${ST_ICON.ok}${p.pts}<span class="dim">&nbsp;pts${p.pct != null ? ` · ${p.pct}%` : ""}</span>${extra}</span>`;   // Gerânio: pontos e % das palavras do dia
-  if (p.inc != null) return `<span class="pl">${ST_ICON.ok}${p.inc}<span class="dim">&nbsp;· mín ${p.min}</span>${extra}</span>`;   // Brigadeiro
+  if (p.inc != null) return `<span class="pl">${ST_ICON.ok}${p.inc}${extra}</span>`;   // Brigadeiro
   if (p.time != null) return `<span class="pl">${ST_ICON.tempo}${fmtTime(p.time)}${extra}</span>`;
   return p.won
     ? `<span class="pl">${ST_ICON.ok}${p.tries}<span class="dim">/${p.max}</span>${extra}</span>`
