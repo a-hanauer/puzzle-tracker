@@ -533,3 +533,8 @@ html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc):not(#_) { b
 html[data-minimal] .gh-doca .dk-j.ok:not(#_)::after { content: "✓" !important; width: 14px !important; height: 14px !important; top: 3px !important; right: 8px !important;
   display: flex !important; align-items: center; justify-content: center; background: var(--m-red) !important; color: var(--m-on-red) !important;
   font: 700 9px/1 -apple-system, system-ui, sans-serif !important; box-shadow: 0 0 0 2px var(--m-bg) !important; border-radius: 50% !important; }
+/* faixa de fim (28/11/2026): igual em todos — número em Doto + "Resultado de hoje" (tema.js, faixaMin); sem a posição no grupo */
+html[data-minimal] :is(#doneBar, .gh-fim-bar) .fim-pos { display: none !important; }
+html[data-minimal] :is(.done-bar .txt, .gh-fim-bar .t) b:not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; font-size: 1.6rem !important; letter-spacing: .03em !important; line-height: 1.1 !important; }
+html[data-minimal] :is(.done-bar .txt, .gh-fim-bar .t) > span:not(#_) { font-family: var(--m-txt) !important; font-size: .8rem !important; font-weight: 400 !important; color: var(--m-sub) !important; }
+html[data-minimal] :is(.done-bar, .gh-fim-bar):not(#_) { padding-left: 16px !important; padding-right: 16px !important; }

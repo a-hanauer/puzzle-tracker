@@ -349,12 +349,27 @@ window.jogoVeterano = function (prefixo) {
       n.nodeValue = v.replace(EMO, "").replace(/ {2,}/g, " ");
     });
   }
+  // faixa de fim (28/11/2026): no modo, todas iguais — só o número em Doto ("3:15", "7/10", "10/9") e, embaixo, "Resultado de hoje"
+  // (no jogo extra, "Extra · jogar outro"); a posição no grupo sai da faixa (fica no Ranking e na bandeja)
+  function faixaMin() {
+    if (!root.hasAttribute("data-minimal") || !document.body) return;
+    var fs = document.querySelectorAll(".done-bar .txt, .gh-fim-bar .t");
+    for (var i = 0; i < fs.length; i++) {
+      var b = fs[i].querySelector("b"), s = fs[i].querySelector("span"); if (!b || !s) continue;
+      if (b.getAttribute("data-min") === b.textContent && s.getAttribute("data-min") === s.textContent) continue;
+      var tb = b.textContent, ts = s.textContent, num = (tb.match(/^\s*([\d:\/.,]+)/) || [])[1];
+      if (num && /inclina/.test(tb) && !/\//.test(num)) { var m = ts.match(/[Mm][íi]nimo (\d+)/); num += "/" + (m ? m[1] : /no m[íi]nimo/i.test(ts) ? num : "?"); if (/\/\?$/.test(num)) num = num.slice(0, -2); }
+      if (num) b.textContent = num;
+      s.textContent = /jogar outro/.test(ts) ? "Extra · jogar outro" : /dessa vez|n[ãa]o acertou|perdeu/i.test(ts) ? ts : "Resultado de hoje";
+      b.setAttribute("data-min", b.textContent); s.setAttribute("data-min", s.textContent);
+    }
+  }
   function injeta() {
     if (document.getElementById("min-css")) return;
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=38"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=39"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
@@ -366,8 +381,8 @@ window.jogoVeterano = function (prefixo) {
     set: function (v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} location.reload(); },
   };
   var observa = function () {
-    trocaFiguras(); semEmoji();
-    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); }); }).observe(document.body, { childList: true, subtree: true });
+    trocaFiguras(); semEmoji(); faixaMin();
+    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); }); }).observe(document.body, { childList: true, subtree: true });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observa); else observa();
   window.addEventListener("storage", function (e) { if (e.key === KEY) location.reload(); });

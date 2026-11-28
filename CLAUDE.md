@@ -209,6 +209,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Ranking** (28/11/2026, aprovado com prévia): no minimalista `.gc`, `.ldB`, `.ml`, `.inv` sem caixa (linha fina em cima); a sua linha
   (`.r.eu`, `.ldB .p.eu`) em `--m-tom`, não avermelhada; barras da semana = linha de 2 px em tinta; sem coroa; emoji que fica junto de número ou
   texto vai num `<span class="emj">` (o modo esconde: "🥇8" → "8", "💡 dica" → "dica"); Pessoas com o duelo na linha de baixo; "Editar grupo" em `--m-tom`.
+- **Faixa de fim** (28/11/2026): no minimalista igual em todos os jogos (`.done-bar` e `.gh-fim-bar`): só o número em Doto ("3:15", "7/10",
+  Brigadeiro "10/9" como na home) e embaixo "Resultado de hoje" (extra: "Extra · jogar outro"); `faixaMin()` em tema.js reescreve o texto;
+  sem a pílula de posição no grupo (`.fim-pos`) na faixa.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 
