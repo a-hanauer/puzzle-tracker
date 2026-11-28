@@ -220,6 +220,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Isto substitui os cantos de ~7 px do "Padrão dos tabuleiros" e os 8 px das teclas, no minimalista.
 - **Cordel, palavra achada** (28/11/2026, opção "A", depois do bloco quadrado que deformava as diagonais): no minimalista só uma linha fina
   (1,2 px) ligando as letras vizinhas da palavra, parando antes de cada letra (`pintaBloco`); o arrasto (`#selLk`) também em linha fina. Substitui a cápsula.
+- **Feito dos jogos de fora** (28/11/2026): no minimalista o `.check` da lista de fora é o mesmo círculo dos jogos da casa (22 px, anel
+  apagado quando vazio; cheio em vermelho com ✓ branco quando feito), no lugar do pontinho vermelho.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 

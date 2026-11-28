@@ -557,3 +557,8 @@ html[data-minimal] .set-sw i:not(#_), html[data-minimal] .set-sw i:not(#_)::afte
 html[data-minimal] svg rect.p-min, html[data-minimal] svg rect.b-cell, html[data-minimal] svg rect.m-casa { rx: 0; ry: 0; }
 [data-minimal][data-jogo="cordel"] #selLk:not(#_) { stroke: var(--m-ink) !important; stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; stroke-linecap: butt !important; stroke-linejoin: miter !important; opacity: .55; }   /* arrasto: linha fina, como a palavra achada (opção "A") */
 html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
+/* jogos de fora: o mesmo círculo dos jogos da casa (vazio = anel apagado; feito = cheio em vermelho com ✓ branco), 28/11/2026 */
+[data-minimal][data-jogo="painel"] .row .check:not(#_) { width: 22px !important; height: 22px !important; border: 2.5px solid var(--m-fraco) !important; background: transparent !important; border-radius: 50% !important; box-sizing: border-box; }
+[data-minimal][data-jogo="painel"] .row .check:not(#_) svg { display: block !important; width: 13px; height: 13px; stroke: var(--m-on-red) !important; stroke-width: 4.2 !important; }
+[data-minimal][data-jogo="painel"] .row .toggle[aria-checked="true"] .check:not(#_) { background: var(--m-red) !important; border-color: var(--m-red) !important; }
+[data-minimal][data-jogo="painel"] .row .check:not(#_) svg, [data-minimal][data-jogo="painel"] .row .check:not(#_) svg * { stroke-width: 4.2px !important; vector-effect: none !important; stroke: var(--m-on-red) !important; }
