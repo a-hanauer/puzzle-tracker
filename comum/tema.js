@@ -285,16 +285,16 @@ window.jogoVeterano = function (prefixo) {
   var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/tema\.js.*$/, "") : "comum/";
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/), pasta = m && JOGOS.indexOf(m[1]) >= 0 ? m[1] : "painel";
   root.setAttribute("data-jogo", pasta);
-  // glifos de traço (viewBox 0 0 34 34), por pasta
+  // glifos de traço (viewBox 0 0 34 34), por pasta (28/11/2026: Novelo com a ponta do fio, Gerânio com pétalas soltas, doce do Brigadeiro assentado na forminha)
   var G = {
     sando: '<rect x="5" y="8" width="24" height="5" rx="2.5"/><path d="M5 17h24"/><rect x="5" y="21" width="24" height="5" rx="2.5"/>',
     "5pila": '<rect x="5" y="9" width="24" height="16" rx="3"/><path d="M13 13h7M13 13v4h5a2.5 2.5 0 0 1 0 5h-5"/>',
     eclipse: '<circle cx="17" cy="17" r="10"/><path d="M17 7a10 10 0 0 1 0 20z" fill="currentColor"/>',
-    novelo: '<circle cx="17" cy="17" r="11"/><path d="M8.5 12.5c5.5 2 11.5 2 17 0M7 18c6.5 2 13.5 2 20 0M9.5 23.5c5 1.5 10 1.5 15 0"/>',
+    novelo: '<circle cx="15" cy="15" r="10"/><path d="M6.5 11c4 2.2 12.5 2.2 17 0M5.4 16.5c5 2.2 14.2 2.2 19.2 0M8 21.6c4 1.6 10 1.6 14 0"/><path d="M15 25c3.5 0 4 2.6 7 2.6s3.5-1.6 6-1.6"/>',
     azulejo: '<rect x="6" y="6" width="10" height="10" rx="1.5"/><rect x="18" y="6" width="10" height="10" rx="1.5" fill="currentColor"/><rect x="6" y="18" width="10" height="10" rx="1.5" fill="currentColor"/><rect x="18" y="18" width="10" height="10" rx="1.5"/>',
     cordel: '<path d="M10 9l14 16M10 25l5-5.5"/><path d="M23 6v6M20 9h6" />',
-    geranio: '<circle cx="17" cy="17" r="4" fill="currentColor"/><circle cx="17" cy="8" r="4"/><circle cx="24.8" cy="12.5" r="4"/><circle cx="24.8" cy="21.5" r="4"/><circle cx="17" cy="26" r="4"/><circle cx="9.2" cy="21.5" r="4"/><circle cx="9.2" cy="12.5" r="4"/>',
-    brigadeiro: '<path d="M9 19l2.5 8h11l2.5-8z"/><circle cx="17" cy="13.5" r="6.5"/>',
+    geranio: '<circle cx="17" cy="17" r="3.6" fill="currentColor"/><circle cx="17" cy="8.2" r="3.6"/><circle cx="24.6" cy="12.6" r="3.6"/><circle cx="24.6" cy="21.4" r="3.6"/><circle cx="17" cy="25.8" r="3.6"/><circle cx="9.4" cy="21.4" r="3.6"/><circle cx="9.4" cy="12.6" r="3.6"/>',
+    brigadeiro: '<path d="M9 19l2.5 8h11l2.5-8z"/><path d="M12.04 19A6.5 6.5 0 1 1 21.96 19"/>',
     cruzadinha: '<rect x="6" y="6" width="22" height="22" rx="4"/><circle cx="11.5" cy="11.5" r="1.7" fill="currentColor"/><circle cx="17" cy="17" r="1.7" fill="currentColor"/><circle cx="22.5" cy="22.5" r="1.7" fill="currentColor"/>',
     cortado: '<path d="M7 11h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M24 13.5h1.5a3 3 0 0 1 0 6H24M7 16.5h17"/>',
     cofre: '<circle cx="17" cy="17" r="11"/><circle cx="17" cy="17" r="6"/><circle cx="17" cy="17" r="2" fill="currentColor"/><path d="M17 4v3"/>',
