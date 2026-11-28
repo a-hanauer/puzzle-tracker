@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Eclipse">
 <title>ECLIPSE — um sol e uma lua em cada linha</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=188"></script>
+<script src="../comum/tema.js?v=189"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -699,7 +699,7 @@
       svg += `<clipPath id="${id}"><path d="${d}"/></clipPath>`;
       // modo minimalista: a região é só um contorno grosso; as casas, traço fino
       // modo minimalista: cada região é uma peça própria (contorno fino, vão entre elas), casas com linha de apoio
-      if (MINI) { body += `<path class="seams" d="${seamPath(k)}" clip-path="url(#${id})"/><path class="reg-min" d="${d}"/>`; continue; }
+      if (MINI) { body += `<path class="seams" d="${seamPath(k)}" clip-path="url(#${id})"/><path class="reg-min" data-k="${k}" d="${d}"/>`; continue; }
       let pecas = "";
       for (let i = 0; i < N * N; i++) if (regions[i] === k) {
         const t = tom(i + k * 7), x = (i % N) * U, y = ((i / N) | 0) * U;
@@ -716,6 +716,11 @@
     svg += "</defs>" + body + "</svg>";
     b.innerHTML = '<div class="grid">' + svg + "</div>";
     const g = b.querySelector(".grid");
+    if (MINI) {   // ajudas do modo minimalista (28/11/2026): tracinho na ponta de cada linha e coluna — cheio quando ela já tem a peça do modo
+      let m = "";
+      for (let k = 0; k < N; k++) m += `<i class="mk-l" data-k="${k}" style="top:${((k + .5) * 100 / N).toFixed(3)}%"></i><i class="mk-c" data-k="${k}" style="left:${((k + .5) * 100 / N).toFixed(3)}%"></i>`;
+      g.insertAdjacentHTML("beforeend", `<div class="marcas" aria-hidden="true">${m}</div>`);
+    }
     cellEls = [];
     for (let i = 0; i < N * N; i++) {
       const el = document.createElement("button");
@@ -835,6 +840,7 @@
       el.setAttribute("aria-label", `linha ${rowOf(i) + 1}, coluna ${colOf(i) + 1}: ${nameOf(v)}${givens.has(i) ? " (revelada)" : ""}`);
       if (cells[i] === "S") s++; if (cells[i] === "M") m++;
     }
+    if (MINI) ajudasMin();
     for (const [id, k] of [["cSun", s], ["cMoon", m]]) {   // quantas faltam, em número e em bolinhas
       const el = $(id), falta = N - k;
       el.setAttribute("aria-label", falta > 0 ? `faltam ${falta}` : falta === 0 ? "completo" : `${-falta} a mais`);
@@ -863,6 +869,26 @@
     if (!finished && s === N && m === N && bad.size === 0) win();
   }
 
+
+  // modo minimalista: o que as cores faziam vira estado — região que já tem a peça do modo fica em tom; linha e coluna ganham
+  // o tracinho cheio na ponta (vermelho se passou de uma); ao tocar, a linha, a coluna e a região da casa acendem por um instante
+  let foco = -1, focoT = 0;
+  function ajudasMin() {
+    const b = $("board"), tem = (lista, x) => lista.filter(i => cells[i] === x).length;
+    const estado = lista => { if (mode === "E") { const a = tem(lista, "S"), c = tem(lista, "M"); return a > 1 || c > 1 ? "mais" : a === 1 && c === 1 ? "ok" : ""; }
+      const n = tem(lista, mode); return n > 1 ? "mais" : n === 1 ? "ok" : ""; };
+    for (let k = 0; k < N; k++) {
+      const lin = [...Array(N)].map((_, c) => k * N + c), col = [...Array(N)].map((_, r) => r * N + k), reg = [...Array(N * N).keys()].filter(i => regions[i] === k);
+      const el = b.querySelector(`.mk-l[data-k="${k}"]`), ec = b.querySelector(`.mk-c[data-k="${k}"]`), er = b.querySelector(`.reg-min[data-k="${k}"]`);
+      if (el) el.dataset.e = finished ? "" : estado(lin);
+      if (ec) ec.dataset.e = finished ? "" : estado(col);
+      if (er) er.dataset.e = finished ? "" : estado(reg);
+    }
+    const fr = foco >= 0 ? rowOf(foco) : -9, fc = foco >= 0 ? colOf(foco) : -9, fg = foco >= 0 ? regions[foco] : -9;
+    cellEls.forEach((el, i) => el.classList.toggle("foco", !finished && foco >= 0 && (rowOf(i) === fr || colOf(i) === fc || regions[i] === fg)));
+  }
+  function focaMin(i) { if (!MINI) return; clearTimeout(focoT); foco = i; ajudasMin(); }
+  function soltaFocoMin() { if (!MINI) return; clearTimeout(focoT); focoT = setTimeout(() => { foco = -1; ajudasMin(); }, 900); }
 
   // tabuleiro concluído: o céu anoitece e estrelas espalhadas piscam entre as peças
   function ceu() {
@@ -933,6 +959,7 @@
     if (i < 0) return;
     e.preventDefault();
     drag = { start: i, moved: false, mode: null, before: cells.join(""), touched: new Set([i]) };
+    focaMin(i);
     startTimer();
   });
   $("board").addEventListener("pointermove", e => {
@@ -960,6 +987,7 @@
   const endDrag = () => {
     if (!drag) return;
     const d = drag; drag = null;
+    soltaFocoMin();
     if (!d.moved) {
       if (givens.has(d.start)) return;
       cells[d.start] = tapValue(d.start);

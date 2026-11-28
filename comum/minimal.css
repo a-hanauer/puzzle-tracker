@@ -461,3 +461,19 @@ html[data-minimal] .modal .fim-title:not(.perdeu):not(#_) { display: none !impor
 html[data-minimal][data-jogo="5pila"] .key.split:not(#_):not(#_):not(#_) { background: linear-gradient(135deg, var(--m-red) 50%, var(--m-ink) 50%) !important; color: var(--m-bg) !important; text-shadow: none !important; }
 [data-minimal][data-jogo="geranio"] .sem-min { display: none; }   /* textos sobre os níveis (Semente…Gerânio), que o modo não mostra */
 [data-minimal][data-jogo="geranio"] #niveis { display: none !important; }
+
+/* ---------- Eclipse: ajudas no lugar das cores (28/11/2026) ---------- */
+[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="ok"]:not(#_) { fill: var(--m-tom); }   /* região que já tem a peça do modo */
+[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="mais"]:not(#_) { stroke: var(--m-red); }
+[data-minimal][data-jogo="eclipse"] .marcas { position: absolute; inset: 0; pointer-events: none; }
+[data-minimal][data-jogo="eclipse"] .marcas i { position: absolute; background: var(--m-hair); border-radius: 1px; }
+[data-minimal][data-jogo="eclipse"] .marcas .mk-l { left: -13px; width: 7px; height: 2px; margin-top: -1px; }
+[data-minimal][data-jogo="eclipse"] .marcas .mk-c { top: -13px; width: 2px; height: 7px; margin-left: -1px; }
+[data-minimal][data-jogo="eclipse"] .marcas i[data-e="ok"] { background: var(--m-ink); }
+[data-minimal][data-jogo="eclipse"] .marcas i[data-e="mais"] { background: var(--m-red); }
+html[data-minimal][data-jogo="eclipse"] .cell.foco:not(#_) { background: var(--m-tom) !important; }
+/* ---------- Ponto Cruz: quantos faltam de cada número, no canto da tecla (28/11/2026) ---------- */
+[data-minimal][data-jogo="cruzadinha"] .dados button { position: relative; }
+[data-minimal][data-jogo="cruzadinha"] .dados button[data-falta]::after { content: attr(data-falta); position: absolute; top: 5px; right: 7px; font: 400 .69rem/1 var(--m-txt); color: var(--m-sub); }
+[data-minimal][data-jogo="cruzadinha"] .dados button[data-falta="0"]::after { content: "✓"; }
+[data-minimal][data-jogo="cruzadinha"] .dados button.cheio { opacity: .35; }

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ponto Cruz">
 <title>PONTO CRUZ — sudoku de dados bordados</title>
 <link rel="icon" type="image/png" href="icon.png?v=24">
-<script src="../comum/tema.js?v=188"></script>
+<script src="../comum/tema.js?v=189"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=24">
@@ -305,7 +305,10 @@
   // face do dado centrada em (cx, cy); tam = lado da casa
   // grosso: espessura relativa do ponto; contorno: cor de uma linha mais larga por baixo (destaca as reveladas)
   const MIN = !!(window.jogosMinimal && jogosMinimal.on());          // modo minimalista: pontos cheios no lugar do ponto-cruz
-  const pipsMin = (n, cx, cy, tam, cor) => PIPS[n].map(([i, j]) => `<circle cx="${(cx + (i - 1) * tam * .26).toFixed(1)}" cy="${(cy + (j - 1) * tam * .26).toFixed(1)}" r="${(tam * .085).toFixed(1)}" style="fill:${cor}"/>`).join("");
+  const NUM = () => MIN;   // minimalista (opção "B", 28/11/2026): números em Doto no lugar dos pontos do dado, também nas anotações e nas teclas
+  const digito = (n, cx, cy, tam, cor) => `<text x="${cx}" y="${(cy + tam * .02).toFixed(1)}" text-anchor="middle" dominant-baseline="central" style="fill:${cor};font-family:var(--m-num);font-weight:900;font-size:${(tam * .5).toFixed(1)}px">${n}</text>`;
+  const pipsMin0 = (n, cx, cy, tam, cor) => PIPS[n].map(([i, j]) => `<circle cx="${(cx + (i - 1) * tam * .26).toFixed(1)}" cy="${(cy + (j - 1) * tam * .26).toFixed(1)}" r="${(tam * .085).toFixed(1)}" style="fill:${cor}"/>`).join("");
+  const pipsMin = (n, cx, cy, tam, cor) => NUM() ? digito(n, cx, cy, tam, cor) : pipsMin0(n, cx, cy, tam, cor);
   function face(n, cx, cy, tam, cor, nota, grosso = 1, contorno = null) {
     if (MIN) return pipsMin(n, cx, cy, tam, nota ? "var(--m-sub)" : "var(--m-ink)");
     const g = tam * .27, r = tam * .085, w = tam * .048 * grosso;
@@ -388,7 +391,7 @@
     const t = $("tab"); t.setAttribute("viewBox", `0 0 ${W} ${W}`); t.innerHTML = s;
     // botões
     const usados = n => val.filter(x => x === n).length;
-    $("dados").querySelectorAll("button").forEach(b => b.classList.toggle("cheio", usados(+b.dataset.n) >= 6));
+    $("dados").querySelectorAll("button").forEach(b => { b.classList.toggle("cheio", usados(+b.dataset.n) >= 6); b.dataset.falta = Math.max(0, 6 - usados(+b.dataset.n)); });   // o minimalista mostra quantos faltam
     $("notaBtn").classList.toggle("on", modoNota); $("notaBtn").setAttribute("aria-pressed", String(modoNota));
     $("desfazBtn").disabled = finished || !history.length;
     $("recomecaBtn").disabled = finished || !val.some((v, i) => (v && !dadas[i] && !reveladas.has(i)) || notas[i]);
