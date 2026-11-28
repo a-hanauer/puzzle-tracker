@@ -1384,10 +1384,10 @@ function statusText(g, p, isDone) {
     if (isDone) return `<span class="pl">Feito</span>`;
     return "";                                          // o nível do dia é o mesmo para todos: fica uma vez só, sob o título (#diaNivel)
   }
-  if (!p.finished && p.pts != null) return `<span class="pl leve">${ST_ICON.meio}${p.pts}/${p.max}<span class="dim">&nbsp;pts</span></span>`;
+  if (!p.finished && p.pts != null) return `<span class="pl leve">${ST_ICON.meio}${p.pts}<span class="dim">/${p.max}</span></span>`;
   if (!p.finished) return `<span class="pl leve">${ST_ICON.meio}${p.tries}/${p.max}</span>`;
-  const extra = (p.won && recordeHoje(g, p) ? ST_ICON.trofeu : "") + (p.dica ? ST_ICON.dica : "");
-  if (p.pts != null) return `<span class="pl">${ST_ICON.ok}${p.pts}<span class="dim">&nbsp;pts${p.pct != null ? ` · ${p.pct}%` : ""}</span>${extra}</span>`;   // Gerânio: pontos e % das palavras do dia
+  const extra = "";   // 28/11/2026: a pílula só leva os números (sem troféu, dica, "pts" nem %)
+  if (p.pts != null) return `<span class="pl">${ST_ICON.ok}${p.pts}${extra}</span>`;   // Gerânio: só os pontos
   if (p.inc != null) return `<span class="pl">${ST_ICON.ok}${p.inc}<span class="dim">/${p.min}</span>${extra}</span>`;   // Brigadeiro
   if (p.time != null) return `<span class="pl">${ST_ICON.tempo}${fmtTime(p.time)}${extra}</span>`;
   return p.won

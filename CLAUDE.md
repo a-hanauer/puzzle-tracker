@@ -29,6 +29,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   dias; limite 2 (3 com 30 dias, 4 com 100, 5 com 365); um dia sem jogo gasta um sozinho e a sequência continua (o dia não soma). Tudo
   refeito do histórico (`gelo()` em index.html, sem estado guardado). No topo, selo azul com o número na chama (`.gl-b`); nas Estatísticas,
   cartão `#geloCard` (toque = "como funciona"); aviso `#geloAviso` quando um foi gasto; dia protegido em azul-gelo no gráfico e no calendário.
+- **Pílulas de resultado** (`.pl`, `statusText`, 28/11/2026): só os números do jogo (✓ 7/10, ⏱ 3:15, ✓ 1204, ✓ 10/9) — sem troféu, dica,
+  "pts" nem %.
 - **Feito** (11/11/2026): igual nas duas listas do painel — o cartão segue normal, com ✓ verde, e vai para o fim da lista (em aberto primeiro, como na doca). Nada riscado.
 - **Área segura**: respeitar `env(safe-area-inset-*)` em cima (notch) e embaixo (barra de gestos).
 
