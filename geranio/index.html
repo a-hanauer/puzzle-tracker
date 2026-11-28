@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=187"></script>
+<script src="../comum/tema.js?v=188"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -292,7 +292,7 @@
       <li>Palavra de 4 letras vale 1 ponto; mais longa, 1 ponto por letra. A que usa <b>todas as letras</b> da flor (o pangrama) ganha mais 1 ponto por letra da flor. Todo dia tem pelo menos uma.</li>
       <li>Junto de cada letra, quantas palavras do dia ainda começam com ela; embaixo da flor, os começos de duas letras que faltam. Enquanto você digita, aparece quantas faltam com aquele começo e de que tamanhos; a ★ no miolo conta os pangramas que faltam. Na barra das achadas, quantas faltam por tamanho e por letra inicial. A <b>dica</b> (a lâmpada) mostra o começo e o tamanho de uma delas. Uma por dia.</li>
     </ul>
-    <p>Chegando a <b>Gerânio</b>, o dia está feito; dá para continuar até achar todas as do dia (Gerânio pleno). Ao longo da semana a lista do dia cresce.</p>
+    <p>O dia fica feito ao achar <b>todas as palavras do dia</b>. <span class="sem-min">Chegando a <b>Gerânio</b>, você bateu a meta de pontos; dá para seguir até achar todas.</span> Ao longo da semana a lista do dia cresce.</p>
     <div class="niveis" id="niveis"></div>
     <p class="fonte">Lista de palavras: <a href="https://github.com/fserb/pt-br" target="_blank" rel="noopener">fserb/pt-br</a> (licença MIT).</p>
     <button class="btn-main" data-close>Jogar</button>
@@ -344,6 +344,7 @@
 
   // ---------- estado ----------
   // P = { v: 3 (desde o #22), l: nível, c: miolo, f: as pétalas, w: respostas (com acento), m: pontos possíveis }
+  let avisouMeta = true;   // só avisa a meta quando ela é cruzada nesta partida
   let P = null, dayNum = 0, RESP = new Map(), achadas = [], raras = [], BLOQ = new Set(), ordem = [], digitado = "", dicaUsada = false, alvo = null, finished = false, avisouPleno = false;
   let DICIO = null, dica = null, GRAF = new Map();   // GRAF: chave sem acento → grafia (só quando difere)
   const pid = p => p.c + p.f;
@@ -367,7 +368,7 @@
     achadas = ja.filter(n => RESP.has(n)); raras = ja.filter(n => !RESP.has(n));
     ordem = saved?.ordem && saved.ordem.length === puzzle.f.length ? saved.ordem : [...P.f];
     dicaUsada = !!saved?.dica; alvo = saved?.alvo || null;
-    finished = !!saved?.done; document.body.classList.toggle("acabou", finished); avisouPleno = !!(saved?.avisouPleno || saved?.pleno); digitado = ""; ultimasOrdem = [...achadas, ...raras];
+    finished = !!saved?.done; document.body.classList.toggle("acabou", finished); avisouMeta = pontos() >= corte(META); avisouPleno = !!(saved?.avisouPleno || saved?.pleno); digitado = ""; ultimasOrdem = [...achadas, ...raras];
     if (!teste) { const now = new Date(); $("dayInfo").textContent = `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${P.l} de 7`; }
     fechaLista(); desenhaFlor(); fit(); render(false);
     if (dica) dica.atualiza();
@@ -526,8 +527,15 @@
     // fase 1 (até Gerânio): régua de pontos com uma marca em cada nível; embaixo, quanto falta
     // fase 2 (Gerânio feito): a régua conta as palavras do dia, rumo ao pleno; embaixo, quantas faltam e as raras
     const tr = $("trilha"), meta = corte(META), tot = P.w.length, ach = achadas.length;
-    tr.classList.toggle("pal", finished);
-    if (!finished) {
+    const MINI = !!(window.jogosMinimal && jogosMinimal.on()), fase2 = finished || pts >= meta;   // 28/11/2026: o dia só fecha com todas as do dia
+    tr.classList.toggle("pal", fase2 || MINI);
+    if (MINI) {                                          // modo minimalista: sem os níveis; só a régua das palavras do dia que faltam
+      $("rkNome").textContent = `${ach}/${tot}`;
+      $("rkPts").textContent = `${pts} pts`;
+      tr.innerHTML = `<i class="haste" style="width:${(100 * ach / tot).toFixed(1)}%"></i>`;
+      $("rk2").innerHTML = (pleno() ? `<span>todas as palavras do dia</span>` : `<span>faltam <b>${tot - ach} palavras</b> do dia</span>`) +
+        (raras.length ? `<span class="r">+${raras.length} rara${raras.length > 1 ? "s" : ""}</span>` : "");
+    } else if (!fase2) {
       $("rkNome").textContent = NIVEIS[k][0];
       $("rkPts").textContent = `${pts} pts`;
       tr.innerHTML = `<i class="haste" style="width:${Math.min(100, 100 * pts / meta).toFixed(1)}%"></i>` +
@@ -536,7 +544,7 @@
       $("rk2").innerHTML = `<span>faltam <b>${meta - pts} pts</b> para Gerânio</span>` +
         (prox && prox[0] !== "Gerânio" ? `<span>próximo: ${prox[0]} em ${corte(prox[1]) - pts}</span>` : "");
     } else {
-      $("rkNome").textContent = pleno() ? "Pleno ✓" : "Gerânio ✓";
+      $("rkNome").textContent = pleno() ? "Pleno ✓" : "Gerânio";
       $("rkPts").textContent = `${ach}/${tot}`;
       tr.innerHTML = `<i class="haste" style="width:${(100 * ach / tot).toFixed(1)}%"></i>`;
       $("rk2").innerHTML = (pleno() ? `<span>todas as <b>${tot} palavras</b> do dia · ${pts} pts</span>` : `<span>rumo ao pleno · faltam <b>${tot - ach} palavras</b></span>`) +
@@ -553,7 +561,7 @@
     $("doneBar").tabIndex = finished ? 0 : -1;
     if (finished) {
       $("doneTitle").textContent = `${pts} pts${pleno() ? " · pleno" : ""}`;
-      $("doneSub").textContent = `${NIVEIS[k][0]} · ${achadas.length} de ${P.w.length} do dia${raras.length ? ` · ${raras.length} raras` : ""}`;
+      $("doneSub").textContent = `${achadas.length} de ${P.w.length} do dia${raras.length ? ` · ${raras.length} raras` : ""}`;
     }
     if ($("wrap").classList.contains("aberta")) montaLista();
     mostraPalavra();
@@ -709,8 +717,12 @@
       if (pleno() && !avisouPleno) { avisouPleno = true; persist(); aviso("<b>Gerânio pleno!</b> Todas as palavras do dia", "ok pang", 2600); }
       return;
     }
-    if (pts < corte(META)) return;
-    finished = true; avisouPleno = pleno(); document.body.classList.add("acabou");   // a doca de jogos aparece embaixo (comum/proximo.js); a flor se ajusta
+    // 28/11/2026 (escolha do dono): o dia só fica feito ao achar TODAS as palavras do dia; a meta (Gerânio) vira só um marco
+    if (!pleno()) {
+      if (pts >= corte(META) && !avisouMeta && !(window.jogosMinimal && jogosMinimal.on())) { avisouMeta = true; aviso("<b>Gerânio!</b> Agora ache todas as do dia", "ok pang", 2400); }
+      return;
+    }
+    finished = true; avisouPleno = true; document.body.classList.add("acabou");   // a doca de jogos aparece embaixo (comum/proximo.js); a flor se ajusta
     persist(); render();
     celebrar("girassol", { alvo: $("palco"), esmaecer: $("flor") }).then(() => setTimeout(showEnd, 200));   // comum/celebra.js
   }
@@ -778,7 +790,7 @@
   $("againBtn").addEventListener("click", () => sorteia());
 })();
 </script>
-<script src="../comum/catalogo.js?v=159"></script>
+<script src="../comum/catalogo.js?v=160"></script>
 <script src="../comum/celebra.js?v=160"></script>
 <script src="../comum/recorde.js?v=158"></script>
 <script src="../comum/proximo.js?v=165" data-jogo="girassol"></script>

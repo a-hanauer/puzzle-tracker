@@ -459,3 +459,5 @@ html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minim
 html[data-minimal] .modal .fim-title:not(.perdeu):not(#_) { display: none !important; }
 /* 5PILA: tecla com a letra certa num lugar e no lugar errado noutro = metade vermelha, metade tinta (o degradê do jogo vinha apagado pelo modo) */
 html[data-minimal][data-jogo="5pila"] .key.split:not(#_):not(#_):not(#_) { background: linear-gradient(135deg, var(--m-red) 50%, var(--m-ink) 50%) !important; color: var(--m-bg) !important; text-shadow: none !important; }
+[data-minimal][data-jogo="geranio"] .sem-min { display: none; }   /* textos sobre os níveis (Semente…Gerânio), que o modo não mostra */
+[data-minimal][data-jogo="geranio"] #niveis { display: none !important; }

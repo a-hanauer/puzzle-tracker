@@ -84,8 +84,8 @@ const LOCAL_PROGRESS = {
   cordel() { return progressoPorTempo("cordel", [2026, 9, 4]); },
   // Ponto Cruz (pasta e id "cruzadinha", o nome antigo): desafio #1 = 10/10/2026; prog = [casas preenchidas, total]
   cruzadinha() { return progressoPorTempo("cruzadinha", [2026, 9, 10]); },
-  // Gerânio (pasta e id "girassol", o nome antigo): desafio #1 = 04/11/2026; sem tempo — o resultado são os pontos. Feito = chegou a Gerânio;
-  // a partida continua até achar todas (pleno = troféu no painel)
+  // Gerânio (pasta e id "girassol", o nome antigo): desafio #1 = 04/11/2026; sem tempo — o resultado são os pontos. Feito = achou todas as palavras do dia
+  // (desde 28/11/2026; antes bastava chegar a Gerânio, a meta de pontos)
   girassol() {
     const today0 = new Date(); today0.setHours(0, 0, 0, 0);
     const p = readJSON(`girassol:dia:${Math.round((today0 - new Date(2026, 10, 4)) / 86400000) + 1}`);
