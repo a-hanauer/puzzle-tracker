@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=196"></script>
+<script src="comum/tema.js?v=197"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=159"></script>
@@ -2713,7 +2713,7 @@ function rkPlacar(e, d, v, maxO, quando, soTitulo) {
   const quem = top.length > 2 ? `${nm(top[0])} e mais ${top.length - 1}` : rkLista(top.map(nm));
   if (soTitulo) return `${escHTML(quem)} ${verbo}`;
   return `<div class="ldB"><div class="hd"><b>${escHTML(quem)} ${verbo}</b><small>1º lugares</small></div><div class="ps" style="--n:${Math.min(ord.length, 5)}">` +
-    ord.map(u => `<div class="p ${top.includes(u) ? "l" : ""} ${u === e.uid ? "eu" : ""}" data-u="${escHTML(u)}">${rkAv(u, d.nomes[u])}<span>${escHTML(nm(u))}</span><em class="${v[u].o ? "" : "z"}">🥇${v[u].o}</em></div>`).join("") + `</div></div>`;
+    ord.map(u => `<div class="p ${top.includes(u) ? "l" : ""} ${u === e.uid ? "eu" : ""}" data-u="${escHTML(u)}">${rkAv(u, d.nomes[u])}<span>${escHTML(nm(u))}</span><em class="${v[u].o ? "" : "z"}"><span class="emj">🥇</span>${v[u].o}</em></div>`).join("") + `</div></div>`;
 }
 async function renderRanking() {
   const el = $("rkBody"), n = window.nuvem;
@@ -2731,7 +2731,7 @@ async function renderRanking() {
   catch (x) { console.warn(x); el.innerHTML = `<div class="x-top"><h1>Ranking</h1></div><p class="rk-lead">Não consegui carregar o ranking. Confira a internet e tente de novo.</p>`; return; }
   if (rkCod === e.grupos[0].cod && d.seg <= today() && d.dom >= today()) guardaGrupoHoje(n, rkCod, { grupo: d.grupo, res: d.res });
   const nm = u => u === e.uid ? "Você" : (d.nomes[u] || "?");
-  const linha = (r, pos, sub = "") => `<div class="r ${r.uid === e.uid ? "eu" : ""} ${pos < 0 ? "perdeu" : ""}" data-u="${escHTML(r.uid)}"><span class="m">${pos < 0 ? "·" : rkMed(pos)}</span>${rkAv(r.uid, d.nomes[r.uid], "md")}<span class="n">${escHTML(d.nomes[r.uid] || "?")}${r.uid === e.uid ? '<span class="tag">você</span>' : ""}${r.dica ? '<span class="rk-dc">💡 dica</span>' : ""}${sub}</span><span class="v">${rkFmt(r)}</span></div>`;
+  const linha = (r, pos, sub = "") => `<div class="r ${r.uid === e.uid ? "eu" : ""} ${pos < 0 ? "perdeu" : ""}" data-u="${escHTML(r.uid)}"><span class="m">${pos < 0 ? "·" : rkMed(pos)}</span>${rkAv(r.uid, d.nomes[r.uid], "md")}<span class="n">${escHTML(d.nomes[r.uid] || "?")}${r.uid === e.uid ? '<span class="tag">você</span>' : ""}${r.dica ? '<span class="rk-dc"><span class="emj">💡 </span>dica</span>' : ""}${sub}</span><span class="v">${rkFmt(r)}</span></div>`;
   // aba única "Ranking" (opção "B", 10/11/2026): o nome do grupo grande no topo abre o menu do grupo (trocar, entrar, criar,
   // convidar, editar, sair); o botão ao lado convida; embaixo, Hoje | Semana | Pessoas
   const dono = d.grupo.dono === e.uid, outros = d.membros.filter(u => u !== e.uid);
@@ -2787,7 +2787,7 @@ async function renderRanking() {
     const melhor = {}; d.res.forEach(r => { if (r.tipo === "tries" && !r.won) return; if (!melhor[r.jogo] || rkOrdem(r, melhor[r.jogo]) < 0) melhor[r.jogo] = r; });
     const jogos = [...GAMES.map(g => g.id).filter(id => melhor[id]), ...Object.keys(melhor).filter(id => !GAMES.some(g => g.id === id))];
     if (jogos.length) h += `<div class="gc bj"><div class="h"><b>Melhor de cada jogo</b></div>` + jogos.map(id => { const r = melhor[id], g = GAMES.find(x => x.id === id);
-      return `<div class="r" data-u="${escHTML(r.uid)}">${rkIcone(id)}<span class="n">${escHTML(g?.name || id)}</span>${rkAv(r.uid, d.nomes[r.uid], "md")}<span class="v">${rkFmt(r)}${r.dica ? "💡" : ""}</span></div>`; }).join("") + `</div>`;
+      return `<div class="r" data-u="${escHTML(r.uid)}">${rkIcone(id)}<span class="n">${escHTML(g?.name || id)}</span>${rkAv(r.uid, d.nomes[r.uid], "md")}<span class="v">${rkFmt(r)}${r.dica ? '<span class="emj">💡</span>' : ""}</span></div>`; }).join("") + `</div>`;
   }
   h += `<button class="rk-info" id="rkInfo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>Como funciona o ranking</button>`;
   el.innerHTML = h;
