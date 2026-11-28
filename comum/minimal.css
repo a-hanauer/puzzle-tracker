@@ -457,3 +457,5 @@ html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minim
 [data-minimal][data-jogo="painel"] .name:not(#_) { text-transform: uppercase; }   /* nomes da lista em caixa alta (28/11/2026) */
 /* fim de partida: sem a frase do tema no topo da bandeja ("Brigadeiros nas forminhas!"); só fica o "Não foi dessa vez" do Sando e do 5PILA (28/11/2026) */
 html[data-minimal] .modal .fim-title:not(.perdeu):not(#_) { display: none !important; }
+/* 5PILA: tecla com a letra certa num lugar e no lugar errado noutro = metade vermelha, metade tinta (o degradê do jogo vinha apagado pelo modo) */
+html[data-minimal][data-jogo="5pila"] .key.split:not(#_):not(#_):not(#_) { background: linear-gradient(135deg, var(--m-red) 50%, var(--m-ink) 50%) !important; color: var(--m-bg) !important; text-shadow: none !important; }
