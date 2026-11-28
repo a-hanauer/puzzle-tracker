@@ -117,10 +117,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 ## Modo minimalista (27/11/2026)
 
 - Chave em Ajustes ("Modo minimalista", `#minimalSw`) → `localStorage["jogosDoDia.minimal"] = "1"` e recarrega; vale em todas as páginas
-  (`comum/tema.js`: põe `<html data-minimal>` e `data-jogo="pasta|painel"`, carrega `comum/minimal.css` e as fontes Doto + Space Mono).
+  (`comum/tema.js`: põe `<html data-minimal>` e `data-jogo="pasta|painel"`, carrega `comum/minimal.css` e a Doto do Google Fonts; o texto é IBM Plex Mono, guardada em `comum/fontes`).
 - Estética Nothing Phone (escolhas do dono): **mono + 1 acento** (vermelho `--m-red` = certo/feito/agora; onde a cor era regra, vira forma —
   Brigadeiro: círculo, quadrado, triângulo, losango; 5PILA: certa vermelha cheia, lugar errado preta cheia, ausente riscada); **contorno sempre,
-  cheio = estado**; fundo pontilhado; números/títulos em Doto (pontos), texto em Space Mono; sem sombras.
+  cheio = estado**; fundo pontilhado; números/títulos em Doto (pontos), texto em IBM Plex Mono (28/11/2026, escolha do dono; antes Space Mono, que ele não gostava em negrito e caixa baixa); sem sombras.
 - Ícones viram glifos de traço (`GLIFOS` em tema.js, troca as `<img>` …/icon*.png sozinho). **Sem animação de fim** (27/11/2026: `celebrar`
   volta na hora; `.won`, faixa, bandeja de fim e doca sem animação) e fim simples: faixa = ponto vermelho + texto, bandeja sem a figura,
   doca só com glifo e nome. Pessoas do ranking em bolinhas de traço, sem as cores. Quem carrega ícone com `onload` deve tratar só a 1ª carga (o modo troca o `src` depois; senão vira laço).
@@ -145,7 +145,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Com o painel montado, a etiqueta (número + forma) vai para o meio do painel, a 82% e com folga do contorno (`tagSVG(c, on, p)`).
   Painel: pílulas de resultado (`.pl`) sem a cor de cada jogo — fundo `--m-tom`, texto em tinta, troféu sem cor.
 - **Auditoria (27/11/2026, 23h; o dono pediu coerência, menos emoji e traço mais leve):**
-  - Tipo: Doto só em título e número grande (nome do jogo, tempo do fim, títulos); Space Mono no resto, inclusive a linha do dia dos
+  - Tipo: Doto só em título e número grande (nome do jogo, tempo do fim, títulos); a fonte de texto (hoje IBM Plex Mono) no resto, inclusive a linha do dia dos
     jogos (`.gh-meta`), cronômetro, progresso e números pequenos (etiquetas do Azulejo, Novelo).
   - Sem emoji: `semEmoji()` em tema.js troca 🥇🥈🥉 → 1º 2º 3º, 💡 → "dica", ❄️ → "*" e tira os outros; ícone que era só emoji vira a
     inicial num círculo de traço (`.min-ini`).

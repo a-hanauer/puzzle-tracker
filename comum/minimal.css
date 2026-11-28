@@ -1,11 +1,13 @@
 /* Modo minimalista (27/11/2026) — o que é comum a todas as páginas. Ligado por <html data-minimal> (comum/tema.js).
    Referência: Nothing Phone. Tela de pontos, só traço, preto e branco; vermelho só para "certo / feito / agora".
-   Títulos e números em Doto (matriz de pontos), o resto em Space Mono. Cheio = estado (marcado, no lugar, achado).
+   Títulos e números em Doto (matriz de pontos), o resto em IBM Plex Mono (comum/fontes, desde 28/11/2026; antes Space Mono). Cheio = estado (marcado, no lugar, achado).
    Os seletores usam :not(#_) para ganhar das cores que cada jogo define em :root (inclusive as do modo escuro). */
+@font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono"), local("IBMPlexMono"), url("fontes/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono Bold"), local("IBMPlexMono-Bold"), url("fontes/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root[data-minimal]:not(#_) {
   --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #dcdcd8; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff;
   --m-t1: 1px; --m-t2: 1.2px; --m-t3: 2px;   /* espessuras: apoio · objeto e ícone · estado e seleção */
-  --m-num: Doto, "Space Mono", ui-monospace, monospace; --m-txt: "Space Mono", ui-monospace, monospace;
+  --m-num: Doto, "IBM Plex Mono", ui-monospace, monospace; --m-txt: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-minimal]:not(#_):not([data-theme="light"]) { --m-bg: #000; --m-cel: #0b0b0b; --m-ink: #f2f2f2; --m-sub: #9c9c96; --m-fraco: #5a5a56; --m-dot: #1a1a19; --m-tom: rgba(242,242,242,.1); --m-hair: #3d3d3a; --m-red: #ff2b2b; }
@@ -257,7 +259,7 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_
 /* ---------- 5PILA: casas em traço; certa = vermelho cheio, lugar errado = preto cheio, ausente = apagada ---------- */
 [data-minimal][data-jogo="5pila"]:not(#_) { --bg-tint: transparent; --panel: transparent; --panel-2: var(--m-fraco); --ink-dim: var(--m-sub); --line: var(--m-ink);
   --accent: var(--m-red); --accent-ink: var(--m-on-red); --present: var(--m-ink); --present-ink: var(--m-bg); --absent: var(--m-fraco); --danger: var(--m-sub); --danger-ink: var(--m-bg);
-  --key-bg: transparent; --key-ink: var(--m-ink); --font-display: Doto, "Space Mono", monospace; --font-body: "Space Mono", monospace; --font-num: Doto, "Space Mono", monospace; }
+  --key-bg: transparent; --key-ink: var(--m-ink); --font-display: Doto, "IBM Plex Mono", monospace; --font-body: "IBM Plex Mono", monospace; --font-num: Doto, "IBM Plex Mono", monospace; }
 [data-minimal][data-jogo="5pila"] .tile { background: transparent !important; border: 1px solid var(--m-ink) !important; color: var(--m-ink) !important;
   font-family: var(--m-num) !important; font-weight: 900 !important; border-radius: 10px; margin-bottom: 0; }
 [data-minimal][data-jogo="5pila"] .tile:not(.filled):not(.correct):not(.present):not(.absent):not(.maybe) { border-color: var(--m-fraco) !important; }
@@ -367,7 +369,7 @@ html[data-minimal][data-jogo="painel"] .pl .tr { color: var(--m-ink) !important;
 html[data-minimal][data-jogo="painel"] .pl.perdeu { color: var(--m-sub) !important; }
 
 /* ---------- Auditoria (27/11/2026, 23h): uma regra só para tipo, traço e componente ---------- */
-/* tipo: Space Mono em tudo que não é número grande; a linha do dia nos jogos também */
+/* tipo: IBM Plex Mono em tudo que não é número grande; a linha do dia nos jogos também */
 html[data-minimal] .gh-meta, html[data-minimal] .gh-meta * { font-family: var(--m-txt) !important; font-stretch: 100% !important; font-size: .72rem !important; letter-spacing: .04em !important; font-weight: 400 !important; }
 html[data-minimal] .gh-meta b, html[data-minimal] .gh-meta strong { font-weight: 700 !important; }
 html[data-minimal] #timer, html[data-minimal] .gh-pill, html[data-minimal] .prog .n, html[data-minimal] .prog .n b { font-family: var(--m-txt) !important; font-weight: 700 !important; letter-spacing: 0 !important; font-variant-numeric: tabular-nums; }

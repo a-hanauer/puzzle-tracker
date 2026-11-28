@@ -275,7 +275,7 @@ window.jogoVeterano = function (prefixo) {
 
 /* Modo minimalista (27/11/2026, chave em Ajustes → Aparência; referência: a interface do Nothing Phone).
    jogosDoDia.minimal = "1" → <html data-minimal>: tela de pontos, só traço, preto e branco e um vermelho para "certo / feito / agora";
-   títulos e números em Doto (matriz de pontos), o resto em Space Mono. comum/minimal.css cuida do que é comum; cada jogo troca o
+   títulos e números em Doto (matriz de pontos), o resto em IBM Plex Mono (comum/fontes). comum/minimal.css cuida do que é comum; cada jogo troca o
    próprio desenho quando vê html[data-minimal] (window.jogosMinimal.on). Os ícones dos jogos viram glifos de traço (GLIFOS, abaixo),
    usados também no painel, na doca e na celebração. <html data-jogo="pasta"> diz em que jogo está (ou "painel"). */
 (function () {
@@ -353,8 +353,8 @@ window.jogoVeterano = function (prefixo) {
     if (document.getElementById("min-css")) return;
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
-    f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=16"; h.appendChild(l);
+    f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=17"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
