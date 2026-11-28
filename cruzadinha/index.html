@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ponto Cruz">
 <title>PONTO CRUZ — sudoku de dados bordados</title>
 <link rel="icon" type="image/png" href="icon.png?v=24">
-<script src="../comum/tema.js?v=173"></script>
+<script src="../comum/tema.js?v=174"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=24">
@@ -411,7 +411,7 @@
     for (let i = 0; i < 36; i++) {
       const [x, y, w, h] = caixa(i), dada = !!(val[i] && dadas[i]);
       const luz = i !== sel && ((i / N | 0) === rS || i % N === cS || bloco(i) === bS || (vS && val[i] === vS));
-      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="fill:${luz ? "var(--m-tom)" : "none"};stroke:${dada ? "var(--m-ink)" : "var(--m-hair)"}" stroke-width="${dada ? 1.5 : 1}" vector-effect="non-scaling-stroke"/>`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="fill:${luz ? "var(--m-tom)" : "none"};stroke:${dada ? "var(--m-ink)" : "var(--m-hair)"}" stroke-width="${dada ? 1.2 : 1}" vector-effect="non-scaling-stroke"/>`;
     }
     for (let i = 0; i < 36; i++) {
       const [x, y, w, h] = caixa(i), cx = x + w / 2, cy = y + h / 2, X0 = PAD + (i % N) * U, Y0 = PAD + (i / N | 0) * U;
@@ -422,7 +422,7 @@
       } else if (notas[i]) {
         for (let m = 1; m <= 6; m++) if (notas[i] & (1 << m)) c += pipsMin(m, X0 + 18 + ((m - 1) % 3) * 32, Y0 + 30 + ((m - 1) / 3 | 0) * 40, 30, "var(--m-sub)");
       }
-      if (i === sel) c += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" style="stroke:var(--m-red)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+      if (i === sel) c += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" style="stroke:var(--m-red)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
       const nome = val[i] ? `${val[i]}${dadas[i] ? ", revelada" : ""}` : "vazia";
       s += `<g class="casa" data-i="${i}" role="gridcell" aria-label="linha ${(i / N | 0) + 1}, coluna ${i % N + 1}: ${nome}"><rect x="${X0}" y="${Y0}" width="${U}" height="${U}" fill="transparent"/>${c}</g>`;
     }

@@ -4,6 +4,7 @@
    Os seletores usam :not(#_) para ganhar das cores que cada jogo define em :root (inclusive as do modo escuro). */
 :root[data-minimal]:not(#_) {
   --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #dcdcd8; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff;
+  --m-t1: 1px; --m-t2: 1.2px; --m-t3: 2px;   /* espessuras: apoio · objeto e ícone · estado e seleção */
   --m-num: Doto, "Space Mono", ui-monospace, monospace; --m-txt: "Space Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -321,7 +322,7 @@ html[data-minimal][data-jogo="5pila"] .tile.maybe:not(#_):not(#_):not(#_) { back
 [data-minimal][data-jogo="painel"] .tabbar.min a { display: flex !important; }
 [data-minimal][data-jogo="painel"] .tabbar.min a span { display: inline !important; }
 [data-minimal][data-jogo="painel"] .tabbar a { color: var(--m-sub) !important; font-weight: 400 !important; font-size: .69rem !important; }
-[data-minimal][data-jogo="painel"] .tabbar a svg { width: 22px !important; height: 22px !important; stroke-width: 1.5 !important; }
+[data-minimal][data-jogo="painel"] .tabbar a svg { width: 22px !important; height: 22px !important; stroke-width: 1.3 !important; }
 [data-minimal][data-jogo="painel"] .tabbar a[aria-current="page"] { color: var(--m-ink) !important; font-weight: 700 !important; }
 [data-minimal][data-jogo="painel"] .tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 50%; width: 22px; height: 2px; margin-left: -11px; background: var(--m-red); }
 [data-minimal][data-jogo="painel"] .tabbar a .novo { background: var(--m-red); box-shadow: 0 0 0 2px var(--m-bg); }
@@ -371,7 +372,6 @@ html[data-minimal] .gh-meta, html[data-minimal] .gh-meta * { font-family: var(--
 html[data-minimal] .gh-meta b, html[data-minimal] .gh-meta strong { font-weight: 700 !important; }
 html[data-minimal] #timer, html[data-minimal] .gh-pill, html[data-minimal] .prog .n, html[data-minimal] .prog .n b { font-family: var(--m-txt) !important; font-weight: 700 !important; letter-spacing: 0 !important; font-variant-numeric: tabular-nums; }
 /* ícones do cabeçalho com o mesmo traço */
-html[data-minimal] .gh-back svg, html[data-minimal] .gh-btn svg { stroke-width: 1.8 !important; }
 /* instrução embaixo do tabuleiro: largura fixa, quebra equilibrada */
 html[data-minimal] .tip { max-width: 34ch; margin-left: auto !important; margin-right: auto !important; text-wrap: balance; }
 /* ícone que era emoji (comum/tema.js): inicial num círculo de traço */
@@ -406,4 +406,29 @@ html[data-minimal] .min-ini:has(img) { border: 0 !important; width: auto !import
 html[data-minimal][data-jogo="5pila"] .tile:not(#_), html[data-minimal][data-jogo="sando"] .tile:not(#_) { border-radius: 7px !important; }
 html[data-minimal][data-jogo="5pila"] .cnt:not(#_) { border-radius: 7px; }
 [data-minimal][data-jogo="brigadeiro"] .tec .acao { background: transparent !important; color: var(--m-sub) !important; font-family: var(--m-txt) !important; font-weight: 400 !important; }
-[data-minimal][data-jogo="brigadeiro"] .tec .acao svg { stroke-width: 1.8 !important; }
+
+/* ---------- espessuras (28/11/2026): três traços só — apoio 1 px (--m-t1), objeto e ícone 1,2 px (--m-t2), estado e seleção 2 px (--m-t3);
+   no SVG sempre em px de tela (vector-effect: non-scaling-stroke), para valer igual em qualquer escala ---------- */
+html[data-minimal] svg[viewBox="0 0 24 24"]:not(#_), html[data-minimal] svg[viewBox="0 0 24 24"]:not(#_) * { stroke-width: 1.3 !important; }   /* ícones de 20–26 px ≈ 1,2 px */
+[data-minimal][data-jogo="geranio"] .m-pet:not(#_) { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="eclipse"] .board .regions .reg-min:not(#_) { stroke-width: var(--m-t2); }
+html[data-minimal][data-jogo="eclipse"] .cell.given:not(#_)::after { border-width: var(--m-t2) !important; }
+html[data-minimal][data-jogo="eclipse"] .seg button[aria-pressed="true"]:not(#_) { outline-width: var(--m-t3) !important; outline-offset: -2px; }
+[data-minimal][data-jogo="azulejo"] .p-min:not(#_) { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="azulejo"] .tg-sh:not(#_), [data-minimal][data-jogo="azulejo"] .prev:not(#_) { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="novelo"] .btn:not(#_) { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="novelo"] .head-ring:not(#_), [data-minimal][data-jogo="novelo"] .next-ring:not(#_) { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="novelo"] .wall:not(#_) { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="cortado"] .m-leite:not(#_), [data-minimal][data-jogo="cortado"] .sg:not(#_) { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="cortado"] .b-cell.bad:not(#_) { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="brigadeiro"] .m-doce:not(#_), [data-minimal][data-jogo="brigadeiro"] .m-forminha:not(#_) { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="sando"] .tile:not(#_) { border-width: var(--m-t2); }
+html[data-minimal][data-jogo="sando"] .tile-row.input .tile.cur:not(#_) { border-width: var(--m-t3) !important; }
+[data-minimal][data-jogo="sando"] .bubble:not(#_), [data-minimal][data-jogo="sando"] .dot-pip:not(#_)::after { border-width: var(--m-t2); }
+html[data-minimal][data-jogo="5pila"] .tile:not(#_):not(.cursor) { border-width: var(--m-t2) !important; }
+html[data-minimal][data-jogo="5pila"] .row.falta .tile:not(#_):not(#_) { border-width: 0 0 var(--m-t1) 0 !important; }
+html[data-minimal][data-jogo="5pila"] .tile.cursor:not(#_) { border-width: var(--m-t3) !important; }
+[data-minimal][data-jogo="5pila"] .cnt:not(#_), [data-minimal][data-jogo="5pila"] .legend .pilas:not(#_) { border-width: var(--m-t2) !important; }
+[data-minimal][data-jogo="painel"] .check:not(#_), [data-minimal][data-jogo="painel"] .set-sw i:not(#_) { border-width: var(--m-t2) !important; }
+html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minimal] .pf-av:not(#_), html[data-minimal] .min-ini:not(#_), [data-minimal][data-jogo="painel"] .resumo .gl-b:not(#_) { border-width: var(--m-t2) !important; }
+[data-minimal][data-jogo="painel"] .resumo svg circle:not(#_) { stroke-width: var(--m-t3); vector-effect: non-scaling-stroke; }   /* anel de feitos = progresso, como a linha de 2 px */

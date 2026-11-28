@@ -303,7 +303,7 @@ window.jogoVeterano = function (prefixo) {
   // svg do glifo; cor = traço (para <img>, que não herda a cor do texto)
   function glifo(p, cor, tile) {
     var c = cor || "currentColor", g = (G[p] || G.painel).replace(/currentColor/g, c);
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke="' + c + '" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' +
       (tile ? '<rect x="1" y="1" width="32" height="32" rx="8" stroke-width="1.3"/>' : "") + '<g transform="translate(17 17) scale(' + (tile ? .74 : 1) + ') translate(-17 -17)">' + g + "</g></svg>";
   }
   var url = function (svg) { return "data:image/svg+xml," + encodeURIComponent(svg); };
@@ -354,7 +354,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=15"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=16"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
