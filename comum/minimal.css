@@ -445,4 +445,10 @@ html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minim
 [data-minimal][data-jogo="painel"] .dia-linha:not(#_), [data-minimal][data-jogo="painel"] .dia-nivel:not(#_) { margin: 0 !important; }
 [data-minimal][data-jogo="painel"] .dia-nivel:not(#_) { font-family: var(--m-txt) !important; font-size: .78rem !important; letter-spacing: .06em; text-transform: uppercase; }
 [data-minimal][data-jogo="painel"] .resumo:not(#_) { font-size: .9rem !important; }
-[data-minimal][data-jogo="painel"] .row .name:not(#_), [data-minimal][data-jogo="painel"] .app .name:not(#_) { font-family: var(--m-num) !important; font-weight: 800 !important; font-size: 1.15rem !important; letter-spacing: .02em; }
+[data-minimal][data-jogo="painel"] .name:not(#_) { font-family: var(--m-num) !important; font-weight: 800 !important; font-size: 1.15rem !important; letter-spacing: .02em; }
+/* ícone de fora sem imagem (só a inicial): mesma caixa dos outros (46 px) e a inicial num círculo de 30 px, do tamanho dos ícones */
+[data-minimal][data-jogo="painel"] .row .icon.min-ini:not(#_) { width: 46px !important; height: 46px !important; border: 0 !important; border-radius: 0 !important; position: relative;
+  font-family: var(--m-txt) !important; font-size: .8rem !important; font-weight: 700; color: var(--m-ink) !important; }
+[data-minimal][data-jogo="painel"] .row .icon.min-ini:not(#_)::before { content: ""; position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; box-sizing: border-box;
+  border: var(--m-t2) solid var(--m-ink); border-radius: 50%; }
+[data-minimal][data-jogo="painel"] .name:not(#_) { text-transform: uppercase; }   /* nomes da lista em caixa alta (28/11/2026) */
