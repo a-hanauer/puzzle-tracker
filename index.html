@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=177"></script>
+<script src="comum/tema.js?v=178"></script>
 <script src="comum/catalogo.js?v=159"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=158"></script>
@@ -1453,7 +1453,7 @@ function render() {
 
   {                                                    // nível do dia, sob o título
     const d = new Date(), nv = (d.getDay() + 6) % 7 + 1, DS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];   // abreviado: a linha divide o espaço com o tempo que falta para os novos desafios
-    const txt = `${DS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} · nível ${nv}<span class="d7"> de 7</span>`;
+    const txt = `<span class="data">${DS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} · </span>nível ${nv}<span class="d7"> de 7</span>`;   // .data some no modo minimalista
     if ($("diaNivel").dataset.t !== txt) {
       $("diaNivel").dataset.t = txt;
       $("diaNivel").innerHTML = `<span>${txt}</span><span class="nv" aria-hidden="true">${[...Array(7)].map((_, i) => `<i${i < nv ? ' class="on"' : ""}></i>`).join("")}</span>`;

@@ -172,6 +172,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Glifos dos jogos** (28/11/2026): o dono prefere os simples de antes (uma proposta nova inteira foi recusada). Só mudaram Novelo (bola
   com a ponta do fio solta, para não parecer globo), Gerânio (pétalas soltas em volta do miolo) e Brigadeiro (o mesmo desenho, os dois em contorno, com o
   círculo mais baixo, entrando no trapézio).
+- **Topo do painel** (28/11/2026, opção "A"): no minimalista só nível e sequência, numa linha — "NÍVEL 6 DE 7" + pontinhos à esquerda,
+  chama + sequência à direita (sem ícone e título, data, anel de feitos nem tempo para os novos desafios; a data fica em `.data` no
+  `#diaNivel` para o modo esconder). Nomes dos jogos na lista em Doto.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

@@ -434,3 +434,14 @@ html[data-minimal][data-jogo="5pila"] .tile.cursor:not(#_) { border-width: var(-
 [data-minimal][data-jogo="painel"] .check:not(#_), [data-minimal][data-jogo="painel"] .set-sw i:not(#_) { border-width: var(--m-t2) !important; }
 html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minimal] .pf-av:not(#_), html[data-minimal] .min-ini:not(#_), [data-minimal][data-jogo="painel"] .resumo .gl-b:not(#_) { border-width: var(--m-t2) !important; }
 [data-minimal][data-jogo="painel"] .resumo svg circle:not(#_) { stroke-width: var(--m-t3); vector-effect: non-scaling-stroke; }   /* anel de feitos = progresso, como a linha de 2 px */
+
+/* ---------- painel: topo só com nível e sequência, numa linha (opção "A", 28/11/2026); nomes dos jogos em Doto ---------- */
+[data-minimal][data-jogo="painel"] .top .app-mark, [data-minimal][data-jogo="painel"] .top .novos,
+[data-minimal][data-jogo="painel"] .dia-nivel .data, [data-minimal][data-jogo="painel"] .resumo > span:nth-child(2) { display: none !important; }
+[data-minimal][data-jogo="painel"] .dia-nivel .d7 { display: inline !important; }
+[data-minimal][data-jogo="painel"] .dia-nivel .nv { display: inline-flex !important; }
+[data-minimal][data-jogo="painel"] .top:not(#_) { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+[data-minimal][data-jogo="painel"] .dia-linha:not(#_), [data-minimal][data-jogo="painel"] .dia-nivel:not(#_) { margin: 0 !important; }
+[data-minimal][data-jogo="painel"] .dia-nivel:not(#_) { font-family: var(--m-txt) !important; font-size: .78rem !important; letter-spacing: .06em; text-transform: uppercase; }
+[data-minimal][data-jogo="painel"] .resumo:not(#_) { font-size: .9rem !important; }
+[data-minimal][data-jogo="painel"] .row .name:not(#_), [data-minimal][data-jogo="painel"] .app .name:not(#_) { font-family: var(--m-num) !important; font-weight: 800 !important; font-size: 1.15rem !important; letter-spacing: .02em; }
