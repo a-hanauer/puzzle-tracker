@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=204"></script>
+<script src="../comum/tema.js?v=205"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -439,6 +439,15 @@
   function desenhaFlor() {
     let s = `<svg id="florSvg" viewBox="-184 -184 368 368" role="group" aria-label="Letras da flor">`;
     const np = P.f.length;
+    if (window.jogosMinimal && jogosMinimal.on() && np === 6) {   // minimalista (28/11/2026): quadrados colados, em tijolo (coluna do meio com 3, laterais meio deslocadas)
+      const Q = 100, PQ = [[0, -Q], [Q, -Q / 2], [Q, Q / 2], [0, Q], [-Q, Q / 2], [-Q, -Q / 2]], h = Q / 2;
+      for (let i = 0; i < np; i++) {
+        const [x, y] = PQ[i];
+        s += `<g class="pt" data-i="${i}"><rect class="lu m-pet" x="${x - h}" y="${y - h}" width="${Q}" height="${Q}"/><text class="le" x="${x}" y="${y}" fill="var(--m-ink)"></text><text class="cnt" x="${x + 30}" y="${y + 30}" fill="var(--m-sub)"></text></g>`;
+      }
+      s += `<g class="pt" data-i="c"><rect class="m-miolo" x="${-h}" y="${-h}" width="${Q}" height="${Q}"/><text x="0" y="0" fill="var(--m-bg)" style="font-size:40px">${P.c}</text><text class="cnt" x="30" y="30" fill="var(--m-bg)"></text><text class="pgc" x="0" y="-30" fill="var(--m-bg)"></text></g></svg>`;
+      $("flor").innerHTML = s; letrasPetalas(); return;
+    }
     if (window.jogosMinimal && jogosMinimal.on()) {            // modo minimalista: um círculo de traço por letra; o miolo, o único cheio
       for (let i = 0; i < np; i++) {
         const [x, y] = pos(i, 104, np);

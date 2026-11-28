@@ -570,3 +570,7 @@ html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
 [data-minimal][data-jogo="painel"] .fora button.auto::before { content: ""; background: var(--m-ink); }
 [data-minimal][data-jogo="painel"] .fora button.auto::after { content: attr(data-t); color: var(--m-bg); }   /* o texto por cima da parte cheia, na cor do fundo */
 @keyframes fora-enche { to { clip-path: inset(0 0 0 0); } }
+/* Gerânio (28/11/2026): letras em quadrados colados; tocar não mexe a peça (só a vibração) */
+[data-minimal][data-jogo="geranio"] .flor .pt:not(#_), [data-minimal][data-jogo="geranio"] .flor .pt.aperta:not(#_) { transform: none !important; transition: none !important; }
+[data-minimal][data-jogo="geranio"] .flor .pt.aperta .m-pet:not(#_) { fill: var(--m-bg) !important; filter: none !important; }
+[data-minimal][data-jogo="geranio"] .flor .pt.aperta text.le:not(#_) { fill: var(--m-ink) !important; }

@@ -217,7 +217,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   que enche de tinta da esquerda para a direita em 7 s, como o aviso do Waze (`button.auto`, `data-t`); sem ícone, sombra nem vermelho.
 - **Estética quadrada** (28/11/2026, o dono escolheu tudo): no minimalista nada tem canto arredondado — botões e teclas, pílulas e seletores,
   bandejas e blocos, casas dos tabuleiros e botões redondos (fechar, compartilhar, convidar, os do Gerânio). Regra geral no fim de minimal.css;
-  `quadra()` em tema.js zera rx/ry dos `<rect>` dos tabuleiros (não dos ícones); Eclipse (`R_OUT` 0) desenha reto no modo; o Cordel ficou com a trilha (abaixo). Continuam círculos só as formas: avatares, bolinhas de feito/estado, pontos (`i` vazio), letras do Gerânio, números do Novelo.
+  `quadra()` em tema.js zera rx/ry dos `<rect>` dos tabuleiros (não dos ícones); Eclipse (`R_OUT` 0) desenha reto no modo; o Cordel ficou com a trilha (abaixo). Continuam círculos só as formas de estado: avatares, bolinhas de feito/estado, pontos (`i` vazio). Peças também quadradas (28/11/2026, pedido do dono):
+  Gerânio = 7 quadrados colados em tijolo (coluna do meio com 3, laterais meio deslocadas; só flores de 6 pétalas — as de 5 seguem em círculo) e tocar
+  não mexe nem pinta a peça, só vibra; Cortado (café/leite) e Novelo (números, anéis) via `quadraPecas()` em tema.js, que troca esses `<circle>` por `<rect>`.
   Isto substitui os cantos de ~7 px do "Padrão dos tabuleiros" e os 8 px das teclas, no minimalista.
 - **Cordel, palavra achada** (28/11/2026, opção "A", depois do bloco quadrado que deformava as diagonais): no minimalista só uma linha fina
   (1,2 px) ligando as letras vizinhas da palavra, parando antes de cada letra (`pintaBloco`); o arrasto (`#selLk`) também em linha fina. Substitui a cápsula.

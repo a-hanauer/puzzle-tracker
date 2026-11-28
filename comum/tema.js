@@ -370,12 +370,26 @@ window.jogoVeterano = function (prefixo) {
     var rs = document.querySelectorAll("svg rect[rx]:not([rx='0']), svg rect[ry]:not([ry='0'])");
     for (var i = 0; i < rs.length; i++) { if (rs[i].closest(".tabbar, button, a, .icon, .px-ic, .gh-head, .gh-btn, label, .set-btn")) continue; rs[i].setAttribute("rx", "0"); rs[i].setAttribute("ry", "0"); }
   }
+  // peças redondas viram quadradas no modo (28/11/2026): café/leite do Cortado, números e anéis do Novelo
+  var CIRQ = "circle.m-leite, circle.m-cafe, circle.btn, circle.next-ring, circle.head-ring";
+  function quadraPecas() {
+    if (!root.hasAttribute("data-minimal") || !document.body) return;
+    var cs = document.querySelectorAll(CIRQ);
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i], r = +c.getAttribute("r"); if (!r) continue;
+      var cx = +(c.getAttribute("cx") || 0), cy = +(c.getAttribute("cy") || 0), s = 2 * r * .92;
+      var q = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      for (var k = 0; k < c.attributes.length; k++) { var at = c.attributes[k]; if (at.name !== "cx" && at.name !== "cy" && at.name !== "r") q.setAttribute(at.name, at.value); }
+      q.setAttribute("x", cx - s / 2); q.setAttribute("y", cy - s / 2); q.setAttribute("width", s); q.setAttribute("height", s);
+      c.parentNode.replaceChild(q, c);
+    }
+  }
   function injeta() {
     if (document.getElementById("min-css")) return;
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=44"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=45"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
@@ -387,8 +401,8 @@ window.jogoVeterano = function (prefixo) {
     set: function (v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} location.reload(); },
   };
   var observa = function () {
-    trocaFiguras(); semEmoji(); faixaMin(); quadra();
-    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); quadra(); }); }).observe(document.body, { childList: true, subtree: true });
+    trocaFiguras(); semEmoji(); faixaMin(); quadra(); quadraPecas();
+    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); quadra(); quadraPecas(); }); }).observe(document.body, { childList: true, subtree: true });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observa); else observa();
   window.addEventListener("storage", function (e) { if (e.key === KEY) location.reload(); });
