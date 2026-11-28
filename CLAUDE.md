@@ -188,6 +188,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   contorno vermelho se passou de uma), tracinho na ponta de cada linha e coluna (`.marcas`, cheio = já tem a peça, vermelho = mais de uma) e
   foco ao tocar (linha, coluna e região da casa em tom até ~0,9 s depois de soltar; `ajudasMin`). Ponto Cruz (opção "B") — números em Doto no
   lugar dos pontos do dado (casas, anotações, teclas e o "Como jogar") e, no canto de cada tecla, quantos faltam daquele número (✓ quando fecha).
+- **Contraste** (28/11/2026): no modo, `--accent`/`--bad` viram tinta (branca no escuro); botão com `color:#fff` fixo some. Regra em
+  minimal.css troca o texto para `--m-bg` (inline `background:var(--bad|--accent)` e, no Sando, Enter, bolha "closer", botão do fim).
+  Conferir com `proto/contraste.py` (abre cada página e cada bandeja nos dois temas e lista texto com contraste < 1,6).
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

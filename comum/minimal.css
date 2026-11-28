@@ -477,3 +477,7 @@ html[data-minimal][data-jogo="eclipse"] .cell.foco:not(#_) { background: var(--m
 [data-minimal][data-jogo="cruzadinha"] .dados button[data-falta]::after { content: attr(data-falta); position: absolute; top: 5px; right: 7px; font: 400 .69rem/1 var(--m-txt); color: var(--m-sub); }
 [data-minimal][data-jogo="cruzadinha"] .dados button[data-falta="0"]::after { content: "✓"; }
 [data-minimal][data-jogo="cruzadinha"] .dados button.cheio { opacity: .35; }
+/* contraste (28/11/2026): botões e peças que o jogo pinta com --accent/--bad e texto #fff fixo — no modo esses fundos viram tinta
+   (branca no escuro), então o texto passa a ser a cor do fundo da página */
+html[data-minimal] [style*="background:var(--bad)"]:not(#_), html[data-minimal] [style*="background:var(--accent)"]:not(#_) { color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="sando"] :is(.kb-key.kb-enter, .bubble.closer, .end-actions button.primary):not(#_) { color: var(--m-bg) !important; }
