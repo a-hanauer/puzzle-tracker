@@ -120,7 +120,8 @@ for f in ('paises', 'estados-br', 'continentes'):
 municipios = {w.strip().lower() for w in open(os.path.join(sys.argv[2], 'listas', 'municipios-br'), encoding='utf8').read().splitlines() if w.strip()}
 # município só sai se não for também palavra comum do dicionário (raposa, granada, pedreira, formiga ficam)
 lugar = lambda w: w in lugares or (w in municipios and nota(w) < 3.9 and w not in nominal)
-neg = {norm(w) for w in open(os.path.join(sys.argv[2], 'listas', 'negativas'), encoding='utf8').read().split()}
+# bloqueadas.txt (28/11/2026) no lugar da lista 'negativas' do fserb, que barrava palavras comuns (coco, burro, pinto, transar)
+neg = {norm(l.strip()) for l in open(os.path.join(aqui, 'bloqueadas.txt'), encoding='utf8') if l.strip() and not l.startswith('#')}
 respw = {w.lower() for w in json.load(open(os.path.join(aqui, '..', 'cordel', 'respostas.json'), encoding='utf8')).values()}
 resp = {norm(w) for w in respw}
 for l in open(os.path.join(aqui, 'nomes-proprios.txt'), encoding='utf8'):

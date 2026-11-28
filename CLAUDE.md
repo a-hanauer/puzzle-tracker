@@ -351,7 +351,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   diferentes; todas as flexões e conjugações), **sem estrangeirismos** (regra `ESTR`: k/w/y, consoantes dobradas, sh/th/ph/ck,
   "s"+consoante no começo, final em consoante estranha; mais a lista `ESTRANG`, achada cruzando com o hunspell de inglês) e
   **sem nomes próprios** (maiúsculas fora; os que o VERO traz em minúsculas — países, nomes de gente — na lista `NOMES`),
-  menos palavrões (`bloq` em desafios.json). Tudo isso sai já no verbete, com plurais e flexões. As **palavras do dia** (comuns + flexões: `geranio/base.json`, feito por
+  menos as bloqueadas (`geranio/bloqueadas.txt` → `bloq` em desafios.json; desde 28/11/2026 só ofensas a grupos e gíria sexual
+  explícita, ~50 — a lista 'negativas' do fserb barrava palavras comuns como coco/cocô, burro, pinto, transar, gozar, rola, picadas). Tudo isso sai já no verbete, com plurais e flexões. As **palavras do dia** (comuns + flexões: `geranio/base.json`, feito por
   `geranio/comuns.mjs` — respostas do Cordel, palavras frequentes do fserb/pt-br sem nomes/estrangeirismos (`STOP`), qualquer forma
   do VERO com icf ≤ 12,5 (teia, dita, tina), verbetes minúsculos do VERO até icf 13,5 (a frequência da internet subestima substantivos: anta, nata, tear), conjugações frequentes e o
   plural/feminino de cada uma pelas regras do VERO; grafia pelo VERO) medem a régua, o "pleno" e as dicas. Palavra válida fora

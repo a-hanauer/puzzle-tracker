@@ -1,0 +1,55 @@
+# Gerânio: palavras que o jogo não aceita (chave sem acento, uma por linha; desde 28/11/2026).
+# Só ofensas contra grupos (homofobia, misoginia, capacitismo) e gíria sexual explícita. Palavra comum ou palavrão leve vale
+# (coco/cocô, bunda, merda, burro, pinto, transar, gozar, trepar...). Bloqueia só a forma escrita aqui, não as flexões.
+# Lida por gerador.mjs (vai para desafios.json, campo bloq) e por verbetes.py (fica fora das palavras do dia).
+arrombada
+arrombadas
+arrombado
+baitola
+bicha
+bichas
+bichona
+bixa
+boiola
+boquete
+boquetes
+cabrao
+caralho
+chavasca
+dadeira
+enrabadas
+esporra
+peituda
+piroca
+pirocas
+porra
+prexeca
+punheta
+puta
+putada
+putas
+puto
+queca
+quenga
+rabuda
+rabudas
+rameira
+retardado
+sapata
+sirica
+siririca
+suruba
+surubas
+tcheca
+tesuda
+tesudas
+tesudo
+vadia
+vadias
+vagabunda
+veadagem
+xereca
+xoroca
+xota
+xoxota
+xoxotas

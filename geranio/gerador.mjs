@@ -5,7 +5,7 @@
 // (palavra que usa as 7 letras).
 //
 // Vale qualquer palavra do dicionário largo (geranio/palavras.txt: com plurais, femininos e conjugações), menos as
-// bloqueadas (palavrões). As "palavras do dia" (a régua, o pleno e as dicas contam só elas) são os vocábulos de dicionário
+// bloqueadas (bloqueadas.txt: ofensas e gíria sexual explícita). As "palavras do dia" (a régua, o pleno e as dicas contam só elas) são os vocábulos de dicionário
 // de uso corrente — geranio/verbetes.json, de verbetes.py. Palavra válida fora das do dia é "rara" (+50%; a página faz a conta).
 //
 // Nível = dia da semana (segunda = 1 … domingo = 7): o número de palavras do dia vai crescendo (faixas em NIVEL).
@@ -100,7 +100,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
     livre[l] = c.slice(0, 40).map(f => ({ ...monta(f), l }));
   }
-  const { bloq } = JSON.parse(readFileSync(join(DIR, "base.json"), "utf8"));
+  const bloq = readFileSync(join(DIR, "bloqueadas.txt"), "utf8").split("\n").filter(l => l && !l.startsWith("#"));   // revista em 28/11/2026
   writeFileSync(join(DIR, "desafios.json"), JSON.stringify({ epoch: EPOCH, bloq, puzzles: out, livre }));
   const cont = {}; for (const p of out.slice(0, 7)) console.log(`#${out.indexOf(p) + 1} nível ${p.l}: ${p.c} + ${p.f} · ${p.w.length} palavras · ${p.m} pts · ${p.w.filter(w => new Set(norm(w)).size === p.f.length + 1).join(", ")}`);
   for (let l = 1; l <= 7; l++) cont[l] = todas.filter(f => f.ws.length >= NIVEL[l][0] && f.ws.length <= NIVEL[l][1]).length;
