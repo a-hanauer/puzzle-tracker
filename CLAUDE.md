@@ -193,6 +193,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Conferir com `proto/contraste.py` (abre cada página e cada bandeja nos dois temas e lista texto com contraste < 1,6).
 - **Seletor de dificuldade do extra** (`.gh-lv-pop`, 28/11/2026): no modo `--gh-surface` é transparente; a bandeja flutuante usa `--m-bg`
   opaco com linha fina. Bandeja/menu que flutua sobre o tabuleiro nunca pode herdar fundo transparente.
+- **Cores que escapavam** (28/11/2026): variáveis de tinta/apoio dos jogos que o modo não trocava (Sando `--miolo`, `--tile-text`,
+  `--key-text`, `--tag`; 5PILA `--tecla-*`; Novelo `--wall`, `--btn`; Eclipse `--dot`, `--ring`; Azulejo `--tag-*`; Ponto Cruz `--num`, `--fio`…;
+  Cortado `--sign`) viram neutros no fim de minimal.css. Sando: fileira-limite (`.bound`) = casa cheia em tinta (era creme com letra marrom).
+  Conferir com uma varredura das cores pintadas (croma > 9, fora o vermelho) jogando uma partida, nos dois temas.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

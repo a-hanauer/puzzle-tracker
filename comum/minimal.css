@@ -482,3 +482,13 @@ html[data-minimal][data-jogo="eclipse"] .cell.foco:not(#_) { background: var(--m
    (branca no escuro), então o texto passa a ser a cor do fundo da página */
 html[data-minimal] [style*="background:var(--bad)"]:not(#_), html[data-minimal] [style*="background:var(--accent)"]:not(#_) { color: var(--m-bg) !important; }
 html[data-minimal][data-jogo="sando"] :is(.kb-key.kb-enter, .bubble.closer, .end-actions button.primary):not(#_) { color: var(--m-bg) !important; }
+
+/* ---------- Cores do jogo que escapavam do modo (28/11/2026): tinta/apoio do jogo trocados pelos neutros do modo ---------- */
+html[data-minimal][data-jogo="sando"]:not(#_) { --miolo: transparent; --tile-text: var(--m-ink); --key-text: var(--m-ink); --tag: var(--m-ink); --tag-ink: var(--m-bg); }
+html[data-minimal][data-jogo="5pila"]:not(#_) { --tecla-a: transparent; --tecla-b: transparent; --tecla-ink: var(--m-ink); --tecla-aro: transparent; --tecla-aro-on: transparent; --tecla-base: transparent; --tecla-base-on: transparent; }
+html[data-minimal][data-jogo="novelo"]:not(#_) { --wall: var(--m-ink); --btn: var(--m-bg); --btn-ink: var(--m-ink); }
+html[data-minimal][data-jogo="eclipse"]:not(#_) { --dot: var(--m-sub); --ring: var(--m-sub); }
+html[data-minimal][data-jogo="azulejo"]:not(#_) { --tag-ink: var(--m-ink); --tag-fg: var(--m-ink); --tag-line: var(--m-hair); }
+html[data-minimal][data-jogo="cruzadinha"]:not(#_) { --num: var(--m-sub); --fio: var(--m-ink); --barra-ink: var(--m-ink); --errada: var(--m-ink); }
+html[data-minimal][data-jogo="cortado"]:not(#_) { --sign: var(--m-sub); --sign-bg: transparent; }
+html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; box-shadow: none !important; border-color: var(--m-ink) !important; }   /* limite = casa cheia em tinta (era o miolo de pão creme, com letra marrom) */
