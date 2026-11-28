@@ -361,7 +361,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   conta as palavras do dia ("Gerânio ✓ · 49/131 · rumo ao pleno · faltam 82 palavras · +N raras"). Tela de fim: "N de T palavras
   do dia (P%)"; pílula do painel "✓ pts · P%"; ao fechar um tamanho, "todas de N letras!".
 - **Feito = todas as palavras do dia** (28/11/2026, escolha do dono): só aí vêm a celebração e a bandeja de fim, e o jogo conta como feito
-  (painel, sequência, doca, ranking). Os dias anteriores ficam como estavam. Níveis: Semente, Broto, Muda, Botão, Flor, Gerânio (2/5/12/22/35% dos pontos das palavras do dia);
+  (painel, sequência, doca, ranking). Os dias anteriores ficam como estavam; o dia de hoje que já tinha fechado pela meta antiga reabre
+  (`finished = saved.done && pleno()` no `setup`, e salva de novo para o painel tirar o ✓), sem a doca embaixo da flor. Níveis: Semente, Broto, Muda, Botão, Flor, Gerânio (2/5/12/22/35% dos pontos das palavras do dia);
   Gerânio (a meta) virou só um marco: aviso "Gerânio! Agora ache todas as do dia" e a régua passa a contar as palavras. No minimalista não há
   níveis: a régua é só das palavras do dia ("5/78", "faltam 73 palavras"), desde o começo. Depois de feito
   não aparece a faixa de fim embaixo (a flor não encolhe): a régua ganha uma setinha e reabre a bandeja de fim.

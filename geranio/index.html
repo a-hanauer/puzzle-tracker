@@ -368,9 +368,10 @@
     achadas = ja.filter(n => RESP.has(n)); raras = ja.filter(n => !RESP.has(n));
     ordem = saved?.ordem && saved.ordem.length === puzzle.f.length ? saved.ordem : [...P.f];
     dicaUsada = !!saved?.dica; alvo = saved?.alvo || null;
-    finished = !!saved?.done; document.body.classList.toggle("acabou", finished); avisouMeta = pontos() >= corte(META); avisouPleno = !!(saved?.avisouPleno || saved?.pleno); digitado = ""; ultimasOrdem = [...achadas, ...raras];
+    finished = !!saved?.done && pleno(); document.body.classList.toggle("acabou", finished);   // 28/11/2026: feito só com todas as do dia (um dia fechado pela meta antiga reabre) avisouMeta = pontos() >= corte(META); avisouPleno = !!(saved?.avisouPleno || saved?.pleno); digitado = ""; ultimasOrdem = [...achadas, ...raras];
     if (!teste) { const now = new Date(); $("dayInfo").textContent = `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${P.l} de 7`; }
     fechaLista(); desenhaFlor(); fit(); render(false);
+    if (saved?.done && !finished) persist();   // o painel deixa de mostrar como feito
     if (dica) dica.atualiza();
   }
   function persist() {
