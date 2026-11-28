@@ -200,6 +200,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `--key-text`, `--tag`; 5PILA `--tecla-*`; Novelo `--wall`, `--btn`; Eclipse `--dot`, `--ring`; Azulejo `--tag-*`; Ponto Cruz `--num`, `--fio`…;
   Cortado `--sign`) viram neutros no fim de minimal.css. Sando: fileira-limite (`.bound`) = casa cheia em tinta (era creme com letra marrom).
   Conferir com uma varredura das cores pintadas (croma > 9, fora o vermelho) jogando uma partida, nos dois temas.
+- **Botões** (28/11/2026, fim de minimal.css): primário (confirma: Enviar, Enter) = cheio em tinta; secundário e teclas = `--m-tom`, sem
+  borda (teclas de letra com canto de 8 px); ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta;
+  vermelho nunca em botão, só estado (casa atual, certo, feito); desabilitado = mesma forma, apagado. Exceção escolhida pelo dono: o modo
+  escolhido do Eclipse segue com contorno vermelho.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

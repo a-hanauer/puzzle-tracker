@@ -493,3 +493,13 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_) { --num: var(--m-sub); --fio:
 html[data-minimal][data-jogo="cortado"]:not(#_) { --sign: var(--m-sub); --sign-bg: transparent; }
 html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; box-shadow: none !important; border-color: var(--m-ink) !important; }   /* limite = casa cheia em tinta (era o miolo de pão creme, com letra marrom) */
 html[data-minimal] .fim-grupo:not(#_) { margin: 2px 0 14px; padding: 14px 4px 2px; }   /* grupo no fim: linha fina em cima, sem cartão */
+/* ---------- Botões: um padrão só (28/11/2026) ----------
+   primário (confirma) = cheio em tinta, texto no fundo; secundário e teclas = fundo --m-tom, sem borda;
+   ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta (padrão dos seletores);
+   vermelho nunca em botão: só estado (casa atual, certo, feito). Desabilitado = mesma forma, em --m-fraco. */
+html[data-minimal][data-jogo="5pila"] .key.enter:not(#_):not(.correct):not(.present):not(.absent) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+html[data-minimal] :is(.key, .kb-key):not(#_) { border-radius: 8px !important; }
+html[data-minimal][data-jogo="5pila"] .wipe-btn:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
+html[data-minimal][data-jogo="5pila"] .linkbtn:not(#_) { color: var(--m-sub) !important; }
+html[data-minimal][data-jogo="painel"] .add-row:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
+html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc):not(#_) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
