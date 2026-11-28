@@ -177,6 +177,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `#diaNivel` para o modo esconder). Só na aba Jogos (`body.pagina` esconde o topo nas outras abas; a regra do modo não pode passar por cima). Nomes dos jogos na lista em Doto e em caixa alta. Jogo de fora sem imagem: a inicial num círculo de 30 px dentro da mesma caixa de 46 px dos outros ícones.
 - **Bandeja de fim** (28/11/2026): sem a frase do tema no topo (`.fim-title`: "Brigadeiros nas forminhas!", "Cofre aberto!"…); só fica o
   "Não foi dessa vez" do Sando e do 5PILA (`.fim-title.perdeu`). A bandeja começa no resultado.
+- **Cortado** (28/11/2026): 1º toque = círculo só em contorno (café), 2º = cheio (leite), do vazio para o cheio. Barra de progresso sem a
+  bolinha do histórico (aparece só enquanto arrasta, `.prog.scrub`; vale para todos os jogos com a barra).
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
 

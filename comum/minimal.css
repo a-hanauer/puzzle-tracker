@@ -57,6 +57,7 @@ html[data-minimal] .controls > button:disabled { opacity: .3 !important; }
 html[data-minimal] .prog .bar { background: var(--m-fraco) !important; border: 0 !important; height: 2px !important; border-radius: 0 !important; }
 html[data-minimal] .prog .bar i { background: var(--m-ink) !important; border-radius: 0 !important; }
 html[data-minimal] .prog .bar u { background: var(--m-ink) !important; border: 0 !important; width: 8px !important; height: 8px !important; }
+html[data-minimal] .prog:not(.scrub) .bar u { opacity: 0 !important; }   /* a bolinha do histórico só aparece enquanto arrasta a barra */
 html[data-minimal] .prog .n, html[data-minimal] .prog .n b { color: var(--m-ink) !important; }
 /* fim de partida: sem animação nem figura; a faixa vira uma linha de texto com um ponto vermelho */
 html[data-minimal] .controls.done .prog, html[data-minimal] body.acabou .prog { background: transparent !important; border: 0 !important; }
