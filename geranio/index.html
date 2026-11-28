@@ -108,6 +108,7 @@
   .palavra.treme { animation: treme .3s ease; }
   @keyframes treme { 25% { transform: translateX(-7px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
   .flor { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .flor { position: relative; } .flor .pt-alvo { position: absolute; z-index: 2; -webkit-tap-highlight-color: transparent; }
   .flor svg { display: block; overflow: visible; touch-action: manipulation; }
   .flor text { font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; font-size: 31px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
   .flor .pt { cursor: pointer; transform-box: view-box; transform-origin: 50% 50%; transition: transform .12s ease; }
@@ -508,6 +509,21 @@
     svg.style.width = svg.style.height = Math.max(160, lado) + "px";
     // os botões ficam na altura da base da flor (não no fundo da área, quando a flor não ocupa a altura toda)
     f.parentNode.style.setProperty("--folga", Math.max(0, (f.clientHeight - Math.max(160, lado)) / 2) + "px");
+    alvos();
+  }
+  // vibração ao tocar numa letra (28/11/2026): no iPhone só um toque de verdade num interruptor vibra (comum/tema.js põe um em cada
+  // [data-haptico]); o SVG não aceita, então cada letra ganha por cima uma área HTML transparente do tamanho da peça
+  function alvos() {
+    const f = $("flor"); if (!f) return;
+    f.querySelectorAll(".pt-alvo").forEach(x => x.remove());
+    const fr = f.getBoundingClientRect(), quad = !!f.querySelector("rect.m-pet");
+    f.querySelectorAll(".pt").forEach(g => {
+      const r = g.getBoundingClientRect(), enc = quad ? 0 : Math.min(r.width, r.height) * .12;
+      const d = document.createElement("div"); d.className = "pt-alvo"; d.dataset.pt = g.dataset.i; d.setAttribute("data-haptico", ""); d.setAttribute("aria-hidden", "true");
+      d.style.cssText = `left:${r.left - fr.left + enc}px;top:${r.top - fr.top + enc}px;width:${r.width - 2 * enc}px;height:${r.height - 2 * enc}px`;
+      if (g.dataset.i === "c") d.style.zIndex = 3;   // o miolo por cima das pétalas vizinhas
+      f.appendChild(d);
+    });
   }
   window.addEventListener("resize", fit);
   if (window.visualViewport) visualViewport.addEventListener("resize", fit);
@@ -640,7 +656,13 @@
   }
   function apaga() { if (msgAtiva) { clearTimeout(msgT); msgAtiva = false; } digitado = digitado.slice(0, -1); mostraPalavra(); }
   $("flor").addEventListener("pointerdown", e => {
-    const pt = e.target.closest(".pt");
+    const alvo = e.target.closest("[data-pt]");
+    let pt = e.target.closest(".pt");
+    if (!pt && alvo) {   // a área de toque é um retângulo; a peça de verdade embaixo do dedo decide (pétalas giradas se cruzam nos cantos)
+      const os = $("flor").querySelectorAll(".pt-alvo"); os.forEach(o => (o.style.pointerEvents = "none"));
+      pt = document.elementFromPoint(e.clientX, e.clientY)?.closest(".pt") || null;
+      os.forEach(o => (o.style.pointerEvents = ""));
+    }
     if (!pt || !P) return;
     e.preventDefault();
     fechaLista();
