@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=207"></script>
+<script src="comum/tema.js?v=208"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=159"></script>
@@ -2238,7 +2238,7 @@ function renderNative(t0) {
       <div class="mini-title">Tentativas por dia · 30 dias</div>
       ${withData.length ? `<div class="vbars recs" style="height:80px">${bars}</div>
         <div class="axis"><span>${days[0].getDate()} ${MONTHS[days[0].getMonth()]}</span><span>hoje</span></div>
-        <div class="readout">Verde = recorde (menos tentativas até então). Toque numa barra para ver.</div>`
+        <div class="readout">Em destaque = recorde (menos tentativas até então). Toque numa barra para ver.</div>`
         : `<div class="empty">Os resultados começam a aparecer aqui a partir das próximas partidas.</div>`}
       ${dist}`;
   }

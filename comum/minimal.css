@@ -583,3 +583,28 @@ html[data-minimal][data-jogo="painel"] .set-sw i:not(#_):not(#_)::after { box-si
   border: var(--m-t2) solid var(--m-ink); background: var(--m-ink) !important; box-shadow: none; transform: none; }
 html[data-minimal][data-jogo="painel"] .set-sw input:checked + i:not(#_):not(#_) { background: var(--m-ink) !important; }
 html[data-minimal][data-jogo="painel"] .set-sw input:checked + i:not(#_):not(#_)::after { background: var(--m-bg) !important; transform: translateX(18px); }
+/* Estatísticas (28/11/2026, pedido do dono): barras retas e sem a cor de "feito"; tinta = valor, apoio em cinza, vermelho só no dia escolhido */
+html[data-minimal][data-jogo="painel"]:not(#_) { --st-sel: var(--m-red); }
+html[data-minimal][data-jogo="painel"] .vbar i:not(#_):not(#_) { border-radius: 0 !important; background: var(--m-fraco) !important; outline: 0 !important; }
+html[data-minimal][data-jogo="painel"] .vbar.full i:not(#_):not(#_) { background: var(--m-ink) !important; }
+html[data-minimal][data-jogo="painel"] .vbar.lost i:not(#_):not(#_) { background: transparent !important; box-shadow: inset 0 0 0 var(--m-t1) var(--m-sub); }
+html[data-minimal][data-jogo="painel"] .vbar.none i:not(#_):not(#_) { height: 1px !important; background: var(--m-hair) !important; }
+html[data-minimal][data-jogo="painel"] .vbar.gelo i:not(#_):not(#_) { height: 8px !important; background: transparent !important; box-shadow: inset 0 0 0 var(--m-t1) var(--m-ink); }
+html[data-minimal][data-jogo="painel"] .vbars.recs .vbar.full i:not(#_):not(#_) { background: var(--m-fraco) !important; }
+html[data-minimal][data-jogo="painel"] .vbars.recs .vbar.full.rec i:not(#_):not(#_) { background: var(--m-ink) !important; }
+html[data-minimal][data-jogo="painel"] .vbar.sel i:not(#_):not(#_):not(#_) { background: var(--st-sel) !important; }
+html[data-minimal][data-jogo="painel"] .vbar.sel.none i:not(#_):not(#_):not(#_) { height: 2px !important; }
+html[data-minimal][data-jogo="painel"] .vbars:not(#_) { border-bottom-color: var(--m-hair) !important; }
+html[data-minimal][data-jogo="painel"] .vbars .guide:not(#_) { border-top-color: var(--m-hair) !important; }
+html[data-minimal][data-jogo="painel"] .vbars .guide span:not(#_) { color: var(--m-sub) !important; }
+/* calendário: escala de tinta */
+html[data-minimal][data-jogo="painel"] .cell:not(#_):not(#_) { border-radius: 0 !important; background: var(--m-tom); }
+html[data-minimal][data-jogo="painel"] .cell.l1:not(#_):not(#_) { background: color-mix(in srgb, var(--m-ink) 25%, var(--m-tom)) !important; }
+html[data-minimal][data-jogo="painel"] .cell.l2:not(#_):not(#_) { background: color-mix(in srgb, var(--m-ink) 50%, var(--m-tom)) !important; }
+html[data-minimal][data-jogo="painel"] .cell.l3:not(#_):not(#_) { background: color-mix(in srgb, var(--m-ink) 75%, var(--m-tom)) !important; }
+html[data-minimal][data-jogo="painel"] .cell.l4:not(#_):not(#_) { background: var(--m-ink) !important; }
+html[data-minimal][data-jogo="painel"] .cell.gelo:not(#_):not(#_) { background: transparent !important; box-shadow: inset 0 0 0 var(--m-t1) var(--m-ink); }
+html[data-minimal][data-jogo="painel"] .cell.sel:not(#_):not(#_) { outline: var(--m-t3) solid var(--st-sel) !important; outline-offset: 1px; }
+/* jogos do dia escolhido: feito em tinta, que falta apagado */
+html[data-minimal][data-jogo="painel"] .chip:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; padding-left: 0; font-weight: 400; }
+html[data-minimal][data-jogo="painel"] .chip.on:not(#_):not(#_) { color: var(--m-ink) !important; font-weight: 600; }
