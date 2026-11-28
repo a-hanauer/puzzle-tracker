@@ -206,7 +206,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   vermelho nunca em botão, só estado (casa atual, certo, feito); desabilitado = mesma forma, apagado. Exceção escolhida pelo dono: o modo
   escolhido do Eclipse segue com contorno vermelho.
 - **Estatísticas e Ajustes** (28/11/2026, opção "B"): no minimalista, grupos e cartões (`.set-grupo`, `.gelo-card`, `.card`) sem caixa, só linha
-  fina em cima e embaixo, como a lista de jogos; números do topo (`.tile`) em `--m-tom`; chave ligada (`.set-sw`) cheia em tinta, sem vermelho.
+  fina em cima e embaixo, como a lista de jogos; números do topo (`.tile`) em `--m-tom`; chave ligada (`.set-sw`) cheia em tinta, sem vermelho. Chave menor (28/11/2026): faixa de 40 × 22 px e o quadrado com a altura da faixa, dividindo o contorno com ela (desligada = quadrado em tinta à esquerda; ligada = faixa em tinta e o quadrado vazado à direita).
 - **Ranking** (28/11/2026, aprovado com prévia): no minimalista `.gc`, `.ldB`, `.ml`, `.inv` sem caixa (linha fina em cima); a sua linha
   (`.r.eu`, `.ldB .p.eu`) em `--m-tom`, não avermelhada; barras da semana = linha de 2 px em tinta; sem coroa; emoji que fica junto de número ou
   texto vai num `<span class="emj">` (o modo esconde: "🥇8" → "8", "💡 dica" → "dica"); Pessoas com o duelo na linha de baixo; "Editar grupo" em `--m-tom`.

@@ -577,3 +577,9 @@ html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
 /* 5PILA (28/11/2026, pedido do dono): os números das pilas sem a caixa em volta, para se distinguirem das letras */
 html[data-minimal][data-jogo="5pila"] .cnt:not(#_):not(#_), html[data-minimal][data-jogo="5pila"] .row.falta .cnt:not(#_):not(#_),
 html[data-minimal][data-jogo="5pila"] .legend .pilas:not(#_):not(#_) { border: 0 !important; background: transparent !important; }
+/* chave (28/11/2026, pedido do dono): menor; o quadrado tem a altura da faixa e divide o contorno com ela */
+html[data-minimal][data-jogo="painel"] .set-sw i:not(#_):not(#_) { box-sizing: border-box; width: 40px; height: 22px; border: var(--m-t2) solid var(--m-ink) !important; background: transparent !important; box-shadow: none; }
+html[data-minimal][data-jogo="painel"] .set-sw i:not(#_):not(#_)::after { box-sizing: border-box; top: calc(-1 * var(--m-t2)); left: calc(-1 * var(--m-t2)); width: 22px; height: 22px;
+  border: var(--m-t2) solid var(--m-ink); background: var(--m-ink) !important; box-shadow: none; transform: none; }
+html[data-minimal][data-jogo="painel"] .set-sw input:checked + i:not(#_):not(#_) { background: var(--m-ink) !important; }
+html[data-minimal][data-jogo="painel"] .set-sw input:checked + i:not(#_):not(#_)::after { background: var(--m-bg) !important; transform: translateX(18px); }
