@@ -185,6 +185,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Dois-pontos da Doto** (28/11/2026): o ":" da fonte parece dois "+"; `comum/fontes/doto-dois-pontos.ttf` (feita com fontTools, só o ":",
   `unicode-range: U+003A`, primeira em `--m-num`) desenha só os pontos do meio, medidos na grade da Doto (ponto ≈ .088 em a cada .1 em; números
   nas linhas 0–6 de baixo; os pontos nas linhas 1 e 5, centrados na altura dos números).
+- **5PILA, pilas** (28/11/2026): no minimalista os números das pilas (`.cnt`) ficam sem caixa em volta, para se distinguirem das letras.
 - **5PILA, teclado** (28/11/2026): letra certa num lugar e no lugar errado noutro (`.key.split`) = metade vermelha, metade tinta (o
   degradê do jogo era apagado pelo modo e a tecla ficava neutra).
 - **Ajudas no lugar das cores** (28/11/2026, o dono escolheu tudo): Eclipse — região que já tem a peça do modo fica em tom (`.reg-min[data-e]`;
@@ -255,7 +256,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   usadas uma vez; palavra achada = bloco entalhado cheio, numa curva suave pelo rastro (sem contorno), borda de goiva, pontinhos de
   falha e lascas de goiva (pontudas nas duas pontas) na direção do traço; blocos e estrelas são pintados direto num canvas 2D,
   na hora e sem filtros SVG (filtros pesavam e piscavam no iPhone), com semente fixa por palavra; letras por cima em SVG vivo, em Caesar Dressing (`cordel/fontes`, OFL); embaixo, uma
-  etiqueta com o tamanho de cada palavra. Palavras de resposta em `cordel/respostas.json` (comuns: substantivos e
+  etiqueta com o tamanho de cada palavra (28/11/2026: só o número, "8"; achada = etiqueta cheia, sem a palavra; somem quando o jogo termina). Palavras de resposta em `cordel/respostas.json` (comuns: substantivos e
   adjetivos no masculino singular e verbos no infinitivo; sem nomes próprios, plurais, conjugações). `cordel/gerador.mjs`
   confere com `alternativas.json` (lista larga, com plurais e conjugações) que a divisão é única e sai sem chute (sempre
   há uma casa que só cabe numa palavra). Dica comum (uma por dia): começo e fim da próxima palavra. O formato de temas

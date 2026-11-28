@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cordel">
 <title>CORDEL — palavras de um tema, ligadas como num fio</title>
 <link rel="icon" type="image/png" href="icon.png?v=22">
-<script src="../comum/tema.js?v=205"></script>
+<script src="../comum/tema.js?v=206"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=22">
@@ -124,7 +124,8 @@
   /* grade: casa bloqueada = florzinha entalhada; etiquetas com o tamanho de cada palavra */
   :root { --orn: #2a2620; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --orn: #d9cfbd; } } :root[data-theme="dark"] { --orn: #d9cfbd; }
   .etiquetas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 2px; min-height: 30px; }
-  .et { height: 30px; padding: 0 11px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 800; font-size: .8rem; letter-spacing: .05em;
+  .etiquetas[hidden] { display: none; }
+  .et { height: 30px; min-width: 30px; justify-content: center; padding: 0 9px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 800; font-size: .8rem; letter-spacing: .05em;
     box-shadow: inset 0 0 0 1.8px color-mix(in srgb, var(--ink) 28%, transparent); color: var(--muted); white-space: nowrap; }
   .et.tema { background: var(--tema); color: var(--tema-ink); box-shadow: none; }
   .et.chave { background: var(--chave); color: var(--chave-ink); box-shadow: none; }
@@ -451,7 +452,7 @@
     }
     g.closePath(); g.fill();
   }
-  let desenhado = "", fonteOk = false, etqMedida = "";
+  let desenhado = "", fonteOk = false;
   const letraPronta = (document.fonts ? Promise.race([document.fonts.load(`56px Xilo`, "ABC"), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).catch(() => {});
   function pintaFixo() {
     const b = $("board"), tab = $("tab");
@@ -495,18 +496,14 @@
     // as letras só aparecem com a fonte de xilogravura pronta (sem piscar na letra comum antes)
     if (!fonteOk) { ls.style.visibility = "hidden"; letraPronta.then(() => { fonteOk = true; ls.style.visibility = ""; }); }
     desenhado = "";
-    // etiquetas: uma por palavra, na ordem do tamanho; vira a palavra quando achada
+    // etiquetas: uma por palavra, na ordem do tamanho, só com o número de letras (a achada fica cheia);
+    // largura fixa, então o tabuleiro não encolhe no meio da partida. Depois de concluído, somem.
     const ordem = P.w.map((_, k) => k).sort((a, b) => P.w[b].w.length - P.w[a].w.length || a - b);
-    // a altura das etiquetas fica a de quando todas estiverem achadas (palavra é mais larga que "7 letras"):
-    // assim o tabuleiro não encolhe no meio da partida
-    if (etqMedida !== P.g + innerWidth) {
-      etqMedida = P.g + innerWidth; const el = $("etiquetas"); el.style.minHeight = "";
-      el.innerHTML = ordem.map(k => `<span class="et tema">${P.w[k].o.toUpperCase()}</span>`).join("");
-      el.style.minHeight = el.offsetHeight + "px";
-    }
-    $("etiquetas").innerHTML = ordem.map(k => achadas.has(k)
-      ? `<span class="et ${tinta(k)}${novas.has(k) ? " nova" : ""}">${P.w[k].o.toUpperCase()}</span>`
-      : `<span class="et">${P.w[k].w.length} letras</span>`).join("");
+    const etq = $("etiquetas");
+    etq.hidden = finished;
+    etq.innerHTML = finished ? "" : ordem.map(k => achadas.has(k)
+      ? `<span class="et ${tinta(k)}${novas.has(k) ? " nova" : ""}" aria-label="${P.w[k].o}">${P.w[k].w.length}</span>`
+      : `<span class="et" aria-label="${P.w[k].w.length} letras">${P.w[k].w.length}</span>`).join("");
     fit();                      // as etiquetas mudam a altura que sobra para o tabuleiro
     pintaFixo();
   }

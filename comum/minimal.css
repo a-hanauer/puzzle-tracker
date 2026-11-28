@@ -574,3 +574,6 @@ html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
 [data-minimal][data-jogo="geranio"] .flor .pt:not(#_), [data-minimal][data-jogo="geranio"] .flor .pt.aperta:not(#_) { transform: none !important; transition: none !important; }
 [data-minimal][data-jogo="geranio"] .flor .pt.aperta .m-pet:not(#_) { fill: var(--m-bg) !important; filter: none !important; }
 [data-minimal][data-jogo="geranio"] .flor .pt.aperta text.le:not(#_) { fill: var(--m-ink) !important; }
+/* 5PILA (28/11/2026, pedido do dono): os números das pilas sem a caixa em volta, para se distinguirem das letras */
+html[data-minimal][data-jogo="5pila"] .cnt:not(#_):not(#_), html[data-minimal][data-jogo="5pila"] .row.falta .cnt:not(#_):not(#_),
+html[data-minimal][data-jogo="5pila"] .legend .pilas:not(#_):not(#_) { border: 0 !important; background: transparent !important; }
