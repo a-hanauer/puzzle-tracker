@@ -529,3 +529,7 @@ html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc):not(#_) { b
 [data-minimal][data-jogo="painel"]:not(#_) .ml .p:not(.e) > .sq small { display: inline !important; margin-left: 4px; }
 [data-minimal][data-jogo="painel"]:not(#_) .ml .p:not(.e) > .ch { grid-column: 3; grid-row: 1 / span 2; }
 [data-minimal][data-jogo="painel"]:not(#_) .ml .p .du small { max-width: none !important; }
+/* doca: feito = bolinha vermelha pequena com ✓ (só o ponto parecia notificação não lida; 28/11/2026) */
+html[data-minimal] .gh-doca .dk-j.ok:not(#_)::after { content: "✓" !important; width: 14px !important; height: 14px !important; top: 3px !important; right: 8px !important;
+  display: flex !important; align-items: center; justify-content: center; background: var(--m-red) !important; color: var(--m-on-red) !important;
+  font: 700 9px/1 -apple-system, system-ui, sans-serif !important; box-shadow: 0 0 0 2px var(--m-bg) !important; border-radius: 50% !important; }

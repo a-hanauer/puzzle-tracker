@@ -210,7 +210,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`.r.eu`, `.ldB .p.eu`) em `--m-tom`, não avermelhada; barras da semana = linha de 2 px em tinta; sem coroa; emoji que fica junto de número ou
   texto vai num `<span class="emj">` (o modo esconde: "🥇8" → "8", "💡 dica" → "dica"); Pessoas com o duelo na linha de baixo; "Editar grupo" em `--m-tom`.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
-  selo fica dentro dela (normal). No minimalista, feito = pontinho vermelho no canto do ícone, como no painel.
+  selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 
 ## Publicar
 
