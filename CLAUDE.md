@@ -160,7 +160,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   fina de 1 px (`--m-hair`, `vector-effect: non-scaling-stroke`), canto ~7 px na tela e vão ~4 px (no SVG: `U - 8` e rx ≈ 7 ÷ escala:
   Cortado 16, Azulejo/Novelo/Brigadeiro 14–15, Ponto Cruz 12; Sando e 5PILA `border-radius: 7px`). Ponto Cruz: blocos 2×3 com vão maior,
   destaque = fundo em tom, dado do jogo = contorno em tinta (`tabMin`). Brigadeiro: chocolate = casa cheia em tom (`desenhaMin`).
-  Novelo: casas `.m-casa`, paredes em traço de tinta.
+  Novelo: casas `.m-casa`, paredes em traço de tinta. Números do Novelo em Doto (28/11/2026).
 - **Eclipse** (28/11/2026): cada região é uma peça própria (`regionPath` com `GAP` 7 e `R_OUT` 20 no modo), contorno em tinta e linhas de
   apoio entre as casas; sem contorno do tabuleiro. A visão geral ("E") saiu em 28/11/2026 nos dois modos (não se mostrou útil): a chave tem só sol e lua, metade cada; pontinhos da
   contagem menores; dica mais curta ("Marca · sua · ∘ do jogo").

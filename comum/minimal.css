@@ -131,7 +131,7 @@ html[data-minimal] #board, html[data-minimal] .tab svg { filter: none !important
 [data-minimal][data-jogo="novelo"] .head { fill: var(--m-ink) !important; stroke: none !important; r: 13px; }
 [data-minimal][data-jogo="novelo"] .head-ring, [data-minimal][data-jogo="novelo"] .next-ring { stroke: var(--m-red) !important; stroke-width: 3.5 !important; }
 [data-minimal][data-jogo="novelo"] .btn { fill: var(--m-bg) !important; stroke: var(--m-ink) !important; stroke-width: 2 !important; }
-[data-minimal][data-jogo="novelo"] .btn-n { fill: var(--m-ink) !important; font-family: var(--m-txt) !important; font-weight: 700 !important; }
+[data-minimal][data-jogo="novelo"] .btn-n { fill: var(--m-ink) !important; font-family: var(--m-num) !important; font-weight: 900 !important; }
 [data-minimal][data-jogo="novelo"] .th-sheen { display: none !important; }
 [data-minimal][data-jogo="novelo"] #piscada { display: none !important; }
 
