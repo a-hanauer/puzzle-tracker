@@ -166,7 +166,7 @@
   .cell > svg.dim { opacity: .28; filter: none; }         /* peça do outro modo, só de referência */
   .seg {
     position: relative; overflow: hidden;
-    flex: 1; min-height: 70px; display: grid; grid-template-columns: 1fr 52px 1fr; gap: 3px; padding: 3px;
+    flex: 1; min-height: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px;
     background: var(--surface); border-radius: 14px; box-shadow: var(--shadow);
     transition: background .5s ease;
   }
@@ -187,9 +187,6 @@
   #modeSun[aria-pressed="true"] { background: color-mix(in srgb, var(--sun) 26%, var(--surface)); color: var(--ink); }
   #modeMoon[aria-pressed="true"] { background: color-mix(in srgb, var(--moon) 22%, var(--surface)); color: var(--ink); }
   /* visão geral (meio da chave): sóis e luas juntos e as casas onde nada cabe; marcar aqui vale nas duas vistas */
-  #modeAll svg { width: 30px; height: 30px; margin: 0; opacity: .85; filter: none; transition: opacity .25s ease; }
-  #modeAll[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 10%, var(--surface)); }
-  #modeAll[aria-pressed="true"] svg { opacity: 1; }
   /* todos os sóis (ou luas) no tabuleiro: o botão fica cheio na cor do símbolo, o símbolo vira silhueta
      e as bolinhas dão lugar a um ✓; um anel claro por dentro continua mostrando o modo ativo */
   .seg button .ok { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -436,7 +433,6 @@
   </button>
   <div class="seg" role="group" aria-label="Modo">
     <button id="modeSun" aria-pressed="true" aria-label="Modo sol"><svg class="sun"><use href="#i-orb"/></svg><span class="cnt" id="cSun"><span class="pips"></span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-    <button id="modeAll" aria-pressed="false" aria-label="Visão geral: sóis e luas juntos"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#i-eclipse"/></svg></button>
     <button id="modeMoon" aria-pressed="false" aria-label="Modo lua"><svg class="moon"><use href="#i-luna"/></svg><span class="cnt" id="cMoon"><span class="pips"></span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     <button class="done-bar" id="doneBar" tabindex="-1" aria-label="Jogo completo: ver resultado">
       <img class="ecl" src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt="">
@@ -859,7 +855,7 @@
     document.querySelector(".controls").classList.toggle("done", finished);
     if (!finished) document.querySelector(".controls").classList.remove("play");
     $("doneBar").tabIndex = finished ? 0 : -1;
-    $("modeSun").tabIndex = $("modeMoon").tabIndex = $("modeAll").tabIndex = finished ? -1 : 0;
+    $("modeSun").tabIndex = $("modeMoon").tabIndex = finished ? -1 : 0;
     if (finished) {
       $("doneTitle").textContent = fmt(elapsed);
       const rec = kind === "dia" && window.recordeDoDia ? recordeDoDia("eclipse:", dayNum) : null;   // comum/recorde.js
@@ -926,7 +922,6 @@
     document.documentElement.dataset.modo = m;
     $("modeSun").setAttribute("aria-pressed", m === "S");
     $("modeMoon").setAttribute("aria-pressed", m === "M");
-    $("modeAll").setAttribute("aria-pressed", m === "E");
     if (m !== "E") {
       $("tipMode").textContent = m === "S" ? "Modo sol" : "Modo lua";
       $("tipSym").setAttribute("href", m === "S" ? "#i-orb" : "#i-luna");
@@ -935,7 +930,7 @@
   }
   $("modeSun").addEventListener("click", () => setMode("S"));
   $("modeMoon").addEventListener("click", () => setMode("M"));
-  $("modeAll").addEventListener("click", () => setMode("E"));
+  // a visão geral ("E", sóis e luas juntos) saiu em 28/11/2026: não se mostrou útil; a chave tem só sol e lua
   // toque: ponto (não cabe) → peça do modo → vazio, sempre nessa ordem.
   function tapValue(i) {
     const v = cells[i];

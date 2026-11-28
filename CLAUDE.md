@@ -162,7 +162,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   destaque = fundo em tom, dado do jogo = contorno em tinta (`tabMin`). Brigadeiro: chocolate = casa cheia em tom (`desenhaMin`).
   Novelo: casas `.m-casa`, paredes em traço de tinta.
 - **Eclipse** (28/11/2026): cada região é uma peça própria (`regionPath` com `GAP` 7 e `R_OUT` 20 no modo), contorno em tinta e linhas de
-  apoio entre as casas; sem contorno do tabuleiro. Visão geral = sol e lua lado a lado (o meio-disco se confundia com a lua); pontinhos da
+  apoio entre as casas; sem contorno do tabuleiro. A visão geral ("E") saiu em 28/11/2026 nos dois modos (não se mostrou útil): a chave tem só sol e lua, metade cada; pontinhos da
   contagem menores; dica mais curta ("Marca · sua · ∘ do jogo").
 - **Espessuras** (28/11/2026, pedido do dono a partir dos círculos do Gerânio): três traços só, em `minimal.css` — `--m-t1` 1 px (apoio:
   casas, divisórias), `--m-t2` 1,2 px (objetos e ícones: círculos do Gerânio, regiões do Eclipse, peças, casas do Sando/5PILA, bolinhas,
