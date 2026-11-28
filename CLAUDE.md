@@ -128,7 +128,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `jogosMinimal.on()` (Eclipse, Azulejo, Ponto Cruz, Cortado, Brigadeiro, Cordel, Gerânio, Cofre — `mecanismoMin`, Novelo — o fio vira uma linha só). Mexeu num jogo: conferir os dois modos.
 - **Revisão de 27/11/2026 à noite** (o dono achou confuso): **só os objetos do jogo levam contorno** (casas, peças, tabuleiro); botões, teclas,
   seletores e etiquetas ficam sem borda, com fundo leve (`--m-tom`); cabeçalho e controles = só ícones; progresso = linha de 2 px; divisórias
-  em `--m-hair`. Fundo = textura fina (pontos de .7 px a cada 4 px). Glifos sem moldura. Painel = lista com linha fina entre os jogos, feito =
+  em `--m-hair`. Fundo = textura fina (pontos de .7 px a cada 4 px; no claro `--m-dot` #e8e8e5, quase imperceptível, desde 28/11/2026). Glifos sem moldura. Painel = lista com linha fina entre os jogos, feito =
   pontinho vermelho; barra de abas plana presa embaixo (linha fina em cima, aba atual em tinta com traço vermelho, não encolhe).
 - **Pureza (27/11/2026, 19h)**: nada de volume — `minimal.css` tira todo `background-image` (degradês, texturas) dentro da página; só voltam os que
   são informação (5PILA ausente/talvez, erro do Eclipse). Regras do jogo com `#id … !important` pedem seletor com `:is(#id)` para ganhar.

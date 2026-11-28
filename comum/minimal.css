@@ -5,7 +5,7 @@
 @font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono"), local("IBMPlexMono"), url("fontes/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono Bold"), local("IBMPlexMono-Bold"), url("fontes/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root[data-minimal]:not(#_) {
-  --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #dcdcd8; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff;
+  --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #e8e8e5; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff;
   --m-t1: 1px; --m-t2: 1.2px; --m-t3: 2px;   /* espessuras: apoio · objeto e ícone · estado e seleção */
   --m-num: Doto, "IBM Plex Mono", ui-monospace, monospace; --m-txt: "IBM Plex Mono", ui-monospace, monospace;
 }
