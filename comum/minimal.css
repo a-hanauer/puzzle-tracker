@@ -3,7 +3,7 @@
    Títulos e números em Doto (matriz de pontos), o resto em IBM Plex Mono (comum/fontes, desde 28/11/2026; antes Space Mono). Cheio = estado (marcado, no lugar, achado).
    Os seletores usam :not(#_) para ganhar das cores que cada jogo define em :root (inclusive as do modo escuro). */
 /* dois-pontos da Doto só com os pontos do meio (o da fonte parecia dois "+"; 28/11/2026): fonte própria só com o ":", mesma grade de pontos */
-@font-face { font-family: "Doto Dois Pontos"; src: url("fontes/doto-dois-pontos.ttf") format("truetype"); unicode-range: U+003A; font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Doto Dois Pontos"; src: url("fontes/doto-dois-pontos.ttf?v=2") format("truetype"); unicode-range: U+003A; font-weight: 100 900; font-display: block; }
 @font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono"), local("IBMPlexMono"), url("fontes/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono Bold"), local("IBMPlexMono-Bold"), url("fontes/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root[data-minimal]:not(#_) {
