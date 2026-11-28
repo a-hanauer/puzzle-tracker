@@ -364,12 +364,18 @@ window.jogoVeterano = function (prefixo) {
       b.setAttribute("data-min", b.textContent); s.setAttribute("data-min", s.textContent);
     }
   }
+  // estética quadrada (28/11/2026): casas e peças desenhadas em SVG perdem o canto (rx/ry); ícones pequenos ficam como estão
+  function quadra() {
+    if (!root.hasAttribute("data-minimal") || !document.body) return;
+    var rs = document.querySelectorAll("svg rect[rx]:not([rx='0']), svg rect[ry]:not([ry='0'])");
+    for (var i = 0; i < rs.length; i++) { if (rs[i].closest(".tabbar, button, a, .icon, .px-ic, .gh-head, .gh-btn, label, .set-btn")) continue; rs[i].setAttribute("rx", "0"); rs[i].setAttribute("ry", "0"); }
+  }
   function injeta() {
     if (document.getElementById("min-css")) return;
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=40"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=41"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
@@ -381,8 +387,8 @@ window.jogoVeterano = function (prefixo) {
     set: function (v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} location.reload(); },
   };
   var observa = function () {
-    trocaFiguras(); semEmoji(); faixaMin();
-    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); }); }).observe(document.body, { childList: true, subtree: true });
+    trocaFiguras(); semEmoji(); faixaMin(); quadra();
+    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); quadra(); }); }).observe(document.body, { childList: true, subtree: true });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observa); else observa();
   window.addEventListener("storage", function (e) { if (e.key === KEY) location.reload(); });

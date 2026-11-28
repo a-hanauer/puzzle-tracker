@@ -409,7 +409,7 @@ html[data-minimal][data-jogo="5pila"] .row.falta { opacity: 1 !important; }
 html[data-minimal] .min-ini:has(img) { border: 0 !important; width: auto !important; height: auto !important; display: revert !important; }
 
 /* ---------- padrão dos tabuleiros (28/11/2026): sem contorno do tabuleiro; casa = peça com linha fina de 1 px e canto ~7 px; vão ~4 px ---------- */
-html[data-minimal][data-jogo="5pila"] .tile:not(#_), html[data-minimal][data-jogo="sando"] .tile:not(#_) { border-radius: 7px !important; }
+html[data-minimal][data-jogo="5pila"] .tile:not(#_), html[data-minimal][data-jogo="sando"] .tile:not(#_) { border-radius: 0 !important; }
 html[data-minimal][data-jogo="5pila"] .cnt:not(#_) { border-radius: 7px; }
 [data-minimal][data-jogo="brigadeiro"] .tec .acao { background: transparent !important; color: var(--m-sub) !important; font-family: var(--m-txt) !important; font-weight: 400 !important; }
 
@@ -498,7 +498,7 @@ html[data-minimal] .fim-grupo:not(#_) { margin: 2px 0 14px; padding: 14px 4px 2p
    ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta (padrão dos seletores);
    vermelho nunca em botão: só estado (casa atual, certo, feito). Desabilitado = mesma forma, em --m-fraco. */
 html[data-minimal][data-jogo="5pila"] .key.enter:not(#_):not(.correct):not(.present):not(.absent) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
-html[data-minimal] :is(.key, .kb-key):not(#_) { border-radius: 8px !important; }
+html[data-minimal] :is(.key, .kb-key):not(#_) { border-radius: 0 !important; }
 html[data-minimal][data-jogo="5pila"] .wipe-btn:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="5pila"] .linkbtn:not(#_) { color: var(--m-sub) !important; }
 html[data-minimal][data-jogo="painel"] .add-row:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
@@ -547,3 +547,13 @@ html[data-minimal] :is(.done-bar, .gh-fim-bar):not(#_) { padding-left: 16px !imp
 [data-minimal][data-jogo="painel"] .fora button.pri { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 [data-minimal][data-jogo="painel"] .fora .fora-bar { top: -1px; bottom: auto; height: 1px; background: var(--m-ink) !important; }
 [data-minimal][data-jogo="painel"] .fora .icon { display: none !important; }
+/* ---------- Estética quadrada (28/11/2026, o dono escolheu tudo): nada de canto arredondado — botões, teclas, pílulas, seletores,
+   bandejas, blocos e casas. Ficam redondos só os círculos que são forma: avatares, bolinhas de feito/estado, pontos (i vazios),
+   a bolinha do progresso. SVG: tema.js (quadra) zera rx/ry das casas; Cordel e Eclipse desenham de canto reto no modo. ---------- */
+html[data-minimal] *:not(i:empty):not(.av):not(.check):not(.min-ini):not(u):not(.dot-pip):not(.gl-b) { border-radius: 0 !important; }
+html[data-minimal] *::before, html[data-minimal] *::after { border-radius: 0 !important; }
+html[data-minimal] :is(.done-bar .txt, .gh-fim-bar .t)::before, html[data-minimal] .dot-pip::after, html[data-minimal] .gh-doca .dk-j.ok::after { border-radius: 50% !important; }
+html[data-minimal] .set-sw i:not(#_), html[data-minimal] .set-sw i:not(#_)::after { border-radius: 0 !important; }
+html[data-minimal] svg rect.p-min, html[data-minimal] svg rect.b-cell, html[data-minimal] svg rect.m-casa { rx: 0; ry: 0; }
+[data-minimal][data-jogo="cordel"] #selLk { stroke-linecap: square !important; stroke-linejoin: miter !important; }
+html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Eclipse">
 <title>ECLIPSE — um sol e uma lua em cada linha</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=200"></script>
+<script src="../comum/tema.js?v=201"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -619,7 +619,7 @@
   // Contorno de cada região, recuado para abrir o vão entre regiões e com
   // cantos arredondados (externos maiores, internos menores). Unidade: 1 casa = 100.
   const MINI = !!(window.jogosMinimal && jogosMinimal.on());   // modo minimalista: vão maior entre regiões e o canto padrão das casas (~7 px)
-  const U = 100, GAP = MINI ? 7 : 5.5, R_OUT = MINI ? 20 : 15, R_IN = R_OUT - 2 * GAP;   // interno concêntrico ao externo do outro lado do vão
+  const U = 100, GAP = MINI ? 7 : 5.5, R_OUT = MINI ? 0 : 15, R_IN = Math.max(0, R_OUT - 2 * GAP);   // minimalista: regiões de canto reto (estética quadrada, 28/11/2026)   // interno concêntrico ao externo do outro lado do vão
   function regionPath(k) {
     const inReg = (r, c) => r >= 0 && c >= 0 && r < N && c < N && regions[r * N + c] === k;
     const edges = [], from = new Map(), key = (x, y) => x + "," + y;
