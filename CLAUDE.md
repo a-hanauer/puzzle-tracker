@@ -216,9 +216,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Doto e o nome do jogo embaixo, Descartar (`--m-tom`) e Registrar (cheio em tinta), contagem = linha de 1 px em cima; sem ícone, sombra nem vermelho.
 - **Estética quadrada** (28/11/2026, o dono escolheu tudo): no minimalista nada tem canto arredondado — botões e teclas, pílulas e seletores,
   bandejas e blocos, casas dos tabuleiros e botões redondos (fechar, compartilhar, convidar, os do Gerânio). Regra geral no fim de minimal.css;
-  `quadra()` em tema.js zera rx/ry dos `<rect>` dos tabuleiros (não dos ícones); Cordel (`pintaBloco`, ponta quadrada) e Eclipse (`R_OUT` 0)
-  desenham reto no modo. Continuam círculos só as formas: avatares, bolinhas de feito/estado, pontos (`i` vazio), letras do Gerânio, números do Novelo.
+  `quadra()` em tema.js zera rx/ry dos `<rect>` dos tabuleiros (não dos ícones); Eclipse (`R_OUT` 0) desenha reto no modo; o Cordel ficou com a trilha (abaixo). Continuam círculos só as formas: avatares, bolinhas de feito/estado, pontos (`i` vazio), letras do Gerânio, números do Novelo.
   Isto substitui os cantos de ~7 px do "Padrão dos tabuleiros" e os 8 px das teclas, no minimalista.
+- **Cordel, palavra achada** (28/11/2026, opção "A", depois do bloco quadrado que deformava as diagonais): no minimalista só uma linha fina
+  (1,2 px) ligando as letras vizinhas da palavra, parando antes de cada letra (`pintaBloco`); o arrasto (`#selLk`) também em linha fina. Substitui a cápsula.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 

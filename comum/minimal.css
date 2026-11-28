@@ -555,5 +555,5 @@ html[data-minimal] *::before, html[data-minimal] *::after { border-radius: 0 !im
 html[data-minimal] :is(.done-bar .txt, .gh-fim-bar .t)::before, html[data-minimal] .dot-pip::after, html[data-minimal] .gh-doca .dk-j.ok::after { border-radius: 50% !important; }
 html[data-minimal] .set-sw i:not(#_), html[data-minimal] .set-sw i:not(#_)::after { border-radius: 0 !important; }
 html[data-minimal] svg rect.p-min, html[data-minimal] svg rect.b-cell, html[data-minimal] svg rect.m-casa { rx: 0; ry: 0; }
-[data-minimal][data-jogo="cordel"] #selLk { stroke-linecap: square !important; stroke-linejoin: miter !important; }
+[data-minimal][data-jogo="cordel"] #selLk:not(#_) { stroke: var(--m-ink) !important; stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; stroke-linecap: butt !important; stroke-linejoin: miter !important; opacity: .55; }   /* arrasto: linha fina, como a palavra achada (opção "A") */
 html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
