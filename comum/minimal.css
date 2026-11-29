@@ -742,3 +742,13 @@ html[data-minimal][data-jogo="painel"] :is(.set-grupo, .gelo-card, .card, .gc, .
 html[data-minimal][data-jogo="painel"] .set-grupo > *:not(#_):not(#_):not(#_):not(#_) { background: transparent !important; border: 0 !important; }
 html[data-minimal] :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#_):not(#_) { background: var(--m-tx) !important; border: 0 !important; padding: 12px !important; }
 html[data-minimal] [data-tabuleiro]:not(.rodape):not(#_):not(#_):not(#_):not(#_) { background: var(--m-tx) !important; }
+
+/* ícones de controle em pontos (29/11/2026): tema.js troca o desenho por pontos (svg[data-px]); só preenchimento, sem traço,
+   e o mesmo tamanho em todo lugar (20 px; barra de abas 22) para o passo dos pontos ficar igual ao dos glifos */
+html[data-minimal] svg[data-px]:not([data-px=""]) .px-dots, html[data-minimal] svg[data-px]:not([data-px=""]) .px-dots * { fill: currentColor !important; stroke: none !important; }
+html[data-minimal] svg[data-px]:not([data-px=""]):not(#_):not(#_) { width: 20px !important; height: 20px !important; }
+html[data-minimal][data-jogo="painel"] .tabbar svg[data-px]:not([data-px=""]):not(#_):not(#_):not(#_) { width: 22px !important; height: 22px !important; }
+/* Gerânio: pétalas (letras de fora) = área de pontos, sem contorno; o miolo segue cheio */
+html[data-minimal][data-jogo="geranio"] .flor rect.m-pet:not(#_):not(#_), html[data-minimal][data-jogo="geranio"] .flor .pt.aperta rect.m-pet:not(#_):not(#_) { fill: url(#mTxFlor) !important; stroke: none !important; }
+/* todos os teclados em Doto (29/11/2026, pedido do dono): Sando, 5PILA, teclado comum; Ponto Cruz e Gerânio já estavam */
+html[data-minimal] :is(.kb-key, .key, .gh-kb button):not(#_):not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; }

@@ -301,11 +301,84 @@ window.jogoVeterano = function (prefixo) {
     cofre: '<circle cx="17" cy="17" r="11"/><circle cx="17" cy="17" r="6"/><circle cx="17" cy="17" r="2" fill="currentColor"/><path d="M17 4v3"/>',
     painel: '<rect x="5" y="5" width="10" height="10" rx="2.5"/><rect x="19" y="5" width="10" height="10" rx="2.5" fill="currentColor"/><rect x="5" y="19" width="10" height="10" rx="2.5"/><rect x="19" y="19" width="10" height="10" rx="2.5"/>',
   };
-  // svg do glifo; cor = traço (para <img>, que não herda a cor do texto)
+  // glifos em pontos (29/11/2026, opção "A" do dono): cada jogo numa grade de 11 × 11, um ponto redondo por casa (como a Doto)
+  var PX = {
+    "sando": ".........../.#########./#.........#/.#########./.........../###########/.........../.#########./#.........#/.#########./...........",
+    "5pila": ".........../###########/#.........#/#...###...#/#...#.....#/#...###...#/#.....#...#/#...###...#/#.........#/###########/...........",
+    "eclipse": "...#####.../.##..#####./.#...#####./#....######/#....######/#....######/#....######/#....######/.#...#####./.##..#####./...#####...",
+    "novelo": "..#####..../.#.....#.../#.#####.#../#.......#../#.#####.#../#.......#../#.#####.#../.#.....#.../..#####..#./........#.#/...........",
+    "azulejo": "#####.#####/#...#.#####/#...#.#####/#...#.#####/#####.#####/.........../#####.#####/#####.#...#/#####.#...#/#####.#...#/#####.#####",
+    "cordel": "........#../.......###./.#......#../..#......../...#......./....#....../.....#...../......#..../...#...#.../..#.....#../.#.......#.",
+    "geranio": "....###..../....#.#..../###.###.###/#.#.....#.#/###.###.###/....###..../###.###.###/#.#.....#.#/###.###.###/....#.#..../....###....",
+    "brigadeiro": ".........../....###..../...#...#.../..#.....#../..#.....#../...#...#.../###########/.#.......#./.#.......#./..#.....#../..#######..",
+    "cruzadinha": ".#########./#.........#/#.##......#/#.##......#/#....#....#/#...###...#/#....#....#/#......##.#/#......##.#/#.........#/.#########.",
+    "cortado": ".........../.........../#########../#.......###/#.......#.#/#########.#/#.......###/#.......#../.#.....#.../..#####..../...........",
+    "cofre": ".....#...../...#####.../..#.....#../.#..###..#./.#.#...#.#./.#.#.#.#.#./.#.#...#.#./.#..###..#./..#.....#../...#####.../...........",
+    "painel": "####...####/#..#...####/#..#...####/####...####/.........../.........../.........../####...####/#..#...#..#/#..#...#..#/####...####"
+  };
+  // pontos de uma grade ("..#./.##." …) num quadrado de lado L, a partir de (x0, y0); raio = 44% do passo
+  function pontos(grade, x0, y0, L) {
+    var ls = grade.split("/"), n = ls.length, u = L / n, out = "";
+    for (var y = 0; y < n; y++) for (var x = 0; x < ls[y].length; x++)
+      if (ls[y].charAt(x) === "#") out += '<circle cx="' + (x0 + (x + .5) * u).toFixed(2) + '" cy="' + (y0 + (y + .5) * u).toFixed(2) + '" r="' + (u * .44).toFixed(2) + '"/>';
+    return out;
+  }
+  // ícones de controle em pontos (29/11/2026, opção "A" do dono): grade de 9 × 9 no quadro de 24, o mesmo passo dos glifos dos jogos
+  // (≈ 2,2 px na tela). Cada ícone é reconhecido por um pedaço do próprio desenho (ICO_M) e trocado no lugar; o que não está na lista fica.
+  var ICO = {
+    "voltar": "........./.....#.../....#..../...#...../..#....../...#...../....#..../.....#.../.........",
+    "chev": "........./...#...../....#..../.....#.../......#../.....#.../....#..../...#...../.........",
+    "chevbaixo": "........./........./........./.#.....#./..#...#../...#.#.../....#..../........./.........",
+    "fechar": "........./.#.....#./..#...#../...#.#.../....#..../...#.#.../..#...#../.#.....#./.........",
+    "desfazer": "........./..#....../.#......./#######../.#.....#./..#.....#/........#/.......#./...####..",
+    "recomecar": "........./.#..###../.#.#...#./.###....#/........#/.#......#/..#....#./...####../.........",
+    "externo": "........./.....####/.......##/.###..#.#/.#...#.../.#..#..#./.#.....#./.#######./.........",
+    "grade": "........./.###.###./.#.#.#.#./.###.###./........./.###.###./.#.#.#.#./.###.###./.........",
+    "sino": "....#..../...###.../..#...#../..#...#../..#...#../.#.....#./#########/........./...###...",
+    "exportar": "....#..../...###.../..#.#.#../....#..../....#..../.#..#..#./.#.....#./.#######./.........",
+    "importar": "....#..../....#..../....#..../..#.#.#../...###.../.#..#..#./.#.....#./.#######./.........",
+    "baixar": "....#..../....#..../....#..../..#.#.#../...###.../....#..../........./.#######./.........",
+    "mais": "........./....#..../....#..../....#..../.#######./....#..../....#..../....#..../.........",
+    "trofeu": "........./.#######./#.#...#.#/#.#...#.#/.##...##./...#.#.../....#..../...###.../..#####..",
+    "barras": "........./...#...../...#...#./...#...#./.#.#.#.#./.#.#.#.#./.#.#.#.#./.#.#.#.#./.........",
+    "ajustes": "........./.....#.../####.#.##/.....#.../........./...#...../##.#.####/...#...../.........",
+    "dica": "...###.../..#...#../.#.....#./.#.....#./..#...#../...#.#.../...###.../........./....#....",
+    "ajuda": "..#####../.#.....#./#..###..#/#.....#.#/#....#..#/#...#...#/#.......#/.#..#..#./..#####..",
+    "apagar": "........./...######/..#.....#/.#..#.#.#/#....#..#/.#..#.#.#/..#.....#/...######/.........",
+    "compartilhar": "....#..../...###.../..#.#.#../....#..../.##.#.##./.#.....#./.#.....#./.#######./.........",
+    "casa": "........./....#..../...#.#.../..#...#../.##...##./..#...#../..#...#../..#####../.........",
+    "borracha": "........./.....#.../....#.#../...#...#./..#...#../.#...#.../..#.#..../...#...../.#######.",
+    "embaralhar": "........./.......#./###...###/...#.#.#./....#..../...#.#.#./###...###/.......#./.........",
+    "olho": "........./........./..#####../.#..#..#./#..###..#/.#..#..#./..#####../........./.........",
+    "olhofechado": "........./.#......./..#####../.#.#...#./#...#...#/.#...#.#./..#####../.......#./.........",
+    "enviar": "........./........./.....#.../......#../.#######./......#../.....#.../........./.........",
+    "seta": "........./....#..../...###.../..#.#.#../....#..../....#..../....#..../....#..../.........",
+    "lapis": "........./......#../.....#.#./....#.#../...#.#.../..#.#..../.#.#...../.##....../.........",
+    "auto": "...###.../.##.####./.#..####./#...#####/#...#####/#...#####/.#..####./.##.####./...###...",
+    "sol": "....#..../.#.....#./...###.../..#...#../#.#...#.#/..#...#../...###.../.#.....#./....#....",
+    "lua": "...###.../.####..../###....../###....../###....../###.....#/.###...##/.#######./...###...",
+    "formas": ".##..#..#/#..#..##./#..#..##./.##..#..#/........./..#..####/.#.#.#..#/######..#/.....####",
+    "grafico3": "........./......##./......##./...##.##./...##.##./##.##.##./##.##.##./##.##.##./........."
+  };
+  var ICO_M = [["voltar", "M15 5l-7 7 7 7"], ["chev", "M9 5l7 7-7 7"], ["chevbaixo", "M6 9l6 6 6-6"], ["fechar", "M6 6l12 12M18 6L6 18"], ["fechar", "M6.5 6.5l11 11"], ["desfazer", "M9 14L4 9l5-5"], ["recomecar", "M3 12a9 9 0 1 0 3-6.7"], ["externo", "M14 4h6v6"], ["grade", "rect x=\"3.5\" y=\"3.5\" width=\"7\""], ["sino", "M6 9a6 6 0 0 1 12 0"], ["exportar", "M12 15V3.5"], ["importar", "M12 3.5V15"], ["baixar", "M12 4v11M7 10l5 5 5-5"], ["mais", "M12 5v14M5 12h14"], ["trofeu", "M8 4h8v5a4 4"], ["barras", "M5 20V13M10 20V6"], ["ajustes", "M4 7h9M17 7h3"], ["dica", "M9 18h6M10 21h4"], ["ajuda", "M9.3 9.3a2.8"], ["ajuda", "M9.5 9.4a2.6"], ["apagar", "M21 5H9l-6 7"], ["apagar", "M8.4 4.8h11.2"], ["compartilhar", "class=\"sh\""], ["casa", "M3.5 11 12 4.5"], ["borracha", "m7 21-4.3-4.3"], ["embaralhar", "M3 7h3.5c3"], ["olhofechado", "M3 3l18 18"], ["olho", "M2 12s3.6-7"], ["enviar", "M5 12h14M13 6l6 6-6 6"], ["seta", "M12 19V5"], ["lapis", "M4 20h4L19 9"], ["auto", "M12 3.5a8.5 8.5 0 0 1 0 17z"], ["auto", "M12 4a8 8 0 0 1 0 16z"], ["sol", "M12 2.5v2.2"], ["lua", "M20 14.5A8.5"], ["formas", "M15 4.5l4.5 4.5"], ["grafico3", "rect x=\"3.6\" y=\"13\""]];
+  function iconesMin() {
+    if (!root.hasAttribute("data-minimal") || !document.body) return;
+    var ss = document.querySelectorAll('svg[viewBox="0 0 24 24"]:not([data-px])');
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i];
+      if (s.closest("[data-tabuleiro], .demo, .check")) { s.setAttribute("data-px", ""); continue; }
+      var h = s.innerHTML, k = null;
+      for (var j = 0; j < ICO_M.length; j++) if (h.indexOf(ICO_M[j][1]) >= 0) { k = ICO_M[j][0]; break; }
+      s.setAttribute("data-px", k || "");
+      if (!k) continue;
+      var dots = '<g class="px-dots">' + pontos(ICO[k], 0, 0, 24) + "</g>", sh = s.querySelector("g.sh");
+      if (sh) sh.innerHTML = dots; else s.innerHTML = dots;
+    }
+  }
+  // svg do glifo; cor = a dos pontos (para <img>, que não herda a cor do texto)
   function glifo(p, cor, tile) {
-    var c = cor || "currentColor", g = (G[p] || G.painel).replace(/currentColor/g, c);
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke="' + c + '" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' +
-      (tile ? '<rect x="1" y="1" width="32" height="32" rx="8" stroke-width="1.3"/>' : "") + '<g transform="translate(17 17) scale(' + (tile ? .74 : 1) + ') translate(-17 -17)">' + g + "</g></svg>";
+    var c = cor || "currentColor", L = tile ? 20 : 28, o = (34 - L) / 2;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="' + c + '">' + pontos(PX[p] || PX.painel, o, o, L) + "</svg>";
   }
   var url = function (svg) { return "data:image/svg+xml," + encodeURIComponent(svg); };
   // as figuras dos jogos (<img> com …/icon.png ou o ícone do próprio jogo) viram o glifo, nas duas cores do tema
@@ -407,7 +480,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=77"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=79"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
@@ -421,8 +494,8 @@ window.jogoVeterano = function (prefixo) {
     set: function (v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} location.reload(); },
   };
   var observa = function () {
-    trocaFiguras(); semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas();
-    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); }); }).observe(document.body, { childList: true, subtree: true });
+    trocaFiguras(); semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); iconesMin();
+    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); iconesMin(); }); }).observe(document.body, { childList: true, subtree: true });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observa); else observa();
   window.addEventListener("storage", function (e) { if (e.key === KEY) location.reload(); });

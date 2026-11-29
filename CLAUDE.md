@@ -290,6 +290,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 
 - **Bandeja de fim, linha de baixo** (29/11/2026, pedido do dono): `subMin()` também tira o tamanho do tabuleiro (Azulejo, Novelo, Cortado "7×7"; Cofre "N discos"), a data do Sando ("29 nov") e "sem dica" (o normal; "com dica" fica). Ficam o que é resultado: giros do Cofre, "mínimo 9" do Brigadeiro, tentativas do Sando/5PILA (a bandeja deles mostra a palavra, não o número), "Jogo livre". Linha vazia some (`.fim-sub[data-min=""]`).
 
+- **Ícones em pontos** (29/11/2026, opção "A" do dono): no minimalista os glifos dos jogos são grades de 11 × 11 (`PX` em tema.js) e os ícones de controle
+  (voltar, desfazer, recomeçar, dica, ajuda, fechar, compartilhar, abas, Ajustes, setas, botões do Gerânio, teclas do Sando…) grades de 9 × 9 (`ICO`),
+  um ponto redondo por casa (raio 44% do passo), como a Doto. `iconesMin()` reconhece cada ícone por um pedaço do próprio desenho (`ICO_M`) e troca no
+  lugar (`svg[data-px]`; ícone novo: pôr a grade em `ICO` e a assinatura em `ICO_M`). Escala única: ícones de controle sempre com 20 px (barra de abas 22),
+  passo ≈ 2,2 px, o mesmo dos glifos na lista. Ficam como estavam: peças e figuras de jogo, demos do "Como jogar", o ✓ dentro do círculo de feito.
+- **Teclados em Doto** (29/11/2026, pedido do dono): `.kb-key` (Sando), `.key` (5PILA) e `.gh-kb button`.
+- **Gerânio, pétalas** (29/11/2026, pedido do dono): no minimalista as letras de fora são área de pontos (`pattern#mTxFlor`, passo acertado em `fit()` para 4 px na tela), sem contorno e com um vão de 3 unidades entre as peças; o miolo segue cheio.
+
 - **Pontos = área** (29/11/2026, opção "B" do dono; substitui o "fundo pontilhado" da página): o fundo da página é liso (`--m-bg`); a textura de pontos (`--m-tx`: ponto .8 px a cada 4 px, claro #d6d6d2 / escuro #2c2c2a) só marca áreas — cada item das listas do painel (vão de 6 px no lugar das divisórias pontilhadas, texto 12 px para dentro), grupos de Ajustes (um bloco por grupo), cartões das Estatísticas, blocos do Ranking (`.gc`, `.ldB`, `.ml`, `.inv`, `.nj`), blocos da bandeja de fim (`.fim-semana`, `.fim-grupo`) e o fundo dos tabuleiros (`[data-tabuleiro]`, menos a `.rodape` do Gerânio; Cofre e Eclipse num retângulo em volta). Regra: pontos = área, `--m-tom` = botão/tecla, linha cheia = navegação. O pontilhado `--m-pt` ficou só onde não há área.
 
 - **Aba atual** (29/11/2026, pedido do dono): o traço vermelho ficava sob a linha de cima da barra e o `overflow: hidden` cortava; agora 3 px × 28 px colado embaixo da linha (`top: 0`).

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=236"></script>
+<script src="../comum/tema.js?v=237"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -441,10 +441,12 @@
     let s = `<svg id="florSvg" viewBox="-184 -184 368 368" role="group" aria-label="Letras da flor">`;
     const np = P.f.length;
     if (window.jogosMinimal && jogosMinimal.on() && np === 6) {   // minimalista (28/11/2026): quadrados colados, em tijolo (coluna do meio com 3, laterais meio deslocadas)
-      const Q = 100, PQ = [[0, -Q], [Q, -Q / 2], [Q, Q / 2], [0, Q], [-Q, Q / 2], [-Q, -Q / 2]], h = Q / 2;
+      const Q = 100, PQ = [[0, -Q], [Q, -Q / 2], [Q, Q / 2], [0, Q], [-Q, Q / 2], [-Q, -Q / 2]], h = Q / 2, V = 3;
+      // pétalas = área de pontos (29/11/2026, pedido do dono): a textura das áreas, com um vão entre as peças; o passo é acertado em fit()
+      s += `<defs><pattern id="mTxFlor" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r=".8" fill="var(--m-tx-c)"/></pattern></defs>`;
       for (let i = 0; i < np; i++) {
         const [x, y] = PQ[i];
-        s += `<g class="pt" data-i="${i}"><rect class="lu m-pet" x="${x - h}" y="${y - h}" width="${Q}" height="${Q}"/><text class="le" x="${x}" y="${y}" fill="var(--m-ink)"></text><text class="cnt" x="${x + 30}" y="${y + 30}" fill="var(--m-sub)"></text></g>`;
+        s += `<g class="pt" data-i="${i}"><rect class="lu m-pet" x="${x - h + V}" y="${y - h + V}" width="${Q - 2 * V}" height="${Q - 2 * V}"/><text class="le" x="${x}" y="${y}" fill="var(--m-ink)"></text><text class="cnt" x="${x + 30}" y="${y + 30}" fill="var(--m-sub)"></text></g>`;
       }
       s += `<g class="pt" data-i="c"><rect class="m-miolo" x="${-h}" y="${-h}" width="${Q}" height="${Q}"/><text x="0" y="0" fill="var(--m-bg)" style="font-size:40px">${P.c}</text><text class="cnt" x="30" y="30" fill="var(--m-bg)"></text><text class="pgc" x="0" y="-30" fill="var(--m-bg)"></text></g></svg>`;
       $("flor").innerHTML = s; letrasPetalas(); return;
@@ -507,6 +509,8 @@
     svg.style.width = svg.style.height = "0px";
     const lado = Math.floor(Math.min(f.clientWidth, f.clientHeight, 380));
     svg.style.width = svg.style.height = Math.max(160, lado) + "px";
+    const pat = $("mTxFlor");   // minimalista: os pontos das pétalas com o mesmo passo da tela (4 px, ponto de .8 px)
+    if (pat) { const k = 368 / Math.max(160, lado); pat.setAttribute("width", 4 * k); pat.setAttribute("height", 4 * k); const c = pat.firstElementChild; c.setAttribute("cx", 2 * k); c.setAttribute("cy", 2 * k); c.setAttribute("r", .8 * k); }
     // os botões ficam na altura da base da flor (não no fundo da área, quando a flor não ocupa a altura toda)
     f.parentNode.style.setProperty("--folga", Math.max(0, (f.clientHeight - Math.max(160, lado)) / 2) + "px");
     alvos();
