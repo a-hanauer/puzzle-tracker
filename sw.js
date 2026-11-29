@@ -1,6 +1,7 @@
 // Service worker do Jogos do Dia.
 // Deixa o painel e os jogos da casa instaláveis e funcionando offline (sempre tenta a versão mais nova primeiro).
-const CACHE = "jogos-do-dia-v408";
+const CACHE = "jogos-do-dia-v409";
+const FONTES = "fontes-externas-v1";   // não é apagado a cada versão
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 // Tudo o que os jogos da casa precisam para funcionar sem internet: páginas, scripts comuns,
 // ícones e os desafios (do dia e do jogo livre). Guardado já na instalação, sem esperar o
@@ -31,13 +32,21 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== FONTES).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
+  // Doto (Google Fonts, modo minimalista): guardada no aparelho na 1ª vez, para abrir sem rede e sem trocar de fonte depois
+  if (e.request.method === "GET" && /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+    e.respondWith(caches.open(FONTES).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+      if (res.ok || res.type === "opaque") c.put(e.request, res.clone());
+      return res;
+    }))));
+    return;
+  }
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
     // "no-cache": sempre confere com o servidor se há versão nova (ignora o cache de 10 min do GitHub Pages)

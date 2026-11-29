@@ -279,6 +279,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Novelo e Azulejo sem a barra de baixo** (28/11/2026, 22h55, pedido do dono: jogos rápidos, recomeçar é fácil e o progresso se vê no tabuleiro):
   no minimalista `#controls` (desfazer, progresso, recomeçar) some durante a partida; volta só como faixa de fim (`#controls.done`).
 
+- **Pacote de 29/11/2026** (o dono aprovou tudo): (1) Brigadeiro: deslizar o dedo no tabuleiro inclina (nos dois modos; `#stage`, ≥ 28 px); no
+  minimalista as setas somem e ficam só Desfazer e Recomeçar nos cantos; (2) Cofre sem a barra de baixo durante a partida, como Novelo e Azulejo;
+  (3) cronômetro (`#timer.gh-pill`) escondido no minimalista (visibility: o cabeçalho não muda); o tempo aparece na faixa de fim; (4) protetores
+  nas Estatísticas só com ícones e número (`.gl-tx small` escondido); (5) bandeja de fim: `subMin()` em tema.js tira "#N", "nível X de 7" e "N palavras"
+  da linha `.fim-sub` (fica "sem dica", "mínimo 9"…), fechar e compartilhar só ícone; (6) Doto offline: o sw.js guarda as respostas de
+  fonts.googleapis.com / fonts.gstatic.com num cache próprio que não é apagado a cada versão (`FONTES`, "fontes-externas-v1"). Baixar a Doto para
+  `comum/fontes` não deu: a rede do ambiente e a do Mac bloqueiam o GitHub/Google Fonts (403 no proxy). Estados de erro (Eclipse, Cortado) conferidos.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).

@@ -668,3 +668,17 @@ html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { stroke: var(
 /* Novelo e Azulejo (28/11/2026, 22h55, pedido do dono): jogos rápidos, sem a barra de baixo (desfazer, progresso, recomeçar) durante a partida;
    a faixa de fim (#controls.done) continua aparecendo quando termina */
 html[data-minimal]:is([data-jogo="novelo"], [data-jogo="azulejo"]) #controls:not(.done):not(#_) { display: none !important; }
+/* Cofre (29/11/2026, pedido do dono): sem a barra de baixo durante a partida, como Novelo e Azulejo — as marcas nas pontas mostram os raios
+   destravados e girar de volta desfaz; a faixa de fim continua */
+html[data-minimal][data-jogo="cofre"] #controls:not(.done):not(#_) { display: none !important; }
+/* Cronômetro escondido no minimalista (29/11/2026): o único elemento que se mexe sozinho na tela; o tempo aparece na faixa de fim.
+   visibility (não display) para o cabeçalho não mudar de lugar */
+html[data-minimal] .gh #timer.gh-pill:not(#_) { visibility: hidden !important; }
+/* Protetores nas Estatísticas (29/11/2026): só os ícones e o número; a explicação fica no toque (bandeja "como funciona") */
+html[data-minimal][data-jogo="painel"] .gelo-card .gl-tx small:not(#_) { display: none !important; }
+/* bandeja de fim (29/11/2026): fechar e compartilhar só com o ícone, sem caixa (regra das ferramentas) */
+html[data-minimal] .modal.fim :is(.fim-close, .fim-share):not(#_):not(#_) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* Brigadeiro (29/11/2026): sem o teclado de setas — deslizar o dedo no tabuleiro inclina; ficam só Desfazer e Recomeçar, nos cantos */
+html[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="brigadeiro"] .tec:not(#_) { grid-template-columns: auto 1fr auto; }
+html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn:not(#_) { grid-column: 3; }
