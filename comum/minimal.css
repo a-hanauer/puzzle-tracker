@@ -762,3 +762,5 @@ html[data-minimal] g.pxf .i:not(#_):not(#_) { display: none; }
 /* Brigadeiro: doce na forminha (ou a figura de "cheia") = cheio e vermelho */
 html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia):not(#_):not(#_):not(#_) { fill: var(--m-red) !important; }
 html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia) .i:not(#_):not(#_) { display: inline; }
+/* Cordel: o arrasto em pontos (cordel/index.html acerta largura e passo; aqui só a ponta redonda e sem o traço fixo de tela) */
+html[data-minimal][data-jogo="cordel"] #selLk:not(#_):not(#_):not(#_) { stroke-linecap: round !important; vector-effect: none !important; }

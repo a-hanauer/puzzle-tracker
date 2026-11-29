@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Novelo">
 <title>NOVELO — um fio por todas as casas</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=239"></script>
+<script src="../comum/tema.js?v=241"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -642,6 +642,8 @@
     }
     const d = pts.length > 1 ? "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L") : "";
     gThread.innerHTML = pts.length > 1 ? fiosSVG(pts, `<path class="th th-sheen" d="${d}"/>`) : "";
+    const fm = gThread.querySelector(".fio-min");   // minimalista: o fio em pontos, no passo dos ícones (2,25 px na tela; 29/11/2026)
+    if (fm) { const M = fm.getScreenCTM(), u = M && M.a ? 2.25 / M.a : 4.7; fm.style.strokeWidth = (u * .8) + "px"; fm.style.strokeDasharray = `0 ${u}`; }
     const dot = $("tipDot");
     if (!dot) return;
     const head = path.at(-1);

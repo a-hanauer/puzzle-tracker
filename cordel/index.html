@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cordel">
 <title>CORDEL — palavras de um tema, ligadas como num fio</title>
 <link rel="icon" type="image/png" href="icon.png?v=22">
-<script src="../comum/tema.js?v=239"></script>
+<script src="../comum/tema.js?v=241"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=22">
@@ -360,6 +360,10 @@
     const chave = String(letras) + "|" + [...achadas].join(",") + "|" + alvo + "|" + finished;
     if (chave !== chaveFixa || !$("selLk")) { chaveFixa = chave; desenhaFixo(); }
     $("selLk").setAttribute("points", caminho.length > 1 ? caminho.map(i => xy(i).join(",")).join(" ") : "");
+    if (window.jogosMinimal && jogosMinimal.on()) {   // minimalista: o arrasto também em pontos (traço de pontos redondos no passo dos ícones)
+      const lk = $("selLk"), M = lk.getScreenCTM(), u = M && M.a ? 2.25 / M.a : 0;
+      if (u) { lk.style.setProperty("stroke-width", (u * .8) + "px", "important"); lk.style.setProperty("stroke-dasharray", `0 ${u}`, "important"); }
+    }
     const no = new Set(caminho);
     painel();
   }
@@ -379,13 +383,15 @@
   const bez = ([p0, p1, p2, p3], t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]); };
   const LARG = 29;                             // meia largura do bloco (unidades do tabuleiro; casa = 100)
   function pintaBloco(g, p, k, cor, fundo) {
-    if (window.jogosMinimal && jogosMinimal.on()) {   // modo minimalista (opção "A", 28/11/2026): só uma linha fina ligando as letras
-      const t = 1.2 * Math.min(3, window.devicePixelRatio || 1) / g.getTransform().a;   // traço de objeto: 1,2 px na tela
-      const pts = p.map(xy), h = 26;   // h: a linha para antes da letra (borda de um quadrado de 52 em volta dela)
-      g.strokeStyle = cor; g.lineWidth = t; g.lineCap = "butt";
+    if (window.jogosMinimal && jogosMinimal.on()) {   // modo minimalista: a ligação entre as letras é uma fileira de pontos (29/11/2026; antes linha fina),
+      // no passo dos ícones (2,25 px na tela), parando antes de cada letra
+      const u = 2.25 * (window.devicePixelRatio || 1) / g.getTransform().a, rp = u * .4;
+      const pts = p.map(xy), h = 26;
+      g.fillStyle = cor;
       for (let q = 1; q < pts.length; q++) {
         const [x0, y0] = pts[q - 1], [x1, y1] = pts[q], dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, e = h / Math.max(Math.abs(ux), Math.abs(uy));
-        g.beginPath(); g.moveTo(x0 + ux * e, y0 + uy * e); g.lineTo(x1 - ux * e, y1 - uy * e); g.stroke();
+        const len = L - 2 * e, n = Math.max(1, Math.round(len / u)), passo = len / n;
+        for (let j = 0; j <= n; j++) { g.beginPath(); g.arc(x0 + ux * (e + j * passo), y0 + uy * (e + j * passo), rp, 0, 7); g.fill(); }
       }
       return;
     }
@@ -439,9 +445,11 @@
   }
   function pintaEstrela(g, i, cor) {
     if (window.jogosMinimal && jogosMinimal.on()) {          // modo minimalista: asterisco de traço
-      const [cx, cy] = xy(i); g.strokeStyle = cor; g.lineWidth = 4; g.lineCap = "round"; g.beginPath();
-      for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3 + Math.PI / 2; g.moveTo(cx + Math.cos(a) * 20, cy + Math.sin(a) * 20); g.lineTo(cx - Math.cos(a) * 20, cy - Math.sin(a) * 20); }
-      g.stroke(); return;
+      // asterisco em pontos (29/11/2026): seis braços de pontos no passo dos ícones, com o ponto do meio
+      const [cx, cy] = xy(i), u = 2.25 * (window.devicePixelRatio || 1) / g.getTransform().a, n = Math.max(2, Math.round(20 / u));
+      g.fillStyle = cor; g.beginPath(); g.arc(cx, cy, u * .4, 0, 7); g.fill();
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 2; for (let j = 1; j <= n; j++) { g.beginPath(); g.arc(cx + Math.cos(a) * j * u, cy + Math.sin(a) * j * u, u * .4, 0, 7); g.fill(); } }
+      return;
     }
     const r = sorte(String(letras).slice(0, 12) + i), [cx, cy] = xy(i);
     const n = 6 + Math.floor(r() * 5), giro = r() * Math.PI, raio = 22 + r() * 6;
