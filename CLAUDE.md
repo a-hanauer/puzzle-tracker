@@ -304,6 +304,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Linhas de ligação em pontos (29/11/2026): Cordel — palavra achada (`pintaBloco`, canvas) e asterisco das casas bloqueadas (`pintaEstrela`) em
   pontos no passo de 2,25 px (calculado com `g.getTransform()` e o devicePixelRatio), e o arrasto (`#selLk`) com `stroke-dasharray: 0 passo`
   e ponta redonda; Novelo — o fio (`.fio-min`) do mesmo jeito. Paredes do Novelo, linhas das casas e regiões ficam em traço (estrutura).
+- **Feito em quadrado** (29/11/2026, pedido do dono): no minimalista o marcador de feito do painel (jogos da casa `.badge.auto` e de fora `.row .check`, 22 px) e o selo da doca (`.dk-j.ok`, 14 px) são quadrados: vazio = contorno de pontos em `--m-fraco`; feito = quadrado cheio em vermelho com o ✓ em pontos na cor do fundo (máscaras SVG no fim de minimal.css). Substitui o círculo de "Feito dos jogos de fora" e a bolinha da doca.
 - **Teclados em Doto** (29/11/2026, pedido do dono): `.kb-key` (Sando), `.key` (5PILA) e `.gh-kb button`.
 - **Gerânio, pétalas** (29/11/2026, pedido do dono): no minimalista as letras de fora são área de pontos (`pattern#mTxFlor`, passo acertado em `fit()` para 4 px na tela), sem contorno e com um vão de 3 unidades entre as peças; o miolo segue cheio.
 
