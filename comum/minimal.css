@@ -650,3 +650,7 @@ html[data-minimal][data-jogo="eclipse"] #tip:not(#_) { display: none !important;
 html[data-minimal]:is([data-jogo="azulejo"], [data-jogo="novelo"], [data-jogo="cofre"], [data-jogo="cortado"]) #tip:not(.warn):not(#_) { visibility: hidden !important; }
 /* Cordel (28/11/2026, 22h25): sem o contador "0/7" — as etiquetas das palavras já contam */
 html[data-minimal][data-jogo="cordel"] #tip:not(#_) { display: none !important; }
+/* Vermelho = atividade (28/11/2026, 22h30, pedido do dono, como o cursor dos jogos de palavras): a linha do Cordel enquanto é desenhada
+   e o ponto que o dedo arrasta no Novelo */
+html[data-minimal][data-jogo="cordel"] #selLk:not(#_):not(#_) { stroke: var(--m-red) !important; opacity: 1 !important; }
+html[data-minimal][data-jogo="novelo"] .head:not(#_):not(#_) { fill: var(--m-red) !important; }

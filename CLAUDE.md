@@ -262,6 +262,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`.warn`; a contagem "Faltam N casas" repetia a barra; o espaço fica reservado) e as legendas dos gráficos das Estatísticas ficam vazias (`LEG()`;
   a linha mostra o valor da barra tocada). Cordel sem o contador "0/7" (`#tip`; as etiquetas já contam). Avisos de erro e de acontecimento (palavra achada, travou, etc.) continuam.
 
+- **Vermelho = atividade** (28/11/2026, 22h30, ideia do dono, como o cursor dos jogos de palavras): no minimalista a linha do Cordel enquanto é desenhada
+  (`#selLk`) e o ponto que o dedo arrasta no Novelo (`.head`) ficam em vermelho.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
