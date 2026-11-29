@@ -608,3 +608,6 @@ html[data-minimal][data-jogo="painel"] .cell.sel:not(#_):not(#_) { outline: var(
 /* jogos do dia escolhido: feito em tinta, que falta apagado */
 html[data-minimal][data-jogo="painel"] .chip:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; padding-left: 0; font-weight: 400; }
 html[data-minimal][data-jogo="painel"] .chip.on:not(#_):not(#_) { color: var(--m-ink) !important; font-weight: 600; }
+/* topo do painel (28/11/2026, escolha do dono: "nada"): sem título, nível nem sequência; a lista começa no alto.
+   Fica só o botão do dia, que aparece quando tudo está feito. */
+html[data-minimal][data-jogo="painel"] header.top .top-row:not(#_), html[data-minimal][data-jogo="painel"] header.top .dia-linha:not(#_) { display: none !important; }
