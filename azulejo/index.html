@@ -552,12 +552,13 @@
   function tagSVG(c, on, p) {
     let x = PAD + (c.i % N) * U + U / 2, y = PAD + ((c.i / N) | 0) * U + U / 2;
     let s = `<g class="tg${on ? " on" : ""}">`;
-    // modo minimalista, painel montado: a etiqueta vai para o meio do painel e encolhe se precisar, longe do contorno
+    // modo minimalista, painel montado: a etiqueta fica na casa dela (a posição é parte da lógica) e só encolhe, no lugar,
+    // o bastante para não encostar no contorno do painel (28/11/2026: antes ia para o meio do painel)
     if (on && p && window.jogosMinimal && jogosMinimal.on()) {
-      const pw = p.w * U - 8, ph = p.h * U - 8, [tw, th] = c.f === "*" ? [82, 82] : TAG[c.f], folga = 12;
-      const k = Math.min(.82, (pw - 2 * folga) / tw, (ph - 2 * folga) / th);
-      const cx = PAD + p.c0 * U + p.w * U / 2, cy = PAD + p.r0 * U + p.h * U / 2;
-      s = `<g class="tg on" transform="translate(${cx} ${cy}) scale(${k.toFixed(3)}) translate(${-x} ${-y})">`;
+      const [tw, th] = c.f === "*" ? [82, 82] : TAG[c.f], folga = 8;
+      const x0 = PAD + p.c0 * U + 4, x1 = PAD + (p.c0 + p.w) * U - 4, y0 = PAD + p.r0 * U + 4, y1 = PAD + (p.r0 + p.h) * U - 4;
+      const k = Math.max(.3, Math.min(.82, 2 * (Math.min(x - x0, x1 - x) - folga) / tw, 2 * (Math.min(y - y0, y1 - y) - folga) / th));
+      s = `<g class="tg on" transform="translate(${x} ${y}) scale(${k.toFixed(3)}) translate(${-x} ${-y})">`;
     }
     if (c.f === "*") {
       // cruz gorda: um retângulo deitado e um em pé, sobrepostos
