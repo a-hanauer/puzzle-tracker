@@ -706,3 +706,6 @@ html[data-minimal][data-jogo="painel"] .set-grupo > * + *:not(#_):not(#_):not(#_
    letra fora do intervalo do próximo espaço = tecla apagada, como a ausente do 5PILA (continua digitável) */
 html[data-minimal][data-jogo="sando"] .letters-panel:not(#_):not(#_) { display: none !important; }
 html[data-minimal][data-jogo="sando"] .kb-key.fora:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; }
+
+/* bandeja de fim (29/11/2026): linha de baixo do resultado vazia depois do subMin() some, sem deixar o vão */
+html[data-minimal] .fim-sub[data-min=""]:not(#_):not(#_) { display: none !important; }

@@ -288,6 +288,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `comum/fontes` não deu: a rede do ambiente e a do Mac bloqueiam o GitHub/Google Fonts (403 no proxy). Estados de erro (Eclipse, Cortado) conferidos. (7) Gerânio sem o
   número junto de cada letra (`.flor .cnt`; repetia as pílulas de começos, que o dono usa e ficam).
 
+- **Bandeja de fim, linha de baixo** (29/11/2026, pedido do dono): `subMin()` também tira o tamanho do tabuleiro (Azulejo, Novelo, Cortado "7×7"; Cofre "N discos"), a data do Sando ("29 nov") e "sem dica" (o normal; "com dica" fica). Ficam o que é resultado: giros do Cofre, "mínimo 9" do Brigadeiro, tentativas do Sando/5PILA (a bandeja deles mostra a palavra, não o número), "Jogo livre". Linha vazia some (`.fim-sub[data-min=""]`).
+
 - **Sando, teclado contextual** (29/11/2026, pedido do dono): no minimalista a fileira de letras possíveis (`.letters-panel`) some; a tecla da letra fora do intervalo do próximo espaço fica apagada (`.kb-key.fora`: sem fundo, texto em `--m-fraco`, como a ausente do 5PILA) e continua digitável.
 
 - **Linhas pontilhadas** (29/11/2026, pedido do dono: "como os pontos da Doto"): no minimalista as divisórias viram fileira de pontos redondos

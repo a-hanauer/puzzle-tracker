@@ -372,8 +372,12 @@ window.jogoVeterano = function (prefixo) {
     var ss = document.querySelectorAll(".fim-sub");
     for (var i = 0; i < ss.length; i++) {
       var el = ss[i], t = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : null;
-      if (t == null || el.getAttribute("data-min") === t || t.indexOf(" · ") < 0) continue;
-      var resto = t.split(" · ").filter(function (p) { p = p.trim(); return !/^#\d+$/.test(p) && !/^n[íi]vel \d/i.test(p) && !/^\d+ palavras$/.test(p); }).join(" · ");
+      if (t == null || el.getAttribute("data-min") === t) continue;
+      // fica só o que é do resultado e não se repete: sai número do desafio, nível, data, tamanho do tabuleiro (7×7, 4 discos),
+      // "N palavras" e "sem dica" (o normal; "com dica" fica)
+      var resto = t.split(" · ").filter(function (p) { p = p.trim(); return !/^#\d+$/.test(p) && !/^n[íi]vel \d/i.test(p) && !/^\d+ palavras$/.test(p) &&
+        !/^\d+\s*[×x]\s*\d+$/.test(p) && !/^\d+ discos$/.test(p) && !/^sem dica$/.test(p) &&
+        !/^\d{1,2} (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\.?$/i.test(p); }).join(" · ");
       el.firstChild.nodeValue = resto; el.setAttribute("data-min", resto);
     }
   }
@@ -402,7 +406,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=69"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=70"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
