@@ -32,7 +32,7 @@
 
 /* tela de pontos e letra mono */
 html[data-minimal], html[data-minimal] body {
-  background: var(--m-bg) radial-gradient(circle, var(--m-dot) .7px, transparent 1px) 0 0 / 4px 4px fixed !important;
+  background: var(--m-bg) !important;   /* fundo liso; os pontos ficam só nas áreas (fim do arquivo, 29/11/2026) */
   color: var(--m-ink) !important;
 }
 html[data-minimal] body, html[data-minimal] button, html[data-minimal] input, html[data-minimal] select, html[data-minimal] textarea {
@@ -727,3 +727,18 @@ html[data-minimal] .overlay:not(#_), html[data-minimal] .overlay > .modal:not(#_
 /* barra de abas (29/11/2026, pedido do dono: o traço vermelho da aba atual quase não aparecia — ficava sob a linha de cima,
    cortado pelo overflow da barra): traço de 3 px × 28 px colado embaixo da linha, inteiro à vista */
 html[data-minimal][data-jogo="painel"] .tabbar a[aria-current="page"]:not(#_):not(#_)::before { top: 0; height: 3px; width: 28px; margin-left: -14px; }
+
+/* ---------- pontos = área (29/11/2026, opção "B" do dono): o fundo da página é liso; a textura de pontos marca só as áreas —
+   cada item das listas do painel (com vão de 6 px no lugar das divisórias), grupos de Ajustes, cartões das Estatísticas,
+   blocos do Ranking e da bandeja de fim, e o fundo dos tabuleiros. Tom cheio (--m-tom) = botão/tecla; linha cheia = navegação. ---------- */
+html[data-minimal]:not(#_):not(#_):not(#_):not(#_) { --m-tx-c: #d6d6d2; --m-tx-r: .8px;
+  --m-tx: radial-gradient(circle, var(--m-tx-c) var(--m-tx-r), transparent calc(var(--m-tx-r) + .3px)) 0 0 / 4px 4px; }
+@media (prefers-color-scheme: dark) { html[data-minimal]:not([data-theme="light"]):not(#_):not(#_):not(#_):not(#_) { --m-tx-c: #2c2c2a; } }
+html[data-minimal][data-theme="dark"]:not(#_):not(#_):not(#_):not(#_) { --m-tx-c: #2c2c2a; }
+html[data-minimal][data-jogo="painel"] :is(.row, .app):not(#_):not(#_):not(#_):not(#_) { background: var(--m-tx) !important; border: 0 !important; }
+html[data-minimal][data-jogo="painel"] :is(.row, .app) a.game:not(#_):not(#_) { padding-left: 12px !important; }
+html[data-minimal][data-jogo="painel"] :is(.list, .grid):not(#_):not(#_) { gap: 6px !important; }
+html[data-minimal][data-jogo="painel"] :is(.set-grupo, .gelo-card, .card, .gc, .ldB, .ml, .inv, .nj):not(#_):not(#_):not(#_):not(#_) { background: var(--m-tx) !important; border: 0 !important; padding-left: 12px !important; padding-right: 12px !important; }
+html[data-minimal][data-jogo="painel"] .set-grupo > *:not(#_):not(#_):not(#_):not(#_) { background: transparent !important; border: 0 !important; }
+html[data-minimal] :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#_):not(#_) { background: var(--m-tx) !important; border: 0 !important; padding: 12px !important; }
+html[data-minimal] [data-tabuleiro]:not(.rodape):not(#_):not(#_):not(#_):not(#_) { background: var(--m-tx) !important; }
