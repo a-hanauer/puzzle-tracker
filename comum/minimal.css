@@ -629,3 +629,6 @@ html[data-minimal][data-jogo="5pila"] body:not(:has(#board .tile.correct, #board
 /* 7. Brigadeiro: sem as forminhas repetidas embaixo do tabuleiro; fica só o contador "0/9" */
 html[data-minimal][data-jogo="brigadeiro"] #cups:not(#_) { display: none !important; }
 html[data-minimal][data-jogo="brigadeiro"] .status:not(#_) { justify-content: flex-end; }
+/* Sando (28/11/2026): o número mais perto da palavra (.bubble.closer) tinha texto na cor do fundo sobre fundo transparente e sumia;
+   agora fica cheio em tinta (estado), o outro só em texto. Os dois números sempre à vista. */
+html[data-minimal][data-jogo="sando"] .bubble.closer:not(#_):not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; padding: 0 6px; }

@@ -245,6 +245,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   discos que giram vão de `RE` a `R1` 182 (sem aro; risquinhos dos raios até 197) — `faixa()` e `anelEm()` tratam o modo (`MINI`); anéis bem mais largos
   (3 discos: 63 em vez de 47; 5 discos: 31,5 em vez de 28).
 
+- **Sando, régua** (28/11/2026): no minimalista o número do lado mais perto (`.bubble.closer`) sumia (texto na cor do fundo sobre fundo transparente);
+  agora fica cheio em tinta, o outro só em texto — os dois sempre à vista.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
