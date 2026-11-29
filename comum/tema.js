@@ -374,7 +374,7 @@ window.jogoVeterano = function (prefixo) {
     var ss = document.querySelectorAll('svg[viewBox="0 0 24 24"]:not([data-px])');
     for (var i = 0; i < ss.length; i++) {
       var s = ss[i];
-      if (s.closest("[data-tabuleiro], .demo, .check")) { s.setAttribute("data-px", ""); continue; }
+      if (s.closest(".demo, .check")) { s.setAttribute("data-px", ""); continue; }
       var h = s.innerHTML, k = null;
       for (var j = 0; j < ICO_M.length; j++) if (h.indexOf(ICO_M[j][1]) >= 0) { k = ICO_M[j][0]; break; }
       s.setAttribute("data-px", k || "");
