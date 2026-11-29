@@ -685,9 +685,9 @@ html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn:not(#_) { grid-colu
 /* Gerânio (29/11/2026, escolha do dono): sem o número de palavras que faltam junto de cada letra — repetia as pílulas de começos, que ficam */
 html[data-minimal][data-jogo="geranio"] .flor .cnt:not(#_) { display: none !important; }
 /* Linhas pontilhadas, como os pontos da Doto (29/11/2026, pedido do dono): divisórias da lista de jogos e das listas/menus do app viram uma
-   fileira de pontos redondos (2 px a cada 5 px, em --m-fraco). Feitas com background (a regra da "pureza" tira background-image com 2 ids;
+   fileira de pontos redondos (2 px a cada 3 px, em --m-fraco — o ritmo da Doto, ponto ≈ 88% do passo). Feitas com background (a regra da "pureza" tira background-image com 2 ids;
    aqui são 3). --m-pt = um ponto; cada elemento põe a fileira em cima e/ou embaixo. */
-html[data-minimal]:not(#_):not(#_):not(#_) { --m-pt: radial-gradient(circle at 2.5px 1.1px, var(--m-fraco) 1px, transparent 1.3px); --m-pt-tam: 5px 2.2px; }
+html[data-minimal]:not(#_):not(#_):not(#_) { --m-pt: radial-gradient(circle at 1.5px 1.1px, var(--m-fraco) 1px, transparent 1.25px); --m-pt-tam: 3px 2.2px; }
 /* lista de jogos (casa e de fora) */
 html[data-minimal][data-jogo="painel"] :is(.row, .app):not(#_):not(#_):not(#_) { border-bottom: 0 !important; background: var(--m-pt) left bottom / var(--m-pt-tam) repeat-x !important; }
 /* barra de abas e doca: fileira em cima, fundo opaco */

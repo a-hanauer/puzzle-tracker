@@ -289,7 +289,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   número junto de cada letra (`.flor .cnt`; repetia as pílulas de começos, que o dono usa e ficam).
 
 - **Linhas pontilhadas** (29/11/2026, pedido do dono: "como os pontos da Doto"): no minimalista as divisórias viram fileira de pontos redondos
-  (`--m-pt`, 2 px a cada 5 px em `--m-fraco`, feita com background e 3 ids para vencer a regra da pureza): lista de jogos (`.row`, `.app`), barra de
+  (`--m-pt`, 2 px a cada 3 px em `--m-fraco` — o ritmo da Doto, vão de ~1 px; antes 5 px, feita com background e 3 ids para vencer a regra da pureza): lista de jogos (`.row`, `.app`), barra de
   abas e doca (em cima), grupos de Ajustes e cartões das Estatísticas (em cima, embaixo e entre linhas), blocos do Ranking, `.nj`, aviso do tempo de fora
   e blocos da bandeja de fim (`.fim-semana`, `.fim-grupo`). Linha nova de lista/menu no modo: usar `--m-pt`, não `border`.
 
