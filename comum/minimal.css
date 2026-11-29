@@ -684,3 +684,20 @@ html[data-minimal][data-jogo="brigadeiro"] .tec:not(#_) { grid-template-columns:
 html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn:not(#_) { grid-column: 3; }
 /* Gerânio (29/11/2026, escolha do dono): sem o número de palavras que faltam junto de cada letra — repetia as pílulas de começos, que ficam */
 html[data-minimal][data-jogo="geranio"] .flor .cnt:not(#_) { display: none !important; }
+/* Linhas pontilhadas, como os pontos da Doto (29/11/2026, pedido do dono): divisórias da lista de jogos e das listas/menus do app viram uma
+   fileira de pontos redondos (2 px a cada 5 px, em --m-fraco). Feitas com background (a regra da "pureza" tira background-image com 2 ids;
+   aqui são 3). --m-pt = um ponto; cada elemento põe a fileira em cima e/ou embaixo. */
+html[data-minimal]:not(#_):not(#_):not(#_) { --m-pt: radial-gradient(circle at 2.5px 1.1px, var(--m-fraco) 1px, transparent 1.3px); --m-pt-tam: 5px 2.2px; }
+/* lista de jogos (casa e de fora) */
+html[data-minimal][data-jogo="painel"] :is(.row, .app):not(#_):not(#_):not(#_) { border-bottom: 0 !important; background: var(--m-pt) left bottom / var(--m-pt-tam) repeat-x !important; }
+/* barra de abas e doca: fileira em cima, fundo opaco */
+html[data-minimal][data-jogo="painel"] .tabbar:not(#_):not(#_):not(#_), html[data-minimal] .gh-doca:not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x, var(--m-bg) !important; }
+/* grupos de Ajustes e cartões das Estatísticas: em cima e embaixo */
+html[data-minimal][data-jogo="painel"] :is(.set-grupo, .gelo-card, .card):not(#_):not(#_):not(#_) { border-top: 0 !important; border-bottom: 0 !important;
+  background: var(--m-pt) left top / var(--m-pt-tam) repeat-x, var(--m-pt) left bottom / var(--m-pt-tam) repeat-x !important; }
+/* Ranking, aviso do tempo de fora, blocos da bandeja de fim: em cima */
+html[data-minimal][data-jogo="painel"] :is(.gc, .ldB, .ml, .inv, .nj):not(#_):not(#_):not(#_),
+html[data-minimal] :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x !important; }
+html[data-minimal][data-jogo="painel"] .fora:not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x, var(--m-bg) !important; }
+/* divisórias entre linhas de um mesmo grupo de Ajustes também em pontos */
+html[data-minimal][data-jogo="painel"] .set-grupo > * + *:not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x !important; }
