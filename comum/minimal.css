@@ -701,3 +701,8 @@ html[data-minimal] :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#_) { border
 html[data-minimal][data-jogo="painel"] .fora:not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x, var(--m-bg) !important; }
 /* divisórias entre linhas de um mesmo grupo de Ajustes também em pontos */
 html[data-minimal][data-jogo="painel"] .set-grupo > * + *:not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x !important; }
+
+/* Sando (29/11/2026, pedido do dono): sem a fileira de letras possíveis; o teclado é que mostra o intervalo —
+   letra fora do intervalo do próximo espaço = tecla apagada, como a ausente do 5PILA (continua digitável) */
+html[data-minimal][data-jogo="sando"] .letters-panel:not(#_):not(#_) { display: none !important; }
+html[data-minimal][data-jogo="sando"] .kb-key.fora:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; }

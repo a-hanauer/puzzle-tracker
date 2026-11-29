@@ -288,6 +288,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `comum/fontes` não deu: a rede do ambiente e a do Mac bloqueiam o GitHub/Google Fonts (403 no proxy). Estados de erro (Eclipse, Cortado) conferidos. (7) Gerânio sem o
   número junto de cada letra (`.flor .cnt`; repetia as pílulas de começos, que o dono usa e ficam).
 
+- **Sando, teclado contextual** (29/11/2026, pedido do dono): no minimalista a fileira de letras possíveis (`.letters-panel`) some; a tecla da letra fora do intervalo do próximo espaço fica apagada (`.kb-key.fora`: sem fundo, texto em `--m-fraco`, como a ausente do 5PILA) e continua digitável.
+
 - **Linhas pontilhadas** (29/11/2026, pedido do dono: "como os pontos da Doto"): no minimalista as divisórias viram fileira de pontos redondos
   (`--m-pt`, 2 px a cada 3 px em `--m-fraco` — o ritmo da Doto, vão de ~1 px; antes 5 px, feita com background e 3 ids para vencer a regra da pureza): lista de jogos (`.row`, `.app`), barra de
   abas e doca (em cima), grupos de Ajustes e cartões das Estatísticas (em cima, embaixo e entre linhas), blocos do Ranking, `.nj`, aviso do tempo de fora
