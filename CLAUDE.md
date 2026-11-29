@@ -237,9 +237,13 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Revisão de 28/11/2026, 22h** (o dono aprovou os 7 itens, fim de minimal.css): (1) sem a linha do dia (`.gh-meta`) nos jogos — volta só no jogo livre
   (`html.gh-livre`, posto por comum/proximo.js); o toque longo que liga o jogo livre vale também no nome do jogo (`.gh-brand`, sem recarregar a página);
   (2) ferramentas só com ícone também no Ponto Cruz (Apagar, Desfazer, Anotar) e no Brigadeiro; (3) contadores "N/M": Cordel "0/7", Brigadeiro "0/9";
-  (4) Gerânio numa linha só (0/78, barra, pts e seta; o toque abre e fecha as achadas, `.rk2` e `.achadas` escondidos); (5) Sando sem "Letras possíveis"
-  nem o rótulo "Tentativas": a tecla fora do intervalo fica apagada (`.kb-key.fora`); (6) 5PILA: "Limpar cores" só com alguma cor pintada (`:has`, o espaço
+  (4) Gerânio numa linha só (0/78, barra, pts e seta; o toque abre e fecha as achadas, `.rk2` e `.achadas` escondidos); (5) Sando sem os rótulos "Tentativas" e
+  "Letras possíveis" (a fileira das letras ficou, 21h55; a classe `.kb-key.fora` existe, sem estilo); (6) 5PILA: "Limpar cores" só com alguma cor pintada (`:has`, o espaço
   fica); (7) Brigadeiro sem as forminhas (`#cups`) embaixo do tabuleiro.
+
+- **Cofre minimalista sem o furo do centro** (28/11/2026, pedido do dono: anéis se confundiam no toque): o eixo vira um disco cheio de 0 a `RE` 56 e os
+  discos que giram vão de `RE` a `R1` 182 (sem aro; risquinhos dos raios até 197) — `faixa()` e `anelEm()` tratam o modo (`MINI`); anéis bem mais largos
+  (3 discos: 63 em vez de 47; 5 discos: 31,5 em vez de 28).
 
 ## Publicar
 

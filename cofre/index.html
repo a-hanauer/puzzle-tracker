@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <title>COFRE — gire os discos até cada raio ter um número de cada</title>
 <link rel="icon" type="image/png" href="icon.png?v=2">
-<script src="../comum/tema.js?v=210"></script>
+<script src="../comum/tema.js?v=211"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=2">
@@ -314,12 +314,18 @@
   // Geometria (viewBox -200…200): miolo até R0; anéis de R0 a R1; plaquinhas em RP. Ângulo 0 = para cima, sentido horário.
   // Geometria (viewBox -200…200): manopla até R0; discos de R0 a R1; trilho preto com as marcas dos raios até RB (aro).
   // Discos largos de propósito (manopla e trilho estreitos): é a área de toque de cada anel.
-  const R0 = 30, R1 = 171, RB = 198;
+  // minimalista (28/11/2026, pedido do dono): sem o furo preto do centro; o eixo vira um disco cheio (0 a RE) e os discos que giram
+  // ficam com o resto, até mais perto da borda (sem o aro) — anéis mais largos, mais fáceis de acertar no toque
+  const MINI = !!(window.jogosMinimal && jogosMinimal.on());
+  const R0 = MINI ? 0 : 30, R1 = MINI ? 182 : 171, RB = 198, RE = 56;
   if (window.jogosMinimal && jogosMinimal.on()) document.querySelectorAll(".cor-eixo").forEach(e => e.textContent = "cheio");
   // números gravados: 1 a N (o valor guardado 0 aparece como 1)
   const pt = (r, g) => { const t = g * Math.PI / 180; return [r * Math.sin(t), -r * Math.cos(t)]; };
   const f1 = v => v.toFixed(1);
-  const faixa = (A, a) => { const w = (R1 - R0) / A; return [R0 + a * w, R0 + (a + 1) * w]; };
+  const faixa = (A, a) => {
+    if (MINI) { const w = (R1 - RE) / (A - 1); return a === 0 ? [0, RE] : [RE + (a - 1) * w, RE + a * w]; }
+    const w = (R1 - R0) / A; return [R0 + a * w, R0 + (a + 1) * w];
+  };
   const anelPath = (r0, r1) => `M0 ${-r1}A${r1} ${r1} 0 1 1 0 ${r1}A${r1} ${r1} 0 1 1 0 ${-r1}ZM0 ${-r0}A${r0} ${r0} 0 1 0 0 ${r0}A${r0} ${r0} 0 1 0 0 ${-r0}Z`;
   function setor(r0, r1, g0, g1) {
     const [x0, y0] = pt(r1, g0), [x1, y1] = pt(r1, g1), [x2, y2] = pt(r0, g1), [x3, y3] = pt(r0, g0);
@@ -377,24 +383,23 @@
   // modo minimalista: círculos de traço, eixo = o único disco cheio, marca vermelha no raio destravado (sem graduação nem enfeite)
   function mecanismoMin(A, n, passo, ok, giro, nums, rot, vivo) {
     let s = "";   // sem o aro de fora: o disco de fora já fecha o mostrador
-    ok.forEach((v, j) => { if (v) s += `<path d="${setor(R0 + 1, R1, j * passo - passo / 2, j * passo + passo / 2)}" fill="var(--m-red)" opacity=".1"/>`; });
+    ok.forEach((v, j) => { if (v) s += `<path d="${setor(RE, R1, j * passo - passo / 2, j * passo + passo / 2)}" fill="var(--m-red)" opacity=".1"/>`; });
     for (let a = 0; a < A; a++) {
       const [r0, r1] = faixa(A, a), g = giro(a), eixo = a === 0;
-      s += `<g class="anel${eixo ? " eixo" : ""}" data-a="${a}"><path d="${anelPath(r0, r1)}" fill-rule="evenodd" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>`;
+      s += `<g class="anel${eixo ? " eixo" : ""}" data-a="${a}">${r0 ? `<path d="${anelPath(r0, r1)}" fill-rule="evenodd" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>` : `<circle r="${r1}" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>`}`;
       s += `</g><circle r="${r1}" fill="none" stroke="var(--m-ink)" stroke-width="1.3"/>`;
     }
     if (vivo > 0) { const [r0, r1] = faixa(A, vivo); s += `<circle r="${r0 + 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/><circle r="${r1 - 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/>`; }
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), rm = (r0 + r1) / 2 - 2.5, g = giro(a), fs = Math.min((r1 - r0) * .62, rm * Math.PI / n * .95, 21);
+      const [r0, r1] = faixa(A, a), rm = r0 ? (r0 + r1) / 2 - 2.5 : r1 - 16, g = giro(a), fs = Math.min(r0 ? (r1 - r0) * .62 : 21, rm * Math.PI / n * .95, 21);
       for (let k = 0; k < n; k++) {
         const [x, y] = pt(rm, (k - rot[a]) * passo + g);
         s += `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(fs)}" text-anchor="middle" dominant-baseline="central" style="font-family:var(--m-num);font-weight:900" fill="${a === 0 ? "var(--m-bg)" : "var(--m-ink)"}" pointer-events="none">${nums[a][k] + 1}</text>`;
       }
     }
-    s += `<circle r="${R0 - 1}" fill="var(--m-bg)" stroke="var(--m-ink)" stroke-width="1.3"/>`;
     for (let j = 0; j < n; j++) {
-      const [x0, y0] = pt(R1 + 8, j * passo), [x1, y1] = pt(RB - 8, j * passo), [cx, cy] = pt((R1 + RB) / 2 + 1, j * passo);
-      s += ok[j] ? `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="6" fill="var(--m-red)"/>` : `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="var(--m-ink)" stroke-width="2" stroke-linecap="round"/>`;
+      const [x0, y0] = pt(R1 + 6, j * passo), [x1, y1] = pt(RB - 1, j * passo), [cx, cy] = pt((R1 + RB) / 2 + 2, j * passo);
+      s += ok[j] ? `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="5" fill="var(--m-red)"/>` : `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="var(--m-ink)" stroke-width="2" stroke-linecap="round"/>`;
     }
     return { svg: s, ok };
   }
@@ -452,6 +457,10 @@
     const x = (e.clientX - r.left) * k - 200, y = (e.clientY - r.top) * k - 200, d = Math.hypot(x, y);
     if (d < R0 || d > 202) return -1;                      // manopla (parada) ou fora do mostrador
     if (d >= R1) return A - 1;                             // trilho e aro: anel de fora
+    if (MINI) {                                            // minimalista: eixo cheio até RE (só a beirada vale como o 1º anel)
+      if (d < RE) return d > RE * .85 ? 1 : -1;
+      return Math.min(A - 1, 1 + Math.floor((d - RE) / ((R1 - RE) / (A - 1))));
+    }
     const w = (R1 - R0) / A, f = (d - R0) / w, a = Math.min(A - 1, Math.floor(f));
     if (a === 0) return f > .7 ? 1 : -1;                   // eixo: não gira (a beirada de fora vale como o 1º anel)
     return a;

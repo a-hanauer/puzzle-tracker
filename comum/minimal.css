@@ -622,9 +622,8 @@ html[data-minimal][data-jogo="brigadeiro"] .tec .acao span:not(#_) { display: no
 html[data-minimal][data-jogo="geranio"] .rk2:not(#_), html[data-minimal][data-jogo="geranio"] .achadas:not(#_) { display: none !important; }
 html[data-minimal][data-jogo="geranio"] .rank:not(#_)::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid var(--m-sub); border-width: 0 var(--m-t2) var(--m-t2) 0; transform: rotate(45deg); }
 html[data-minimal][data-jogo="geranio"] body.aberta .rank:not(#_)::after { transform: rotate(225deg); margin-top: 4px; }
-/* 5. Sando: sem "letras possíveis" e sem o rótulo das tentativas; a letra fora do intervalo fica apagada na tecla */
-html[data-minimal][data-jogo="sando"] .letters-panel:not(#_), html[data-minimal][data-jogo="sando"] .timeline-title:not(#_) { display: none !important; }
-html[data-minimal][data-jogo="sando"] .kb-key.fora:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; }
+/* 5. Sando: sem os rótulos "Tentativas" e "Letras possíveis" (21h55: o dono quis de volta a fileira das letras possíveis, só sem o título) */
+html[data-minimal][data-jogo="sando"] .letters-panel-title:not(#_), html[data-minimal][data-jogo="sando"] .timeline-title:not(#_) { display: none !important; }
 /* 6. 5PILA: "Limpar cores" só aparece quando há alguma cor pintada (o espaço fica, para o teclado não pular) */
 html[data-minimal][data-jogo="5pila"] body:not(:has(#board .tile.correct, #board .tile.present, #board .tile.absent, #board .tile.maybe)) .tools:not(#_) { visibility: hidden !important; }
 /* 7. Brigadeiro: sem as forminhas repetidas embaixo do tabuleiro; fica só o contador "0/9" */
