@@ -284,7 +284,7 @@
       el.hidden = !acabou;
       el.innerHTML = "";
       if (!acabou) return;
-      if (!SEM_LIVRE && livre) el.append(atalhoExtra());          // só no modo de teste
+      // (28/11/2026) sem a linha "Jogar outro · nível X" embaixo do tabuleiro no jogo livre: o topo já tem a dificuldade e o "sortear outro"
       // a contagem para os novos desafios fica só no painel (opção "A", 10/11/2026): todos trocam juntos à meia-noite
       if (!el.childElementCount) el.hidden = true;
       if (el.hidden !== antes) reajusta = true;

@@ -272,6 +272,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`.sg-bg:has(+ .sg.bad)`). Cofre sem o véu vermelho no raio destravado (só a marca na ponta). Novelo: anel do próximo em tinta (o vermelho é o
   ponto arrastado). A regra da chave "Jogo livre" (`.gh-free`, escondida desde o toque longo) saiu do minimal.css.
 
+- **Jogo livre sem "Jogar outro"** (28/11/2026, 22h40): a linha "Jogar outro · nível X" embaixo do tabuleiro terminado (`atalhoExtra`, comum/proximo.js)
+  não aparece mais (nos dois modos); a linha do topo do jogo livre já tem a dificuldade e o "sortear outro".
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
