@@ -335,7 +335,7 @@
     document.addEventListener("pointerdown", e => {
       // na linha da data ou no nome do jogo (o minimalista esconde a linha da data)
       const meta = e.target.closest && e.target.closest(".gh-meta, .gh-brand");
-      if (!meta || e.target.closest("button, input, label, a:not(.gh-brand)")) return;
+      if (!meta || e.target.closest("button, input, label:not([data-haptic-trigger]), a:not(.gh-brand)")) return;   // no iPhone o toque cai no label da vibração, dentro do nome
       x0 = e.clientX; y0 = e.clientY; cancela();
       t = setTimeout(() => {
         t = 0; segurou = Date.now();

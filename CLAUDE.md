@@ -236,7 +236,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 
 - **Revisão de 28/11/2026, 22h** (o dono aprovou os 7 itens, fim de minimal.css): (1) sem a linha do dia (`.gh-meta`) nos jogos — volta só no jogo livre
-  (`html.gh-livre`, posto por comum/proximo.js); o toque longo que liga o jogo livre vale também no nome do jogo (`.gh-brand`, sem recarregar a página);
+  (`html.gh-livre`, posto por comum/proximo.js); o toque longo (~1 s) no nome do jogo (`.gh-brand`) liga/desliga o jogo livre, sem recarregar a página — no iPhone o toque cai no
+  label da vibração dentro do link (`label[data-haptic-trigger]`), que o gatilho em comum/proximo.js aceita (23h10: antes recusava todo label);
   (2) ferramentas só com ícone também no Ponto Cruz (Apagar, Desfazer, Anotar) e no Brigadeiro; (3) contadores "N/M": Cordel "0/7", Brigadeiro "0/9";
   (4) Gerânio numa linha só (0/78, barra, pts e seta; o toque abre e fecha as achadas, `.rk2` e `.achadas` escondidos); (5) Sando sem os rótulos "Tentativas" e
   "Letras possíveis" (a fileira das letras ficou, 21h55; a classe `.kb-key.fora` existe, sem estilo); (6) 5PILA: "Limpar cores" só com alguma cor pintada (`:has`, o espaço
