@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cortado">
 <title>CORTADO — café e leite em equilíbrio</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=231"></script>
+<script src="../comum/tema.js?v=232"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -745,7 +745,7 @@
       if (st.times[dayNum] == null) { st.times[dayNum] = elapsed; save("stats", recomputeStats(st)); }
     }
     persist();
-    celebrar("pingado", { alvo: $("stage"), esmaecer: $("board") }).then(() => setTimeout(showEnd, 200));   // comum/celebra.js
+    celebrar("pingado", { alvo: $("stage"), esmaecer: $("board") }).then(() => setTimeout(showEnd, fimEspera(200)));   // comum/celebra.js
   }
   function showEnd() {
     $("endTime").textContent = fmt(elapsed);

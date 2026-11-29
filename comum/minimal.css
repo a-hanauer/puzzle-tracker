@@ -715,3 +715,12 @@ html[data-minimal] .fim-sub[data-min=""]:not(#_):not(#_) { display: none !import
 html[data-minimal] .gh-doca .dk-j .px-ic.min-ini:not(#_):not(#_) { width: 44px !important; height: 44px !important; border: 0 !important; border-radius: 0 !important; position: relative; }
 html[data-minimal] .gh-doca .dk-j .px-ic.min-ini:not(#_):not(#_)::before { content: ""; position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; box-sizing: border-box;
   border: var(--m-t2) solid var(--m-ink); border-radius: 50%; }
+
+/* sem animação (29/11/2026, pedido do dono: "remover qualquer animação desnecessária"): nada pula, entra, brilha ou gira.
+   Ficam só as que dizem algo: cursor piscando (5PILA, Gerânio), tremida de erro, o toque do Novelo, o próximo número
+   pulsando no Novelo e a contagem do aviso do tempo de fora. O <body> fica de fora (gh-mostra o revela na carga). */
+html[data-minimal] body *:not(.cur):not(.shake):not(.treme):not(#piscada):not(.next-ring),
+html[data-minimal] body *:not(.tile.cursor):not(button.auto)::before,
+html[data-minimal] body *:not(.tile.cursor):not(button.auto)::after { animation: none !important; }
+/* bandejas aparecem na hora (sem esmaecer nem subir) */
+html[data-minimal] .overlay:not(#_), html[data-minimal] .overlay > .modal:not(#_), html[data-minimal] .sheet-bg:not(#_), html[data-minimal] .sheet-bg > *:not(#_) { transition: none !important; }

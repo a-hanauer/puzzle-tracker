@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<script src="../comum/tema.js?v=231"></script>
+<script src="../comum/tema.js?v=232"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -928,15 +928,16 @@
     var inputRow = document.getElementById('row-input');
     inputRow.classList.remove('fly-up','fly-down','fly-win');
     void inputRow.offsetWidth;
-    inputRow.classList.add(cmp === 0 ? 'fly-win' : (cmp < 0 ? 'fly-up' : 'fly-down'));
+    var semAnim = window.jogosMinimal && jogosMinimal.on();   // minimalista: a fatia não voa, entra na hora (29/11/2026)
+    if(!semAnim) inputRow.classList.add(cmp === 0 ? 'fly-win' : (cmp < 0 ? 'fly-up' : 'fly-down'));
 
     // a fatia nova entra no lugar no mesmo quadro em que a de baixo some (sem buraco no meio)
     setTimeout(function(){
       commitGuess(word, wIdx, cmp);
       inputRow.classList.remove('fly-up','fly-down','fly-win');
       var nova = cmp < 0 ? document.querySelector('#row-top') : cmp > 0 ? document.querySelector('#row-bot, #row-bottom') : null;
-      [nova, inputRow].forEach(function(el){ if(el && el.animate) el.animate([{opacity:.2, transform:'scale(.97)'},{opacity:1, transform:'none'}], {duration:180, easing:'ease-out'}); });
-    }, cmp === 0 ? 480 : 290);
+      if(!semAnim) [nova, inputRow].forEach(function(el){ if(el && el.animate) el.animate([{opacity:.2, transform:'scale(.97)'},{opacity:1, transform:'none'}], {duration:180, easing:'ease-out'}); });
+    }, semAnim ? 0 : cmp === 0 ? 480 : 290);
   }
 
   function commitGuess(word, wIdx, cmp){
@@ -957,8 +958,8 @@
       registerResult(state.won);
       if(state.won && window.celebrar){   // comum/celebra.js: o sanduíche se monta e é cortado
         celebrar('sanduba', { alvo: document.getElementById('board-wrap'), esmaecer: [document.getElementById('connectors'), document.getElementById('rows')] })
-          .then(function(){ setTimeout(openEnd, 200); });
-      } else setTimeout(function(){ openEnd(); }, 350);
+          .then(function(){ setTimeout(openEnd, fimEspera(200)); });
+      } else setTimeout(function(){ openEnd(); }, fimEspera(350));
     }
     render();
   }

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="5PILA">
 <link rel="icon" type="image/png" href="icon-claro.png?v=21">
 <link rel="apple-touch-icon" href="icon-claro.png?v=21">
-<script src="../comum/tema.js?v=231"></script>
+<script src="../comum/tema.js?v=232"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1273,19 +1273,20 @@ header{
 
     render();
     var rowEl = document.getElementById('row-'+rowIdx);
-    if(rowEl){
+    var semAnim = window.jogosMinimal && jogosMinimal.on();   // minimalista: sem pulo das letras nem espera no fim (29/11/2026)
+    if(rowEl && !semAnim){
       rowEl.classList.add('pop');
       setTimeout(function(){ rowEl.classList.remove('pop'); }, 300);
     }
     if(justFinished){
       setTimeout(function(){
-        if(won && rowEl) rowEl.classList.add('bounce');
+        if(won && rowEl && !semAnim) rowEl.classList.add('bounce');
         finishGame();
         if(won && window.celebrar){   // comum/celebra.js: as notas caem e se empilham
           celebrar('quinhentos', { alvo: document.querySelector('.board-wrap'), esmaecer: document.getElementById('board') })
-            .then(function(){ setTimeout(openEndModal, 200); });
+            .then(function(){ setTimeout(openEndModal, fimEspera(200)); });
         } else openEndModal();
-      }, 500);
+      }, semAnim ? 0 : 500);
     }
   }
 
