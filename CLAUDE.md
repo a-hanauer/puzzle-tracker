@@ -260,7 +260,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Sem instruções na tela** (28/11/2026, 22h20, regra do dono: "o modo remove tudo o que é desnecessário da UI; o Como jogar basta"): no minimalista
   `jogoVeterano()` devolve sempre true (tema.js), a linha de baixo do tabuleiro (`#tip`) de Azulejo, Novelo, Cofre e Cortado só aparece com aviso de erro
   (`.warn`; a contagem "Faltam N casas" repetia a barra; o espaço fica reservado) e as legendas dos gráficos das Estatísticas ficam vazias (`LEG()`;
-  a linha mostra o valor da barra tocada). Avisos de erro e de acontecimento (palavra achada, travou, etc.) continuam.
+  a linha mostra o valor da barra tocada). Cordel sem o contador "0/7" (`#tip`; as etiquetas já contam). Avisos de erro e de acontecimento (palavra achada, travou, etc.) continuam.
 
 ## Publicar
 

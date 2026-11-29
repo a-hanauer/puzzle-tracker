@@ -648,3 +648,5 @@ html[data-minimal][data-jogo="eclipse"] #tip:not(#_) { display: none !important;
    a linha de baixo do tabuleiro também não repete a contagem ("Faltam 5 casas", "Próximo número") que a barra já mostra — só os avisos de erro (.warn) aparecem.
    O espaço fica reservado, para o tabuleiro não pular quando um aviso chega. */
 html[data-minimal]:is([data-jogo="azulejo"], [data-jogo="novelo"], [data-jogo="cofre"], [data-jogo="cortado"]) #tip:not(.warn):not(#_) { visibility: hidden !important; }
+/* Cordel (28/11/2026, 22h25): sem o contador "0/7" — as etiquetas das palavras já contam */
+html[data-minimal][data-jogo="cordel"] #tip:not(#_) { display: none !important; }
