@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=217"></script>
+<script src="comum/tema.js?v=218"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=159"></script>
@@ -2167,6 +2167,8 @@ function showDay(k, total) {
 }
 
 // jogos da casa: estatísticas de um jogo por vez, trocando pelo controle
+// legenda dos gráficos: no minimalista não há texto de instrução (a linha fica para o valor da barra tocada)
+const LEG = t => (window.jogosMinimal && jogosMinimal.on() ? "" : t);
 // outros jogos: tempo fora do app nos últimos 30 dias (só os que têm algum tempo)
 function renderExterno(t0) {
   const days = [...Array(30)].map((_, i) => addDays(t0, i - 29));
@@ -2181,7 +2183,7 @@ function renderExterno(t0) {
     linhas.push(`<div class="ext-l"><span class="icon" data-g="${g.id}">${g.emoji}</span><b>${esc(g.name)}</b><span class="m">média ${fmtTime(med)} · ${com.length} ${com.length === 1 ? "dia" : "dias"}</span><div class="vbars">${bars}</div></div>`);
   }
   $("extCard").hidden = !linhas.length;
-  $("extBody").innerHTML = linhas.join("") + (linhas.length ? '<div class="readout">Tempo fora do app, do toque no jogo até a volta. Toque numa barra para ver.</div>' : "");
+  $("extBody").innerHTML = linhas.join("") + (linhas.length ? `<div class="readout">${LEG("Tempo fora do app, do toque no jogo até a volta. Toque numa barra para ver.")}</div>` : "");
   $("extBody").querySelectorAll(".icon[data-g]").forEach(el => { const g = GAMES.find(x => x.id === el.dataset.g); if (g) loadIcon(g, el); });
   $("extBody").querySelectorAll(".vbar").forEach(b => b.addEventListener("click", () => {
     $("extBody").querySelectorAll(".vbar.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
@@ -2238,7 +2240,7 @@ function renderNative(t0) {
       <div class="mini-title">Tentativas por dia · 30 dias</div>
       ${withData.length ? `<div class="vbars recs" style="height:80px">${bars}</div>
         <div class="axis"><span>${days[0].getDate()} ${MONTHS[days[0].getMonth()]}</span><span>hoje</span></div>
-        <div class="readout">Em destaque = recorde (menos tentativas até então). Toque numa barra para ver.</div>`
+        <div class="readout">${LEG("Em destaque = recorde (menos tentativas até então). Toque numa barra para ver.")}</div>`
         : `<div class="empty">Os resultados começam a aparecer aqui a partir das próximas partidas.</div>`}
       ${dist}`;
   }
@@ -2283,7 +2285,7 @@ function renderNative(t0) {
       <div class="mini-title">Tempo por dia · 30 dias</div>
       ${vals.some(v => v != null) ? `<div class="vbars recs" style="height:80px">${bars}</div>
         <div class="axis"><span>${days[0].getDate()} ${MONTHS[days[0].getMonth()]}</span><span>hoje</span></div>
-        <div class="readout">Verde = recorde daquele nível. Toque numa barra para ver o tempo.</div>`
+        <div class="readout">${LEG("Verde = recorde daquele nível. Toque numa barra para ver o tempo.")}</div>`
         : `<div class="empty">Seus tempos aparecem aqui depois do primeiro desafio resolvido.</div>`}`;
   }
   // Brigadeiro: o desempenho é o número de inclinações (comparado com o mínimo do dia)
@@ -2316,7 +2318,7 @@ function renderNative(t0) {
       <div class="mini-title">Inclinações por dia · 30 dias</div>
       ${vals.some(Boolean) ? `<div class="vbars recs" style="height:80px">${bars}</div>
         <div class="axis"><span>${days[0].getDate()} ${MONTHS[days[0].getMonth()]}</span><span>hoje</span></div>
-        <div class="readout">Verde = resolvido no mínimo possível. Toque numa barra para ver.</div>`
+        <div class="readout">${LEG("Verde = resolvido no mínimo possível. Toque numa barra para ver.")}</div>`
         : `<div class="empty">Suas inclinações aparecem aqui depois do primeiro desafio resolvido.</div>`}`;
   }
   // Gerânio: o desempenho são os pontos (e quantos dias achou todas as palavras)
@@ -2347,7 +2349,7 @@ function renderNative(t0) {
       <div class="mini-title">Pontos por dia · 30 dias</div>
       ${vals.some(Boolean) ? `<div class="vbars recs" style="height:80px">${bars}</div>
         <div class="axis"><span>${days[0].getDate()} ${MONTHS[days[0].getMonth()]}</span><span>hoje</span></div>
-        <div class="readout">Barra = parte dos pontos possíveis; verde = achou todas. Toque numa barra para ver.</div>`
+        <div class="readout">${LEG("Barra = parte dos pontos possíveis; verde = achou todas. Toque numa barra para ver.")}</div>`
         : `<div class="empty">Seus pontos aparecem aqui depois do primeiro dia feito.</div>`}`;
   }
   const ids = Object.keys(blocks);

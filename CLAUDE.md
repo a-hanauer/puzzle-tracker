@@ -257,6 +257,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 
 - **Eclipse sem legenda** (28/11/2026, 22h20): no minimalista o `#tip` embaixo do seletor sol/lua some (quem usa o modo já sabe jogar).
 
+- **Sem instruções na tela** (28/11/2026, 22h20, regra do dono: "o modo remove tudo o que é desnecessário da UI; o Como jogar basta"): no minimalista
+  `jogoVeterano()` devolve sempre true (tema.js), a linha de baixo do tabuleiro (`#tip`) de Azulejo, Novelo, Cofre e Cortado só aparece com aviso de erro
+  (`.warn`; a contagem "Faltam N casas" repetia a barra; o espaço fica reservado) e as legendas dos gráficos das Estatísticas ficam vazias (`LEG()`;
+  a linha mostra o valor da barra tocada). Avisos de erro e de acontecimento (palavra achada, travou, etc.) continuam.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).

@@ -644,3 +644,7 @@ html[data-minimal][data-jogo="geranio"] .tam:not(#_) { grid-template-columns: 1.
 html[data-minimal][data-jogo="geranio"] .tam .bar:not(#_) { gap: 2px; }
 /* Eclipse (28/11/2026, 22h20, pedido do dono): sem a legenda embaixo do seletor sol/lua — quem usa o minimalista já sabe jogar */
 html[data-minimal][data-jogo="eclipse"] #tip:not(#_) { display: none !important; }
+/* Sem instruções na tela (28/11/2026, 22h20, pedido do dono: o "Como jogar" basta). Instrução fixa: jogoVeterano() = true no modo (tema.js);
+   a linha de baixo do tabuleiro também não repete a contagem ("Faltam 5 casas", "Próximo número") que a barra já mostra — só os avisos de erro (.warn) aparecem.
+   O espaço fica reservado, para o tabuleiro não pular quando um aviso chega. */
+html[data-minimal]:is([data-jogo="azulejo"], [data-jogo="novelo"], [data-jogo="cofre"], [data-jogo="cortado"]) #tip:not(.warn):not(#_) { visibility: hidden !important; }
