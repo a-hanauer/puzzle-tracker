@@ -690,8 +690,8 @@ html[data-minimal][data-jogo="geranio"] .flor .cnt:not(#_) { display: none !impo
 html[data-minimal]:not(#_):not(#_):not(#_) { --m-pt: radial-gradient(circle at 1.5px 1.1px, var(--m-fraco) 1px, transparent 1.25px); --m-pt-tam: 3px 2.2px; }
 /* lista de jogos (casa e de fora) */
 html[data-minimal][data-jogo="painel"] :is(.row, .app):not(#_):not(#_):not(#_) { border-bottom: 0 !important; background: var(--m-pt) left bottom / var(--m-pt-tam) repeat-x !important; }
-/* barra de abas e doca: fileira em cima, fundo opaco */
-html[data-minimal][data-jogo="painel"] .tabbar:not(#_):not(#_):not(#_), html[data-minimal] .gh-doca:not(#_):not(#_):not(#_) { border-top: 0 !important; background: var(--m-pt) left top / var(--m-pt-tam) repeat-x, var(--m-bg) !important; }
+/* barra de abas e doca: navegação, não conteúdo — linha cheia em cima (pedido do dono, 29/11/2026: pontilhado só entre conteúdos e listas) */
+html[data-minimal][data-jogo="painel"] .tabbar:not(#_):not(#_):not(#_), html[data-minimal] .gh-doca:not(#_):not(#_):not(#_) { border-top: 1px solid var(--m-fraco) !important; background: var(--m-bg) !important; }
 /* grupos de Ajustes e cartões das Estatísticas: em cima e embaixo */
 html[data-minimal][data-jogo="painel"] :is(.set-grupo, .gelo-card, .card):not(#_):not(#_):not(#_) { border-top: 0 !important; border-bottom: 0 !important;
   background: var(--m-pt) left top / var(--m-pt-tam) repeat-x, var(--m-pt) left bottom / var(--m-pt-tam) repeat-x !important; }
