@@ -724,3 +724,6 @@ html[data-minimal] body *:not(.tile.cursor):not(button.auto)::before,
 html[data-minimal] body *:not(.tile.cursor):not(button.auto)::after { animation: none !important; }
 /* bandejas aparecem na hora (sem esmaecer nem subir) */
 html[data-minimal] .overlay:not(#_), html[data-minimal] .overlay > .modal:not(#_), html[data-minimal] .sheet-bg:not(#_), html[data-minimal] .sheet-bg > *:not(#_) { transition: none !important; }
+/* barra de abas (29/11/2026, pedido do dono: o traço vermelho da aba atual quase não aparecia — ficava sob a linha de cima,
+   cortado pelo overflow da barra): traço de 3 px × 28 px colado embaixo da linha, inteiro à vista */
+html[data-minimal][data-jogo="painel"] .tabbar a[aria-current="page"]:not(#_):not(#_)::before { top: 0; height: 3px; width: 28px; margin-left: -14px; }
