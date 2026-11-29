@@ -663,3 +663,6 @@ html[data-minimal][data-jogo="cortado"] .sg.bad:not(#_):not(#_) { stroke: var(--
 html[data-minimal][data-jogo="cortado"] .sg-bg:has(+ .sg.bad):not(#_) { stroke: var(--m-ink) !important; stroke-width: 1px !important; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
 /* Novelo: o anel do próximo número em tinta (o vermelho fica para o ponto que o dedo arrasta) */
 html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { stroke: var(--m-ink) !important; }
+/* Novelo e Azulejo (28/11/2026, 22h55, pedido do dono): jogos rápidos, sem a barra de baixo (desfazer, progresso, recomeçar) durante a partida;
+   a faixa de fim (#controls.done) continua aparecendo quando termina */
+html[data-minimal]:is([data-jogo="novelo"], [data-jogo="azulejo"]) #controls:not(.done):not(#_) { display: none !important; }

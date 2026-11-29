@@ -275,6 +275,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Jogo livre sem "Jogar outro"** (28/11/2026, 22h40): a linha "Jogar outro · nível X" embaixo do tabuleiro terminado (`atalhoExtra`, comum/proximo.js)
   não aparece mais (nos dois modos); a linha do topo do jogo livre já tem a dificuldade e o "sortear outro".
 
+- **Novelo e Azulejo sem a barra de baixo** (28/11/2026, 22h55, pedido do dono: jogos rápidos, recomeçar é fácil e o progresso se vê no tabuleiro):
+  no minimalista `#controls` (desfazer, progresso, recomeçar) some durante a partida; volta só como faixa de fim (`#controls.done`).
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
