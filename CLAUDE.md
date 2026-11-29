@@ -299,7 +299,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   com o mesmo passo da tela (2,25 px; mede a escala com `getScreenCTM` e amostra a forma com `isPointInFill`/`isPointInStroke`). A figura fica
   escondida (`[data-pxf]`) e um `<g class="pxf …">` com as mesmas classes recebe os pontos. Lista `PXF`: Brigadeiro doce (contorno; cheio e vermelho
   quando chega) e forminha (contorno em xadrez, o "tracejado"), Cortado café (cheio), leite (contorno) e sinais = × (traço), Azulejo etiquetas
-  (contorno) e as formas do contador (cheias). Eclipse: sol e lua viram grades de 9 × 9 nos próprios `<symbol>` (`jogosMinimal.pontos`/`grade`).
+  (contorno) e as formas do contador (cheias). Eclipse: sol e lua viram grades de 9 × 9 nos próprios `<symbol>` (`jogosMinimal.pontos`/`grade`); as marcas também (a sua = cruz cheia de 3 × 3, a do jogo = anel de 3 × 3). Cadeado da régua do Sando em `ICO`.
   Os "✕" das bandejas e o "⌫" do 5PILA viram o ícone em pontos. Peça nova num tabuleiro: pôr o seletor em `PXF`.
 - **Teclados em Doto** (29/11/2026, pedido do dono): `.kb-key` (Sando), `.key` (5PILA) e `.gh-kb button`.
 - **Gerânio, pétalas** (29/11/2026, pedido do dono): no minimalista as letras de fora são área de pontos (`pattern#mTxFlor`, passo acertado em `fit()` para 4 px na tela), sem contorno e com um vão de 3 unidades entre as peças; o miolo segue cheio.
