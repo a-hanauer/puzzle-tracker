@@ -752,3 +752,13 @@ html[data-minimal][data-jogo="painel"] .tabbar svg[data-px]:not([data-px=""]):no
 html[data-minimal][data-jogo="geranio"] .flor rect.m-pet:not(#_):not(#_), html[data-minimal][data-jogo="geranio"] .flor .pt.aperta rect.m-pet:not(#_):not(#_) { fill: url(#mTxFlor) !important; stroke: none !important; }
 /* todos os teclados em Doto (29/11/2026, pedido do dono): Sando, 5PILA, teclado comum; Ponto Cruz e Gerânio já estavam */
 html[data-minimal] :is(.kb-key, .key, .gh-kb button):not(#_):not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; }
+
+/* peças e sinais dos tabuleiros em pontos (29/11/2026): tema.js põe os pontos num <g class="pxf …"> ao lado da figura, que fica escondida */
+html[data-minimal] [data-pxf]:not(#_):not(#_):not(#_) { display: none !important; }
+html[data-minimal] g.pxf:not(#_):not(#_):not(#_) { fill: var(--m-ink) !important; stroke: none !important; }
+html[data-minimal] g.pxf.sub:not(#_):not(#_):not(#_) { fill: var(--m-sub) !important; }
+html[data-minimal] g.pxf circle:not(#_):not(#_) { stroke: none !important; }
+html[data-minimal] g.pxf .i:not(#_):not(#_) { display: none; }
+/* Brigadeiro: doce na forminha (ou a figura de "cheia") = cheio e vermelho */
+html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia):not(#_):not(#_):not(#_) { fill: var(--m-red) !important; }
+html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia) .i:not(#_):not(#_) { display: inline; }

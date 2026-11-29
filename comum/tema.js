@@ -363,6 +363,13 @@ window.jogoVeterano = function (prefixo) {
   var ICO_M = [["voltar", "M15 5l-7 7 7 7"], ["chev", "M9 5l7 7-7 7"], ["chevbaixo", "M6 9l6 6 6-6"], ["fechar", "M6 6l12 12M18 6L6 18"], ["fechar", "M6.5 6.5l11 11"], ["desfazer", "M9 14L4 9l5-5"], ["recomecar", "M3 12a9 9 0 1 0 3-6.7"], ["externo", "M14 4h6v6"], ["grade", "rect x=\"3.5\" y=\"3.5\" width=\"7\""], ["sino", "M6 9a6 6 0 0 1 12 0"], ["exportar", "M12 15V3.5"], ["importar", "M12 3.5V15"], ["baixar", "M12 4v11M7 10l5 5 5-5"], ["mais", "M12 5v14M5 12h14"], ["trofeu", "M8 4h8v5a4 4"], ["barras", "M5 20V13M10 20V6"], ["ajustes", "M4 7h9M17 7h3"], ["dica", "M9 18h6M10 21h4"], ["ajuda", "M9.3 9.3a2.8"], ["ajuda", "M9.5 9.4a2.6"], ["apagar", "M21 5H9l-6 7"], ["apagar", "M8.4 4.8h11.2"], ["compartilhar", "class=\"sh\""], ["casa", "M3.5 11 12 4.5"], ["borracha", "m7 21-4.3-4.3"], ["embaralhar", "M3 7h3.5c3"], ["olhofechado", "M3 3l18 18"], ["olho", "M2 12s3.6-7"], ["enviar", "M5 12h14M13 6l6 6-6 6"], ["seta", "M12 19V5"], ["lapis", "M4 20h4L19 9"], ["auto", "M12 3.5a8.5 8.5 0 0 1 0 17z"], ["auto", "M12 4a8 8 0 0 1 0 16z"], ["sol", "M12 2.5v2.2"], ["lua", "M20 14.5A8.5"], ["formas", "M15 4.5l4.5 4.5"], ["grafico3", "rect x=\"3.6\" y=\"13\""]];
   function iconesMin() {
     if (!root.hasAttribute("data-minimal") || !document.body) return;
+    // botões que eram um caractere (✕ das bandejas, ⌫ do 5PILA) ganham o ícone em pontos
+    var tx = document.querySelectorAll("button.close:not([data-pxt]), .key.del:not([data-pxt])");
+    for (var t = 0; t < tx.length; t++) {
+      var tt = tx[t].textContent.trim(), kk = tt === "✕" || tt === "×" ? "fechar" : tt === "⌫" ? "apagar" : null;
+      tx[t].setAttribute("data-pxt", "");
+      if (kk) tx[t].innerHTML = '<svg viewBox="0 0 24 24" data-px="' + kk + '" aria-hidden="true"><g class="px-dots">' + pontos(ICO[kk], 0, 0, 24) + "</g></svg>";
+    }
     var ss = document.querySelectorAll('svg[viewBox="0 0 24 24"]:not([data-px])');
     for (var i = 0; i < ss.length; i++) {
       var s = ss[i];
@@ -373,6 +380,58 @@ window.jogoVeterano = function (prefixo) {
       if (!k) continue;
       var dots = '<g class="px-dots">' + pontos(ICO[k], 0, 0, 24) + "</g>", sh = s.querySelector("g.sh");
       if (sh) sh.innerHTML = dots; else s.innerHTML = dots;
+    }
+  }
+  // peças e sinais dos tabuleiros em pontos (29/11/2026, pedido do dono): a figura vira pontos com o mesmo passo dos ícones (≈ 2,25 px na
+  // tela). A geometria original fica no lugar, escondida ([data-pxf]); um <g class="pxf …"> com as mesmas classes recebe os pontos.
+  // modo: "cheio" = todos os pontos de dentro; "contorno" = só a borda (+ o miolo em .i, que aparece quando a peça "enche");
+  // "traco" = pontos sobre o traço (sinais). esparso = um ponto sim, um não (forminha tracejada).
+  var PXF = [
+    { s: '[data-jogo="brigadeiro"] .m-doce', m: "contorno" },
+    { s: '[data-jogo="brigadeiro"] .m-forminha', m: "contorno", esparso: 1, c: "sub" },
+    { s: '[data-jogo="cortado"] .m-cafe', m: "cheio" },
+    { s: '[data-jogo="cortado"] .m-leite', m: "contorno" },
+    { s: '[data-jogo="cortado"] .sg', m: "traco" },
+    { s: '[data-jogo="azulejo"] .tg-sh', m: "contorno" },
+    { s: '[data-jogo="azulejo"] svg.g rect, [data-jogo="azulejo"] svg.g path', m: "cheio" },
+  ];
+  var NS = "http://www.w3.org/2000/svg";
+  function pontilha() {
+    if (!root.hasAttribute("data-minimal") || !document.body) return;
+    for (var t = 0; t < PXF.length; t++) {
+      var cf = PXF[t], els = document.querySelectorAll("html" + cf.s.replace(/, \[/g, ", html[") + ":not([data-pxf])");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (!el.isPointInFill || el.closest(".demo")) continue;
+        var M = el.getScreenCTM(); if (!M || !M.a) continue;
+        var bb; try { bb = el.getBBox(); } catch (e) { continue; }
+        if (!bb.width && !bb.height) continue;
+        var k = Math.hypot(M.a, M.b), u = 2.25 / k, cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+        var nx = Math.ceil(bb.width / 2 / u) + 1, ny = Math.ceil(bb.height / 2 / u) + 1, svg = el.ownerSVGElement, P = svg.createSVGPoint();
+        var sw0 = el.getAttribute("stroke-width"), st0 = el.style.strokeWidth;
+        if (cf.m === "traco") el.style.strokeWidth = (u * 1.05) + "px";
+        var dentro = {}, pts = [];
+        for (var y = -ny; y <= ny; y++) for (var x = -nx; x <= nx; x++) {
+          P.x = cx + x * u; P.y = cy + y * u;
+          var d = cf.m === "traco" ? el.isPointInStroke(P) : el.isPointInFill(P);
+          if (d) { dentro[x + "," + y] = 1; pts.push([x, y]); }
+        }
+        if (cf.m === "traco") el.style.strokeWidth = st0;
+        var o = "", ii = "", n = 0;
+        for (var q = 0; q < pts.length; q++) {
+          var a = pts[q][0], b = pts[q][1], borda = !(dentro[(a + 1) + "," + b] && dentro[(a - 1) + "," + b] && dentro[a + "," + (b + 1)] && dentro[a + "," + (b - 1)]);
+          var c = '<circle cx="' + (cx + a * u).toFixed(2) + '" cy="' + (cy + b * u).toFixed(2) + '" r="' + (u * .4).toFixed(2) + '"';
+          if (cf.m === "contorno" && !borda) ii += c + ' class="i"/>';
+          else if (cf.esparso && ((a + b) & 1)) continue;
+          else o += c + "/>";
+        }
+        var g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "pxf " + (cf.c || "") + " " + (el.getAttribute("class") || ""));
+        var tr = el.getAttribute("transform"); if (tr) g.setAttribute("transform", tr);
+        g.innerHTML = o + ii;
+        el.setAttribute("data-pxf", ""); el.parentNode.insertBefore(g, el.nextSibling);
+        if (sw0 != null) el.setAttribute("stroke-width", sw0);
+      }
     }
   }
   // svg do glifo; cor = a dos pontos (para <img>, que não herda a cor do texto)
@@ -480,7 +539,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=79"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=80"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
@@ -490,12 +549,14 @@ window.jogoVeterano = function (prefixo) {
     on: function () { return root.hasAttribute("data-minimal"); },
     get: on,
     glifo: glifo,
+    pontos: pontos,
+    grade: function (k) { return ICO[k] || PX[k]; },
     // ligar/desligar recarrega a página: cada jogo desenha o tabuleiro de um jeito
     set: function (v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} location.reload(); },
   };
   var observa = function () {
-    trocaFiguras(); semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); iconesMin();
-    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); iconesMin(); }); }).observe(document.body, { childList: true, subtree: true });
+    trocaFiguras(); semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); iconesMin(); pontilha();
+    if (root.hasAttribute("data-minimal")) new MutationObserver(function () { trocaFiguras(); if (!semEmoji.p) semEmoji.p = requestAnimationFrame(function () { semEmoji.p = 0; semEmoji(); faixaMin(); subMin(); quadra(); quadraPecas(); iconesMin(); pontilha(); }); }).observe(document.body, { childList: true, subtree: true });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observa); else observa();
   window.addEventListener("storage", function (e) { if (e.key === KEY) location.reload(); });
