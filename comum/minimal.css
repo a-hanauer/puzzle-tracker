@@ -682,3 +682,5 @@ html[data-minimal] .modal.fim :is(.fim-close, .fim-share):not(#_):not(#_) { back
 html[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn:not(#_) { display: none !important; }
 html[data-minimal][data-jogo="brigadeiro"] .tec:not(#_) { grid-template-columns: auto 1fr auto; }
 html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn:not(#_) { grid-column: 3; }
+/* Gerânio (29/11/2026, escolha do dono): sem o número de palavras que faltam junto de cada letra — repetia as pílulas de começos, que ficam */
+html[data-minimal][data-jogo="geranio"] .flor .cnt:not(#_) { display: none !important; }

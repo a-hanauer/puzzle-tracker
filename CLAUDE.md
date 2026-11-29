@@ -285,7 +285,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   nas Estatísticas só com ícones e número (`.gl-tx small` escondido); (5) bandeja de fim: `subMin()` em tema.js tira "#N", "nível X de 7" e "N palavras"
   da linha `.fim-sub` (fica "sem dica", "mínimo 9"…), fechar e compartilhar só ícone; (6) Doto offline: o sw.js guarda as respostas de
   fonts.googleapis.com / fonts.gstatic.com num cache próprio que não é apagado a cada versão (`FONTES`, "fontes-externas-v1"). Baixar a Doto para
-  `comum/fontes` não deu: a rede do ambiente e a do Mac bloqueiam o GitHub/Google Fonts (403 no proxy). Estados de erro (Eclipse, Cortado) conferidos.
+  `comum/fontes` não deu: a rede do ambiente e a do Mac bloqueiam o GitHub/Google Fonts (403 no proxy). Estados de erro (Eclipse, Cortado) conferidos. (7) Gerânio sem o
+  número junto de cada letra (`.flor .cnt`; repetia as pílulas de começos, que o dono usa e ficam).
 
 ## Publicar
 
