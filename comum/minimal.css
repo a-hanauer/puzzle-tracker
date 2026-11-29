@@ -642,3 +642,5 @@ html[data-minimal] .modo [aria-checked="true"]:not(#_):not(#_), html[data-minima
 html[data-minimal][data-jogo="geranio"] .tam .bar i:not(#_):not(#_) { border-radius: 0 !important; }
 html[data-minimal][data-jogo="geranio"] .tam:not(#_) { grid-template-columns: 1.6em minmax(0, 1fr) 4.6em; }
 html[data-minimal][data-jogo="geranio"] .tam .bar:not(#_) { gap: 2px; }
+/* Eclipse (28/11/2026, 22h20, pedido do dono): sem a legenda embaixo do seletor sol/lua — quem usa o minimalista já sabe jogar */
+html[data-minimal][data-jogo="eclipse"] #tip:not(#_) { display: none !important; }

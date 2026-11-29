@@ -255,6 +255,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Gerânio, dicas** (28/11/2026, 22h15): no minimalista o texto da opção escolhida em Resumo | Grade (`.modo`, e o `#theme-seg` do 5PILA) na cor do
   fundo (estava branco sobre a pílula branca no escuro); quadradinhos por tamanho de canto reto e vão de 2 px; o tamanho só com o número ("4").
 
+- **Eclipse sem legenda** (28/11/2026, 22h20): no minimalista o `#tip` embaixo do seletor sol/lua some (quem usa o modo já sabe jogar).
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
