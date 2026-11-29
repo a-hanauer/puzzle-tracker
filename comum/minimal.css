@@ -611,3 +611,22 @@ html[data-minimal][data-jogo="painel"] .chip.on:not(#_):not(#_) { color: var(--m
 /* topo do painel (28/11/2026, escolha do dono: "nada"): sem título, nível nem sequência; a lista começa no alto.
    Fica só o botão do dia, que aparece quando tudo está feito. */
 html[data-minimal][data-jogo="painel"] header.top .top-row:not(#_), html[data-minimal][data-jogo="painel"] header.top .dia-linha:not(#_) { display: none !important; }
+/* Revisão de 28/11/2026, 22h (o dono aprovou os 7 itens) */
+/* 1. sem a linha "sábado, 28 nov · nível 6 de 7" nos jogos; volta só no jogo livre (escolha da dificuldade). O toque longo no nome liga o jogo livre */
+html[data-minimal]:not(.gh-livre) .gh-meta:not(#_) { display: none !important; }
+/* 2. ferramentas só com ícone: Ponto Cruz (Apagar, Desfazer, Anotar) e Brigadeiro (Desfazer, Recomeçar) */
+html[data-minimal][data-jogo="cruzadinha"] :is(#apagaBtn, #desfazBtn, #notaBtn):not(#_) { font-size: 0 !important; gap: 0 !important; }
+html[data-minimal][data-jogo="cruzadinha"] :is(#apagaBtn, #desfazBtn, #notaBtn) svg:not(#_) { width: 22px !important; height: 22px !important; }
+html[data-minimal][data-jogo="brigadeiro"] .tec .acao span:not(#_) { display: none !important; }
+/* 4. Gerânio: uma linha só (0/78, barra, pts e a seta que abre as achadas) */
+html[data-minimal][data-jogo="geranio"] .rk2:not(#_), html[data-minimal][data-jogo="geranio"] .achadas:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="geranio"] .rank:not(#_)::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid var(--m-sub); border-width: 0 var(--m-t2) var(--m-t2) 0; transform: rotate(45deg); }
+html[data-minimal][data-jogo="geranio"] body.aberta .rank:not(#_)::after { transform: rotate(225deg); margin-top: 4px; }
+/* 5. Sando: sem "letras possíveis" e sem o rótulo das tentativas; a letra fora do intervalo fica apagada na tecla */
+html[data-minimal][data-jogo="sando"] .letters-panel:not(#_), html[data-minimal][data-jogo="sando"] .timeline-title:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="sando"] .kb-key.fora:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; }
+/* 6. 5PILA: "Limpar cores" só aparece quando há alguma cor pintada (o espaço fica, para o teclado não pular) */
+html[data-minimal][data-jogo="5pila"] body:not(:has(#board .tile.correct, #board .tile.present, #board .tile.absent, #board .tile.maybe)) .tools:not(#_) { visibility: hidden !important; }
+/* 7. Brigadeiro: sem as forminhas repetidas embaixo do tabuleiro; fica só o contador "0/9" */
+html[data-minimal][data-jogo="brigadeiro"] #cups:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="brigadeiro"] .status:not(#_) { justify-content: flex-end; }

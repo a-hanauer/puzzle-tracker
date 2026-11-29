@@ -265,6 +265,7 @@
 
     const dia = document.querySelector(".gh-dia");
     if (dia) dia.hidden = !livre;
+    document.documentElement.classList.toggle("gh-livre", livre);   // o minimalista só mostra a linha do dia no jogo livre
 
     const contagem = `<span class="cd">${PROXIMO} ${esc(NOME)} em <b data-contagem>--:--:--</b></span>`;
     // faixa de fim: próximo jogo à direita (se houver) e a linha de baixo
@@ -327,14 +328,17 @@
 
   // modo de teste escondido: toque longo na linha da data
   (function () {
-    let t = 0, x0 = 0, y0 = 0;
+    let t = 0, x0 = 0, y0 = 0, segurou = 0;
+    // depois do toque longo no nome, o toque não recarrega a página
+    document.addEventListener("click", e => { if (Date.now() - segurou < 1500 && e.target.closest && e.target.closest(".gh-brand")) e.preventDefault(); }, true);
     const cancela = () => { clearTimeout(t); t = 0; };
     document.addEventListener("pointerdown", e => {
-      const meta = e.target.closest && e.target.closest(".gh-meta");
-      if (!meta || e.target.closest("button, a, input, label")) return;
+      // na linha da data ou no nome do jogo (o minimalista esconde a linha da data)
+      const meta = e.target.closest && e.target.closest(".gh-meta, .gh-brand");
+      if (!meta || e.target.closest("button, input, label, a:not(.gh-brand)")) return;
       x0 = e.clientX; y0 = e.clientY; cancela();
       t = setTimeout(() => {
-        t = 0;
+        t = 0; segurou = Date.now();
         if (window.jogosHaptico) jogosHaptico(true);
         fechaJanelas();
         if (SEM_LIVRE) document.dispatchEvent(new Event("gh-teste"));
@@ -343,7 +347,7 @@
     });
     document.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) cancela(); });
     ["pointerup", "pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, cancela, true));
-    document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest(".gh-meta")) e.preventDefault(); });
+    document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest(".gh-meta, .gh-brand")) e.preventDefault(); });
   })();
 
   // os jogos gravam o progresso no navegador; basta conferir de tempos em tempos

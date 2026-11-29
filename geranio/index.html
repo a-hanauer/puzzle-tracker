@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=209"></script>
+<script src="../comum/tema.js?v=210"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -235,7 +235,7 @@
   .niveis .hj { font-weight: 800; color: var(--ink) !important; }
   .btn-main { width: 100%; padding: 13px; border-radius: 14px; border: none; cursor: pointer; background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; font-size: .95rem; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=162">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=163">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--acc); --gh-line: var(--line); }
   header.gh { flex: none; } .gh-meta { flex: none; }
@@ -792,7 +792,8 @@
   function closeModal(el) { el.classList.remove("open"); }
   document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-close]")) closeModal(o); }));
   $("helpBtn").addEventListener("click", () => openModal("helpOverlay"));
-  $("rank").addEventListener("click", () => (finished ? showEnd() : openModal("helpOverlay")));
+  // no minimalista (sem níveis) o topo é a única linha: abre e fecha a lista das achadas
+  $("rank").addEventListener("click", () => (finished ? showEnd() : window.jogosMinimal && jogosMinimal.on() ? $("achadasBtn").click() : openModal("helpOverlay")));
 
   // ---------- jogo livre (modo de teste escondido, comum/proximo.js) ----------
   let nivelLivre = Number(load("nivel-livre", 4)) || 4, ultimo = null;
@@ -825,6 +826,6 @@
 <script src="../comum/catalogo.js?v=160"></script>
 <script src="../comum/celebra.js?v=160"></script>
 <script src="../comum/recorde.js?v=159"></script>
-<script src="../comum/proximo.js?v=165" data-jogo="girassol"></script>
+<script src="../comum/proximo.js?v=166" data-jogo="girassol"></script>
 </body>
 </html>

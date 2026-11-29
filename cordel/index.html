@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cordel">
 <title>CORDEL — palavras de um tema, ligadas como num fio</title>
 <link rel="icon" type="image/png" href="icon.png?v=22">
-<script src="../comum/tema.js?v=209"></script>
+<script src="../comum/tema.js?v=210"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=22">
@@ -159,7 +159,7 @@
   .palavras .pa.pk { background: var(--chave); color: var(--chave-ink); letter-spacing: .06em; }
 </style>
 <link rel="preload" href="fontes/CaesarDressing-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=162">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=163">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   .gh .gh-brand b { letter-spacing: .02em; font-stretch: 75%; font-size: 1.15rem; }   /* cabe ao lado da dica */
@@ -521,7 +521,7 @@
   function updateTip() {
     const t = $("tip");
     if (finished) { t.innerHTML = `Próximo Cordel em <b data-contagem>${$("countdown").textContent}</b>`; return; }
-    t.innerHTML = `<b>${achadas.size}</b> de ${P.w.length} palavras` +
+    t.innerHTML = (window.jogosMinimal && jogosMinimal.on() ? `<b>${achadas.size}</b>/${P.w.length}` : `<b>${achadas.size}</b> de ${P.w.length} palavras`) +
       (alvo >= 0 && !achadas.has(alvo) ? " · dica: começo e fim marcados" : "");
   }
 
@@ -722,6 +722,6 @@
 <script src="../comum/catalogo.js?v=160"></script>
 <script src="../comum/celebra.js?v=160"></script>
 <script src="../comum/recorde.js?v=159"></script>
-<script src="../comum/proximo.js?v=165" data-jogo="cordel"></script>
+<script src="../comum/proximo.js?v=166" data-jogo="cordel"></script>
 </body>
 </html>

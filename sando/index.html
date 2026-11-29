@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<script src="../comum/tema.js?v=209"></script>
+<script src="../comum/tema.js?v=210"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -469,7 +469,7 @@
   .mode-switch-track{border:0;}
 </style>
 
-<link rel="stylesheet" href="../comum/cabecalho.css?v=162">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=163">
 <style>
   /* cores do cabeçalho comum, a partir das cores deste jogo */
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: #fff; --fim-btn-border: 0; --gh-fim-ink: #fff; --gh-fim-border: 0; --gh-fim-border-lose: 0; --mpad: 18px; --gh-ink: var(--text); --gh-muted: var(--text-dim); --gh-surface: var(--card); --gh-track: var(--tile-ghost); --gh-accent: var(--accent); --gh-line: color-mix(in srgb, var(--text) 22%, transparent); }
@@ -1147,11 +1147,12 @@
   }
   function renderKbRow(id, letters, baseDisabled, extra){
     var row = document.getElementById(id);
+    var avail = state && !state.over ? availableLettersForNextSlot() : null;   // minimalista: a letra fora do intervalo fica apagada na tecla
     row.innerHTML = '';
     letters.forEach(function(ch){
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'kb-key';
+      btn.className = 'kb-key' + (avail && !avail[ch] ? ' fora' : '');
       btn.textContent = ch;
       btn.disabled = baseDisabled;
       btn.addEventListener('click', function(){ setTimeout(function(){ typeLetter(ch); btn.blur(); }, 0); });
@@ -1346,6 +1347,6 @@
 <script src="../comum/catalogo.js?v=160"></script>
 <script src="../comum/celebra.js?v=160"></script>
 <script src="../comum/recorde.js?v=159"></script>
-<script src="../comum/proximo.js?v=165" data-jogo="sanduba"></script>
+<script src="../comum/proximo.js?v=166" data-jogo="sanduba"></script>
 </body>
 </html>

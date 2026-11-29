@@ -29,6 +29,7 @@ header.gh {
 .gh .gh-back::after { content: ""; position: absolute; inset: -6px; }
 .gh .gh-btn::after { content: ""; position: absolute; inset: -4px; }
 .gh .gh-back:active { opacity: 1; background: rgba(127, 127, 127, .15); }
+.gh .gh-brand { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }   /* toque longo no nome = jogo livre (comum/proximo.js) */
 .gh .gh-brand {
   display: flex; align-items: center; gap: 9px; margin-right: auto; min-width: 0;
   color: var(--gh-ink); text-decoration: none;

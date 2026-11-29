@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Brigadeiro">
 <title>BRIGADEIRO — incline a assadeira até cada doce cair na forminha</title>
 <link rel="icon" type="image/png" href="icon.png?v=1">
-<script src="../comum/tema.js?v=209"></script>
+<script src="../comum/tema.js?v=210"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=1">
@@ -124,7 +124,7 @@
   .fim-time small { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; color: var(--muted); }
   .demo svg { width: 200px; height: auto; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=162">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=163">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   .gh .gh-brand b { letter-spacing: .02em; font-stretch: 75%; font-size: 1.15rem; }   /* nome comprido: cabe ao lado da dica */
@@ -382,7 +382,7 @@
     const mini = (cheia, cor) => MIN ? `<svg viewBox="-50 -50 100 100" aria-hidden="true">${formaMin(cor, 0, 0, 32, cheia ? "m-doce m-cheia" : "m-forminha")}</svg>` : `<svg viewBox="-50 -50 100 100" aria-hidden="true">${forminha(0, 0, CUPS[cor])}${cheia ? `<circle r="27" fill="#4a2a17"/><ellipse cx="-9" cy="-11" rx="8" ry="4.5" fill="rgba(255,235,215,.25)"/>` : ""}</svg>`;
     $("cups").innerHTML = T.forminhas.map((f, k) => mini((cheias >> k) & 1, f.cor)).join("");
     $("cups").setAttribute("aria-label", `${caidos()} de ${T.doces.length} brigadeiros nas forminhas`);
-    $("cont").innerHTML = `<b>${inc}</b> ${inc === 1 ? "inclinação" : "inclinações"}<br>mínimo ${P.m}`;
+    $("cont").innerHTML = MIN ? `<b>${inc}</b>/${P.m}` : `<b>${inc}</b> ${inc === 1 ? "inclinação" : "inclinações"}<br>mínimo ${P.m}`;   // minimalista: "0/9", como a pílula do painel
     $("desfazBtn").disabled = finished || !history.length;
     $("recomecaBtn").disabled = finished || (!history.length && inc === 0);
     if (finished) { $("doneTitle").textContent = `${inc} ${inc === 1 ? "inclinação" : "inclinações"}`; $("doneSub").textContent = inc === P.m ? "No mínimo possível!" : `Mínimo ${P.m}`; }
@@ -570,6 +570,6 @@
 <script src="../comum/catalogo.js?v=160"></script>
 <script src="../comum/celebra.js?v=160"></script>
 <script src="../comum/recorde.js?v=159"></script>
-<script src="../comum/proximo.js?v=165" data-jogo="brigadeiro"></script>
+<script src="../comum/proximo.js?v=166" data-jogo="brigadeiro"></script>
 </body>
 </html>

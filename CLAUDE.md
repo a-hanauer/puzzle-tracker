@@ -234,6 +234,13 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
   selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 
+- **Revisão de 28/11/2026, 22h** (o dono aprovou os 7 itens, fim de minimal.css): (1) sem a linha do dia (`.gh-meta`) nos jogos — volta só no jogo livre
+  (`html.gh-livre`, posto por comum/proximo.js); o toque longo que liga o jogo livre vale também no nome do jogo (`.gh-brand`, sem recarregar a página);
+  (2) ferramentas só com ícone também no Ponto Cruz (Apagar, Desfazer, Anotar) e no Brigadeiro; (3) contadores "N/M": Cordel "0/7", Brigadeiro "0/9";
+  (4) Gerânio numa linha só (0/78, barra, pts e seta; o toque abre e fecha as achadas, `.rk2` e `.achadas` escondidos); (5) Sando sem "Letras possíveis"
+  nem o rótulo "Tentativas": a tecla fora do intervalo fica apagada (`.kb-key.fora`); (6) 5PILA: "Limpar cores" só com alguma cor pintada (`:has`, o espaço
+  fica); (7) Brigadeiro sem as forminhas (`#cups`) embaixo do tabuleiro.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
