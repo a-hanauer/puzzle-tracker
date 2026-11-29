@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Azulejo">
 <title>AZULEJO — uma parede de painéis</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=213"></script>
+<script src="../comum/tema.js?v=214"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -561,11 +561,11 @@
     }
     if (c.f === "*") {
       // cruz gorda: um retângulo deitado e um em pé, sobrepostos
-      const L = 82, T = 46, r = 9;
+      const L = 82, T = 46, r = window.jogosMinimal && jogosMinimal.on() ? 0 : 9;   // minimalista: cantos retos
       s += `<path class="tg-sh" d="${cross(x, y, L, T, r)}"/>`;
     } else {
       const [w, h] = TAG[c.f];
-      s += `<rect class="tg-sh" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10"/>`;
+      s += `<rect class="tg-sh" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${window.jogosMinimal && jogosMinimal.on() ? 0 : 10}"/>`;
     }
     if (c.n) s += `<text class="tg-n" x="${x}" y="${y + 1}" style="font-size:${c.f === "a" && c.n > 9 ? 28 : 34}px">${c.n}</text>`;
     return s + "</g>";

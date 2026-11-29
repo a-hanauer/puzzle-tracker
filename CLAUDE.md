@@ -249,6 +249,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   agora os dois em texto simples, na cor da tinta (22h: o dono não quis o número em caixa). Fatias do sanduíche (`.bound`) só em contorno, sem
   preenchimento (substitui a "casa cheia em tinta" de "Cores que escapavam").
 
+- **Azulejo, etiquetas** (28/11/2026, 22h): no minimalista os números em Doto e as formas com cantos retos (cruz com `r` 0, retângulo com `rx` 0 em `tagSVG`).
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
