@@ -265,6 +265,13 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Vermelho = atividade** (28/11/2026, 22h30, ideia do dono, como o cursor dos jogos de palavras): no minimalista a linha do Cordel enquanto é desenhada
   (`#selLk`) e o ponto que o dedo arrasta no Novelo (`.head`) ficam em vermelho.
 
+- **Regra do vermelho** (28/11/2026, 22h35, opção "A" do dono): no minimalista vermelho = **agora** (cursor, arrasto, seleção, aba atual, barra
+  escolhida) e **certo/feito** (5PILA certa, Sando acertou, doce na forminha, painel válido, raio destravado, ✓). **Erro nunca é vermelho**: vira
+  forma em tinta — Eclipse: casa com hachura e contorno tracejado, região com peça demais tracejada (`--m-t3`), tracinho da linha/coluna listrado;
+  Azulejo: painel que não bate com pesponto tracejado grosso; Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado
+  (`.sg-bg:has(+ .sg.bad)`). Cofre sem o véu vermelho no raio destravado (só a marca na ponta). Novelo: anel do próximo em tinta (o vermelho é o
+  ponto arrastado). A regra da chave "Jogo livre" (`.gh-free`, escondida desde o toque longo) saiu do minimal.css.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).

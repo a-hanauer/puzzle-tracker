@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <title>COFRE — gire os discos até cada raio ter um número de cada</title>
 <link rel="icon" type="image/png" href="icon.png?v=2">
-<script src="../comum/tema.js?v=220"></script>
+<script src="../comum/tema.js?v=221"></script>
 <script src="../comum/cabecalho.js?v=154"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=2">
@@ -383,7 +383,7 @@
   // modo minimalista: círculos de traço, eixo = o único disco cheio, marca vermelha no raio destravado (sem graduação nem enfeite)
   function mecanismoMin(A, n, passo, ok, giro, nums, rot, vivo) {
     let s = "";   // sem o aro de fora: o disco de fora já fecha o mostrador
-    ok.forEach((v, j) => { if (v) s += `<path d="${setor(RE, R1, j * passo - passo / 2, j * passo + passo / 2)}" fill="var(--m-red)" opacity=".1"/>`; });
+    // raio destravado: só a marca vermelha na ponta (28/11/2026: sem o véu vermelho sobre os discos)
     for (let a = 0; a < A; a++) {
       const [r0, r1] = faixa(A, a), g = giro(a), eixo = a === 0;
       s += `<g class="anel${eixo ? " eixo" : ""}" data-a="${a}">${r0 ? `<path d="${anelPath(r0, r1)}" fill-rule="evenodd" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>` : `<circle r="${r1}" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>`}`;

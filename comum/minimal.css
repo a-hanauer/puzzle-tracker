@@ -52,7 +52,6 @@ html[data-minimal] .gh-brand img { border-radius: 9px !important; background: no
 html[data-minimal] .gh-meta, html[data-minimal] .gh-info { color: var(--m-sub) !important; }
 html[data-minimal] .gh-lv-pop { background: var(--m-bg) !important; border: 1px solid var(--m-hair); box-shadow: none !important; }   /* seletor de dificuldade do extra: bandeja opaca (--gh-surface é transparente no modo) */
 html[data-minimal] .gh-switch { background: var(--m-tom) !important; border: 0 !important; }
-html[data-minimal] .gh-free input:checked + .gh-switch { background: var(--m-red) !important; border-color: var(--m-red) !important; }
 
 /* controles embaixo do tabuleiro (desfazer · barra · recomeçar) */
 html[data-minimal] .controls > button, html[data-minimal] .prog { background: transparent !important; border: 0 !important; color: var(--m-ink) !important; }
@@ -654,3 +653,13 @@ html[data-minimal][data-jogo="cordel"] #tip:not(#_) { display: none !important; 
    e o ponto que o dedo arrasta no Novelo */
 html[data-minimal][data-jogo="cordel"] #selLk:not(#_):not(#_) { stroke: var(--m-red) !important; opacity: 1 !important; }
 html[data-minimal][data-jogo="novelo"] .head:not(#_):not(#_) { fill: var(--m-red) !important; }
+/* Regra do vermelho (28/11/2026, 22h35, opção "A" do dono): vermelho = AGORA (cursor, arrasto, seleção, aba atual) e CERTO/FEITO.
+   Erro nunca é vermelho: vira forma, em tinta — hachura, tracejado, traço mais grosso (como o Ponto Cruz). */
+html[data-minimal][data-jogo="eclipse"] .cell.bad:not(#_):not(#_):not(#_)::before { border: 1.5px dashed var(--m-ink) !important; background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--m-ink) 40%, transparent) 4px 5.5px) !important; }
+html[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="mais"]:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-dasharray: 5 4; stroke-width: var(--m-t3) !important; }
+html[data-minimal][data-jogo="eclipse"] .marcas i[data-e="mais"]:not(#_) { background: repeating-linear-gradient(90deg, var(--m-ink) 0 2px, transparent 2px 4px) !important; }
+html[data-minimal][data-jogo="azulejo"] .p-st.b:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-dasharray: 4 4 !important; stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+html[data-minimal][data-jogo="cortado"] .sg.bad:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-width: 3px !important; }
+html[data-minimal][data-jogo="cortado"] .sg-bg:has(+ .sg.bad):not(#_) { stroke: var(--m-ink) !important; stroke-width: 1px !important; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+/* Novelo: o anel do próximo número em tinta (o vermelho fica para o ponto que o dedo arrasta) */
+html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { stroke: var(--m-ink) !important; }
