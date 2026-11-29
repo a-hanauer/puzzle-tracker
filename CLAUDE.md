@@ -246,7 +246,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (3 discos: 63 em vez de 47; 5 discos: 31,5 em vez de 28).
 
 - **Sando, régua** (28/11/2026): no minimalista o número do lado mais perto (`.bubble.closer`) sumia (texto na cor do fundo sobre fundo transparente);
-  agora fica cheio em tinta, o outro só em texto — os dois sempre à vista.
+  agora os dois em texto simples, na cor da tinta (22h: o dono não quis o número em caixa). Fatias do sanduíche (`.bound`) só em contorno, sem
+  preenchimento (substitui a "casa cheia em tinta" de "Cores que escapavam").
 
 ## Publicar
 

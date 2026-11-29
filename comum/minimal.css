@@ -631,4 +631,6 @@ html[data-minimal][data-jogo="brigadeiro"] #cups:not(#_) { display: none !import
 html[data-minimal][data-jogo="brigadeiro"] .status:not(#_) { justify-content: flex-end; }
 /* Sando (28/11/2026): o número mais perto da palavra (.bubble.closer) tinha texto na cor do fundo sobre fundo transparente e sumia;
    agora fica cheio em tinta (estado), o outro só em texto. Os dois números sempre à vista. */
-html[data-minimal][data-jogo="sando"] .bubble.closer:not(#_):not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; padding: 0 6px; }
+html[data-minimal][data-jogo="sando"] .bubble.closer:not(#_):not(#_) { background: transparent !important; color: var(--m-ink) !important; }
+/* fatias do sanduíche (as fileiras-limite) só em contorno, sem preenchimento (28/11/2026, 22h) */
+html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_):not(#_) { background: transparent !important; color: var(--m-ink) !important; border: var(--m-t2) solid var(--m-ink) !important; }
