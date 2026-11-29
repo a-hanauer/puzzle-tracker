@@ -337,7 +337,8 @@ window.jogoVeterano = function (prefixo) {
       if (e.children.length) { if (e.classList.contains("min-ini")) e.classList.remove("min-ini"); continue; }
       if (!TEM.test(e.textContent)) continue;
       var dono = e.closest(".row, .app, .hrow, .mitem, .dk-j, li") || e.parentNode;
-      var nm = dono && dono.querySelector(".nm, .name, small, b, span:not(.em):not(.icon)");
+      // o nome: primeiro os rótulos certos; nunca o próprio ícone (o .px-ic da doca é um span e vinha antes do <small>)
+      var nm = dono && (dono.querySelector(".nm, .name") || dono.querySelector("small") || dono.querySelector("b:not(.px-ic b), span:not(.em):not(.icon):not(.px-ic)"));
       var t = ((nm && nm.textContent) || "").replace(EMO, "").trim();
       e.textContent = t ? t.charAt(0).toUpperCase() : "";
       e.classList.add("min-ini");
@@ -406,7 +407,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=70"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=71"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;

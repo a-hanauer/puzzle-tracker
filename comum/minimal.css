@@ -709,3 +709,9 @@ html[data-minimal][data-jogo="sando"] .kb-key.fora:not(#_):not(#_) { background:
 
 /* bandeja de fim (29/11/2026): linha de baixo do resultado vazia depois do subMin() some, sem deixar o vão */
 html[data-minimal] .fim-sub[data-min=""]:not(#_):not(#_) { display: none !important; }
+
+/* doca (29/11/2026): jogo de fora sem imagem = a inicial num círculo de 28 px dentro da mesma caixa de 44 px dos outros ícones
+   (o círculo solto encolhia a caixa e o nome subia em relação aos vizinhos) */
+html[data-minimal] .gh-doca .dk-j .px-ic.min-ini:not(#_):not(#_) { width: 44px !important; height: 44px !important; border: 0 !important; border-radius: 0 !important; position: relative; }
+html[data-minimal] .gh-doca .dk-j .px-ic.min-ini:not(#_):not(#_)::before { content: ""; position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; box-sizing: border-box;
+  border: var(--m-t2) solid var(--m-ink); border-radius: 50%; }
