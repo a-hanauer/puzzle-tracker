@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=243"></script>
+<script src="comum/tema.js?v=244"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=159"></script>
@@ -2001,7 +2001,7 @@ function firstDay() {
 }
 function iconHTML(g) {
   const img = cards[g.id]?.querySelector(".icon img");
-  if (!img) return `<span class="em">${g.emoji}</span>`;
+  if (!img) return `<span class="em" data-nome="${esc(g.name)}">${g.emoji}</span>`;
   const extra = img.dataset.escuro ? ` data-claro="${esc(img.dataset.claro)}" data-escuro="${esc(img.dataset.escuro)}"` : "";
   return `<img src="${esc(img.src)}"${extra} alt="">`;
 }
@@ -2659,7 +2659,7 @@ const rkMuda = (d, n) => { const x = new Date(d + "T12:00"); x.setDate(x.getDate
 function rkIcone(id) {
   const g = GAMES.find(x => x.id === id);
   if (g?.icon) return `<img src="${new URL(g.icon, location.href).href}" alt="">`;
-  return `<span class="em">${g?.emoji || "🎲"}</span>`;
+  return `<span class="em" data-nome="${escHTML(g?.name || id)}">${g?.emoji || "🎲"}</span>`;
 }
 // cor de cada pessoa (sempre a mesma, pelo uid) e a bolinha com a inicial
 const RK_CORES = ["#e2643a", "#d0457e", "#3f7fd6", "#2f9a6a", "#8a5cd0", "#b07a0e", "#1c8597", "#b5523b"];

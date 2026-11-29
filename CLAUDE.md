@@ -305,6 +305,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   pontos no passo de 2,25 px (calculado com `g.getTransform()` e o devicePixelRatio), e o arrasto (`#selLk`) com `stroke-dasharray: 0 passo`
   e ponta redonda; Novelo — o fio (`.fio-min`) do mesmo jeito. Paredes do Novelo, linhas das casas e regiões ficam em traço (estrutura).
 - **Feito em quadrado** (29/11/2026, pedido do dono): no minimalista o marcador de feito do painel (jogos da casa `.badge.auto` e de fora `.row .check`, 22 px) e o selo da doca (`.dk-j.ok`, 14 px) são quadrados: vazio = contorno de pontos em `--m-fraco`; feito = quadrado cheio em vermelho com o ✓ em pontos na cor do fundo (máscaras SVG no fim de minimal.css). Substitui o círculo de "Feito dos jogos de fora" e a bolinha da doca.
+- **Abas Ranking, Estatísticas e Ajustes** (29/11/2026, pedido do dono: "mais cuidado visual"): ícones que faltavam em `ICO` (sino refeito, enviar,
+  convidar, sair/entrar, criar grupo, troféu cheio, lâmpada, cronômetro, info, lixeira, e-mail, ✓); Escuro = disco cheio de pontos (a lua parecia
+  um "C"); setas das listas (`.set-btn::after`, `.gelo-card::after`) e da semana (`.wk .ar`, texto "‹ ›") em pontos por máscara; pessoas
+  (`.av`, `.av2`, `.pf-av`, `.amg i`) = disco de pontos em `--m-fraco` com a inicial em Doto, sem contorno nem cor própria (anel do fundo separa as
+  sobrepostas; quem lidera ganha anel vermelho); ícone que era emoji (`.min-ini`) = inicial em Doto sobre quadrado de pontos (o nome vem de
+  `data-nome`, posto em `rkIcone` e `iconHTML` — antes pegava "tempo aprox." e saía "T"); imagens dos jogos de fora em cinza; nomes dos jogos
+  (`.gc .h b`, `.hrow .nm`) e números do topo das Estatísticas (`.tile .v`) em Doto; menu do grupo (`.ia-acao`) = área de pontos sem caixa e
+  "Sair do grupo" em tinta (vermelho não marca perigo).
 - **Teclados em Doto** (29/11/2026, pedido do dono): `.kb-key` (Sando), `.key` (5PILA) e `.gh-kb button`.
 - **Gerânio, pétalas** (29/11/2026, pedido do dono): no minimalista as letras de fora são área de pontos (`pattern#mTxFlor`, passo acertado em `fit()` para 4 px na tela), sem contorno e com um vão de 3 unidades entre as peças; o miolo segue cheio.
 

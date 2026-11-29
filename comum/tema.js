@@ -326,6 +326,17 @@ window.jogoVeterano = function (prefixo) {
   // ícones de controle em pontos (29/11/2026, opção "A" do dono): grade de 9 × 9 no quadro de 24, o mesmo passo dos glifos dos jogos
   // (≈ 2,2 px na tela). Cada ícone é reconhecido por um pedaço do próprio desenho (ICO_M) e trocado no lugar; o que não está na lista fica.
   var ICO = {
+    "envia": "..#####../.#.....#./#...#...#/#..###..#/#.#.#.#.#/#...#...#/#...#...#/.#.....#./..#####..",
+    "pessoamais": ".###...../#...#..#./#...#.###/.###...#./........./.#####.../#.....#../#.....#../.........",
+    "sair": ".....####/........#/..#.....#/.#......#/#######.#/.#......#/..#.....#/........#/.....####",
+    "entrar": ".....####/........#/....#...#/.....#..#/#######.#/.....#..#/....#...#/........#/.....####",
+    "saida": "####...../#......../#.....#../#......#./#..######/#......#./#.....#../#......../####.....",
+    "maiscirc": "..#####../.#.....#./#...#...#/#...#...#/#.#####.#/#...#...#/#...#...#/.#.....#./..#####..",
+    "cronometro": "...###.../....#..../..#####.#/.#.....#./#...#...#/#...#...#/#.......#/.#.....#./..#####..",
+    "info": "..#####../.#.....#./#...#...#/#.......#/#...#...#/#...#...#/#...#...#/.#.....#./..#####..",
+    "lixeira": "...###.../#########/.#.....#./.#.#.#.#./.#.#.#.#./.#.#.#.#./.#.....#./..#####../.........",
+    "email": "........./#########/##.....##/#.#...#.#/#..#.#..#/#...#...#/#.......#/#########/.........",
+    "checar": "........./........./.......#./......#../.#...#.../..#.#..../...#...../........./.........",
     "cadeado": "...###.../..#...#../..#...#../.#######./.#######./.###.###./.###.###./.#######./.#######.",
     "voltar": "........./.....#.../....#..../...#...../..#....../...#...../....#..../.....#.../.........",
     "chev": "........./...#...../....#..../.....#.../......#../.....#.../....#..../...#...../.........",
@@ -335,7 +346,7 @@ window.jogoVeterano = function (prefixo) {
     "recomecar": "........./.#..###../.#.#...#./.###....#/........#/.#......#/..#....#./...####../.........",
     "externo": "........./.....####/.......##/.###..#.#/.#...#.../.#..#..#./.#.....#./.#######./.........",
     "grade": "........./.###.###./.#.#.#.#./.###.###./........./.###.###./.#.#.#.#./.###.###./.........",
-    "sino": "....#..../...###.../..#...#../..#...#../..#...#../.#.....#./#########/........./...###...",
+    "sino": "....#..../..#####../.#.....#./.#.....#./.#.....#./#.......#/#########/........./...###...",
     "exportar": "....#..../...###.../..#.#.#../....#..../....#..../.#..#..#./.#.....#./.#######./.........",
     "importar": "....#..../....#..../....#..../..#.#.#../...###.../.#..#..#./.#.....#./.#######./.........",
     "baixar": "....#..../....#..../....#..../..#.#.#../...###.../....#..../........./.#######./.........",
@@ -357,11 +368,11 @@ window.jogoVeterano = function (prefixo) {
     "lapis": "........./......#../.....#.#./....#.#../...#.#.../..#.#..../.#.#...../.##....../.........",
     "auto": "...###.../.##.####./.#..####./#...#####/#...#####/#...#####/.#..####./.##.####./...###...",
     "sol": "....#..../.#.....#./...###.../..#...#../#.#...#.#/..#...#../...###.../.#.....#./....#....",
-    "lua": "...###.../.####..../###....../###....../###....../###.....#/.###...##/.#######./...###...",
+    "lua": "...###.../.#######./.#######./#########/#########/#########/.#######./.#######./...###...",
     "formas": ".##..#..#/#..#..##./#..#..##./.##..#..#/........./..#..####/.#.#.#..#/######..#/.....####",
     "grafico3": "........./......##./......##./...##.##./...##.##./##.##.##./##.##.##./##.##.##./........."
   };
-  var ICO_M = [["cadeado", "M7.6 10.4V7.6a4.4"], ["voltar", "M15 5l-7 7 7 7"], ["chev", "M9 5l7 7-7 7"], ["chevbaixo", "M6 9l6 6 6-6"], ["fechar", "M6 6l12 12M18 6L6 18"], ["fechar", "M6.5 6.5l11 11"], ["desfazer", "M9 14L4 9l5-5"], ["recomecar", "M3 12a9 9 0 1 0 3-6.7"], ["externo", "M14 4h6v6"], ["grade", "rect x=\"3.5\" y=\"3.5\" width=\"7\""], ["sino", "M6 9a6 6 0 0 1 12 0"], ["exportar", "M12 15V3.5"], ["importar", "M12 3.5V15"], ["baixar", "M12 4v11M7 10l5 5 5-5"], ["mais", "M12 5v14M5 12h14"], ["trofeu", "M8 4h8v5a4 4"], ["barras", "M5 20V13M10 20V6"], ["ajustes", "M4 7h9M17 7h3"], ["dica", "M9 18h6M10 21h4"], ["ajuda", "M9.3 9.3a2.8"], ["ajuda", "M9.5 9.4a2.6"], ["apagar", "M21 5H9l-6 7"], ["apagar", "M8.4 4.8h11.2"], ["compartilhar", "class=\"sh\""], ["casa", "M3.5 11 12 4.5"], ["borracha", "m7 21-4.3-4.3"], ["embaralhar", "M3 7h3.5c3"], ["olhofechado", "M3 3l18 18"], ["olho", "M2 12s3.6-7"], ["enviar", "M5 12h14M13 6l6 6-6 6"], ["seta", "M12 19V5"], ["lapis", "M4 20h4L19 9"], ["auto", "M12 3.5a8.5 8.5 0 0 1 0 17z"], ["auto", "M12 4a8 8 0 0 1 0 16z"], ["sol", "M12 2.5v2.2"], ["lua", "M20 14.5A8.5"], ["formas", "M15 4.5l4.5 4.5"], ["grafico3", "rect x=\"3.6\" y=\"13\""]];
+  var ICO_M = [["envia", "M12 16V7.5"], ["pessoamais", "M3.5 20a6.5 6.5 0 0 1 13 0"], ["sair", "M15 4h4v16h-4"], ["entrar", "M14 4h4.5a2"], ["saida", "M10 4H5.5a2"], ["maiscirc", "M12 8v8M8 12h8"], ["trofeu", "M7 3h10v2h3"], ["trofeu", "M8 6H5v1a3"], ["dica", "M12 2a7 7 0 0 0-4 12.7"], ["cronometro", "M12 13.5V10M10 3h4"], ["info", "M12 11v5.5M12 7.6v.2"], ["lixeira", "M3 6h18M8 6V4"], ["email", "m4 7.5 8 6 8-6"], ["checar", "M6 12.6l4 4 8-8.6"], ["checar", "M5 12.5l4.5 4.5L19 7.5"], ["fechar", "M7 7l10 10"], ["olhofechado", "M10.6 5.1A10.6"], ["chevbaixo", "M6 9l6 6 6-6"], ["cadeado", "M7.6 10.4V7.6a4.4"], ["voltar", "M15 5l-7 7 7 7"], ["chev", "M9 5l7 7-7 7"], ["chevbaixo", "M6 9l6 6 6-6"], ["fechar", "M6 6l12 12M18 6L6 18"], ["fechar", "M6.5 6.5l11 11"], ["desfazer", "M9 14L4 9l5-5"], ["recomecar", "M3 12a9 9 0 1 0 3-6.7"], ["externo", "M14 4h6v6"], ["grade", "rect x=\"3.5\" y=\"3.5\" width=\"7\""], ["sino", "M6 9a6 6 0 0 1 12 0"], ["exportar", "M12 15V3.5"], ["importar", "M12 3.5V15"], ["baixar", "M12 4v11M7 10l5 5 5-5"], ["mais", "M12 5v14M5 12h14"], ["trofeu", "M8 4h8v5a4 4"], ["barras", "M5 20V13M10 20V6"], ["ajustes", "M4 7h9M17 7h3"], ["dica", "M9 18h6M10 21h4"], ["ajuda", "M9.3 9.3a2.8"], ["ajuda", "M9.5 9.4a2.6"], ["apagar", "M21 5H9l-6 7"], ["apagar", "M8.4 4.8h11.2"], ["compartilhar", "class=\"sh\""], ["casa", "M3.5 11 12 4.5"], ["borracha", "m7 21-4.3-4.3"], ["embaralhar", "M3 7h3.5c3"], ["olhofechado", "M3 3l18 18"], ["olho", "M2 12s3.6-7"], ["enviar", "M5 12h14M13 6l6 6-6 6"], ["seta", "M12 19V5"], ["lapis", "M4 20h4L19 9"], ["auto", "M12 3.5a8.5 8.5 0 0 1 0 17z"], ["auto", "M12 4a8 8 0 0 1 0 16z"], ["sol", "M12 2.5v2.2"], ["lua", "M20 14.5A8.5"], ["formas", "M15 4.5l4.5 4.5"], ["grafico3", "rect x=\"3.6\" y=\"13\""]];
   function iconesMin() {
     if (!root.hasAttribute("data-minimal") || !document.body) return;
     // botões que eram um caractere (✕ das bandejas, ⌫ do 5PILA) ganham o ícone em pontos
@@ -471,8 +482,8 @@ window.jogoVeterano = function (prefixo) {
       if (!TEM.test(e.textContent)) continue;
       var dono = e.closest(".row, .app, .hrow, .mitem, .dk-j, li") || e.parentNode;
       // o nome: primeiro os rótulos certos; nunca o próprio ícone (o .px-ic da doca é um span e vinha antes do <small>)
-      var nm = dono && (dono.querySelector(".nm, .name") || dono.querySelector("small") || dono.querySelector("b:not(.px-ic b), span:not(.em):not(.icon):not(.px-ic)"));
-      var t = ((nm && nm.textContent) || "").replace(EMO, "").trim();
+      var nm = e.getAttribute("data-nome") ? null : dono && (dono.querySelector(".nm, .name") || dono.querySelector("small") || dono.querySelector("b:not(.px-ic b), span:not(.em):not(.icon):not(.px-ic)"));
+      var t = (e.getAttribute("data-nome") || (nm && nm.textContent) || "").replace(EMO, "").trim();
       e.textContent = t ? t.charAt(0).toUpperCase() : "";
       e.classList.add("min-ini");
     }
@@ -540,7 +551,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=83"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=84"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
