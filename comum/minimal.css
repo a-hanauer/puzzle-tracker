@@ -661,8 +661,10 @@ html[data-minimal][data-jogo="eclipse"] .marcas i[data-e="mais"]:not(#_) { backg
 html[data-minimal][data-jogo="azulejo"] .p-st.b:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-dasharray: 4 4 !important; stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
 html[data-minimal][data-jogo="cortado"] .sg.bad:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-width: 3px !important; }
 html[data-minimal][data-jogo="cortado"] .sg-bg:has(+ .sg.bad):not(#_) { stroke: var(--m-ink) !important; stroke-width: 1px !important; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
-/* Novelo: o anel do próximo número em tinta (o vermelho fica para o ponto que o dedo arrasta) */
-html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { stroke: var(--m-ink) !important; }
+/* Novelo (22h58, pedido do dono): o contorno do próximo número em vermelho, pulsando (é o "agora" do jogo) */
+html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { stroke: var(--m-red) !important; animation: m-pulsa 1.4s ease-in-out infinite !important; }
+@keyframes m-pulsa { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { animation: none !important; } }
 /* Novelo e Azulejo (28/11/2026, 22h55, pedido do dono): jogos rápidos, sem a barra de baixo (desfazer, progresso, recomeçar) durante a partida;
    a faixa de fim (#controls.done) continua aparecendo quando termina */
 html[data-minimal]:is([data-jogo="novelo"], [data-jogo="azulejo"]) #controls:not(.done):not(#_) { display: none !important; }

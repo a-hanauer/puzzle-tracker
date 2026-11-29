@@ -269,8 +269,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   escolhida) e **certo/feito** (5PILA certa, Sando acertou, doce na forminha, painel válido, raio destravado, ✓). **Erro nunca é vermelho**: vira
   forma em tinta — Eclipse: casa com hachura e contorno tracejado, região com peça demais tracejada (`--m-t3`), tracinho da linha/coluna listrado;
   Azulejo: painel que não bate com pesponto tracejado grosso; Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado
-  (`.sg-bg:has(+ .sg.bad)`). Cofre sem o véu vermelho no raio destravado (só a marca na ponta). Novelo: anel do próximo em tinta (o vermelho é o
-  ponto arrastado). A regra da chave "Jogo livre" (`.gh-free`, escondida desde o toque longo) saiu do minimal.css.
+  (`.sg-bg:has(+ .sg.bad)`). Cofre sem o véu vermelho no raio destravado (só a marca na ponta). Novelo: contorno do próximo número em vermelho, pulsando
+  (22h58, pedido do dono; `m-pulsa`), e o ponto arrastado também vermelho. A regra da chave "Jogo livre" (`.gh-free`, escondida desde o toque longo) saiu do minimal.css.
 
 - **Jogo livre sem "Jogar outro"** (28/11/2026, 22h40): a linha "Jogar outro · nível X" embaixo do tabuleiro terminado (`atalhoExtra`, comum/proximo.js)
   não aparece mais (nos dois modos); a linha do topo do jogo livre já tem a dificuldade e o "sortear outro".
