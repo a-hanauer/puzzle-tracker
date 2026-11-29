@@ -252,6 +252,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 
 - **Azulejo, etiquetas** (28/11/2026, 22h): no minimalista os números em Doto e as formas com cantos retos (cruz com `r` 0, retângulo com `rx` 0 em `tagSVG`).
 
+- **Gerânio, dicas** (28/11/2026, 22h15): no minimalista o texto da opção escolhida em Resumo | Grade (`.modo`, e o `#theme-seg` do 5PILA) na cor do
+  fundo (estava branco sobre a pílula branca no escuro); quadradinhos por tamanho de canto reto e vão de 2 px; o tamanho só com o número ("4").
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).

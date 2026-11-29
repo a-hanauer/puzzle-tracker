@@ -636,3 +636,9 @@ html[data-minimal][data-jogo="sando"] .bubble.closer:not(#_):not(#_) { backgroun
 html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_):not(#_) { background: transparent !important; color: var(--m-ink) !important; border: var(--m-t2) solid var(--m-ink) !important; }
 /* Azulejo (28/11/2026, 22h, pedido do dono): números das etiquetas em Doto e formas com cantos retos (r = 0 em tagSVG) */
 html[data-minimal][data-jogo="azulejo"] .tg-n:not(#_):not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; }
+/* seletores: texto da opção escolhida na cor do fundo (a pílula é tinta) — faltavam o Resumo | Grade do Gerânio (.modo) e o do 5PILA (28/11/2026) */
+html[data-minimal] .modo [aria-checked="true"]:not(#_):not(#_), html[data-minimal] #theme-seg [aria-checked="true"]:not(#_):not(#_) { color: var(--m-bg) !important; }
+/* Gerânio, dicas: quadradinhos de canto reto e só o número do tamanho ("4", não "4 letras") */
+html[data-minimal][data-jogo="geranio"] .tam .bar i:not(#_):not(#_) { border-radius: 0 !important; }
+html[data-minimal][data-jogo="geranio"] .tam:not(#_) { grid-template-columns: 1.6em minmax(0, 1fr) 4.6em; }
+html[data-minimal][data-jogo="geranio"] .tam .bar:not(#_) { gap: 2px; }
