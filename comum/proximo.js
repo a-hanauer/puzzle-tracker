@@ -307,9 +307,11 @@
         outro.innerHTML = `${REFRESH}<span>Jogar outro</span>`;
         outro.addEventListener("click", jogarExtra);
         el.append(outro);
-      } else el.append(doca(s));
-      el.classList.toggle("com-doca", !livre || SEM_LIVRE);
-      el.hidden = false;
+      } else if (!document.querySelector(".gh-doca:not(.modal .gh-doca)")) el.append(doca(s));
+      // (30/11/2026, pedido do dono) a doca já está na página, logo atrás da bandeja: a bandeja fica só com o resultado;
+      // ela só leva a doca quando a página não tem uma (jogo sem faixa de fim)
+      el.classList.toggle("com-doca", !!el.querySelector(".gh-doca"));
+      el.hidden = !el.childElementCount;
     });
     document.dispatchEvent(new Event("gh-contagem"));
   }
