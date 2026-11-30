@@ -285,7 +285,8 @@ window.nuvem = {
   // guarda os resultados de hoje do grupo em "jogosDoDia.grupo" (o painel e o fim de cada jogo leem dali)
   cacheGrupo(cod, dia, dados) {
     const g = limpaGrupo(dados.grupo) || {};
-    const res = limpaRes(dados.res).filter(r => r.dia === dia).map(({ uid, apelido, jogo, tipo, valor, max, won, dica, t }) => ({ uid, apelido, jogo, tipo, valor, max, won, dica, t }));
+    const quem = new Set(g.membros || []);   // só quem está no grupo (resultados de quem saiu ou trocou de conta ficam de fora; 30/11/2026)
+    const res = limpaRes(dados.res).filter(r => r.dia === dia && quem.has(r.uid)).map(({ uid, apelido, jogo, tipo, valor, max, won, dica, t }) => ({ uid, apelido, jogo, tipo, valor, max, won, dica, t }));
     try { localStorage.setItem("jogosDoDia.grupo", JSON.stringify({ dia, cod, nome: g.nome || "", eu: user?.uid || ler().uid || "", membros: g.membros || [], nomes: g.nomes || {}, res })); } catch {}
   },
   // conta: liga e-mail e senha à conta anônima (para entrar em outro aparelho) ou entra numa conta que já existe
