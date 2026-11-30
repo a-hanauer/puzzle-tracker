@@ -300,7 +300,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   escondida (`[data-pxf]`) e um `<g class="pxf …">` com as mesmas classes recebe os pontos. Lista `PXF`: Brigadeiro doce (contorno; cheio e vermelho
   quando chega) e forminha (pontos sobre o próprio contorno a cada dois passos, por `getPointAtLength` — a amostra pela grade fazia escadinha e o losango sumia), Cortado café (cheio), leite (contorno) e sinais = × (traço), Azulejo etiquetas
   (contorno) e as formas do contador (cheias). Eclipse: sol e lua viram grades de 9 × 9 nos próprios `<symbol>` (`jogosMinimal.pontos`/`grade`); as marcas também (a sua = cruz cheia de 3 × 3, a do jogo = anel de 3 × 3). Cadeado da régua do Sando em `ICO` (`iconesMin()` não pula mais o que está dentro de `[data-tabuleiro]`: a régua do Sando fica lá; a assinatura já basta).
-  Os "✕" das bandejas e o "⌫" do 5PILA viram o ícone em pontos. Peça nova num tabuleiro: pôr o seletor em `PXF`.
+  Os "✕" das bandejas e o "⌫" do 5PILA viram o ícone em pontos. Peça nova num tabuleiro: pôr o seletor em `PXF`. Sinais do Cortado (modo `traco`, 30/11/2026): pontos ao longo de cada risco (um por passo, pontas incluídas, sem repetir no cruzamento do ×), não pela grade — o modo fixa o traço em 1,2 px com `!important` e a grade não achava o "="; sinal violado = pontos maiores.
   Linhas de ligação em pontos (29/11/2026): Cordel — palavra achada (`pintaBloco`, canvas) e asterisco das casas bloqueadas (`pintaEstrela`) em
   pontos no passo de 2,25 px (calculado com `g.getTransform()` e o devicePixelRatio), e o arrasto (`#selLk`) com `stroke-dasharray: 0 passo`
   e ponta redonda; Novelo — o fio (`.fio-min`) do mesmo jeito. Paredes do Novelo, linhas das casas e regiões ficam em traço (estrutura).

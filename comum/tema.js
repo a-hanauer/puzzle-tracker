@@ -439,7 +439,23 @@ window.jogoVeterano = function (prefixo) {
         }
         // esparso (forminha "tracejada"): pontos sobre o próprio contorno, a cada dois passos, medidos pelo comprimento da linha
         // (a amostra pela grade fazia escadinha nas diagonais: o triângulo saía quebrado e o losango sumia)
-        if (cf.esparso && el.getTotalLength) {
+        if (cf.m === "traco" && el.getAttribute("d")) {
+          // traço (sinais = e × do Cortado): pontos ao longo de cada risco, um por passo, pontas incluídas
+          // (a amostra pela grade dependia da espessura do traço, que o modo fixa em 1,2 px: o "=" saía vazio)
+          o = "";
+          var rt = (el.classList.contains("bad") ? u * .5 : u * .4).toFixed(2); // violado: ponto mais cheio (o quadrado em volta fica pontilhado)
+          var subs = el.getAttribute("d").match(/[Mm][^Mm]*/g) || [], usados = [], tp = document.createElementNS(NS, "path");
+          svg.appendChild(tp);
+          for (var s1 = 0; s1 < subs.length; s1++) {
+            tp.setAttribute("d", subs[s1]); var L1 = tp.getTotalLength(), n1 = Math.max(1, Math.round(L1 / u));
+            for (var q4 = 0; q4 <= n1; q4++) {
+              var p4 = tp.getPointAtLength(L1 * q4 / n1), perto = false;
+              for (var q5 = 0; q5 < usados.length; q5++) if (Math.hypot(usados[q5][0] - p4.x, usados[q5][1] - p4.y) < u * .8) { perto = true; break; }
+              if (perto) continue; usados.push([p4.x, p4.y]); o += '<circle cx="' + p4.x.toFixed(2) + '" cy="' + p4.y.toFixed(2) + '" r="' + rt + '"/>';
+            }
+          }
+          svg.removeChild(tp);
+        } else if (cf.esparso && el.getTotalLength) {
           var L = el.getTotalLength(), nn = Math.max(6, Math.round(L / (2 * u)));
           for (var q3 = 0; q3 < nn; q3++) { var pp = el.getPointAtLength(L * q3 / nn); o += '<circle cx="' + pp.x.toFixed(2) + '" cy="' + pp.y.toFixed(2) + '" r="' + (u * .4).toFixed(2) + '"/>'; }
         } else for (var q2 = 0; q2 < bd.length; q2++) o += bd[q2][1] + "/>";
