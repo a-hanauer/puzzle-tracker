@@ -16,7 +16,7 @@
 <script src="comum/tema.js?v=250"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
-<script src="comum/recorde.js?v=159"></script>
+<script src="comum/recorde.js?v=160"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1874,7 +1874,8 @@ function codigoBackup() {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (ehNosso(k) && !BK_FORA.has(k)) data[k] = localStorage.getItem(k); }
   const nv = readJSON("jogosDoDia.nuvem") || {};
-  const grupos = nv.grupos?.length ? { uid: nv.uid || "", apelido: nv.apelido || "", grupos: nv.grupos.map(({ cod, nome }) => ({ cod, nome })) } : null;
+  // o passe da conta (30/11/2026) vai junto: o atalho que importar assume o lugar desta conta no grupo, sem virar outro participante
+  const grupos = nv.grupos?.length ? { uid: nv.uid || "", passe: nv.passe || "", apelido: nv.apelido || "", grupos: nv.grupos.map(({ cod, nome }) => ({ cod, nome })) } : null;
   return "JDD1:" + b64(JSON.stringify({ v: 2, em: new Date().toISOString(), data, grupos }));
 }
 function abreBackup(modo) {
@@ -2509,10 +2510,20 @@ async function reentraGrupos(n) {
   try {
     const e0 = n.estado;
     if (!e0.conectado || !e0.apelido) await n.entrar(e0.apelido || r.apelido || "Eu");
-    const ja = new Set(n.estado.grupos.map(g => g.cod)); let feitos = 0;
-    for (const g of r.grupos) { if (ja.has(g.cod)) continue; try { await n.entrarGrupo(g.cod); feitos++; } catch (x) { console.warn("reentrar", g.cod, x); } }
+    const ja = new Set(n.estado.grupos.map(g => g.cod)); let feitos = 0, novo = 0;
+    for (const g of r.grupos) {
+      if (ja.has(g.cod) && !(r.uid && r.uid !== n.estado.uid)) continue;
+      try {
+        // backup de outra conta (atalho novo): assume o lugar dela com o passe; sem passe (backup antigo), entra como participante novo
+        let ok = false;
+        if (r.uid && r.uid !== n.estado.uid && r.passe && n.assumir) { try { ok = await n.assumir(g.cod, r.uid, r.passe); } catch (x) { console.warn("assumir", g.cod, x); } }
+        if (!ok && !ja.has(g.cod)) { await n.entrarGrupo(g.cod); if (r.uid && r.uid !== n.estado.uid) novo++; }
+        feitos++;
+      } catch (x) { console.warn("reentrar", g.cod, x); }
+    }
     localStorage.removeItem(REENTRAR);
-    if (feitos) toast(feitos === 1 ? "Você voltou para o seu grupo" : `Você voltou para ${feitos} grupos`);
+    if (novo) toast("Você entrou no grupo como participante novo. Para seguir o mesmo, entre com o e-mail da conta antiga.");
+    else if (feitos) toast(feitos === 1 ? "Você voltou para o seu grupo" : `Você voltou para ${feitos} grupos`);
   } catch (x) { console.warn("reentrar", x); }
 }
 window.addEventListener("nuvem", nuvemInicia);
@@ -2998,7 +3009,7 @@ render();
 route();
 scheduleMidnight();
 </script>
-<script type="module" src="nuvem.js?v=9"></script>
+<script type="module" src="nuvem.js?v=10"></script>
 <script>
 /* contagem para os novos desafios no topo do painel */
 (function () {

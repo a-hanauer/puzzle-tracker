@@ -64,6 +64,12 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - Backup (exportar/importar, 09/11/2026): leva o apelido e os grupos (códigos), não a conta (`jogosDoDia.nuvem` fica fora,
   `BK_FORA`); ao importar, a conta deste aparelho reenvia tudo e `reentraGrupos` entra de novo nos grupos (`jogosDoDia.reentrar`).
   Num aparelho novo a pessoa vira outro membro do grupo; para seguir a mesma, e-mail e senha.
+- **Troca de atalho sem virar outra pessoa** (30/11/2026; o dono reinstalou para ter o ícone do modo e o app novo entrou no grupo como
+  outro participante): cada conta tem um **passe** (segredo aleatório em `jogosDoDia.nuvem.passe`, cópia em `grupos/{cod}/chaves/{uid}`, que
+  ninguém lê; gravado ao criar/entrar e, para quem já estava, em `confereGrupos`). O backup leva `grupos.uid` + `grupos.passe`; ao importar
+  num atalho novo, `reentraGrupos` chama `nuvem.assumir(cod, uidVelho, passe)`: grava `grupos/{cod}/trocas/{uidNovo}` (as regras conferem o
+  passe com o da chave antiga), troca o id em `membros`, `nomes` e `dono` e apaga os resultados antigos (os novos sobem com o histórico).
+  Backup sem passe (anterior a 30/11/2026) entra como participante novo e avisa para usar o e-mail da conta antiga.
 - Configurações (aba Ajustes) → Conta na nuvem: apelido, última sincronização, ligar e-mail e senha, entrar numa conta com e-mail
   ("Esqueci a senha": e-mail de redefinição do próprio Firebase, em pt-BR — `recuperarSenha`); "Histórico no ranking: N resultados, desde
   dd/mm" (`estado.envio`) e "Enviar meu histórico de novo" (`reenviaTudo`). `RES_V` em nuvem.js: subir faz todo mundo reenviar tudo (3 desde 10/11/2026).

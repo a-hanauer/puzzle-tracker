@@ -105,6 +105,15 @@ const limpaGrupo = g => {
 const limpaRes = l => l.filter(r => r && typeof r.uid === "string" && UID_OK.test(r.uid));
 
 const codigo = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ALFA[b % ALFA.length]).join("");
+// Passe (30/11/2026): um segredo aleatório desta conta, guardado no aparelho e no backup, com uma cópia em grupos/{cod}/chaves/{uid}
+// (ninguém lê). Quem importa o backup num atalho novo (outra conta anônima) mostra o passe e assume o lugar da conta antiga no
+// grupo, em vez de virar outro participante (assumir, abaixo; as regras conferem o passe).
+const passeNovo = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => ALFA[b % ALFA.length]).join("");
+function passe() { const s = ler(); if (!s.passe) { s.passe = passeNovo(); gravar(s); } return s.passe; }
+async function guardaChave(cod) {
+  try { await setDoc(doc(db, "grupos", cod, "chaves", user.uid), { s: passe() }); const s = ler(); s.chaves = { ...(s.chaves || {}), [cod]: 1 }; gravar(s); }
+  catch (e) { console.warn("nuvem: chave", cod, e); }
+}
 async function perfil() {
   const s = ler();
   if (!user) return s;
@@ -182,6 +191,7 @@ window.nuvem = {
     await setDoc(doc(db, "grupos", cod), { nome: (nome || "Amigos").slice(0, 40), dono: user.uid, membros: [user.uid], nomes: { [user.uid]: s.apelido || "" } });
     s.grupos = [...(s.grupos || []).filter(g => g.cod !== cod), { cod, nome: nome || "Amigos" }];
     await salvaPerfil(s);
+    await guardaChave(cod);
     return cod;
   },
   async entrarGrupo(cod) {
@@ -193,8 +203,34 @@ window.nuvem = {
     s.grupos = [...(s.grupos || []).filter(g => g.cod !== cod), { cod, nome: d.data().nome || "Amigos" }];
     s.res = {};   // manda de novo os resultados, agora também para este grupo
     await salvaPerfil(s);
+    await guardaChave(cod);
     return d.data().nome;
   },
+  // assume o lugar de outra conta (a do atalho antigo) num grupo, com o passe dela (vem no backup): troca o id nos membros, no
+  // apelido e no dono, e apaga os resultados antigos (os desta conta sobem de novo com o histórico). Devolve false se não deu.
+  async assumir(cod, velho, passeVelho) {
+    cod = (cod || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!user || !velho || velho === user.uid || !passeVelho) return false;
+    const ref = doc(db, "grupos", cod), d = await getDoc(ref);
+    if (!d.exists()) throw new Error("Não achei um grupo com esse código.");
+    const g = d.data(), membros = g.membros || [];
+    if (!membros.includes(velho)) return false;
+    await setDoc(doc(db, "grupos", cod, "trocas", user.uid), { de: velho, s: passeVelho });
+    const s = ler(), novos = membros.includes(user.uid) ? membros.filter(u => u !== velho) : membros.map(u => u === velho ? user.uid : u);
+    const upd = { membros: novos, [`nomes.${velho}`]: deleteField(), [`nomes.${user.uid}`]: s.apelido || g.nomes?.[velho] || "" };
+    if (g.dono === velho) upd.dono = user.uid;
+    await updateDoc(ref, upd);
+    try {
+      const velhos = await getDocs(query(collection(db, "grupos", cod, "res"), where("uid", "==", velho)));
+      for (let i = 0; i < velhos.docs.length; i += 400) { const b = writeBatch(db); velhos.docs.slice(i, i + 400).forEach(x => b.delete(x.ref)); await b.commit(); }
+    } catch (e) { console.warn("nuvem: resultados antigos", e); }
+    s.grupos = [...(s.grupos || []).filter(x => x.cod !== cod), { cod, nome: g.nome || "Amigos" }];
+    s.res = {};
+    await salvaPerfil(s);
+    await guardaChave(cod);
+    return true;
+  },
+  passe,
   async sairGrupo(cod) {
     const s = ler();
     try { await updateDoc(doc(db, "grupos", cod), { membros: arrayRemove(user.uid), [`nomes.${user.uid}`]: deleteField() }); } catch {}
@@ -221,6 +257,8 @@ window.nuvem = {
       fica.push(g);
     }
     if (mudou) { s.grupos = fica; await salvaPerfil(s); }
+    const ch = ler().chaves || {};
+    for (const g of fica) if (!ch[g.cod]) await guardaChave(g.cod);   // quem já estava no grupo antes do passe (30/11/2026)
   },
   async mudaApelido(apelido) { const s = ler(); s.apelido = apelido.trim().slice(0, 20); s.res = {}; await salvaPerfil(s); },
   enviaResultados,
