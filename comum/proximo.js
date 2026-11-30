@@ -275,9 +275,7 @@
     document.querySelectorAll(".fim-row").forEach(row => {
       if (row.closest(".modal")) return;
       const velha = row.nextElementSibling?.classList.contains("gh-doca") ? row.nextElementSibling : null;
-      if (velha) velha.remove();
-      if (acabou && !livre) row.after(doca(s));
-      if (!!velha !== (acabou && !livre)) reajusta = true;
+      if (velha) { velha.remove(); reajusta = true; }   // (30/11/2026, pedido do dono) a doca fica só na bandeja de fim, nunca na tela do tabuleiro
     });
     subrows().forEach(el => {
       const antes = el.hidden;
@@ -307,11 +305,9 @@
         outro.innerHTML = `${REFRESH}<span>Jogar outro</span>`;
         outro.addEventListener("click", jogarExtra);
         el.append(outro);
-      } else if (!document.querySelector(".gh-doca:not(.modal .gh-doca)")) el.append(doca(s));
-      // (30/11/2026, pedido do dono) a doca já está na página, logo atrás da bandeja: a bandeja fica só com o resultado;
-      // ela só leva a doca quando a página não tem uma (jogo sem faixa de fim)
-      el.classList.toggle("com-doca", !!el.querySelector(".gh-doca"));
-      el.hidden = !el.childElementCount;
+      } else el.append(doca(s));   // a doca mora só aqui (30/11/2026): na tela do tabuleiro fica só a faixa de resultado
+      el.classList.toggle("com-doca", !livre || SEM_LIVRE);
+      el.hidden = false;
     });
     document.dispatchEvent(new Event("gh-contagem"));
   }
