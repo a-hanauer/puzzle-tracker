@@ -808,3 +808,12 @@ html[data-minimal][data-jogo="painel"] .tile .v:not(#_):not(#_) { font-family: v
 html[data-minimal][data-jogo="painel"] .ia-acao:not(#_):not(#_):not(#_) { border: 0 !important; background: var(--m-tx) !important; }
 html[data-minimal][data-jogo="painel"] .ia-acao.red:not(#_):not(#_):not(#_), html[data-minimal][data-jogo="painel"] .x-sair:not(#_):not(#_) { color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="painel"] .ia-acao.red.conf:not(#_):not(#_):not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+
+/* Bandeja de fim, espaçamentos (30/11/2026, pedido do dono: o bloco da semana e o recorde encostavam no tempo).
+   A linha pequena (.fim-sub) some no modo, e as margens negativas do recorde e da semana (feitas para ficar perto dela) colavam no número.
+   Ritmo: número → 16 px → recorde (texto simples, sem linha em cima) → 16 px → bloco; tudo a partir do número com o mesmo vão. */
+html[data-minimal] .modal.fim .fim-rec:not(#_):not(#_) { margin: 16px 0 0 !important; }
+html[data-minimal] .modal.fim .rec-pill:not(#_):not(#_):not(#_) { border-top: 0 !important; padding: 0 !important; gap: 8px; font-weight: 400 !important; font-size: .78rem; line-height: 1.35; text-align: left; color: var(--m-sub) !important; }
+html[data-minimal] .modal.fim .rec-pill svg:not(#_) { width: 16px; height: 16px; color: var(--m-ink); }
+html[data-minimal] .modal.fim :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#_):not(#_) { margin: 16px 0 0 !important; }
+html[data-minimal] .modal.fim .fim-grupo + .fim-semana:not(#_):not(#_):not(#_):not(#_) { margin-top: 8px !important; }

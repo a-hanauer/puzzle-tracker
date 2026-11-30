@@ -288,6 +288,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `comum/fontes` não deu: a rede do ambiente e a do Mac bloqueiam o GitHub/Google Fonts (403 no proxy). Estados de erro (Eclipse, Cortado) conferidos. (7) Gerânio sem o
   número junto de cada letra (`.flor .cnt`; repetia as pílulas de começos, que o dono usa e ficam).
 
+- **Bandeja de fim, espaçamentos** (30/11/2026, pedido do dono): no minimalista a linha pequena some e as margens negativas do recorde e da semana colavam no tempo; agora 16 px do tempo ao próximo bloco (recorde ou semana/grupo), recorde em texto simples numa linha (sem linha em cima, troféu à esquerda), 16 px do recorde ao bloco (fim de minimal.css).
 - **Bandeja de fim, linha de baixo** (29/11/2026, pedido do dono): `subMin()` também tira o tamanho do tabuleiro (Azulejo, Novelo, Cortado "7×7"; Cofre "N discos"), a data do Sando ("29 nov") e "sem dica" (o normal; "com dica" fica). Ficam o que é resultado: giros do Cofre, "mínimo 9" do Brigadeiro, tentativas do Sando/5PILA (a bandeja deles mostra a palavra, não o número), "Jogo livre". Linha vazia some (`.fim-sub[data-min=""]`).
 
 - **Ícones em pontos** (29/11/2026, opção "A" do dono): no minimalista os glifos dos jogos são grades de 11 × 11 (`PX` em tema.js) e os ícones de controle
