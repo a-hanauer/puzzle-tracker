@@ -1,8 +1,8 @@
 // Service worker do Jogos do Dia.
 // Deixa o painel e os jogos da casa instaláveis e funcionando offline (sempre tenta a versão mais nova primeiro).
-const CACHE = "jogos-do-dia-v433";
+const CACHE = "jogos-do-dia-v434";
 const FONTES = "fontes-externas-v1";   // não é apagado a cada versão
-const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./apple-touch-icon-minimal.png"];
 // Tudo o que os jogos da casa precisam para funcionar sem internet: páginas, scripts comuns,
 // ícones e os desafios (do dia e do jogo livre). Guardado já na instalação, sem esperar o
 // jogo ser aberto; se algum arquivo falhar, os outros continuam.

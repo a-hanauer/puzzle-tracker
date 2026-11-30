@@ -286,6 +286,20 @@ window.jogoVeterano = function (prefixo) {
   var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/tema\.js.*$/, "") : "comum/";
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/), pasta = m && JOGOS.indexOf(m[1]) >= 0 ? m[1] : "painel";
   root.setAttribute("data-jogo", pasta);
+  // ?minimal=1 (ou 0) no endereço liga/desliga o modo: serve para abrir no Safari já no modo e instalar com o ícone dele (30/11/2026)
+  try {
+    var qm = new URLSearchParams(location.search).get("minimal");
+    if (qm === "1" || qm === "0") {
+      if (qm === "1") localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY);
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  } catch (e) {}
+  // ícone da tela de início no modo (30/11/2026, opção "A1" do dono: o glifo do painel em pontos, quadros de 4 e vão de 1, o cheio em
+  // vermelho, sobre preto). O iPhone lê o ícone só ao "Adicionar à Tela de Início": para trocar, instalar de novo com o modo ligado.
+  if (pasta === "painel" && on()) {
+    var ati = document.querySelector('link[rel="apple-touch-icon"]');
+    if (ati) ati.href = base + "../apple-touch-icon-minimal.png?v=1";
+  }
   // glifos de traço (viewBox 0 0 34 34), por pasta (28/11/2026: Novelo com a ponta do fio, Gerânio com pétalas soltas, doce do Brigadeiro mais baixo, entrando na forminha)
   var G = {
     sando: '<rect x="5" y="8" width="24" height="5" rx="2.5"/><path d="M5 17h24"/><rect x="5" y="21" width="24" height="5" rx="2.5"/>',
