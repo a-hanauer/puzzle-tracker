@@ -441,6 +441,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   tiram o que não é palavra comum do DELAS ou não se fala; `PORTUGAL` em verbetes.py veta de vez (Portugal, estrangeirismos, nomes,
   "português de legenda" como meritíssimo). Sem acesso à rede nesse dia: não houve fonte de livros nova (fica a ideia de somar um corpus
   de livros/literatura popular do Brasil quando der).
+  **Revisão à mão de 30/11/2026** (o dono não conhecia "adido", palavra do dia do #27, e via palavras bem mais comuns como raras): os textos
+  da internet puxam para notícia, repartição, ciência e Portugal e quase não trazem casa, cozinha e roça. `vocabulos-raros.txt` (~560:
+  adido, medial, cessão, outrem, gentílicos distantes, termos técnicos, grafias de Portugal) vale como rara, junto das religiosas; em
+  `vocabulos-populares.txt` entraram ~140 do dia a dia (dedal, moela, coco, burro, jiló, talher, peneirar, refogar, e particípios usados como
+  adjetivo: chateado, lotado, gripado, mimado). Como as fontes não estavam acessíveis, verbetes.json e uso.json foram corrigidos direto
+  (uso 11,5 para as que entraram) e verbetes.py lê as duas listas na próxima vez. "geada" faltava no dicionário (palavras.txt) e entrou.
+  Revisão feita com as palavras do dia de uso acima de ~11,8 que não estão em nenhuma lista de palavras comuns (base.json, respostas do
+  Cordel, COMUNS do 5PILA) e com uma lista de coisas do dia a dia pensada à mão; vale repetir quando aparecer outra.
   Ordem: verbetes.py (8 argumentos: ver o cabeçalho) → grafia.py → gerador.mjs.
 - **Versão 6.2 (do #3 ao #21, 06 a 24/11/2026):** flor de **5 pétalas** (6 letras); palavras do dia = só **verbetes** de
   dicionário de uso corrente (`geranio/verbetes.json`, feito por `geranio/verbetes.py`: verbete minúsculo do VERO, verbo no

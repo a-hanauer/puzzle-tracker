@@ -18,7 +18,8 @@
 # nota = metade a fala (legendas) + metade a mediana das fontes escritas (wordfreq, icf, brWaC). As fontes escritas são
 # texto da internet, cheio de notícia, documento e site religioso; a fala puxa para a língua do dia a dia. A fala sozinha
 # perde as palavras brasileiras de comida e cultura (as legendas são traduzidas): essas ficam em vocabulos-populares.txt.
-# O vocabulário de igreja e da Bíblia pouco usado fora dela fica em vocabulos-religiosos.txt (vale como rara).
+# O vocabulário de igreja e da Bíblia pouco usado fora dela fica em vocabulos-religiosos.txt (vale como rara); termos de
+# notícia, repartição e técnicos, gentílicos e palavras de Portugal que passavam no corte, em vocabulos-raros.txt (30/11/2026).
 # Antes era a mediana das quatro fontes juntas. As fontes:
 #   - legendas pt-BR de filmes e séries (OpenSubtitles 2018, github.com/hermitdave/FrequencyWords, pt_br_full.txt): a fala;
 #   - wordfreq (github.com/rspeer/wordfreq, large_pt: Wikipédia, legendas, notícias, web, Twitter, Reddit, até 2021);
@@ -92,6 +93,9 @@ lista = lambda f: {w for l in open(os.path.join(aqui, f), encoding='utf8') for w
 MANTER = lista('vocabulos-manter.txt')
 POPULARES = lista('vocabulos-populares.txt'); MANTER |= POPULARES
 RELIGIOSOS = lista('vocabulos-religiosos.txt')
+# revisão à mão de 30/11/2026: termos técnicos, de notícia e repartição, gentílicos, palavras literárias e de Portugal que
+# passavam no corte (adido, medial, cessão…): valem como raras, como as religiosas
+RELIGIOSOS |= lista('vocabulos-raros.txt')
 # formas de verbo que o DELAS também traz como substantivo raro (a passa, o tento): o uso é o do verbo
 VERBAIS = lista('vocabulos-fora.txt')
 def infs_de(w, ks=(1, 2)):

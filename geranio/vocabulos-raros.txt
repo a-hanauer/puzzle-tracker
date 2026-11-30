@@ -1,0 +1,44 @@
+# Revisão à mão de 30/11/2026 (o dono não conhecia "adido", palavra do dia do #27): palavras que passavam no corte de uso
+# porque aparecem muito em notícia, documento, texto técnico ou de Portugal, mas que não são do dia a dia no Brasil —
+# termos técnicos e científicos, diplomacia e repartição, gentílicos de lugares distantes, palavras literárias ou antigas,
+# grafias e palavras de Portugal. Valem como raras (verbetes.py, junto de vocabulos-religiosos.txt).
+abdução absinto abster aceder acetato acme acolá adendo aderente adido adobe aeródromo agravo alado álamo alcachofra
+alcaçuz alcaide alcatraz alcorão alcunha alento alferes algures alocação aluguer alusão âmago amálgama amianto amina
+amiúde amniótico ampola análogo anelar angra antígeno aparte apologia aposento aramaico arauto arenito arguido
+armazenagem armênio arquiduque ascendência assassínio átrio atropina auricular austral bagatela báltico barreiro
+basco bastião bastilha beata belvedere bemol bengali bilateral bojo boleia boliviano bombordo boreal boro boticário
+búlgaro cabal cabala cabeçote cabedal cafetina calibração califado canalização cancelo cancro cândido cantão cantaria
+cântico capacitor captação carbonato carcinoma cardinal caril carmim carótida caserna cassação castração catalão
+cátedra catequese caução cautelar cavaco celta cepa césio cessação cessão cetro chofer chouriço cidadela cível clarim
+clave clemente cloreto clorídrico coação coagulação cobalto coche coeficiente coerção cognição coldre coletor comarca
+comenda comuna conceição concelho concílio conclave condensação conga conluio conquanto consagração consoante
+consonância consorte cônsul consumação contactar contacto contestação contraponto convés coque corão corcel corja
+corona corsário cortical cotovia couraça craniano crasso cripta crisma croata culatra cúmulo cunho curdo czar datação
+decano decerto decrescente decurso defletor delação deliberar demarcação demasia deserção desígnio desjejum desporto
+detentor dicotomia difusor diocese discente dolo donde dossel dual duto ébano ecumênico edificação eldorado eletrodo
+elmo embolia ementa emérito emir empírico empuxo encalço enfisema ente epiderme equidade erradicação escriba escuna
+esmo esôfago espólio esterno estirpe estola estribo éter etíope exoneração expiação fabrico falange fausto femoral
+ferra fiável ficheiro fidalgo filipino filosofal fisco fissão flagelo flanco fluidez flutuação focal fólico forja
+formol fosfato fractal fragata freire fricção fronte fulgor fusco galeão galego galês gama ganga garbo garrincha
+gaulês gazeta georgiano glaciar glossário golo gongo grado grifo grua guilda habeas halo havaiano hebreu hertz hiato
+hidróxido hindi hipocampo homologação homônimo húmus húngaro idem iminência impala inca inciso incubação indenizar
+índico infante inibição injetor instituído intendente intermitente invernal iraquiano isquemia israelita jaburu
+jamaicano jérsei joalharia jóquei jorra jubileu jugo labial labuta lambda lapa laringe lastro latão latente lauda
+laurel legislar leviatã liana libanês líbio liceu lidocaína linfoma litígio lítio liturgia locatário lume lúpulo
+maçom magneto magno maioral maltês maná manancial manganês manufatura maracanã maturação meirinho mensurar metanol
+mica ministrar minuta miocárdio mirra mitra mitral moagem moderador modulação moleiro molhe momo monção mongol
+monóxido monsenhor morsa morteiro mote motriz mourão mouro nadir nafta napalm navajo negrito nexo ninfa nitrato
+nítrico nitroso nomeadamente norueguês notação notadamente notário nulidade obstante obturador occipital oclusão
+octógono ogiva oleiro olimpo ômega oncologia opala operante orbe orbital ordenança originário oriundo otomano outrem
+ovulação paiol paladino palato panteão paragem paridade parietal pároco partição parvo pascal patógeno patrício
+pélvis perdiz perdurar pericial permuta pero peróxido pérsico pertença pinhal pisco pita pleito plutônio polietileno
+polímero pomo ponche pormenor pórtico povoação presentemente pressuposto prior priori probatório propano púlpito
+punção quesito quiçá quilha quina quota raja rapina rasto ravina rebento recorrido reduto redutor regência registar
+relé reles remissão renascença repositório requerente rescisão retal retratação revogação robalo rodagem romeno roque
+roseta sabá sacro sândalo saraiva sarcófago saxão secessão secreção sedento sena séptico servente sérvio sésamo sesta
+sextante sigma sílica silo sinergia sínodo sinusal solário sonegação sopé soquete subseção subsequente subsidiar
+substrato sulfato súmula suplente surdina taberna tarso tártaro tava taverna telemetria tesla tetra tibetano
+timoneiro tintim tipologia tiragem toga tonel tora toranja tordo toro torpe totó toxicológico traslado tríade tribuno
+tributário triz tropeiro ucraniano úmero valência varão vassalo venoso verbena verga vertente viário vide vieira
+viragem voga vórtice vulgo xamã xeique xerez zeta zulu
+medial diadema
