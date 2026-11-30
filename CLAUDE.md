@@ -449,6 +449,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (uso 11,5 para as que entraram) e verbetes.py lê as duas listas na próxima vez. "geada" faltava no dicionário (palavras.txt) e entrou.
   Revisão feita com as palavras do dia de uso acima de ~11,8 que não estão em nenhuma lista de palavras comuns (base.json, respostas do
   Cordel, COMUNS do 5PILA) e com uma lista de coisas do dia a dia pensada à mão; vale repetir quando aparecer outra.
+  **Corte mais baixo (30/11/2026, o dono aceitou mais palavras do dia se o uso for alto):** a faixa logo abaixo do corte (nota 2,3–2,5,
+  medida pelo navegador do app no Mac com as legendas e o icf do fserb — o wordfreq e o brWaC não carregam por lá) é quase toda
+  conjugação, nome, termo técnico ou estrangeirismo; ~250 correntes entraram à mão em `vocabulos-populares.txt` (uso 12,8): corriqueiro,
+  saleiro, minissaia, esparadrapo, câimbra, losango, gerânio, desfiado… O `CORTE` de verbetes.py continua 2,5.
   Ordem: verbetes.py (8 argumentos: ver o cabeçalho) → grafia.py → gerador.mjs.
 - **Versão 6.2 (do #3 ao #21, 06 a 24/11/2026):** flor de **5 pétalas** (6 letras); palavras do dia = só **verbetes** de
   dicionário de uso corrente (`geranio/verbetes.json`, feito por `geranio/verbetes.py`: verbete minúsculo do VERO, verbo no
