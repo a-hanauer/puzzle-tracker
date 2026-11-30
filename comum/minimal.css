@@ -683,7 +683,7 @@ html[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn:not(#_) { display: non
 html[data-minimal][data-jogo="brigadeiro"] .tec:not(#_) { grid-template-columns: auto 1fr auto; }
 html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn:not(#_) { grid-column: 3; }
 /* Gerânio (29/11/2026, escolha do dono): sem o número de palavras que faltam junto de cada letra — repetia as pílulas de começos, que ficam */
-html[data-minimal][data-jogo="geranio"] .flor .cnt:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="geranio"] :is(.flor .cnt, .flor .pgc):not(#_) { display: none !important; }   /* sem números nas letras nem a ★ dos pangramas no miolo (30/11/2026) */
 /* Linhas pontilhadas, como os pontos da Doto (29/11/2026, pedido do dono): divisórias da lista de jogos e das listas/menus do app viram uma
    fileira de pontos redondos (1,5 px a cada 2,5 px, em --m-fraco — opção "A" do dono, 29/11/2026; antes 2 a cada 3). Feitas com background (a regra da "pureza" tira background-image com 2 ids;
    aqui são 3). --m-pt = um ponto; cada elemento põe a fileira em cima e/ou embaixo. */
