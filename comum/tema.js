@@ -326,6 +326,7 @@ window.jogoVeterano = function (prefixo) {
   // ícones de controle em pontos (29/11/2026, opção "A" do dono): grade de 9 × 9 no quadro de 24, o mesmo passo dos glifos dos jogos
   // (≈ 2,2 px na tela). Cada ícone é reconhecido por um pedaço do próprio desenho (ICO_M) e trocado no lugar; o que não está na lista fica.
   var ICO = {
+    "recomecar2": "..####.#./.#....##./#....###./#......../#.......#/#.......#/.#.....#./..#####../.........",
     "envia": "..#####../.#.....#./#...#...#/#..###..#/#.#.#.#.#/#...#...#/#...#...#/.#.....#./..#####..",
     "pessoamais": ".###...../#...#..#./#...#.###/.###...#./........./.#####.../#.....#../#.....#../.........",
     "sair": ".....####/........#/..#.....#/.#......#/#######.#/.#......#/..#.....#/........#/.....####",
@@ -372,7 +373,7 @@ window.jogoVeterano = function (prefixo) {
     "formas": ".##..#..#/#..#..##./#..#..##./.##..#..#/........./..#..####/.#.#.#..#/######..#/.....####",
     "grafico3": "........./......##./......##./...##.##./...##.##./##.##.##./##.##.##./##.##.##./........."
   };
-  var ICO_M = [["envia", "M12 16V7.5"], ["pessoamais", "M3.5 20a6.5 6.5 0 0 1 13 0"], ["sair", "M15 4h4v16h-4"], ["entrar", "M14 4h4.5a2"], ["saida", "M10 4H5.5a2"], ["maiscirc", "M12 8v8M8 12h8"], ["trofeu", "M7 3h10v2h3"], ["trofeu", "M8 6H5v1a3"], ["dica", "M12 2a7 7 0 0 0-4 12.7"], ["cronometro", "M12 13.5V10M10 3h4"], ["info", "M12 11v5.5M12 7.6v.2"], ["lixeira", "M3 6h18M8 6V4"], ["email", "m4 7.5 8 6 8-6"], ["checar", "M6 12.6l4 4 8-8.6"], ["checar", "M5 12.5l4.5 4.5L19 7.5"], ["fechar", "M7 7l10 10"], ["olhofechado", "M10.6 5.1A10.6"], ["chevbaixo", "M6 9l6 6 6-6"], ["cadeado", "M7.6 10.4V7.6a4.4"], ["voltar", "M15 5l-7 7 7 7"], ["chev", "M9 5l7 7-7 7"], ["chevbaixo", "M6 9l6 6 6-6"], ["fechar", "M6 6l12 12M18 6L6 18"], ["fechar", "M6.5 6.5l11 11"], ["desfazer", "M9 14L4 9l5-5"], ["recomecar", "M3 12a9 9 0 1 0 3-6.7"], ["externo", "M14 4h6v6"], ["grade", "rect x=\"3.5\" y=\"3.5\" width=\"7\""], ["sino", "M6 9a6 6 0 0 1 12 0"], ["exportar", "M12 15V3.5"], ["importar", "M12 3.5V15"], ["baixar", "M12 4v11M7 10l5 5 5-5"], ["mais", "M12 5v14M5 12h14"], ["trofeu", "M8 4h8v5a4 4"], ["barras", "M5 20V13M10 20V6"], ["ajustes", "M4 7h9M17 7h3"], ["dica", "M9 18h6M10 21h4"], ["ajuda", "M9.3 9.3a2.8"], ["ajuda", "M9.5 9.4a2.6"], ["apagar", "M21 5H9l-6 7"], ["apagar", "M8.4 4.8h11.2"], ["compartilhar", "class=\"sh\""], ["casa", "M3.5 11 12 4.5"], ["borracha", "m7 21-4.3-4.3"], ["embaralhar", "M3 7h3.5c3"], ["olhofechado", "M3 3l18 18"], ["olho", "M2 12s3.6-7"], ["enviar", "M5 12h14M13 6l6 6-6 6"], ["seta", "M12 19V5"], ["lapis", "M4 20h4L19 9"], ["auto", "M12 3.5a8.5 8.5 0 0 1 0 17z"], ["auto", "M12 4a8 8 0 0 1 0 16z"], ["sol", "M12 2.5v2.2"], ["lua", "M20 14.5A8.5"], ["formas", "M15 4.5l4.5 4.5"], ["grafico3", "rect x=\"3.6\" y=\"13\""]];
+  var ICO_M = [["recomecar2", "M20 12a8 8 0 1 1-2.34-5.66"], ["envia", "M12 16V7.5"], ["pessoamais", "M3.5 20a6.5 6.5 0 0 1 13 0"], ["sair", "M15 4h4v16h-4"], ["entrar", "M14 4h4.5a2"], ["saida", "M10 4H5.5a2"], ["maiscirc", "M12 8v8M8 12h8"], ["trofeu", "M7 3h10v2h3"], ["trofeu", "M8 6H5v1a3"], ["dica", "M12 2a7 7 0 0 0-4 12.7"], ["cronometro", "M12 13.5V10M10 3h4"], ["info", "M12 11v5.5M12 7.6v.2"], ["lixeira", "M3 6h18M8 6V4"], ["email", "m4 7.5 8 6 8-6"], ["checar", "M6 12.6l4 4 8-8.6"], ["checar", "M5 12.5l4.5 4.5L19 7.5"], ["fechar", "M7 7l10 10"], ["olhofechado", "M10.6 5.1A10.6"], ["chevbaixo", "M6 9l6 6 6-6"], ["cadeado", "M7.6 10.4V7.6a4.4"], ["voltar", "M15 5l-7 7 7 7"], ["chev", "M9 5l7 7-7 7"], ["chevbaixo", "M6 9l6 6 6-6"], ["fechar", "M6 6l12 12M18 6L6 18"], ["fechar", "M6.5 6.5l11 11"], ["desfazer", "M9 14L4 9l5-5"], ["recomecar", "M3 12a9 9 0 1 0 3-6.7"], ["externo", "M14 4h6v6"], ["grade", "rect x=\"3.5\" y=\"3.5\" width=\"7\""], ["sino", "M6 9a6 6 0 0 1 12 0"], ["exportar", "M12 15V3.5"], ["importar", "M12 3.5V15"], ["baixar", "M12 4v11M7 10l5 5 5-5"], ["mais", "M12 5v14M5 12h14"], ["trofeu", "M8 4h8v5a4 4"], ["barras", "M5 20V13M10 20V6"], ["ajustes", "M4 7h9M17 7h3"], ["dica", "M9 18h6M10 21h4"], ["ajuda", "M9.3 9.3a2.8"], ["ajuda", "M9.5 9.4a2.6"], ["apagar", "M21 5H9l-6 7"], ["apagar", "M8.4 4.8h11.2"], ["compartilhar", "class=\"sh\""], ["casa", "M3.5 11 12 4.5"], ["borracha", "m7 21-4.3-4.3"], ["embaralhar", "M3 7h3.5c3"], ["olhofechado", "M3 3l18 18"], ["olho", "M2 12s3.6-7"], ["enviar", "M5 12h14M13 6l6 6-6 6"], ["seta", "M12 19V5"], ["lapis", "M4 20h4L19 9"], ["auto", "M12 3.5a8.5 8.5 0 0 1 0 17z"], ["auto", "M12 4a8 8 0 0 1 0 16z"], ["sol", "M12 2.5v2.2"], ["lua", "M20 14.5A8.5"], ["formas", "M15 4.5l4.5 4.5"], ["grafico3", "rect x=\"3.6\" y=\"13\""]];
   function iconesMin() {
     if (!root.hasAttribute("data-minimal") || !document.body) return;
     // botões que eram um caractere (✕ das bandejas, ⌫ do 5PILA) ganham o ícone em pontos
@@ -429,14 +430,19 @@ window.jogoVeterano = function (prefixo) {
           if (d) { dentro[x + "," + y] = 1; pts.push([x, y]); }
         }
         if (cf.m === "traco") el.style.strokeWidth = st0;
-        var o = "", ii = "", n = 0;
+        var o = "", ii = "", bd = [];
         for (var q = 0; q < pts.length; q++) {
           var a = pts[q][0], b = pts[q][1], borda = !(dentro[(a + 1) + "," + b] && dentro[(a - 1) + "," + b] && dentro[a + "," + (b + 1)] && dentro[a + "," + (b - 1)]);
           var c = '<circle cx="' + (cx + a * u).toFixed(2) + '" cy="' + (cy + b * u).toFixed(2) + '" r="' + (u * .4).toFixed(2) + '"';
           if (cf.m === "contorno" && !borda) ii += c + ' class="i"/>';
-          else if (cf.esparso && ((a + b) & 1)) continue;
-          else o += c + "/>";
+          else bd.push([Math.atan2(b, a), c]);
         }
+        // esparso (forminha "tracejada"): pontos sobre o próprio contorno, a cada dois passos, medidos pelo comprimento da linha
+        // (a amostra pela grade fazia escadinha nas diagonais: o triângulo saía quebrado e o losango sumia)
+        if (cf.esparso && el.getTotalLength) {
+          var L = el.getTotalLength(), nn = Math.max(6, Math.round(L / (2 * u)));
+          for (var q3 = 0; q3 < nn; q3++) { var pp = el.getPointAtLength(L * q3 / nn); o += '<circle cx="' + pp.x.toFixed(2) + '" cy="' + pp.y.toFixed(2) + '" r="' + (u * .4).toFixed(2) + '"/>'; }
+        } else for (var q2 = 0; q2 < bd.length; q2++) o += bd[q2][1] + "/>";
         var g = document.createElementNS(NS, "g");
         g.setAttribute("class", "pxf " + (cf.c || "") + " " + (el.getAttribute("class") || ""));
         var tr = el.getAttribute("transform"); if (tr) g.setAttribute("transform", tr);
