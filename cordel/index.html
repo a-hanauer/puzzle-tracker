@@ -159,7 +159,7 @@
   .palavras .pa.pk { background: var(--chave); color: var(--chave-ink); letter-spacing: .06em; }
 </style>
 <link rel="preload" href="fontes/CaesarDressing-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=163">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=164">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   .gh .gh-brand b { letter-spacing: .02em; font-stretch: 75%; font-size: 1.15rem; }   /* cabe ao lado da dica */
@@ -673,8 +673,8 @@
   const SIMB = { t: "⚫", k: "🔴", d: "💡" };
   function showEnd() {
     $("endTime").textContent = fmt(elapsed);
-    $("endSub").textContent = `#${dayNum} · nível ${P.l} de 7 · ${P.w.length} palavras` + (dicaUsada ? " · com dica" : " · sem dica");
-    if (window.semanaFim) semanaFim($("endSub"), semanaTempos("cordel:", dayNum), "tempo");   // últimos 7 dias
+    $("endSub").textContent = `${teste ? "Jogo livre" : `#${dayNum}`} · nível ${P.l} de 7 · ${P.w.length} palavras` + (dicaUsada ? " · com dica" : " · sem dica");
+    if (window.semanaFim) semanaFim($("endSub"), teste ? null : semanaTempos("cordel:", dayNum), "tempo");   // últimos 7 dias
     openModal("endOverlay");
   }
   $("shareBtn").addEventListener("click", () => {

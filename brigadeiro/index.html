@@ -124,7 +124,7 @@
   .fim-time small { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; color: var(--muted); }
   .demo svg { width: 200px; height: auto; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=163">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=164">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   .gh .gh-brand b { letter-spacing: .02em; font-stretch: 75%; font-size: 1.15rem; }   /* nome comprido: cabe ao lado da dica */
@@ -525,8 +525,8 @@
   }
   function showEnd() {
     $("endTime").innerHTML = `${inc} <small>${inc === 1 ? "inclinação" : "inclinações"}</small>`;
-    $("endSub").textContent = `#${dayNum} · ${inc === P.m ? "o mínimo possível" : `mínimo ${P.m}`} · ${dicaUsada ? "com dica" : "sem dica"}`;
-    if (window.semanaFim) semanaFim($("endSub"), semanaInclinacoes(), "inclinações");   // últimos 7 dias
+    $("endSub").textContent = `${teste ? `Jogo livre · nível ${nivelLivre} de 7` : `#${dayNum}`} · ${inc === P.m ? "o mínimo possível" : `mínimo ${P.m}`} · ${dicaUsada ? "com dica" : "sem dica"}`;
+    if (window.semanaFim) semanaFim($("endSub"), teste ? null : semanaInclinacoes(), "inclinações");   // últimos 7 dias
     openModal("endOverlay");
   }
   $("shareBtn").addEventListener("click", () => {

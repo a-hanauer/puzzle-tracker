@@ -561,3 +561,7 @@ html.gh-carregando, html.gh-carregando *, html.gh-carregando *::before, html.gh-
 .fim-pos { flex: none; margin-left: auto; padding: 5px 10px; border-radius: 99px; background: rgba(255, 255, 255, .2); color: inherit; font-size: .8rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fim-pos + svg, .fim-pos + .chev { margin-left: 8px !important; }
 .gh-fim-bar.perdeu .fim-pos { background: rgba(127, 127, 127, .16); }
+
+/* Jogo livre (30/11/2026, pedido do dono): a bandeja de fim é só o resultado e o pé (início · jogar outro).
+   Fora: figura, recorde, semana, grupo e compartilhar — são do desafio do dia. A classe vem de comum/proximo.js. */
+html.gh-livre .modal.fim :is(.fim-art, .fim-rec, .fim-semana, .fim-grupo, .fim-share, .fim-pos):not(#_):not(#_) { display: none !important; }
