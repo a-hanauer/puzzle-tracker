@@ -831,3 +831,6 @@ html[data-minimal] .dica-balao button:not(#_):not(#_) { border-radius: 0 !import
   font: 700 13px/1 var(--m-txt) !important; background: var(--m-tom) !important; color: var(--m-ink) !important; flex: 1; }
 html[data-minimal] .dica-balao button.sim:not(#_):not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 html[data-minimal] .gh-dica.pronta:not(#_) { color: var(--m-ink); }
+
+/* Doca na bandeja de fim (01/12/2026, pedido do dono): sem a linha em cima — o bloco acima já separa */
+html[data-minimal] .modal.fim .gh-doca:not(#_):not(#_):not(#_):not(#_) { border-top: 0 !important; }
