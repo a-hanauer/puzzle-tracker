@@ -817,3 +817,6 @@ html[data-minimal] .modal.fim .rec-pill:not(#_):not(#_):not(#_) { border-top: 0 
 html[data-minimal] .modal.fim .rec-pill svg:not(#_) { width: 16px; height: 16px; color: var(--m-ink); }
 html[data-minimal] .modal.fim :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#_):not(#_) { margin: 16px 0 0 !important; }
 html[data-minimal] .modal.fim .fim-grupo + .fim-semana:not(#_):not(#_):not(#_):not(#_) { margin-top: 8px !important; }
+
+/* pílulas de resultado do painel (30/11/2026): ✓, cronômetro e ✗ em grades de 7 × 7 a 14 px (passo 2 px), parelhos com o texto */
+html[data-minimal][data-jogo="painel"] .pl svg[data-px^="pl-"]:not(#_):not(#_):not(#_) { width: 14px !important; height: 14px !important; flex: none; }

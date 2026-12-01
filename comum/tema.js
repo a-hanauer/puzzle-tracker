@@ -347,6 +347,11 @@ window.jogoVeterano = function (prefixo) {
     "entrar": ".....####/........#/....#...#/.....#..#/#######.#/.....#..#/....#...#/........#/.....####",
     "saida": "####...../#......../#.....#../#......#./#..######/#......#./#.....#../#......../####.....",
     "maiscirc": "..#####../.#.....#./#...#...#/#...#...#/#.#####.#/#...#...#/#...#...#/.#.....#./..#####..",
+    // pílulas de resultado do painel (30/11/2026, pedido do dono: o cronômetro parecia maior que o ✓): grade de 7 × 7 a 14 px, os dois com a
+    // mesma largura (7 pontos) e a base na mesma linha; o ✓ com 5 de altura e o cronômetro com 6
+    "pl-checar": "......./......#/.....#./#...#../.#.#.../..#..../.......",
+    "pl-cronometro": "...#.../..###../.#.#.#./.#.#.#./.#...#./..###../.......",
+    "pl-fechar": "......./.#...#./..#.#../...#.../..#.#../.#...#./.......",
     "cronometro": "...###.../....#..../..#####.#/.#.....#./#...#...#/#...#...#/#.......#/.#.....#./..#####..",
     "info": "..#####../.#.....#./#...#...#/#.......#/#...#...#/#...#...#/#...#...#/.#.....#./..#####..",
     "lixeira": "...###.../#########/.#.....#./.#.#.#.#./.#.#.#.#./.#.#.#.#./.#.....#./..#####../.........",
@@ -405,6 +410,7 @@ window.jogoVeterano = function (prefixo) {
       for (var j = 0; j < ICO_M.length; j++) if (h.indexOf(ICO_M[j][1]) >= 0) { k = ICO_M[j][0]; break; }
       s.setAttribute("data-px", k || "");
       if (!k) continue;
+      if (s.closest(".pl") && ICO["pl-" + k]) { k = "pl-" + k; s.setAttribute("data-px", k); }   // pílula: grade menor, ícones parelhos
       var dots = '<g class="px-dots">' + pontos(ICO[k], 0, 0, 24) + "</g>", sh = s.querySelector("g.sh");
       if (sh) sh.innerHTML = dots; else s.innerHTML = dots;
     }
@@ -587,7 +593,7 @@ window.jogoVeterano = function (prefixo) {
     var h = document.head || root;
     var f = document.createElement("link"); f.rel = "stylesheet"; f.id = "min-fontes";
     f.href = "https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"; h.appendChild(f);
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=86"; h.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "min-css"; l.href = base + "minimal.css?v=87"; h.appendChild(l);
   }
   if (on()) { root.setAttribute("data-minimal", ""); injeta(); }
   window.GLIFOS = G;
