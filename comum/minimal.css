@@ -819,4 +819,4 @@ html[data-minimal] .modal.fim :is(.fim-semana, .fim-grupo):not(#_):not(#_):not(#
 html[data-minimal] .modal.fim .fim-grupo + .fim-semana:not(#_):not(#_):not(#_):not(#_) { margin-top: 8px !important; }
 
 /* pílulas de resultado do painel (30/11/2026): ✓, cronômetro e ✗ em grades de 7 × 7 a 14 px (passo 2 px), parelhos com o texto */
-html[data-minimal][data-jogo="painel"] .pl svg[data-px^="pl-"]:not(#_):not(#_):not(#_) { width: 14px !important; height: 14px !important; flex: none; }
+html[data-minimal][data-jogo="painel"] :is(.pl, .row .tx) svg[data-px^="pl-"]:not(#_):not(#_):not(#_) { width: 14px !important; height: 14px !important; flex: none; }
