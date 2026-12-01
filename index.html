@@ -654,6 +654,7 @@
 
   /* barras verticais */
   .vbars { position: relative; height: 120px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--border); }
+  .vbars .vbar i { max-height: 100%; }   /* nenhuma barra passa do gráfico (30/11/2026) */
   .vbars .guide { position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed var(--border); pointer-events: none; }
   .vbars .guide span { position: absolute; right: 0; top: -15px; font-size: .69rem; color: var(--faint); font-weight: 600; }
   .vbar { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: pointer; background: none; border: none; padding: 0; }
@@ -2217,11 +2218,13 @@ function renderNative(t0) {
     const mS = media(naSemana(seg0, addDays(seg0, 7))), mA = media(naSemana(segAnt, seg0));
     const rs = days.map(d => state.results[dayKey(d)]?.[g.id]);
     const withData = rs.filter(Boolean);
-    const max = withData[0]?.max || (g.id === "sanduba" ? 14 : 8);
+    // escala = o maior limite de tentativas dos 30 dias (o limite muda com o dia da semana: 20 / 14 / 10 no Sando); antes era o do 1º dia,
+    // e um dia de limite maior passava de 100% e subia por cima do título (30/11/2026)
+    const max = Math.max(...withData.map(r => Math.max(r.max || 0, r.tries || 0)), g.id === "sanduba" ? 14 : 8);
     const bars = days.map((d, i) => {
       const r = rs[i], rec = r && r.won && recDia.has(dayKey(d));
       const cls = !r ? "none" : r.won ? "full" + (rec ? " rec" : "") : "lost";
-      const h = !r ? 0 : r.won ? 100 * r.tries / max : 100;
+      const h = !r ? 0 : r.won ? Math.min(100, 100 * r.tries / max) : 100;
       const lab = !r ? "sem partida" : r.won ? `${r.tries} de ${r.max} tentativas${rec ? " · recorde" : ""}` : "não acertou";
       return `<button class="vbar ${cls}" data-lab="${esc(fmtDay(d) + " · " + lab)}" aria-label="${esc(fmtDay(d) + ": " + lab)}"><i style="height:${h}%"></i></button>`;
     }).join("");
