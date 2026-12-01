@@ -337,8 +337,27 @@
   // números gravados: 1 a N (o valor guardado 0 aparece como 1)
   const pt = (r, g) => { const t = g * Math.PI / 180; return [r * Math.sin(t), -r * Math.cos(t)]; };
   const f1 = v => v.toFixed(1);
-  const faixa = (A, a) => {
-    if (MINI) { const w = (R1 - RE) / (A - 1); return a === 0 ? [0, RE] : [RE + (a - 1) * w, RE + a * w]; }
+  // (01/12/2026, pedido do dono: no nível 7 os números do centro ficavam pequenos) no minimalista o eixo cresce conforme o número de
+  // raios até os números dele terem o tamanho dos outros discos; os discos que giram ficam um pouco mais finos (nunca menos de 28 de
+  // largura, a área de toque). Antes o eixo tinha sempre RE = 56. fsEixo/fsAnel = as mesmas contas do desenho.
+  const eixoCache = {};
+  function eixoR(A, nn) {
+    const k = A + "x" + nn; if (eixoCache[k]) return eixoCache[k];
+    const fsA = b => Math.min(21, (b - 12) * Math.PI / nn * .95);
+    const fsR = (b, a) => { const w = (R1 - b) / (A - 1), r0 = b + (a - 1) * w, rm = r0 + w / 2 - 2.5; return Math.min(w * .62, rm * Math.PI / nn * .95, 21); };
+    let best = RE, val = -1;
+    for (let b = RE; b <= 120; b += .5) {
+      if ((R1 - b) / (A - 1) < 28) break;
+      let m = fsA(b); for (let a = 1; a < A; a++) m = Math.min(m, fsR(b, a));
+      if (m > val + .05) { val = m; best = b; }
+    }
+    return (eixoCache[k] = best);
+  }
+  // fonte dos números no minimalista (01/12/2026, em teste a pedido do dono): IBM Plex Mono negrito em todos os níveis — a Doto, em
+  // pontos, perde a forma nos números pequenos do centro. Para voltar à Doto: "font-family:var(--m-num);font-weight:900".
+  const FONTE_MIN = () => "font-family:var(--m-txt);font-weight:700";
+  const faixa = (A, a, nn = n) => {
+    if (MINI) { const E = eixoR(A, nn), w = (R1 - E) / (A - 1); return a === 0 ? [0, E] : [E + (a - 1) * w, E + a * w]; }
     const w = (R1 - R0) / A; return [R0 + a * w, R0 + (a + 1) * w];
   };
   const anelPath = (r0, r1) => `M0 ${-r1}A${r1} ${r1} 0 1 1 0 ${r1}A${r1} ${r1} 0 1 1 0 ${-r1}ZM0 ${-r0}A${r0} ${r0} 0 1 0 0 ${r0}A${r0} ${r0} 0 1 0 0 ${-r0}Z`;
@@ -359,7 +378,7 @@
     if (window.jogosMinimal && jogosMinimal.on()) return mecanismoMin(A, n, passo, ok, giro, nums, rot, vivo, leve);
     let s = (ids ? DEFS : "") + `<circle r="${RB}" fill="url(#cfAro)"/><circle r="${RB - 1}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1"/><circle r="${RB - 6}" fill="#0e0f11"/><circle r="${R1 + 2}" fill="url(#cfAro)"/>`;
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), g = giro(a), eixo = a === 0;
+      const [r0, r1] = faixa(A, a, n), g = giro(a), eixo = a === 0;
       s += `<g class="anel${eixo ? " eixo" : ""}" data-a="${a}"><path d="${anelPath(r0, r1)}" fill-rule="evenodd" fill="${eixo ? "#141518" : a % 2 ? "#d5d9dd" : "#c8cdd2"}"/>`;
       if (!eixo) s += `<path d="${anelPath(r0, r1)}" fill-rule="evenodd" fill="url(#cfEsc)"/>`;
       // graduação gravada na borda de fora do anel: 5 risquinhos por fatia, o da divisa maior (gira com o anel)
@@ -373,9 +392,9 @@
     }
     ok.forEach((v, j) => { if (v) s += `<path d="${setor(R0 + 1, R1 - 1.5, j * passo - passo / 2 + 1.2, j * passo + passo / 2 - 1.2)}" fill="rgba(46,204,113,.2)"/>`; });
     // o anel sob o dedo: contorno claro, para não girar o vizinho sem perceber
-    if (vivo > 0) { const [r0, r1] = faixa(A, vivo); s += `<path d="${anelPath(r0 + 1, r1 - 1)}" fill-rule="evenodd" fill="rgba(255,255,255,${leve ? .1 : .14})"/><circle r="${r0 + 1.6}" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="${r1 - 1.6}" fill="none" stroke="#fff" stroke-width="2.2"/>`; }
+    if (vivo > 0) { const [r0, r1] = faixa(A, vivo, n); s += `<path d="${anelPath(r0 + 1, r1 - 1)}" fill-rule="evenodd" fill="rgba(255,255,255,${leve ? .1 : .14})"/><circle r="${r0 + 1.6}" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="${r1 - 1.6}" fill="none" stroke="#fff" stroke-width="2.2"/>`; }
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), rm = a === 0 ? r1 - 11 : (r0 + r1) / 2 - 2.5, g = giro(a), fs = Math.min((r1 - r0) * .62, rm * Math.PI / n * .95, 21);
+      const [r0, r1] = faixa(A, a, n), rm = a === 0 ? r1 - 11 : (r0 + r1) / 2 - 2.5, g = giro(a), fs = Math.min((r1 - r0) * .62, rm * Math.PI / n * .95, 21);
       for (let k = 0; k < n; k++) {
         const [x, y] = pt(rm, (k - rot[a]) * passo + g), t = nums[a][k];
         // gravado: no metal, cinza escuro com um fio de luz embaixo; no eixo preto, branco
@@ -400,16 +419,16 @@
     let s = "";   // sem o aro de fora: o disco de fora já fecha o mostrador
     // raio destravado: só a marca vermelha na ponta (28/11/2026: sem o véu vermelho sobre os discos)
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), g = giro(a), eixo = a === 0;
+      const [r0, r1] = faixa(A, a, n), g = giro(a), eixo = a === 0;
       s += `<g class="anel${eixo ? " eixo" : ""}" data-a="${a}">${r0 ? `<path d="${anelPath(r0, r1)}" fill-rule="evenodd" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>` : `<circle r="${r1}" fill="${eixo ? "var(--m-ink)" : "transparent"}"/>`}`;
       s += `</g><circle r="${r1}" fill="none" stroke="var(--m-ink)" stroke-width="1.3"/>`;
     }
-    if (vivo > 0) { const [r0, r1] = faixa(A, vivo); s += `<circle r="${r0 + 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/><circle r="${r1 - 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/>`; }
+    if (vivo > 0) { const [r0, r1] = faixa(A, vivo, n); s += `<circle r="${r0 + 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/><circle r="${r1 - 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/>`; }
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), rm = r0 ? (r0 + r1) / 2 - 2.5 : r1 - 12, g = giro(a), fs = Math.min(r0 ? (r1 - r0) * .62 : 21, rm * Math.PI / n * .95, 21);
+      const [r0, r1] = faixa(A, a, n), rm = r0 ? (r0 + r1) / 2 - 2.5 : r1 - 12, g = giro(a), fs = Math.min(r0 ? (r1 - r0) * .62 : 21, rm * Math.PI / n * .95, 21);
       for (let k = 0; k < n; k++) {
         const [x, y] = pt(rm, (k - rot[a]) * passo + g);
-        s += `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(fs)}" text-anchor="middle" dominant-baseline="central" style="font-family:var(--m-num);font-weight:900" fill="${a === 0 ? "var(--m-bg)" : "var(--m-ink)"}" pointer-events="none">${nums[a][k] + 1}</text>`;
+        s += `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(fs)}" text-anchor="middle" dominant-baseline="central" style="${FONTE_MIN(n)}" fill="${a === 0 ? "var(--m-bg)" : "var(--m-ink)"}" pointer-events="none">${nums[a][k] + 1}</text>`;
       }
     }
     for (let j = 0; j < n; j++) {
@@ -475,8 +494,9 @@
     if (d < R0 || d > 202) return -1;                      // manopla (parada) ou fora do mostrador
     if (d >= R1) return A - 1;                             // trilho e aro: anel de fora
     if (MINI) {                                            // minimalista: eixo cheio até RE (só a beirada vale como o 1º anel)
-      if (d < RE) return d > RE * .85 ? 1 : -1;
-      return Math.min(A - 1, 1 + Math.floor((d - RE) / ((R1 - RE) / (A - 1))));
+      const E = eixoR(A, n);
+      if (d < E) return d > E * .85 ? 1 : -1;
+      return Math.min(A - 1, 1 + Math.floor((d - E) / ((R1 - E) / (A - 1))));
     }
     const w = (R1 - R0) / A, f = (d - R0) / w, a = Math.min(A - 1, Math.floor(f));
     if (a === 0) return f > .7 ? 1 : -1;                   // eixo: não gira (a beirada de fora vale como o 1º anel)

@@ -421,6 +421,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   seg 4 × 6, ter 4 × 8, qua 4 × 10, qui 5 × 8, sex 5 × 10, sáb 5 × 10 e dom 5 × 12, os dois com "porta única" (no começo só um disco se acha
   olhando o eixo; `portasIniciais`). Antes: 3×6, 3×8, 4×6, 4×8, 4×10, 5×8, 5×10 (os #1–#5 ficam). Com 12 raios os números do eixo ficam
   mais perto da borda dele (`r1 - 11`/`r1 - 12`) para caberem maiores. Seis discos ficou de fora: anéis finos demais para o toque.
+  Números do centro (01/12/2026, pedido do dono): no minimalista o eixo cresce conforme os raios (`eixoR(A, n)`: o tamanho que deixa os números
+  dele iguais aos dos outros discos, com disco que gira de no mínimo 28 de largura; 5 × 12: eixo 70 em vez de 56) — `faixa` e `anelEm` usam o
+  mesmo valor. Números do cofre no minimalista em IBM Plex Mono negrito (`FONTE_MIN`, em teste: a Doto em pontos perde forma pequena).
   cada raio da solução é uma permutação sorteada, todo disco usa todos os símbolos. `desafios.json` (400 dias,
   `v: 2`, na rotação da solução) e `livre.json`. Partida salva de outro desafio no mesmo dia é descartada, com o tempo nas
   estatísticas (`loadDaily`).
