@@ -820,3 +820,14 @@ html[data-minimal] .modal.fim .fim-grupo + .fim-semana:not(#_):not(#_):not(#_):n
 
 /* pílulas de resultado do painel (30/11/2026): ✓, cronômetro e ✗ em grades de 7 × 7 a 14 px (passo 2 px), parelhos com o texto */
 html[data-minimal][data-jogo="painel"] :is(.pl, .row .tx) svg[data-px^="pl-"]:not(#_):not(#_):not(#_) { width: 14px !important; height: 14px !important; flex: none; }
+
+/* Balão da dica (30/11/2026, pedido do dono: estava sem fundo e com o botão amarelo): bandeja opaca com linha fina, canto reto, sem sombra
+   nem animação; "Agora não" = secundário (--m-tom), "Usar dica" = primário (cheio em tinta). Lâmpada pronta sem o amarelo. */
+html[data-minimal] .dica-balao:not(#_):not(#_) { background: var(--m-bg) !important; color: var(--m-ink); border: 1px solid var(--m-fraco);
+  border-radius: 0 !important; box-shadow: none !important; animation: none !important; padding: 14px 16px;
+  font: 400 13px/1.5 var(--m-txt) !important; max-width: min(340px, calc(100vw - 32px)); }
+html[data-minimal] .dica-balao .acoes:not(#_) { gap: 8px; margin-top: 12px; }
+html[data-minimal] .dica-balao button:not(#_):not(#_) { border-radius: 0 !important; border: 0; min-height: 44px; padding: 0 16px;
+  font: 700 13px/1 var(--m-txt) !important; background: var(--m-tom) !important; color: var(--m-ink) !important; flex: 1; }
+html[data-minimal] .dica-balao button.sim:not(#_):not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+html[data-minimal] .gh-dica.pronta:not(#_) { color: var(--m-ink); }
