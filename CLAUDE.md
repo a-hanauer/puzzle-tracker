@@ -424,6 +424,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Números do centro (01/12/2026, pedido do dono): no minimalista o eixo cresce conforme os raios (`eixoR(A, n)`: o tamanho que deixa os números
   dele iguais aos dos outros discos, com disco que gira de no mínimo 28 de largura; 5 × 12: eixo 70 em vez de 56) — `faixa` e `anelEm` usam o
   mesmo valor. Números do cofre no minimalista em IBM Plex Mono negrito (`FONTE_MIN`, em teste: a Doto em pontos perde forma pequena).
+  Marcas dos raios no centro (01/12/2026, ideia do dono): no minimalista os risquinhos saem da borda e viram uma rosa no miolo do eixo (de
+  0,25 a 0,37 do raio do eixo, na cor do fundo; raio destravado = ponto vermelho a 0,31); com a borda livre os discos vão até R1 = 196
+  (era 182) — no 5 × 12 os números passam de 14,4 para 17,5.
   cada raio da solução é uma permutação sorteada, todo disco usa todos os símbolos. `desafios.json` (400 dias,
   `v: 2`, na rotação da solução) e `livre.json`. Partida salva de outro desafio no mesmo dia é descartada, com o tempo nas
   estatísticas (`loadDaily`).
