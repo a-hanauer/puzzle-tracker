@@ -411,8 +411,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Estratégia = cadeia** (27/11/2026): `cadeia(P)` em motor.mjs — com o eixo travado, sempre há um disco que só cabe numa
   posição sem repetir símbolo com os já travados; trava e repete. O gerador só aceita desafios com cadeia e solução única; a
   dica gira o próximo disco da cadeia e diz por quê; o "Como jogar" ensina o método ("Como pensar").
-- `cofre/gerador.mjs` (EPOCH 27/11/2026; `NIVEL` = [discos, raios]): seg 3 × 6, ter 3 × 8, qua 4 × 6, qui 4 × 8, sex 4 × 10,
-  sáb 5 × 8, dom 5 × 10; cada raio da solução é uma permutação sorteada, todo disco usa todos os símbolos. `desafios.json` (400 dias,
+- `cofre/gerador.mjs` (EPOCH 27/11/2026; `NIVEL` = [discos, raios, porta única]). Desde o #6 (02/12/2026; pedido do dono: nível 1 fácil demais, o antigo 3 virou o 1):
+  seg 4 × 6, ter 4 × 8, qua 4 × 10, qui 5 × 8, sex 5 × 10, sáb 5 × 10 e dom 5 × 12, os dois com "porta única" (no começo só um disco se acha
+  olhando o eixo; `portasIniciais`). Antes: 3×6, 3×8, 4×6, 4×8, 4×10, 5×8, 5×10 (os #1–#5 ficam). Com 12 raios os números do eixo ficam
+  mais perto da borda dele (`r1 - 11`/`r1 - 12`) para caberem maiores. Seis discos ficou de fora: anéis finos demais para o toque.
+  cada raio da solução é uma permutação sorteada, todo disco usa todos os símbolos. `desafios.json` (400 dias,
   `v: 2`, na rotação da solução) e `livre.json`. Partida salva de outro desafio no mesmo dia é descartada, com o tempo nas
   estatísticas (`loadDaily`).
 

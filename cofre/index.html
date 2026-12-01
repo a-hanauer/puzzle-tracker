@@ -197,7 +197,7 @@
       <li>Procure o disco que tem <b>uma posição só</b> sem repetir nada com o eixo. Sempre existe um. Deixe-o ali: ele está certo.</li>
       <li>Agora compare os outros com o eixo <b>e</b> com o disco que você acertou. De novo, um deles só cabe numa posição. Siga assim até o último.</li>
     </ul>
-    <p>A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (3 discos, 6 raios) e <b>domingo é nível 7</b> (5 discos, 10 raios).</p>
+    <p>A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (4 discos, 6 raios) e <b>domingo é nível 7</b> (5 discos, 12 raios).</p>
     <p>No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
     <button class="btn-main" data-close>Jogar</button>
   </div>
@@ -360,7 +360,7 @@
     // o anel sob o dedo: contorno claro, para não girar o vizinho sem perceber
     if (vivo > 0) { const [r0, r1] = faixa(A, vivo); s += `<path d="${anelPath(r0 + 1, r1 - 1)}" fill-rule="evenodd" fill="rgba(255,255,255,.14)"/><circle r="${r0 + 1.6}" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="${r1 - 1.6}" fill="none" stroke="#fff" stroke-width="2.2"/>`; }
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), rm = (r0 + r1) / 2 - 2.5, g = giro(a), fs = Math.min((r1 - r0) * .62, rm * Math.PI / n * .95, 21);
+      const [r0, r1] = faixa(A, a), rm = a === 0 ? r1 - 11 : (r0 + r1) / 2 - 2.5, g = giro(a), fs = Math.min((r1 - r0) * .62, rm * Math.PI / n * .95, 21);
       for (let k = 0; k < n; k++) {
         const [x, y] = pt(rm, (k - rot[a]) * passo + g), t = nums[a][k];
         // gravado: no metal, cinza escuro com um fio de luz embaixo; no eixo preto, branco
@@ -391,7 +391,7 @@
     }
     if (vivo > 0) { const [r0, r1] = faixa(A, vivo); s += `<circle r="${r0 + 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/><circle r="${r1 - 1.5}" fill="none" stroke="var(--m-red)" stroke-width="2.4"/>`; }
     for (let a = 0; a < A; a++) {
-      const [r0, r1] = faixa(A, a), rm = r0 ? (r0 + r1) / 2 - 2.5 : r1 - 16, g = giro(a), fs = Math.min(r0 ? (r1 - r0) * .62 : 21, rm * Math.PI / n * .95, 21);
+      const [r0, r1] = faixa(A, a), rm = r0 ? (r0 + r1) / 2 - 2.5 : r1 - 12, g = giro(a), fs = Math.min(r0 ? (r1 - r0) * .62 : 21, rm * Math.PI / n * .95, 21);
       for (let k = 0; k < n; k++) {
         const [x, y] = pt(rm, (k - rot[a]) * passo + g);
         s += `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(fs)}" text-anchor="middle" dominant-baseline="central" style="font-family:var(--m-num);font-weight:900" fill="${a === 0 ? "var(--m-bg)" : "var(--m-ink)"}" pointer-events="none">${nums[a][k] + 1}</text>`;
