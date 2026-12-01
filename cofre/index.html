@@ -523,8 +523,13 @@
     if (drag.longe < 10) return;                           // ainda é toque
     const nt = dentes(drag.acc);
     if (nt !== drag.notch) { drag.notch = nt; if (window.jogosHaptico) jogosHaptico(); }
-    desvio = { a: drag.a, graus: nt * passoG() };
-    render();
+    drag.alvo = nt * passoG();
+    if (!drag.anda) { const d0 = drag; const anda = () => {
+      if (drag !== d0) return;
+      const g = desvio && desvio.a === d0.a ? desvio.graus : 0, falta = d0.alvo - g;
+      desvio = { a: d0.a, graus: Math.abs(falta) < .4 ? d0.alvo : g + falta * .45 }; render();
+      if (Math.abs(falta) >= .4) requestAnimationFrame(anda); else d0.anda = false;
+    }; drag.anda = true; requestAnimationFrame(anda); }
   });
   const fimDrag = e => {
     if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
@@ -560,7 +565,7 @@
     riscos(dx);
     const nt = Math.round(dx / RISCO);
     if (nt !== reguaDrag.notch) { reguaDrag.notch = nt; if (window.jogosHaptico) jogosHaptico(); }
-    desvio = nt ? { a: sel, graus: nt * passoG() } : null;
+    desvio = { a: sel, graus: dx / RISCO * passoG() };   // o disco gira junto com os riscos (contínuo); solta = encaixa no dente mais perto
     render();
   });
   const fimRegua = e => {

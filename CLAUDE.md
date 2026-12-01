@@ -402,6 +402,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   de meia volta dava tranco); toque x arrasto por 10 px de dedo; toque = um passo, **horário na metade direita do cofre, anti-horário na esquerda**;
   o disco tocado fica **escolhido** (`sel`, contorno; no minimalista vermelho) e a **régua** embaixo do tabuleiro (`#regua`, 26 px por fatia,
   riscos que seguem o dedo, agulha no meio; toque nas metades = ±1) gira ele sem o dedo cobrir os números. Sem setas (o dono recusou).
+  Movimento (01/12/2026, o dono achou confuso ver os números trocarem de lugar sem girar): pela régua o disco gira contínuo junto com os riscos e
+  encaixa no dente mais perto ao soltar; no arrasto direto, cada dente é alcançado com um giro curto (`drag.alvo`, ~100 ms), não um salto.
 - **Visual = mostrador de segredo de cofre** (o dono mandou a foto de um, 27/11/2026; antes houve "esmalte liso" e "metal
   polido"): aro cromado, trilho preto, discos de alumínio escovado com a graduação gravada (5 risquinhos por fatia, giram com o
   disco) e brilho fixo de cima; no centro, a manopla serrilhada com tampa preta. Cada raio tem uma marca branca no trilho
