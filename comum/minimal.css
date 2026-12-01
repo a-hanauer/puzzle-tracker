@@ -834,3 +834,9 @@ html[data-minimal] .gh-dica.pronta:not(#_) { color: var(--m-ink); }
 
 /* Doca na bandeja de fim (01/12/2026, pedido do dono): sem a linha em cima — o bloco acima já separa */
 html[data-minimal] .modal.fim .gh-doca:not(#_):not(#_):not(#_):not(#_) { border-top: 0 !important; }
+
+/* Cofre, régua de girar (01/12/2026): tecla = --m-tom, canto reto, sem sombra; riscos em tinta; agulha em tinta, vermelha enquanto gira */
+html[data-minimal][data-jogo="cofre"] .regua:not(#_):not(#_) { background: var(--m-tom) !important; border-radius: 0 !important; box-shadow: none !important; }
+html[data-minimal][data-jogo="cofre"] .regua line:not(#_) { stroke: var(--m-ink); stroke-width: 1.2; opacity: .55; }
+html[data-minimal][data-jogo="cofre"] .regua .agulha:not(#_) { background: var(--m-ink) !important; border-radius: 0 !important; width: 2px; margin-left: -1px; }
+html[data-minimal][data-jogo="cofre"] .regua.ativa .agulha:not(#_) { background: var(--m-red) !important; }

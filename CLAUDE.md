@@ -397,7 +397,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   cor + forma): discos concêntricos e um número gravado por fatia, de 1 a N (N = nº de discos; o valor guardado 0 aparece como 1):
   cinza escuro com fio de luz embaixo no metal, branco no eixo preto. Resolvido = **em cada raio, um número de cada** (sudoku em
   roda; com 4 discos, 1, 2, 3 e 4 em todo raio). Os desafios são os mesmos (só muda o desenho). O disco preto do centro é o
-  **eixo, fixo**; os outros giram. Arrastar gira (encaixe por fatia, vibração a cada uma); toque = um passo no sentido horário.
+  **eixo, fixo**; os outros giram. Interação (01/12/2026, pedido do dono: "melhor de jogar", não mais fácil): arrastar gira **em dentes**
+  (o disco anda fatia por fatia sob o dedo, números sempre nos raios, vibração em cada dente; o ângulo é somado a cada movimento — antes passar
+  de meia volta dava tranco); toque x arrasto por 10 px de dedo; toque = um passo, **horário na metade direita do cofre, anti-horário na esquerda**;
+  o disco tocado fica **escolhido** (`sel`, contorno; no minimalista vermelho) e a **régua** embaixo do tabuleiro (`#regua`, 26 px por fatia,
+  riscos que seguem o dedo, agulha no meio; toque nas metades = ±1) gira ele sem o dedo cobrir os números. Sem setas (o dono recusou).
 - **Visual = mostrador de segredo de cofre** (o dono mandou a foto de um, 27/11/2026; antes houve "esmalte liso" e "metal
   polido"): aro cromado, trilho preto, discos de alumínio escovado com a graduação gravada (5 risquinhos por fatia, giram com o
   disco) e brilho fixo de cima; no centro, a manopla serrilhada com tampa preta. Cada raio tem uma marca branca no trilho
