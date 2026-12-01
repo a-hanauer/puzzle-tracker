@@ -96,7 +96,7 @@ header.gh {
   height: 36px; padding: 0 14px; border-radius: 99px; border: 0; cursor: pointer;
   background: rgba(127, 127, 127, .13); color: var(--gh-ink); font: inherit; font-weight: 700; font-size: .9rem;
 }
-.gh-lv-ops.num button { width: 36px; padding: 0; }
+.gh-lv-ops.gh-lv-num button { width: 36px; padding: 0; }
 .gh-lv-ops button[aria-pressed="true"] { background: var(--gh-accent); color: var(--fim-btn-ink, #fff); }
 .gh-lv-esc { display: flex; justify-content: space-between; margin: 7px 4px 0; font-size: .69rem; font-weight: 600; color: var(--gh-muted); }
 .gh-free {

@@ -38,7 +38,7 @@ window.ghNivel = function (el, { niveis, atual, aoMudar, aoSortear }) {
     if (pop && !pop.hidden) { fechar(); return; }
     if (!pop) { pop = document.createElement("div"); pop.className = "gh-lv-pop"; meta.appendChild(pop); }
     const redondo = niveis.every(n => String(n.curto || n.rotulo).length <= 2);
-    pop.innerHTML = `<div class="gh-lv-t">Dificuldade</div><div class="gh-lv-ops${redondo ? " num" : ""}">` +
+    pop.innerHTML = `<div class="gh-lv-t">Dificuldade</div><div class="gh-lv-ops${redondo ? " gh-lv-num" : ""}">` +
       niveis.map(n => `<button type="button" data-v="${n.v}" aria-pressed="${String(n.v) === String(cur.v)}">${n.opcao || n.curto || n.rotulo}</button>`).join("") +
       `</div>${redondo ? '<div class="gh-lv-esc"><span>mais fácil</span><span>mais difícil</span></div>' : ""}`;
     pop.querySelectorAll("button[data-v]").forEach(b => b.addEventListener("click", ev => {

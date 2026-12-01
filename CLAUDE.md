@@ -204,6 +204,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Contraste** (28/11/2026): no modo, `--accent`/`--bad` viram tinta (branca no escuro); botão com `color:#fff` fixo some. Regra em
   minimal.css troca o texto para `--m-bg` (inline `background:var(--bad|--accent)` e, no Sando, Enter, bolha "closer", botão do fim).
   Conferir com `proto/contraste.py` (abre cada página e cada bandeja nos dois temas e lista texto com contraste < 1,6).
+- **Seletor de dificuldade do extra, classe própria** (01/12/2026): as opções em número usavam a classe `num`, que o Cofre também usa nos números dos discos (`.num { pointer-events: none }`), e o toque não pegava; agora `.gh-lv-num`. Classe nova em componente comum: sempre com prefixo `gh-`.
 - **Seletor de dificuldade do extra** (`.gh-lv-pop`, 28/11/2026): no modo `--gh-surface` é transparente; a bandeja flutuante usa `--m-bg`
   opaco com linha fina. Bandeja/menu que flutua sobre o tabuleiro nunca pode herdar fundo transparente.
 - **Cores que escapavam** (28/11/2026): variáveis de tinta/apoio dos jogos que o modo não trocava (Sando `--miolo`, `--tile-text`,
