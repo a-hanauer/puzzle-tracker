@@ -541,8 +541,12 @@
   function closeModal(el) { el.classList.remove("open"); }
   document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-close]")) closeModal(o); }));
   $("helpBtn").addEventListener("click", () => openModal("helpOverlay"));
-  // exemplo na ajuda: um brigadeiro de granulado rosa rolando até a forminha rosa
-  $("demo").innerHTML = `<svg viewBox="0 0 300 100"><defs><radialGradient id="bri" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#8a5636"/><stop offset=".5" stop-color="#4f2c18"/><stop offset="1" stop-color="#2b170b"/></radialGradient></defs>
+  // exemplo na ajuda: um brigadeiro rolando até a forminha. No minimalista, sem gradiente nem cor:
+  // o doce é contorno (m-doce) e a forminha é tracejada (m-forminha), como no tabuleiro do modo.
+  $("demo").innerHTML = MIN
+    ? `<svg viewBox="0 0 300 100"><g transform="translate(250 50)">${formaMin(0, 0, 0, 38, "m-forminha")}</g><g transform="translate(70 50)">${formaMin(0, 0, 0, 27, "m-doce")}</g>
+      <path d="M118 50h80m-9-9 9 9-9 9" stroke="var(--m-sub)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".75"/></svg>`
+    : `<svg viewBox="0 0 300 100"><defs><radialGradient id="bri" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#8a5636"/><stop offset=".5" stop-color="#4f2c18"/><stop offset="1" stop-color="#2b170b"/></radialGradient></defs>
     <rect width="300" height="100" rx="18" style="fill:var(--papel)"/>${forminha(250, 50, CUPS[0])}<g transform="translate(70 50)">${brigadeiro(31, 1, 0)}</g>
     <path d="M118 50h80m-9-9 9 9-9 9" stroke="#b0466f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".75"/></svg>`;
 
