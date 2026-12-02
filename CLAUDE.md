@@ -387,7 +387,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   só aparece no modo; o texto completo (`.ajuda-full`) fica para o normal. O curto mantém só a regra básica, sem as
   referências lúdicas do tema, sem dificuldade/níveis e sem jogo livre; a ilustração (demo) e os créditos continuam.
   O `.ajuda-min` é escondido no normal pelo `comum/cabecalho.css`; o `minimal.css` mostra ele e esconde o `.ajuda-full`.
-  O normal fica igual (o texto completo e a ordem de antes).
+  O normal fica igual (o texto completo e a ordem de antes). 5PILA e Sando ganharam apoio visual no curto: as três
+  legendas do 5PILA (contagens e marcação, com as cores do modo; a frase "5 pilas" fica no normal via `.sem-min`)
+  e um diagrama do intervalo do Sando (`.ajuda-demo`, as mesmas bolhas/linha/ponto do tabuleiro). O botão "Jogar"
+  saiu das bandejas de ajuda — o ✕ e o fundo fecham.
 
 - **`:not(#_)` no minimalista — o que pode e o que não pode sair** (02/12/2026): cada `:not(#_)` vale
   **1 id** de especificidade, e vários são load-bearing. Saiu tudo o que estava escopado **por jogo**

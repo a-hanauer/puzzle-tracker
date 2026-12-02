@@ -836,3 +836,17 @@ html[data-minimal][data-jogo="cofre"] .regua.ativa .agulha { background: var(--m
 .ajuda-min { display: none; }
 html[data-minimal] .ajuda-min { display: block; }
 html[data-minimal] .ajuda-full { display: none !important; }
+
+/* 5PILA: as legendas do Como jogar voltam no minimal, com as cores do modo; só a frase do tema fica no normal */
+html[data-minimal] .sem-min { display: none !important; }
+[data-minimal][data-jogo="5pila"] .legend { color: var(--m-sub) !important; }
+[data-minimal][data-jogo="5pila"] .legend span { color: var(--m-sub) !important; }
+[data-minimal][data-jogo="5pila"] .legend .pilas .g { color: var(--m-red) !important; }
+[data-minimal][data-jogo="5pila"] .legend .pilas .y { color: var(--m-ink) !important; }
+[data-minimal][data-jogo="5pila"] .legend .pilas .r { color: var(--m-sub) !important; }
+[data-minimal][data-jogo="5pila"] .legend .count-cell { background: var(--m-tom) !important; border: 0 !important; color: var(--m-ink) !important; }
+[data-minimal][data-jogo="5pila"] .legend .count-cell.cg { color: var(--m-red) !important; }
+[data-minimal][data-jogo="5pila"] .legend .count-cell.cr { color: var(--m-sub) !important; }
+
+/* Sando: diagrama do intervalo no Como jogar (só no minimal) */
+[data-minimal][data-jogo="sando"] .ajuda-demo { display: flex; flex-direction: column; align-items: center; height: 132px; margin: 6px auto 12px; }
