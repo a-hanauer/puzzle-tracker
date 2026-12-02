@@ -424,6 +424,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   página, para a varredura de títulos). O CSS continua em `.gh .gh-brand h1` (margem 0), inclusive no minimalista;
   conferido pixel a pixel no modo normal, claro e escuro.
 
+- **Setas da semana no minimal** (02/12/2026, achado do dono: a esquerda apontava para a direita): o id `rkAnt` virou
+  `rkAntD`/`rkAntS` e a regra da seta esquerda não casava; além disso o default `.wk .ar` tinha `:not(#_):not(#_)`
+  (2 ids) e vencia a regra especial (1 id). O default perdeu o `:not` e a especial passou a valer; a seta anterior
+  aponta para a esquerda e a próxima para a direita (as duas semanas, Hoje e Semana).
+
 - **IDs únicos no DOM** (02/12/2026, dívida invisível): os galhos que só existem um por vez tinham ids repetidos.
   No painel, o Ranking tem `rkAntD`/`rkProxD`/`rkHojeD` (Hoje) e `rkAntS`/`rkProxS`/`rkHojeS` (Semana); os sheets de
   grupo, `gSairMenu` (menu), `gNomeEd`/`gErrEd`/`gSairEd` (editar), `gCod`/`gErrEntrar` (entrar) e
