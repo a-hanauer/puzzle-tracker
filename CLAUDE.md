@@ -88,14 +88,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   depois de jogar, "🥇 1º de 2" + quem está perto ("Bia 3:40 💡" / "Bia lidera com 142 pts"); antes, quem jogou, o melhor e "sua vez ›" (toque = Ranking) e um pontinho no troféu quando há
   resultado novo de amigo (`jogosDoDia.rankVisto`). Toque num nome no ranking = perfil (refeito em 02/12/2026, abaixo).
 
-- **Perfil no Ranking, refeito** (02/12/2026, pedido do dono: as duas telas estavam ruins): cabeçalho com avatar, nome,
-  sequência e grupo; **Semana | Mês | Sempre**. **Você:** "Hoje" com o resultado e a posição no grupo de cada jogo, "Seus
-  números" (1º lugares, jogos, dias com dica), "Melhores por jogo" e as ações "Ver o dia" e "Ver Estatísticas". **Outra
-  pessoa:** "Duelo" compacto (total, barra, empates), "Por jogo" **recolhido** num `<details>` (resumo "Por jogo · N"),
-  "Hoje" lado a lado com o vencedor em tinta e "Recordes". Saíram os números gigantes, a barra dourada, os emojis e a
-  tabela antiga; a dica virou uma etiqueta com espaço. Os cartões usam `.gc` (área de pontos no minimal, superfície no
-  normal); números em Doto; `.pf-page` reserva o pé para a barra de abas. O "Abrir o Ranking" da Conta passou a usar
-  `irPara` (chamava `abrirPagina`, que não existia).
+- **Perfil no Ranking, refeito** (02/12/2026, pedido do dono: as duas telas estavam ruins): **ao tocar em você no
+  Ranking, o app abre a aba Estatísticas** — não há perfil de si mesmo (a tela repetia o seletor Semana | Mês | Sempre e
+  os números das Estatísticas). O perfil agora é **só de outra pessoa**: cabeçalho com avatar, nome, sequência e grupo;
+  "Duelo" compacto (total, barra, empates) com "Por jogo" **recolhido** num `<details>` (resumo "Por jogo · N"), "Hoje"
+  lado a lado com o vencedor em tinta e "Recordes". Saíram os números gigantes, a barra dourada, os emojis e a tabela
+  antiga; a dica virou uma etiqueta com espaço. Os cartões usam `.gc` (área de pontos no minimal, superfície no normal);
+  números em Doto; `.pf-page` reserva o pé para a barra de abas. Um estado antigo de perfil de si mesmo também redireciona
+  para Estatísticas. O "Abrir o Ranking" da Conta passou a usar `irPara` (chamava `abrirPagina`, que não existia).
 
 ## Consistência visual (muito importante)
 
