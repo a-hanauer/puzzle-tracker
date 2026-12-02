@@ -356,6 +356,19 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`--m-pt`, 1,5 px a cada 2,5 px em `--m-fraco` — opção "A" do dono, 29/11/2026, mais fino; antes 2 a cada 3 e, no começo, 5 px, feita com background e 3 ids para vencer a regra da pureza): lista de jogos (`.row`, `.app`), grupos de Ajustes e cartões das Estatísticas (em cima, embaixo e entre linhas), blocos do Ranking, `.nj`, aviso do tempo de fora
   e blocos da bandeja de fim (`.fim-semana`, `.fim-grupo`). Linha nova de lista no modo: usar `--m-pt`, não `border`. Navegação (barra de abas, doca) fica com linha cheia de 1 px em `--m-fraco` (29/11/2026, pedido do dono: elemento de UI importante merece divisão sólida; pontilhado só entre conteúdos).
 
+## Varreduras (proto/)
+
+Ferramentas de higiene do app (não vão para a página; são scripts de desenvolvimento):
+
+- `node proto/varredura.mjs` — varredura estática: IDs duplicados, fonte < 11 px, `<img>` sem `alt`,
+  `target=_blank` sem `rel`, botão só-ícone sem `aria-label`, dívida de especificidade (`!important`/`:not(#_)`),
+  cores hex fora de variável, `style=` inline e títulos (h1/h2). Sai com código 1 se houver violação dura.
+- `python3 proto/contraste.py` — contraste estático (resolve variáveis e calcula WCAG dos pares
+  `color`×`background` declarados); lista pares < 1,6 e hex fora de variável. É aproximado (não acompanha
+  fundo herdado, degradê, imagem nem `color-mix`): uma lista de suspeitos, não um veredito.
+- `node proto/bump-v.mjs [--dry-run] [asset …]` — sobe o `?v=` dos assets comuns em todos os HTML e o
+  `CACHE` do `sw.js` (passar `comum/tema.js`, por exemplo, para subir só aquele; sem argumento, sobe tudo).
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
