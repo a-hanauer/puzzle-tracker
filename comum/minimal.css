@@ -485,6 +485,10 @@ html[data-minimal] :is(.key, .kb-key):not(#_) { border-radius: 0 !important; }
 html[data-minimal][data-jogo="5pila"] .wipe-btn { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="5pila"] .linkbtn { color: var(--m-sub) !important; }
 html[data-minimal][data-jogo="painel"] .add-row:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
+/* primários do painel (Adicionar jogo, Restaurar backup, Pronto): tinta, nunca vermelho; o secundário fica em --m-tom */
+html[data-minimal][data-jogo="painel"] .add-btn:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="painel"] .add-btn.bk-sec:not(#_) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
+html[data-minimal][data-jogo="painel"] .x-ok:not(#_) { color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
 /* Estatísticas e Ajustes (28/11/2026, opção "B"): grupos sem caixa, só linha fina em cima e embaixo, como a lista de jogos; números do topo em tom.
    Chave ligada = cheia em tinta (vermelho só para estado dos jogos). */

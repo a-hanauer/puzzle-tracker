@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=262"></script>
+<script src="comum/tema.js?v=263"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=161"></script>
@@ -519,6 +519,8 @@
   }
   .add-row svg { width: 18px; height: 18px; }
   .sheet.tall { max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; }
+  /* "Adicionar jogo" no pé da lista: bandeja só com o formulário; o gerenciar completo fica em Ajustes */
+  #manage.quick .quick-hide { display: none; }
   .add-form { display: grid; gap: 8px; margin-bottom: 18px; }
   .add-form input {
     width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
@@ -1144,16 +1146,16 @@
 <div class="sheet-bg" id="manage" hidden>
   <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="manTitle">
     <div class="sheet-head"><b id="manTitle">Jogos</b><button class="round" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="set-label">Adicionar jogo</div>
+    <div class="set-label quick-hide">Adicionar jogo</div>
     <form class="add-form" id="addForm" novalidate>
       <input id="addUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Link do jogo (ex.: wordle.com)">
       <input id="addName" type="text" autocomplete="off" placeholder="Nome (opcional)">
       <button class="add-btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button>
       <div class="add-err" id="addErr" hidden></div>
     </form>
-    <div class="set-label">Seus jogos</div>
-    <ul class="mlist" id="mlist"></ul>
-    <div class="set-note">Jogos ocultos saem do painel e da contagem do dia, mas continuam aqui para mostrar de novo. A lista fica salva neste aparelho.</div>
+    <div class="set-label quick-hide">Seus jogos</div>
+    <ul class="mlist quick-hide" id="mlist"></ul>
+    <div class="set-note quick-hide">Jogos ocultos saem do painel e da contagem do dia, mas continuam aqui para mostrar de novo. A lista fica salva neste aparelho.</div>
   </div>
 </div>
 <div class="sheet-bg" id="backup" hidden>
@@ -1713,9 +1715,13 @@ function renderManage() {
     $("mlist").appendChild(li);
   }
 }
-function openManage(focusAdd) {
+let manageQuick = false;
+function openManage(focusAdd, quick) {
+  manageQuick = !!quick;
   closeSettings(); armedDelete = null; renderManage();
   $("addErr").hidden = true; $("manage").hidden = false;
+  $("manage").classList.toggle("quick", manageQuick);
+  $("manTitle").textContent = manageQuick ? "Adicionar jogo" : "Jogos";
   if (focusAdd) setTimeout(() => $("addUrl").focus(), 60);
 }
 
@@ -1971,7 +1977,7 @@ function restaura(txt) {
 $("bkRestore").addEventListener("click", () => restaura($("bkPaste").value));
 $("bkFile").addEventListener("change", async e => { const f = e.target.files[0]; if (f) restaura(await f.text()); e.target.value = ""; });
 $("manageBtn").addEventListener("click", () => openManage(false));
-$("addRow").addEventListener("click", () => openManage(true));
+$("addRow").addEventListener("click", () => openManage(true, true));
 $("manage").addEventListener("click", e => {
   if (e.target === $("manage") || e.target.closest("[data-close]")) { $("manage").hidden = true; return; }
   const hideBtn = e.target.closest("[data-hide]"), delBtn = e.target.closest("[data-del]");
@@ -2012,6 +2018,7 @@ $("addForm").addEventListener("submit", e => {
   if (base && state.hidden.includes(base.id)) {           // era um jogo do painel oculto: só mostra de novo
     state.hidden = state.hidden.filter(id => id !== base.id);
     save(); rebuildGames(); render(); renderManage(); $("addForm").reset(); $("addErr").hidden = true;
+    if (manageQuick) $("manage").hidden = true;
     toast(`${escHTML(base.name)} voltou para o painel`); return;
   }
   if (base || state.custom.some(same)) { $("addErr").textContent = "Esse jogo já está na lista."; $("addErr").hidden = false; return; }
@@ -2021,6 +2028,7 @@ $("addForm").addEventListener("submit", e => {
   cards[g.id] = buildCard(customGame(g));
   save(); rebuildGames(); render(); renderManage();
   $("addForm").reset(); $("addErr").hidden = true;
+  if (manageQuick) $("manage").hidden = true;
   toast(`${escHTML(name)} adicionado`);
 });
 
