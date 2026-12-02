@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -235,7 +235,7 @@
   .niveis .hj { font-weight: 800; color: var(--ink) !important; }
   .btn-main { width: 100%; padding: 13px; border-radius: 14px; border: none; cursor: pointer; background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; font-size: .95rem; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--acc); --gh-line: var(--line); }
   header.gh { flex: none; } .gh-meta { flex: none; }
@@ -283,9 +283,9 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
-    <p>Forme palavras com as letras da flor.</p>
-    <ul>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Forme palavras de 4 letras ou mais com as letras disponíveis, sempre usando a letra central; as letras podem repetir. Acentos não contam. A régua conta as palavras do dia; o dia termina quando todas são achadas.</p></div>
+    <p class="ajuda-full">Forme palavras com as letras da flor.</p>
+    <ul class="ajuda-full">
       <li>Toda palavra usa a letra do <b>miolo</b> e tem <b>4 letras ou mais</b>. As letras podem se repetir.</li>
       <li>Vale <b>qualquer palavra</b> do português, com plurais, femininos e todas as conjugações (sem nomes próprios, de pessoas ou lugares, estrangeirismos nem palavrões).</li>
       <li>A régua conta as <b>palavras do dia</b>: palavras de dicionário de uso corrente, na forma de verbete (verbo no infinitivo, sem plural nem feminino). Qualquer outra palavra válida (plural, conjugação, termo raro) vale <b>50% a mais</b>, como bônus.</li>
@@ -293,8 +293,8 @@
       <li>Palavra de 4 letras vale 1 ponto; mais longa, 1 ponto por letra. A que usa <b>todas as letras</b> da flor (o pangrama) ganha mais 1 ponto por letra da flor. Todo dia tem pelo menos uma.</li>
       <li>Junto de cada letra, quantas palavras do dia ainda começam com ela; embaixo da flor, os começos de duas letras que faltam. Enquanto você digita, aparece quantas faltam com aquele começo e de que tamanhos; a ★ no miolo conta os pangramas que faltam. Na barra das achadas, quantas faltam por tamanho e por letra inicial. A <b>dica</b> (a lâmpada) mostra o começo e o tamanho de uma delas. Uma por dia.</li>
     </ul>
-    <p>O dia fica feito ao achar <b>todas as palavras do dia</b>. <span class="sem-min">Chegando a <b>Gerânio</b>, você bateu a meta de pontos; dá para seguir até achar todas.</span> Ao longo da semana a lista do dia cresce.</p>
-    <div class="niveis" id="niveis"></div>
+    <p class="ajuda-full">O dia fica feito ao achar <b>todas as palavras do dia</b>. <span class="sem-min">Chegando a <b>Gerânio</b>, você bateu a meta de pontos; dá para seguir até achar todas.</span> Ao longo da semana a lista do dia cresce.</p>
+    <div class="niveis ajuda-full" id="niveis"></div>
     <p class="fonte">Lista de palavras: <a href="https://github.com/fserb/pt-br" target="_blank" rel="noopener">fserb/pt-br</a> (licença MIT).</p>
     <button class="btn-main" data-close>Jogar</button>
   </div>

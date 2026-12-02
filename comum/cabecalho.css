@@ -565,3 +565,6 @@ html.gh-carregando, html.gh-carregando *, html.gh-carregando *::before, html.gh-
 /* Jogo livre (30/11/2026, pedido do dono): a bandeja de fim é só o resultado e o pé (início · jogar outro).
    Fora: figura, recorde, semana, grupo e compartilhar — são do desafio do dia. A classe vem de comum/proximo.js. */
 html.gh-livre .modal.fim :is(.fim-art, .fim-rec, .fim-semana, .fim-grupo, .fim-share, .fim-pos):not(#_):not(#_) { display: none !important; }
+
+/* Ajuda: o texto curto do minimalista só aparece no modo; no normal fica o texto completo */
+.ajuda-min { display: none; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -469,7 +469,7 @@
   .mode-switch-track{border:0;}
 </style>
 
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   /* cores do cabeçalho comum, a partir das cores deste jogo */
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: #fff; --fim-btn-border: 0; --gh-fim-ink: #fff; --gh-fim-border: 0; --gh-fim-border-lose: 0; --mpad: 18px; --gh-ink: var(--text); --gh-muted: var(--text-dim); --gh-surface: var(--card); --gh-track: var(--tile-ghost); --gh-accent: var(--accent); --gh-line: color-mix(in srgb, var(--text) 22%, transparent); }
@@ -586,13 +586,13 @@
 <!-- HELP MODAL -->
 <div class="overlay" id="help-overlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="close-row"><button data-close="help-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
-    <h2>Como jogar</h2>
-    <p>Existe um <b>recheio secreto de 5 letras</b> escondido em algum lugar de um dicionário ordenado <b>alfabeticamente</b> — e ele está sempre entre duas fatias de pão.</p>
-    <p>Você pode digitar qualquer palavra válida de 5 letras como palpite — inclusive plurais, flexões de verbo e variações de gênero. Já o recheio em si é sempre sorteado só entre palavras "de dicionário" (sem plural nem flexão), pra não vir algo impossível de adivinhar.</p>
-    <p>Digite usando o teclado abaixo — o mesmo alfabeto de A a Z sempre disponível, igual ao Betweenle original. Não se preocupe com acentos: digitar "c" também aceita palavras com "ç", "a" aceita "á"/"ã", e assim por diante. Ao confirmar, se a combinação não existir no dicionário ou já tiver sido eliminada pelo intervalo atual, o jogo avisa e não gasta uma tentativa — descobrir quais letras ainda fazem sentido é parte do desafio.</p>
-    <p>No painel "letras possíveis", as letras já descartadas pelo intervalo atual para o próximo espaço aparecem apagadas e riscadas; as que ainda podem entrar ficam em destaque. É só uma dica visual — não trava nada no teclado.</p>
-    <p>Depois de confirmar, a palavra vira uma nova fatia em cima ou embaixo, junto com uma <b>pontuação fixa</b> — quanto menor o número, mais perto do recheio ela está. Essa escala não muda ao longo da partida, então dá pra comparar a distância de qualquer palpite com qualquer outro. O recheio está sempre escondido entre as duas fatias. Você tem <b>14 tentativas</b>.</p>
+    <div class="close-row"><button data-close="help-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/ class="ajuda-full"></g></svg></button></div>
+    <h2>Como jogar</h2><div class="ajuda-min"><p>Descubra a palavra secreta de 5 letras. Cada palpite válido vira um limite acima ou abaixo dela, com a distância: quanto menor o número, mais perto. Digite no teclado e confirme; acentos não contam.</p></div>
+    <p class="ajuda-full">Existe um <b>recheio secreto de 5 letras</b> escondido em algum lugar de um dicionário ordenado <b>alfabeticamente</b> — e ele está sempre entre duas fatias de pão.</p>
+    <p class="ajuda-full">Você pode digitar qualquer palavra válida de 5 letras como palpite — inclusive plurais, flexões de verbo e variações de gênero. Já o recheio em si é sempre sorteado só entre palavras "de dicionário" (sem plural nem flexão), pra não vir algo impossível de adivinhar.</p>
+    <p class="ajuda-full">Digite usando o teclado abaixo — o mesmo alfabeto de A a Z sempre disponível, igual ao Betweenle original. Não se preocupe com acentos: digitar "c" também aceita palavras com "ç", "a" aceita "á"/"ã", e assim por diante. Ao confirmar, se a combinação não existir no dicionário ou já tiver sido eliminada pelo intervalo atual, o jogo avisa e não gasta uma tentativa — descobrir quais letras ainda fazem sentido é parte do desafio.</p>
+    <p class="ajuda-full">No painel "letras possíveis", as letras já descartadas pelo intervalo atual para o próximo espaço aparecem apagadas e riscadas; as que ainda podem entrar ficam em destaque. É só uma dica visual — não trava nada no teclado.</p>
+    <p class="ajuda-full">Depois de confirmar, a palavra vira uma nova fatia em cima ou embaixo, junto com uma <b>pontuação fixa</b> — quanto menor o número, mais perto do recheio ela está. Essa escala não muda ao longo da partida, então dá pra comparar a distância de qualquer palpite com qualquer outro. O recheio está sempre escondido entre as duas fatias. Você tem <b>14 tentativas</b>.</p>
     <p class="credit">Inspirado em <a href="https://betweenle.com/" target="_blank" rel="noopener">betweenle.com</a><br>Ilustração: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
   </div>
 </div>

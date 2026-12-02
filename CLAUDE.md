@@ -383,6 +383,12 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Cruzadinha: os dados do exemplo ficam em `--m-tom`, como os botões (`#dados button`); Novelo: o exemplo ganhou as
   casas em traço (`m-casa`). Demais jogos já eram minimalistas por classe.
 
+- **"Como jogar" curto no minimalista** (02/12/2026, pedido do dono): cada jogo tem um texto curto (`.ajuda-min`) que
+  só aparece no modo; o texto completo (`.ajuda-full`) fica para o normal. O curto mantém só a regra básica, sem as
+  referências lúdicas do tema, sem dificuldade/níveis e sem jogo livre; a ilustração (demo) e os créditos continuam.
+  O `.ajuda-min` é escondido no normal pelo `comum/cabecalho.css`; o `minimal.css` mostra ele e esconde o `.ajuda-full`.
+  O normal fica igual (o texto completo e a ordem de antes).
+
 - **`:not(#_)` no minimalista — o que pode e o que não pode sair** (02/12/2026): cada `:not(#_)` vale
   **1 id** de especificidade, e vários são load-bearing. Saiu tudo o que estava escopado **por jogo**
   (140 ocorrências, 465 → 325): no claro sempre deu 0 px, mas no escuro Sando e Eclipse quebraram

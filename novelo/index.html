@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Novelo">
 <title>NOVELO — um fio por todas as casas</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -237,7 +237,7 @@
     background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; font-size: .95rem;
   }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
 </style>
@@ -283,9 +283,9 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
-    <p>Desenrole o fio de lã por <b>todas as casas</b> do tabuleiro:</p>
-    <ul>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Passe por todas as casas uma vez, andando na horizontal e na vertical, começando no 1 e seguindo os números em ordem. O caminho não atravessa as paredes. Arraste para desenhar; toque num número para voltar até ele.</p></div>
+    <p class="ajuda-full">Desenrole o fio de lã por <b>todas as casas</b> do tabuleiro:</p>
+    <ul class="ajuda-full">
       <li>Comece no <b>1</b> e passe pelos números <b>em ordem</b>. O fio termina no último número.</li>
       <li>O fio passa por <b>cada casa uma vez só</b> e anda só na horizontal e na vertical.</li>
       <li>O fio não atravessa as <b>paredes</b> (os traços escuros entre as casas).</li>
@@ -294,9 +294,9 @@
       <figure><svg id="demoA" viewBox="0 0 330 330"></svg>assim: tudo coberto</figure>
       <figure><svg id="demoB" viewBox="0 0 330 330"></svg>parede: dá a volta</figure>
     </div>
-    <p>Arraste o dedo para desenhar. Para voltar atrás, arraste de volta pelo fio ou toque num número que você já alcançou: o fio fica até ele.</p>
-    <p>Todo desafio tem uma única solução e pode ser resolvido só com lógica. A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (6×6) e <b>domingo é nível 7</b> (9×9).</p>
-    <p>No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
+    <p class="ajuda-full">Arraste o dedo para desenhar. Para voltar atrás, arraste de volta pelo fio ou toque num número que você já alcançou: o fio fica até ele.</p>
+    <p class="ajuda-full">Todo desafio tem uma única solução e pode ser resolvido só com lógica. A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (6×6) e <b>domingo é nível 7</b> (9×9).</p>
+    <p class="ajuda-full">No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
     <button class="btn-main" data-close>Jogar</button>
   </div>
 </div>

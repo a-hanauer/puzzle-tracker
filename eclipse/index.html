@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Eclipse">
 <title>ECLIPSE — um sol e uma lua em cada linha</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -369,7 +369,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   /* cores do cabeçalho comum, a partir das cores deste jogo */
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
@@ -449,9 +449,9 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
-    <p>Coloque sóis <svg class="sym"><use href="#i-orb"/></svg> e luas <svg class="sym"><use href="#i-luna"/></svg> no tabuleiro:</p>
-    <ul>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Cada linha, coluna e região tem um sol e uma lua. As peças não podem se encostar, nem na diagonal; as com anel são fixas. Toque para marcar ou pôr; use a chave Sol/Lua embaixo. Conflitos ficam listrados.</p></div>
+    <p class="ajuda-full">Coloque sóis <svg class="sym"><use href="#i-orb"/></svg> e luas <svg class="sym"><use href="#i-luna"/></svg> no tabuleiro:</p>
+    <ul class="ajuda-full">
       <li>Cada <b>linha</b>, cada <b>coluna</b> e cada <b>região colorida</b> tem exatamente <b>um sol e uma lua</b>.</li>
       <li>Nenhuma peça pode <b>encostar</b> em outra, nem na diagonal.</li>
       <li>As peças com um anel em volta já vêm reveladas e não mudam.</li>
@@ -460,17 +460,17 @@
       <figure><div class="mini"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><svg class="sun"><use href="#i-orb"/></svg></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>vizinhas ficam vazias</figure>
       <figure><div class="mini"><span class="b"><svg class="sun"><use href="#i-orb"/></svg></span><span class="b"><svg class="moon"><use href="#i-luna"/></svg></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>encostadas: erro</figure>
     </div>
-    <p>Jogue <b>um símbolo de cada vez</b>, como dois Queens sobrepostos. Use a chave <b>Sol / Lua</b> embaixo do tabuleiro:</p>
-    <ul>
+    <p class="ajuda-full">Jogue <b>um símbolo de cada vez</b>, como dois Queens sobrepostos. Use a chave <b>Sol / Lua</b> embaixo do tabuleiro:</p>
+    <ul class="ajuda-full">
       <li>No <b>modo sol</b>, toque numa casa para marcar um <b>ponto</b> ("sol não cabe aqui"), toque de novo para pôr o <b>sol</b> e mais uma vez para limpar. Arraste o dedo para marcar várias casas.</li>
       <li>As luas aparecem apagadas, só de referência. No <b>modo lua</b> é o mesmo, para as luas.</li>
       <li>No meio da chave, o <b>eclipse</b> mostra sóis e luas juntos. Ali o toque faz ponto → sol → lua → vazio, e o ponto vale para as duas vistas (nem sol nem lua cabem).</li>
       <li>As <b>estrelinhas</b> são as casas que você marcou. Os <b>pontos</b> são automáticos: vizinhas de qualquer peça e a linha, coluna e região de cada sol (no modo sol) ou de cada lua (no modo lua).</li>
       <li>O fundo da tela esquenta no modo sol e esfria no modo lua. As casas com ponto (seu ou automático) ficam um pouco mais escuras, e um pouco mais quando nem sol nem lua cabem; assim as livres aparecem melhor.</li>
     </ul>
-    <p>Conflitos aparecem destacados com listras vermelhas.</p>
-    <p>Todo desafio tem uma única solução e pode ser resolvido só com lógica. Tem desafio novo todo dia, e a dificuldade sobe ao longo da semana: <b>segunda é nível 1</b>, o mais fácil, e <b>domingo é nível 7</b>, o mais difícil. O tabuleiro cresce junto: 8×8 no começo da semana, 9×9 no meio e 10×10 no fim de semana.</p>
-    <p>No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
+    <p class="ajuda-full">Conflitos aparecem destacados com listras vermelhas.</p>
+    <p class="ajuda-full">Todo desafio tem uma única solução e pode ser resolvido só com lógica. Tem desafio novo todo dia, e a dificuldade sobe ao longo da semana: <b>segunda é nível 1</b>, o mais fácil, e <b>domingo é nível 7</b>, o mais difícil. O tabuleiro cresce junto: 8×8 no começo da semana, 9×9 no meio e 10×10 no fim de semana.</p>
+    <p class="ajuda-full">No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
     <button class="btn" data-close>Jogar</button>
   </div>
 </div>

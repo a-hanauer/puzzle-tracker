@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Azulejo">
 <title>AZULEJO — uma parede de painéis</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -265,7 +265,7 @@
     background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; font-size: .95rem;
   }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
 </style>
@@ -310,25 +310,25 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
-    <p>Revista a parede: divida o tabuleiro em <b>painéis de azulejo retangulares</b>, sem sobrar casa e sem sobrepor.</p>
-    <ul>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Divida o tabuleiro em painéis retangulares, sem sobrepor. Cada painel tem uma etiqueta: o número é a área e o desenho é o formato (horizontal, vertical, quadrado ou cruz). Arraste para montar; toque num painel para desfazer.</p></div>
+    <p class="ajuda-full">Revista a parede: divida o tabuleiro em <b>painéis de azulejo retangulares</b>, sem sobrar casa e sem sobrepor.</p>
+    <ul class="ajuda-full">
       <li>Cada painel tem <b>exatamente uma etiqueta</b>.</li>
       <li>O <b>número</b> dentro da etiqueta é quantas casas o painel tem.</li>
       <li>O <b>desenho da etiqueta</b> é o formato do painel:
         <svg class="g" viewBox="0 0 26 18"><rect x="2" y="4" width="22" height="11" rx="2.5" fill="currentColor"/></svg> horizontal (mais largo que alto),
         <svg class="g" viewBox="0 0 26 18"><rect x="8" y="1" width="10" height="16" rx="2.5" fill="currentColor"/></svg> vertical (mais alto que largo),
         <svg class="g" viewBox="0 0 26 18"><rect x="6" y="2" width="14" height="14" rx="2.5" fill="currentColor"/></svg> quadrado e
-        <svg class="g" viewBox="0 0 26 18"><path d="M10 1h6v5h5v6h-5v5h-6v-5H5V6h5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> cruz: formato livre.</li>
+        <svg class="g" viewBox="0 0 26 18"><path d="M10 1h6v5h5v6h-5v5h-6v-5H5V6h5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/ class="ajuda-full"></svg> cruz: formato livre.</li>
       <li>Algumas etiquetas não têm número: aí vale só o formato.</li>
     </ul>
     <div class="demo">
       <figure><svg id="demoA" viewBox="0 0 330 330"></svg>etiquetas</figure>
       <figure><svg id="demoB" viewBox="0 0 330 330"></svg>parede pronta</figure>
     </div>
-    <p>Arraste o dedo de um canto ao outro para montar um painel; ele não pode passar por cima de outro painel. Para aumentar ou diminuir um painel, arraste a partir dele: o canto oposto fica parado. Para desfazer um painel, toque nele. Enquanto você arrasta, o contorno fica verde quando o painel bate com a etiqueta e vermelho quando não bate (com o motivo). Painéis errados ficam com listras vermelhas.</p>
-    <p>Todo desafio tem uma única solução e pode ser resolvido só com lógica. A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (6×6) e <b>domingo é nível 7</b> (9×9).</p>
-    <p>No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
+    <p class="ajuda-full">Arraste o dedo de um canto ao outro para montar um painel; ele não pode passar por cima de outro painel. Para aumentar ou diminuir um painel, arraste a partir dele: o canto oposto fica parado. Para desfazer um painel, toque nele. Enquanto você arrasta, o contorno fica verde quando o painel bate com a etiqueta e vermelho quando não bate (com o motivo). Painéis errados ficam com listras vermelhas.</p>
+    <p class="ajuda-full">Todo desafio tem uma única solução e pode ser resolvido só com lógica. A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (6×6) e <b>domingo é nível 7</b> (9×9).</p>
+    <p class="ajuda-full">No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
     <button class="btn-main" data-close>Jogar</button>
   </div>
 </div>

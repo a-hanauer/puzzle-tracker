@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <title>COFRE — gire os discos até cada raio ter um número de cada</title>
 <link rel="icon" type="image/png" href="icon.png?v=2">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=2">
@@ -143,7 +143,7 @@
   .demo svg { display: block; width: 132px; height: 132px; margin: 0 auto 6px; }
   .btn-main { width: 100%; padding: 13px; border-radius: 14px; border: none; cursor: pointer; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; font-size: .95rem; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   /* nome longo: letras um pouco mais juntas, para caber ao lado do tempo e dos botões */
@@ -191,9 +191,9 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
-    <p>Abra o cofre: gire os <b>discos</b> até que cada <b>raio</b> tenha <b>um número de cada</b> — como num sudoku em roda.</p>
-    <ul>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Gire os discos até que cada raio tenha um número de cada, sem repetir. O centro é fixo; os outros discos giram. Arraste um disco ou use a régua embaixo; um toque gira um passo. O raio completo fica marcado.</p></div>
+    <p class="ajuda-full">Abra o cofre: gire os <b>discos</b> até que cada <b>raio</b> tenha <b>um número de cada</b> — como num sudoku em roda.</p>
+    <ul class="ajuda-full">
       <li>Um raio vai do centro até a marca branca do trilho e passa por uma fatia de cada disco. Com 4 discos, cada raio precisa ter 1, 2, 3 e 4, sem repetir nenhum.</li>
       <li>O disco <span class="cor-eixo">preto</span> do centro, em volta da manopla, é o <b>eixo</b>: não gira. Os outros giram, e girar um muda <b>todos os raios</b> ao mesmo tempo.</li>
       <li>Quando o raio tem um número de cada, a marca dele fica verde: destravou.</li>
@@ -202,15 +202,15 @@
       <figure><svg id="demoA" viewBox="-200 -200 400 400"></svg>desafio</figure>
       <figure><svg id="demoB" viewBox="-200 -200 400 400"></svg>resolvido</figure>
     </div>
-    <p><b>Arraste</b> um disco para girá-lo: ele anda fatia por fatia. Um toque gira um passo — na metade direita do cofre, no sentido horário; na esquerda, no anti-horário. O disco tocado fica marcado, e a <b>régua</b> embaixo gira ele sem o dedo cobrir os números. Para voltar várias jogadas de uma vez, <b>arraste a barra de progresso</b>.</p>
-    <p><b>Como pensar</b> (sem chute): o eixo está parado, então comece por ele.</p>
-    <ul>
+    <p class="ajuda-full"><b>Arraste</b> um disco para girá-lo: ele anda fatia por fatia. Um toque gira um passo — na metade direita do cofre, no sentido horário; na esquerda, no anti-horário. O disco tocado fica marcado, e a <b>régua</b> embaixo gira ele sem o dedo cobrir os números. Para voltar várias jogadas de uma vez, <b>arraste a barra de progresso</b>.</p>
+    <p class="ajuda-full"><b>Como pensar</b> (sem chute): o eixo está parado, então comece por ele.</p>
+    <ul class="ajuda-full">
       <li>Escolha um disco e gire-o pelas posições. Em quase todas, algum raio repete um número do eixo — essas não servem.</li>
       <li>Procure o disco que tem <b>uma posição só</b> sem repetir nada com o eixo. Sempre existe um. Deixe-o ali: ele está certo.</li>
       <li>Agora compare os outros com o eixo <b>e</b> com o disco que você acertou. De novo, um deles só cabe numa posição. Siga assim até o último.</li>
     </ul>
-    <p>A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (4 discos, 6 raios) e <b>domingo é nível 7</b> (5 discos, 12 raios).</p>
-    <p>No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
+    <p class="ajuda-full">A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (4 discos, 6 raios) e <b>domingo é nível 7</b> (5 discos, 12 raios).</p>
+    <p class="ajuda-full">No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
     <button class="btn-main" data-close>Jogar</button>
   </div>
 </div>

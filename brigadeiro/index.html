@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Brigadeiro">
 <title>BRIGADEIRO — incline a assadeira até cada doce cair na forminha</title>
 <link rel="icon" type="image/png" href="icon.png?v=1">
-<script src="../comum/tema.js?v=266"></script>
+<script src="../comum/tema.js?v=267"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=1">
@@ -124,7 +124,7 @@
   .fim-time small { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; color: var(--muted); }
   .demo svg { width: 200px; height: auto; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=166">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=167">
 <style>
   :root { --fim-btn-bg: var(--ink); --fim-btn-ink: var(--bg); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   .gh .gh-brand h1 { letter-spacing: .02em; font-stretch: 75%; font-size: 1.15rem; }   /* nome comprido: cabe ao lado da dica */
@@ -171,16 +171,16 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
-    <p>Incline a assadeira para levar cada brigadeiro até a forminha da cor do granulado dele.</p>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Incline o tabuleiro: todas as peças rolam juntas até pararem. Leve cada peça até o alvo da sua cor; alvos de outra cor não seguram e os cheios viram obstáculo. Use as setas ou deslize no tabuleiro.</p></div>
+    <p class="ajuda-full">Incline a assadeira para levar cada brigadeiro até a forminha da cor do granulado dele.</p>
     <div class="demo" id="demo"></div>
-    <ul>
+    <ul class="ajuda-full">
       <li>Cada <b>seta</b> (ou deslizar o dedo no tabuleiro) inclina a assadeira para um lado: <b>todos</b> os brigadeiros rolam juntos até bater no chocolate, na borda ou em outro doce.</li>
       <li>Quando um brigadeiro passa pela forminha da <b>sua cor</b>, cai nela e fica. Forminha de outra cor não segura: ele passa por cima. Forminha cheia vira obstáculo.</li>
       <li>A seta apagada não mexe nada. Se um doce ficar preso sem saída, o jogo avisa: é hora de <b>Desfazer</b>.</li>
       <li>A <b>dica</b> (a lâmpada) faz a próxima inclinação do melhor caminho e diz quantas faltam. Se você travou, ela volta até onde ainda dava. Uma por dia.</li>
     </ul>
-    <p>Todo desafio tem solução, e embaixo aparece o mínimo de inclinações possível. Ao longo da semana vêm mais doces e caminhos mais longos.</p>
+    <p class="ajuda-full">Todo desafio tem solução, e embaixo aparece o mínimo de inclinações possível. Ao longo da semana vêm mais doces e caminhos mais longos.</p>
     <button class="btn-main" data-close>Jogar</button>
   </div>
 </div>

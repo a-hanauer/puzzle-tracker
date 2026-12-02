@@ -832,3 +832,7 @@ html[data-minimal][data-jogo="cofre"] .regua { background: var(--m-tom) !importa
 html[data-minimal][data-jogo="cofre"] .regua line { stroke: var(--m-ink); stroke-width: 1.2; opacity: .55; }
 html[data-minimal][data-jogo="cofre"] .regua .agulha { background: var(--m-ink) !important; border-radius: 0 !important; width: 2px; margin-left: -1px; }
 html[data-minimal][data-jogo="cofre"] .regua.ativa .agulha { background: var(--m-red) !important; }
+/* ---------- Ajuda no minimalista: só o texto curto + a ilustração; o texto completo fica no modo normal ---------- */
+.ajuda-min { display: none; }
+html[data-minimal] .ajuda-min { display: block; }
+html[data-minimal] .ajuda-full { display: none !important; }
