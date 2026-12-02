@@ -362,6 +362,16 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Cruzadinha: os dados do exemplo ficam em `--m-tom`, como os botões (`#dados button`); Novelo: o exemplo ganhou as
   casas em traço (`m-casa`). Demais jogos já eram minimalistas por classe.
 
+- **`:not(#_)` no minimalista — o que pode e o que não pode sair** (02/12/2026): cada `:not(#_)` vale
+  **1 id** de especificidade, e vários são load-bearing. Saiu tudo o que estava escopado **por jogo**
+  (140 ocorrências, 465 → 325): no claro sempre deu 0 px, mas no escuro Sando e Eclipse quebraram
+  porque `:root[data-theme="dark"]` do jogo empata em (0,2,0) com `[data-minimal][data-jogo=…]` e
+  alguns `<style>` do jogo vêm depois do `minimal.css` — o empate fica com o jogo. Nas 13 regras de
+  **variáveis** (`--tile`, `--veil`, `--petala`…), o prefixo `html` resolve: (0,2,1) > (0,2,0). Ficam
+  de propósito os 191 do painel e os 132 globais; remover esses quebra barras/ícones/pílulas.
+  Regra prática: nunca remover em bloco; medir no **escuro** também, com service worker limpo
+  (`unregister()` + `caches.delete`), senão o cache devolve a versão antiga e o diff mente.
+
 - **Título do jogo em `<h1>`** (02/12/2026): o nome no cabeçalho era `<b>`; agora é `<h1>` em todos os jogos (um por
   página, para a varredura de títulos). O CSS continua em `.gh .gh-brand h1` (margem 0), inclusive no minimalista;
   conferido pixel a pixel no modo normal, claro e escuro.

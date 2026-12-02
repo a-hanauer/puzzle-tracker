@@ -143,8 +143,8 @@ html[data-minimal] #board, html[data-minimal] .tab svg { filter: none !important
 [data-minimal][data-jogo="eclipse"] .cell > svg.sun, [data-minimal][data-jogo="eclipse"] .cell > svg.moon, [data-minimal][data-jogo="eclipse"] .seg button svg { filter: none !important; }
 [data-minimal][data-jogo="eclipse"] .cell > svg.dot { fill: var(--m-sub) !important; }
 [data-minimal][data-jogo="eclipse"] .cell.given::after { border: 1px solid var(--m-ink) !important; background: none !important; }
-html[data-minimal][data-jogo="eclipse"] .cell.bad:not(#_):not(#_):not(#_)::before { border: 1.5px solid var(--m-red); background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--m-red) 45%, transparent) 4px 5.5px) !important; }
-[data-minimal][data-jogo="eclipse"]:not(#_) { --veil: var(--m-ink); --veu-auto: 0; --veu-fora: 0; --veu-nada: .06; }
+html[data-minimal][data-jogo="eclipse"] .cell.bad::before { border: 1.5px solid var(--m-red); background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--m-red) 45%, transparent) 4px 5.5px) !important; }
+html[data-minimal][data-jogo="eclipse"] { --veil: var(--m-ink); --veu-auto: 0; --veu-fora: 0; --veu-nada: .06; }
 [data-minimal][data-jogo="eclipse"] .seg { background: var(--m-tom) !important; border: 0 !important; }
 [data-minimal][data-jogo="eclipse"] .seg button { background: transparent !important; color: var(--m-ink) !important; }
 [data-minimal][data-jogo="eclipse"] .seg button { border: 0 !important; }
@@ -177,7 +177,7 @@ html[data-minimal][data-jogo="eclipse"] .cell.bad:not(#_):not(#_):not(#_)::befor
 /* ---------- Ponto Cruz: faces de pontos (sem as cores dos dados); botões em traço ---------- */
 html[data-minimal][data-jogo="cruzadinha"] :is(.tec button, .nota-barra, .dados button, #apagaBtn, #desfazBtn) {
   background: var(--m-tom) !important; background-image: none !important; border: 0 !important; outline: 0 !important; color: var(--m-ink) !important; }
-html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="cruzadinha"] .nota-barra.on { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 [data-minimal][data-jogo="cruzadinha"] .aviso, [data-minimal][data-jogo="cruzadinha"] .aviso b { color: var(--m-ink) !important; }
 [data-minimal][data-jogo="cruzadinha"] .demo svg { background: var(--m-tom) !important; }   /* dados do "Como jogar" com o tecido creme do modo normal */
 
@@ -211,19 +211,19 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_
 [data-minimal][data-jogo="brigadeiro"] .cont b, [data-minimal][data-jogo="brigadeiro"] .aviso b { color: var(--m-ink) !important; font-family: var(--m-num) !important; }
 
 /* ---------- Cordel: letras em matriz de pontos; palavra achada = cápsula em traço ---------- */
-[data-minimal][data-jogo="cordel"]:not(#_) { --tema: var(--m-ink); --chave: var(--m-red); --tema-ink: var(--m-bg); --chave-ink: var(--m-on-red); --orn: var(--m-ink);
+html[data-minimal][data-jogo="cordel"] { --tema: var(--m-ink); --chave: var(--m-red); --tema-ink: var(--m-bg); --chave-ink: var(--m-on-red); --orn: var(--m-ink);
   --dica: var(--m-red); --sel: color-mix(in srgb, var(--m-red) 28%, transparent); --letra: Doto; }
 [data-minimal][data-jogo="cordel"] .le { font-family: var(--m-num) !important; font-weight: 900 !important; }
 [data-minimal][data-jogo="cordel"] .letras, [data-minimal][data-jogo="cordel"] .achadas { filter: none !important; }
 [data-minimal][data-jogo="cordel"] .et { background: var(--m-tom) !important; border: 0 !important; color: var(--m-ink) !important; }
 [data-minimal][data-jogo="cordel"] .et.tema, [data-minimal][data-jogo="cordel"] .et.chave { background: transparent !important; color: var(--m-ink) !important; box-shadow: inset 0 0 0 1.2px var(--m-ink) !important; }   /* achada = cápsula em traço, como no tabuleiro */
 /* palavra achada = cápsula em traço fino com folga em volta da letra (opção "B"); sem vermelho (o vão entre cápsulas já separa as vizinhas) */
-[data-minimal][data-jogo="cordel"]:not(#_) { --letra-tam: 42px !important; --chave: var(--tema) !important; --chave-ink: var(--m-ink) !important; --tema-ink: var(--m-ink); }
+html[data-minimal][data-jogo="cordel"] { --letra-tam: 42px !important; --chave: var(--tema) !important; --chave-ink: var(--m-ink) !important; --tema-ink: var(--m-ink); }
 [data-minimal][data-jogo="cordel"] .palavras .pa, [data-minimal][data-jogo="cordel"] .palavras .pa.pk, [data-minimal][data-jogo="cordel"] .modal .k { background: var(--m-tom) !important; color: var(--m-ink) !important; letter-spacing: .05em !important; }
 [data-minimal][data-jogo="cordel"] .atual { font-family: var(--m-num) !important; }
 
 /* ---------- Gerânio: círculos de traço, miolo cheio; régua e dicas em traço; vermelho = a letra/palavra de agora ---------- */
-[data-minimal][data-jogo="geranio"]:not(#_) { --petala: transparent; --letra: var(--m-ink); --miolo: var(--m-ink); --miolo-txt: var(--m-bg); --acc: var(--m-red); --bom: var(--m-ink);
+html[data-minimal][data-jogo="geranio"] { --petala: transparent; --letra: var(--m-ink); --miolo: var(--m-ink); --miolo-txt: var(--m-bg); --acc: var(--m-red); --bom: var(--m-ink);
   --folha: var(--m-ink); --rara: var(--m-sub); --rara-txt: var(--m-sub); --line: var(--m-fraco); }
 [data-minimal][data-jogo="geranio"] .m-pet { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 2; }
 [data-minimal][data-jogo="geranio"] .m-miolo { fill: var(--m-ink); }
@@ -240,7 +240,7 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_
 [data-minimal][data-jogo="geranio"] .lista { background: var(--m-bg) !important; }
 
 /* ---------- Sando: casas em traço; a fileira-limite em traço cheio, a do palpite tracejada; teclado de traço ---------- */
-[data-minimal][data-jogo="sando"]:not(#_) { --crust: transparent; --crust-win: transparent; --crust-lose: transparent; --tile: transparent; --tile-ghost: transparent;
+html[data-minimal][data-jogo="sando"] { --crust: transparent; --crust-win: transparent; --crust-lose: transparent; --tile: transparent; --tile-ghost: transparent;
   --text: var(--m-ink); --text-dim: var(--m-sub); --accent: var(--m-ink); --accent-soft: transparent; --key: transparent; --cheese: transparent; --rail: var(--m-sub);
   --card: var(--m-bg); --border: var(--m-ink); --good: var(--m-red); --good-soft: transparent; --bad: var(--m-red); --ink: var(--m-ink); --bread-2: transparent; --casca1: transparent; --casca2: transparent; }
 [data-minimal][data-jogo="sando"] .tile { border: 1px solid var(--m-ink); font-family: var(--m-num) !important; font-weight: 900 !important; }
@@ -262,7 +262,7 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_
 [data-minimal][data-jogo="sando"] .lp-letter { font-family: var(--m-num) !important; font-weight: 900 !important; }
 
 /* ---------- 5PILA: casas em traço; certa = vermelho cheio, lugar errado = preto cheio, ausente = apagada ---------- */
-[data-minimal][data-jogo="5pila"]:not(#_) { --bg-tint: transparent; --panel: transparent; --panel-2: var(--m-fraco); --ink-dim: var(--m-sub); --line: var(--m-ink);
+html[data-minimal][data-jogo="5pila"] { --bg-tint: transparent; --panel: transparent; --panel-2: var(--m-fraco); --ink-dim: var(--m-sub); --line: var(--m-ink);
   --accent: var(--m-red); --accent-ink: var(--m-on-red); --present: var(--m-ink); --present-ink: var(--m-bg); --absent: var(--m-fraco); --danger: var(--m-sub); --danger-ink: var(--m-bg);
   --key-bg: transparent; --key-ink: var(--m-ink); --font-display: "Doto Dois Pontos", Doto, "IBM Plex Mono", monospace; --font-body: "IBM Plex Mono", monospace; --font-num: "Doto Dois Pontos", Doto, "IBM Plex Mono", monospace; }
 [data-minimal][data-jogo="5pila"] .tile { background: transparent !important; border: 1px solid var(--m-ink) !important; color: var(--m-ink) !important;
@@ -271,9 +271,9 @@ html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_
 [data-minimal][data-jogo="5pila"] .tile.cursor { border: 2.2px solid var(--m-red) !important; }
 [data-minimal][data-jogo="5pila"] .tile.correct { background: var(--m-red) !important; border-color: var(--m-red) !important; color: var(--m-on-red) !important; }
 [data-minimal][data-jogo="5pila"] .tile.present { background: var(--m-ink) !important; color: var(--m-bg) !important; }
-html[data-minimal][data-jogo="5pila"] .tile.absent:not(#_):not(#_):not(#_) { border-color: var(--m-sub) !important; color: var(--m-sub) !important;
+html[data-minimal][data-jogo="5pila"] .tile.absent { border-color: var(--m-sub) !important; color: var(--m-sub) !important;
   background: linear-gradient(to top right, transparent calc(50% - .7px), var(--m-sub) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)) !important; }
-html[data-minimal][data-jogo="5pila"] .tile.maybe:not(#_):not(#_):not(#_) { background: repeating-linear-gradient(135deg, var(--m-red) 0 6px, var(--m-ink) 6px 12px) !important; border-color: var(--m-ink) !important; color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="5pila"] .tile.maybe { background: repeating-linear-gradient(135deg, var(--m-red) 0 6px, var(--m-ink) 6px 12px) !important; border-color: var(--m-ink) !important; color: var(--m-bg) !important; }
 [data-minimal][data-jogo="5pila"] .row.falta .tile { border-style: dotted !important; }
 [data-minimal][data-jogo="5pila"] .cnt, [data-minimal][data-jogo="5pila"] .cnt:not(.empty) { background: transparent !important; border: 1px solid var(--m-ink) !important; border-radius: 10px; }
 [data-minimal][data-jogo="5pila"] .cnt.empty { border-color: var(--m-fraco) !important; }
@@ -389,10 +389,10 @@ html[data-minimal] .min-ini { display: inline-grid !important; place-items: cent
 /* Novelo: só o anel do próximo número */
 [data-minimal][data-jogo="novelo"] .head-ring { display: none !important; }
 /* Cortado: casa fixa = contorno de pontinhos, bem leve */
-[data-minimal][data-jogo="cortado"]:not(#_) .fix-mark.m1, [data-minimal][data-jogo="cortado"]:not(#_) .fix-mark.m2 { stroke: var(--m-sub) !important; stroke-width: 1.6 !important; stroke-dasharray: .5 7; stroke-linecap: round; }
+[data-minimal][data-jogo="cortado"] .fix-mark.m1, [data-minimal][data-jogo="cortado"] .fix-mark.m2 { stroke: var(--m-sub) !important; stroke-width: 1.6 !important; stroke-dasharray: .5 7; stroke-linecap: round; }
 /* 5PILA: linhas que ainda não chegaram = só a linha de baixo de cada casa */
-html[data-minimal][data-jogo="5pila"] .row.falta .tile:not(#_):not(#_) { border-width: 0 0 1px 0 !important; border-style: solid !important; border-color: var(--m-fraco) !important; border-radius: 0 !important; }
-html[data-minimal][data-jogo="5pila"] .row.falta .cnt:not(#_) { border-width: 0 0 1px 0 !important; border-radius: 0 !important; }
+html[data-minimal][data-jogo="5pila"] .row.falta .tile { border-width: 0 0 1px 0 !important; border-style: solid !important; border-color: var(--m-fraco) !important; border-radius: 0 !important; }
+html[data-minimal][data-jogo="5pila"] .row.falta .cnt { border-width: 0 0 1px 0 !important; border-radius: 0 !important; }
 html[data-minimal][data-jogo="5pila"] .row.falta { opacity: 1 !important; }
 /* Sando: balões da régua viram só o texto */
 [data-minimal][data-jogo="sando"] .bubble { border: 0 !important; background: transparent !important; font-family: var(--m-txt) !important; font-weight: 700; }
@@ -403,39 +403,39 @@ html[data-minimal][data-jogo="5pila"] .row.falta { opacity: 1 !important; }
 [data-minimal][data-jogo="geranio"] .rk2 { white-space: normal !important; flex-wrap: wrap; justify-content: flex-start !important; gap: 0 12px !important; font-size: .72rem !important; font-weight: 400 !important; }
 [data-minimal][data-jogo="geranio"] .rk2 > * { white-space: nowrap; overflow: visible !important; text-overflow: clip !important; }
 [data-minimal][data-jogo="geranio"] .inis { gap: 2px 10px !important; }
-[data-minimal][data-jogo="geranio"] .inis span:not(#_) { background: transparent !important; padding: 0 !important; min-width: 0 !important; height: auto !important; font-weight: 700; }
-[data-minimal][data-jogo="geranio"] .inis span.acesa:not(#_) { background: transparent !important; color: var(--m-red) !important; }
+[data-minimal][data-jogo="geranio"] .inis span { background: transparent !important; padding: 0 !important; min-width: 0 !important; height: auto !important; font-weight: 700; }
+[data-minimal][data-jogo="geranio"] .inis span.acesa { background: transparent !important; color: var(--m-red) !important; }
 [data-minimal][data-jogo="geranio"] .inis span small, [data-minimal][data-jogo="geranio"] .inis span i { color: var(--m-sub) !important; font-weight: 400; }
-[data-minimal][data-jogo="geranio"] .inis span.acesa b:not(#_), [data-minimal][data-jogo="geranio"] .inis span b:not(#_) { color: var(--m-sub) !important; opacity: 1; font-weight: 400; }
+[data-minimal][data-jogo="geranio"] .inis span.acesa b, [data-minimal][data-jogo="geranio"] .inis span b { color: var(--m-sub) !important; opacity: 1; font-weight: 400; }
 html[data-minimal] .min-ini:has(img) { border: 0 !important; width: auto !important; height: auto !important; display: revert !important; }
 
 /* ---------- padrão dos tabuleiros (28/11/2026): sem contorno do tabuleiro; casa = peça com linha fina de 1 px e canto ~7 px; vão ~4 px ---------- */
 html[data-minimal][data-jogo="5pila"] .tile:not(#_), html[data-minimal][data-jogo="sando"] .tile:not(#_) { border-radius: 0 !important; }
-html[data-minimal][data-jogo="5pila"] .cnt:not(#_) { border-radius: 7px; }
+html[data-minimal][data-jogo="5pila"] .cnt { border-radius: 7px; }
 [data-minimal][data-jogo="brigadeiro"] .tec .acao { background: transparent !important; color: var(--m-sub) !important; font-family: var(--m-txt) !important; font-weight: 400 !important; }
 
 /* ---------- espessuras (28/11/2026): três traços só — apoio 1 px (--m-t1), objeto e ícone 1,2 px (--m-t2), estado e seleção 2 px (--m-t3);
    no SVG sempre em px de tela (vector-effect: non-scaling-stroke), para valer igual em qualquer escala ---------- */
 html[data-minimal] svg[viewBox="0 0 24 24"]:not(#_), html[data-minimal] svg[viewBox="0 0 24 24"]:not(#_) * { stroke-width: 1.3 !important; }   /* ícones de 20–26 px ≈ 1,2 px */
-[data-minimal][data-jogo="geranio"] .m-pet:not(#_) { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="eclipse"] .board .regions .reg-min:not(#_) { stroke-width: var(--m-t2); }
-html[data-minimal][data-jogo="eclipse"] .cell.given:not(#_)::after { border-width: var(--m-t2) !important; }
-html[data-minimal][data-jogo="eclipse"] .seg button[aria-pressed="true"]:not(#_) { outline-width: var(--m-t3) !important; outline-offset: -2px; }
-[data-minimal][data-jogo="azulejo"] .p-min:not(#_) { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="azulejo"] .tg-sh:not(#_), [data-minimal][data-jogo="azulejo"] .prev:not(#_) { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="novelo"] .btn:not(#_) { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="novelo"] .head-ring:not(#_), [data-minimal][data-jogo="novelo"] .next-ring:not(#_) { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="novelo"] .wall:not(#_) { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="cortado"] .m-leite:not(#_), [data-minimal][data-jogo="cortado"] .sg:not(#_) { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="cortado"] .b-cell.bad:not(#_) { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="brigadeiro"] .m-doce:not(#_), [data-minimal][data-jogo="brigadeiro"] .m-forminha:not(#_) { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
-[data-minimal][data-jogo="sando"] .tile:not(#_) { border-width: var(--m-t2); }
-html[data-minimal][data-jogo="sando"] .tile-row.input .tile.cur:not(#_) { border-width: var(--m-t3) !important; }
-[data-minimal][data-jogo="sando"] .bubble:not(#_), [data-minimal][data-jogo="sando"] .dot-pip:not(#_)::after { border-width: var(--m-t2); }
-html[data-minimal][data-jogo="5pila"] .tile:not(#_):not(.cursor) { border-width: var(--m-t2) !important; }
-html[data-minimal][data-jogo="5pila"] .row.falta .tile:not(#_):not(#_) { border-width: 0 0 var(--m-t1) 0 !important; }
-html[data-minimal][data-jogo="5pila"] .tile.cursor:not(#_) { border-width: var(--m-t3) !important; }
-[data-minimal][data-jogo="5pila"] .cnt:not(#_), [data-minimal][data-jogo="5pila"] .legend .pilas:not(#_) { border-width: var(--m-t2) !important; }
+[data-minimal][data-jogo="geranio"] .m-pet { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="eclipse"] .board .regions .reg-min { stroke-width: var(--m-t2); }
+html[data-minimal][data-jogo="eclipse"] .cell.given::after { border-width: var(--m-t2) !important; }
+html[data-minimal][data-jogo="eclipse"] .seg button[aria-pressed="true"] { outline-width: var(--m-t3) !important; outline-offset: -2px; }
+[data-minimal][data-jogo="azulejo"] .p-min { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="azulejo"] .tg-sh, [data-minimal][data-jogo="azulejo"] .prev { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="novelo"] .btn { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="novelo"] .head-ring, [data-minimal][data-jogo="novelo"] .next-ring { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="novelo"] .wall { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="cortado"] .m-leite, [data-minimal][data-jogo="cortado"] .sg { stroke-width: var(--m-t2) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="cortado"] .b-cell.bad { stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="brigadeiro"] .m-doce, [data-minimal][data-jogo="brigadeiro"] .m-forminha { stroke-width: var(--m-t2); vector-effect: non-scaling-stroke; }
+[data-minimal][data-jogo="sando"] .tile { border-width: var(--m-t2); }
+html[data-minimal][data-jogo="sando"] .tile-row.input .tile.cur { border-width: var(--m-t3) !important; }
+[data-minimal][data-jogo="sando"] .bubble, [data-minimal][data-jogo="sando"] .dot-pip::after { border-width: var(--m-t2); }
+html[data-minimal][data-jogo="5pila"] .tile:not(.cursor) { border-width: var(--m-t2) !important; }
+html[data-minimal][data-jogo="5pila"] .row.falta .tile { border-width: 0 0 var(--m-t1) 0 !important; }
+html[data-minimal][data-jogo="5pila"] .tile.cursor { border-width: var(--m-t3) !important; }
+[data-minimal][data-jogo="5pila"] .cnt, [data-minimal][data-jogo="5pila"] .legend .pilas { border-width: var(--m-t2) !important; }
 [data-minimal][data-jogo="painel"] .check:not(#_), [data-minimal][data-jogo="painel"] .set-sw i:not(#_) { border-width: var(--m-t2) !important; }
 html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minimal] .pf-av:not(#_), html[data-minimal] .min-ini:not(#_), [data-minimal][data-jogo="painel"] .resumo .gl-b:not(#_) { border-width: var(--m-t2) !important; }
 [data-minimal][data-jogo="painel"] .resumo svg circle:not(#_) { stroke-width: var(--m-t3); vector-effect: non-scaling-stroke; }   /* anel de feitos = progresso, como a linha de 2 px */
@@ -460,20 +460,20 @@ html[data-minimal] .av:not(#_), html[data-minimal] .av2:not(#_), html[data-minim
 /* fim de partida: sem a frase do tema no topo da bandeja ("Brigadeiros nas forminhas!"); só fica o "Não foi dessa vez" do Sando e do 5PILA (28/11/2026) */
 html[data-minimal] .modal .fim-title:not(.perdeu):not(#_) { display: none !important; }
 /* 5PILA: tecla com a letra certa num lugar e no lugar errado noutro = metade vermelha, metade tinta (o degradê do jogo vinha apagado pelo modo) */
-html[data-minimal][data-jogo="5pila"] .key.split:not(#_):not(#_):not(#_) { background: linear-gradient(135deg, var(--m-red) 50%, var(--m-ink) 50%) !important; color: var(--m-bg) !important; text-shadow: none !important; }
+html[data-minimal][data-jogo="5pila"] .key.split { background: linear-gradient(135deg, var(--m-red) 50%, var(--m-ink) 50%) !important; color: var(--m-bg) !important; text-shadow: none !important; }
 [data-minimal][data-jogo="geranio"] .sem-min { display: none; }   /* textos sobre os níveis (Semente…Gerânio), que o modo não mostra */
 [data-minimal][data-jogo="geranio"] #niveis { display: none !important; }
 
 /* ---------- Eclipse: ajudas no lugar das cores (28/11/2026) ---------- */
-[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="ok"]:not(#_) { fill: var(--m-tom); }   /* região que já tem a peça do modo */
-[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="mais"]:not(#_) { stroke: var(--m-red); }
+[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="ok"] { fill: var(--m-tom); }   /* região que já tem a peça do modo */
+[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="mais"] { stroke: var(--m-red); }
 [data-minimal][data-jogo="eclipse"] .marcas { position: absolute; inset: 0; pointer-events: none; }
 [data-minimal][data-jogo="eclipse"] .marcas i { position: absolute; background: var(--m-hair); border-radius: 1px; }
 [data-minimal][data-jogo="eclipse"] .marcas .mk-l { left: -13px; width: 7px; height: 2px; margin-top: -1px; }
 [data-minimal][data-jogo="eclipse"] .marcas .mk-c { top: -13px; width: 2px; height: 7px; margin-left: -1px; }
 [data-minimal][data-jogo="eclipse"] .marcas i[data-e="ok"] { background: var(--m-ink); }
 [data-minimal][data-jogo="eclipse"] .marcas i[data-e="mais"] { background: var(--m-red); }
-html[data-minimal][data-jogo="eclipse"] .cell.foco:not(#_) { background: var(--m-tom) !important; }
+html[data-minimal][data-jogo="eclipse"] .cell.foco { background: var(--m-tom) !important; }
 /* ---------- Ponto Cruz: quantos faltam de cada número, no canto da tecla (28/11/2026) ---------- */
 [data-minimal][data-jogo="cruzadinha"] .dados button { position: relative; }
 [data-minimal][data-jogo="cruzadinha"] .dados button[data-falta]::after { content: attr(data-falta); position: absolute; top: 5px; right: 7px; font: 400 .69rem/1 var(--m-txt); color: var(--m-sub); }
@@ -482,28 +482,28 @@ html[data-minimal][data-jogo="eclipse"] .cell.foco:not(#_) { background: var(--m
 /* contraste (28/11/2026): botões e peças que o jogo pinta com --accent/--bad e texto #fff fixo — no modo esses fundos viram tinta
    (branca no escuro), então o texto passa a ser a cor do fundo da página */
 html[data-minimal] [style*="background:var(--bad)"]:not(#_), html[data-minimal] [style*="background:var(--accent)"]:not(#_) { color: var(--m-bg) !important; }
-html[data-minimal][data-jogo="sando"] :is(.kb-key.kb-enter, .bubble.closer, .end-actions button.primary):not(#_) { color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="sando"] :is(.kb-key.kb-enter, .bubble.closer, .end-actions button.primary) { color: var(--m-bg) !important; }
 
 /* ---------- Cores do jogo que escapavam do modo (28/11/2026): tinta/apoio do jogo trocados pelos neutros do modo ---------- */
-html[data-minimal][data-jogo="sando"]:not(#_) { --miolo: transparent; --tile-text: var(--m-ink); --key-text: var(--m-ink); --tag: var(--m-ink); --tag-ink: var(--m-bg); }
-html[data-minimal][data-jogo="5pila"]:not(#_) { --tecla-a: transparent; --tecla-b: transparent; --tecla-ink: var(--m-ink); --tecla-aro: transparent; --tecla-aro-on: transparent; --tecla-base: transparent; --tecla-base-on: transparent; }
-html[data-minimal][data-jogo="novelo"]:not(#_) { --wall: var(--m-ink); --btn: var(--m-bg); --btn-ink: var(--m-ink); }
-html[data-minimal][data-jogo="eclipse"]:not(#_) { --dot: var(--m-sub); --ring: var(--m-sub); }
-html[data-minimal][data-jogo="azulejo"]:not(#_) { --tag-ink: var(--m-ink); --tag-fg: var(--m-ink); --tag-line: var(--m-hair); }
-html[data-minimal][data-jogo="cruzadinha"]:not(#_) { --num: var(--m-sub); --fio: var(--m-ink); --barra-ink: var(--m-ink); --errada: var(--m-ink); }
-html[data-minimal][data-jogo="cortado"]:not(#_) { --sign: var(--m-sub); --sign-bg: transparent; }
-html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; box-shadow: none !important; border-color: var(--m-ink) !important; }   /* limite = casa cheia em tinta (era o miolo de pão creme, com letra marrom) */
+html[data-minimal][data-jogo="sando"] { --miolo: transparent; --tile-text: var(--m-ink); --key-text: var(--m-ink); --tag: var(--m-ink); --tag-ink: var(--m-bg); }
+html[data-minimal][data-jogo="5pila"] { --tecla-a: transparent; --tecla-b: transparent; --tecla-ink: var(--m-ink); --tecla-aro: transparent; --tecla-aro-on: transparent; --tecla-base: transparent; --tecla-base-on: transparent; }
+html[data-minimal][data-jogo="novelo"] { --wall: var(--m-ink); --btn: var(--m-bg); --btn-ink: var(--m-ink); }
+html[data-minimal][data-jogo="eclipse"] { --dot: var(--m-sub); --ring: var(--m-sub); }
+html[data-minimal][data-jogo="azulejo"] { --tag-ink: var(--m-ink); --tag-fg: var(--m-ink); --tag-line: var(--m-hair); }
+html[data-minimal][data-jogo="cruzadinha"] { --num: var(--m-sub); --fio: var(--m-ink); --barra-ink: var(--m-ink); --errada: var(--m-ink); }
+html[data-minimal][data-jogo="cortado"] { --sign: var(--m-sub); --sign-bg: transparent; }
+html[data-minimal][data-jogo="sando"] .tile-row.bound .tile { background: var(--m-ink) !important; color: var(--m-bg) !important; box-shadow: none !important; border-color: var(--m-ink) !important; }   /* limite = casa cheia em tinta (era o miolo de pão creme, com letra marrom) */
 html[data-minimal] .fim-grupo:not(#_) { margin: 2px 0 14px; padding: 14px 4px 2px; }   /* grupo no fim: linha fina em cima, sem cartão */
 /* ---------- Botões: um padrão só (28/11/2026) ----------
    primário (confirma) = cheio em tinta, texto no fundo; secundário e teclas = fundo --m-tom, sem borda;
    ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta (padrão dos seletores);
    vermelho nunca em botão: só estado (casa atual, certo, feito). Desabilitado = mesma forma, em --m-fraco. */
-html[data-minimal][data-jogo="5pila"] .key.enter:not(#_):not(.correct):not(.present):not(.absent) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="5pila"] .key.enter:not(.correct):not(.present):not(.absent) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 html[data-minimal] :is(.key, .kb-key):not(#_) { border-radius: 0 !important; }
-html[data-minimal][data-jogo="5pila"] .wipe-btn:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
-html[data-minimal][data-jogo="5pila"] .linkbtn:not(#_) { color: var(--m-sub) !important; }
+html[data-minimal][data-jogo="5pila"] .wipe-btn { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
+html[data-minimal][data-jogo="5pila"] .linkbtn { color: var(--m-sub) !important; }
 html[data-minimal][data-jogo="painel"] .add-row:not(#_) { border: 0 !important; background: var(--m-tom) !important; color: var(--m-ink) !important; }
-html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc):not(#_) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
+html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
 /* Estatísticas e Ajustes (28/11/2026, opção "B"): grupos sem caixa, só linha fina em cima e embaixo, como a lista de jogos; números do topo em tom.
    Chave ligada = cheia em tinta (vermelho só para estado dos jogos). */
 [data-minimal][data-jogo="painel"]:not(#_) :is(.set-grupo,.gelo-card,.card){border:0!important;border-top:1px solid var(--m-hair)!important;border-bottom:1px solid var(--m-hair)!important;border-radius:0!important;background:transparent!important}
@@ -572,12 +572,12 @@ html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
 [data-minimal][data-jogo="painel"] .fora button.auto::after { content: attr(data-t); color: var(--m-bg); }   /* o texto por cima da parte cheia, na cor do fundo */
 @keyframes fora-enche { to { clip-path: inset(0 0 0 0); } }
 /* Gerânio (28/11/2026): letras em quadrados colados; tocar não mexe a peça (só a vibração) */
-[data-minimal][data-jogo="geranio"] .flor .pt:not(#_), [data-minimal][data-jogo="geranio"] .flor .pt.aperta:not(#_) { transform: none !important; transition: none !important; }
-[data-minimal][data-jogo="geranio"] .flor .pt.aperta .m-pet:not(#_) { fill: var(--m-bg) !important; filter: none !important; }
-[data-minimal][data-jogo="geranio"] .flor .pt.aperta text.le:not(#_) { fill: var(--m-ink) !important; }
+[data-minimal][data-jogo="geranio"] .flor .pt, [data-minimal][data-jogo="geranio"] .flor .pt.aperta { transform: none !important; transition: none !important; }
+[data-minimal][data-jogo="geranio"] .flor .pt.aperta .m-pet { fill: var(--m-bg) !important; filter: none !important; }
+[data-minimal][data-jogo="geranio"] .flor .pt.aperta text.le { fill: var(--m-ink) !important; }
 /* 5PILA (28/11/2026, pedido do dono): os números das pilas sem a caixa em volta, para se distinguirem das letras */
-html[data-minimal][data-jogo="5pila"] .cnt:not(#_):not(#_), html[data-minimal][data-jogo="5pila"] .row.falta .cnt:not(#_):not(#_),
-html[data-minimal][data-jogo="5pila"] .legend .pilas:not(#_):not(#_) { border: 0 !important; background: transparent !important; }
+html[data-minimal][data-jogo="5pila"] .cnt, html[data-minimal][data-jogo="5pila"] .row.falta .cnt,
+html[data-minimal][data-jogo="5pila"] .legend .pilas { border: 0 !important; background: transparent !important; }
 /* chave (28/11/2026, pedido do dono): menor; o quadrado tem a altura da faixa e divide o contorno com ela */
 html[data-minimal][data-jogo="painel"] .set-sw i:not(#_):not(#_) { box-sizing: border-box; width: 40px; height: 22px; border: var(--m-t2) solid var(--m-ink) !important; background: transparent !important; box-shadow: none; }
 html[data-minimal][data-jogo="painel"] .set-sw i:not(#_):not(#_)::after { box-sizing: border-box; top: calc(-1 * var(--m-t2)); left: calc(-1 * var(--m-t2)); width: 22px; height: 22px;
@@ -618,31 +618,31 @@ html[data-minimal]:not(.gh-livre) .gh-meta:not(#_) { display: none !important; }
 /* 2. ferramentas só com ícone: Ponto Cruz (Apagar, Desfazer, Anotar) e Brigadeiro (Desfazer, Recomeçar) */
 html[data-minimal][data-jogo="cruzadinha"] :is(#apagaBtn, #desfazBtn, #notaBtn) { font-size: 0 !important; gap: 0 !important; }
 html[data-minimal][data-jogo="cruzadinha"] :is(#apagaBtn, #desfazBtn, #notaBtn) svg { width: 22px !important; height: 22px !important; }
-html[data-minimal][data-jogo="brigadeiro"] .tec .acao span:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="brigadeiro"] .tec .acao span { display: none !important; }
 /* 4. Gerânio: uma linha só (0/78, barra, pts e a seta que abre as achadas) */
-html[data-minimal][data-jogo="geranio"] .rk2:not(#_), html[data-minimal][data-jogo="geranio"] .achadas:not(#_) { display: none !important; }
-html[data-minimal][data-jogo="geranio"] .rank:not(#_)::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid var(--m-sub); border-width: 0 var(--m-t2) var(--m-t2) 0; transform: rotate(45deg); }
-html[data-minimal][data-jogo="geranio"] body.aberta .rank:not(#_)::after { transform: rotate(225deg); margin-top: 4px; }
+html[data-minimal][data-jogo="geranio"] .rk2, html[data-minimal][data-jogo="geranio"] .achadas { display: none !important; }
+html[data-minimal][data-jogo="geranio"] .rank::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid var(--m-sub); border-width: 0 var(--m-t2) var(--m-t2) 0; transform: rotate(45deg); }
+html[data-minimal][data-jogo="geranio"] body.aberta .rank::after { transform: rotate(225deg); margin-top: 4px; }
 /* 5. Sando: sem os rótulos "Tentativas" e "Letras possíveis" (21h55: o dono quis de volta a fileira das letras possíveis, só sem o título) */
-html[data-minimal][data-jogo="sando"] .letters-panel-title:not(#_), html[data-minimal][data-jogo="sando"] .timeline-title:not(#_) { display: none !important; }
+html[data-minimal][data-jogo="sando"] .letters-panel-title, html[data-minimal][data-jogo="sando"] .timeline-title { display: none !important; }
 /* 6. 5PILA: "Limpar cores" só aparece quando há alguma cor pintada (o espaço fica, para o teclado não pular) */
-html[data-minimal][data-jogo="5pila"] body:not(:has(#board .tile.correct, #board .tile.present, #board .tile.absent, #board .tile.maybe)) .tools:not(#_) { visibility: hidden !important; }
+html[data-minimal][data-jogo="5pila"] body:not(:has(#board .tile.correct, #board .tile.present, #board .tile.absent, #board .tile.maybe)) .tools { visibility: hidden !important; }
 /* 7. Brigadeiro: sem as forminhas repetidas embaixo do tabuleiro; fica só o contador "0/9" */
 html[data-minimal][data-jogo="brigadeiro"] #cups { display: none !important; }
-html[data-minimal][data-jogo="brigadeiro"] .status:not(#_) { justify-content: flex-end; }
+html[data-minimal][data-jogo="brigadeiro"] .status { justify-content: flex-end; }
 /* Sando (28/11/2026): o número mais perto da palavra (.bubble.closer) tinha texto na cor do fundo sobre fundo transparente e sumia;
    agora fica cheio em tinta (estado), o outro só em texto. Os dois números sempre à vista. */
-html[data-minimal][data-jogo="sando"] .bubble.closer:not(#_):not(#_) { background: transparent !important; color: var(--m-ink) !important; }
+html[data-minimal][data-jogo="sando"] .bubble.closer { background: transparent !important; color: var(--m-ink) !important; }
 /* fatias do sanduíche (as fileiras-limite) só em contorno, sem preenchimento (28/11/2026, 22h) */
-html[data-minimal][data-jogo="sando"] .tile-row.bound .tile:not(#_):not(#_) { background: transparent !important; color: var(--m-ink) !important; border: var(--m-t2) solid var(--m-ink) !important; }
+html[data-minimal][data-jogo="sando"] .tile-row.bound .tile { background: transparent !important; color: var(--m-ink) !important; border: var(--m-t2) solid var(--m-ink) !important; }
 /* Azulejo (28/11/2026, 22h, pedido do dono): números das etiquetas em Doto e formas com cantos retos (r = 0 em tagSVG) */
-html[data-minimal][data-jogo="azulejo"] .tg-n:not(#_):not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; }
+html[data-minimal][data-jogo="azulejo"] .tg-n { font-family: var(--m-num) !important; font-weight: 900 !important; }
 /* seletores: texto da opção escolhida na cor do fundo (a pílula é tinta) — faltavam o Resumo | Grade do Gerânio (.modo) e o do 5PILA (28/11/2026) */
 html[data-minimal] .modo [aria-checked="true"]:not(#_):not(#_), html[data-minimal] #theme-seg [aria-checked="true"]:not(#_):not(#_) { color: var(--m-bg) !important; }
 /* Gerânio, dicas: quadradinhos de canto reto e só o número do tamanho ("4", não "4 letras") */
-html[data-minimal][data-jogo="geranio"] .tam .bar i:not(#_):not(#_) { border-radius: 0 !important; }
-html[data-minimal][data-jogo="geranio"] .tam:not(#_) { grid-template-columns: 1.6em minmax(0, 1fr) 4.6em; }
-html[data-minimal][data-jogo="geranio"] .tam .bar:not(#_) { gap: 2px; }
+html[data-minimal][data-jogo="geranio"] .tam .bar i { border-radius: 0 !important; }
+html[data-minimal][data-jogo="geranio"] .tam { grid-template-columns: 1.6em minmax(0, 1fr) 4.6em; }
+html[data-minimal][data-jogo="geranio"] .tam .bar { gap: 2px; }
 /* Eclipse (28/11/2026, 22h20, pedido do dono): sem a legenda embaixo do seletor sol/lua — quem usa o minimalista já sabe jogar */
 html[data-minimal][data-jogo="eclipse"] #tip { display: none !important; }
 /* Sem instruções na tela (28/11/2026, 22h20, pedido do dono: o "Como jogar" basta). Instrução fixa: jogoVeterano() = true no modo (tema.js);
@@ -654,19 +654,19 @@ html[data-minimal][data-jogo="cordel"] #tip { display: none !important; }
 /* Vermelho = atividade (28/11/2026, 22h30, pedido do dono, como o cursor dos jogos de palavras): a linha do Cordel enquanto é desenhada
    e o ponto que o dedo arrasta no Novelo */
 html[data-minimal][data-jogo="cordel"] #selLk { stroke: var(--m-red) !important; opacity: 1 !important; }
-html[data-minimal][data-jogo="novelo"] .head:not(#_):not(#_) { fill: var(--m-red) !important; }
+html[data-minimal][data-jogo="novelo"] .head { fill: var(--m-red) !important; }
 /* Regra do vermelho (28/11/2026, 22h35, opção "A" do dono): vermelho = AGORA (cursor, arrasto, seleção, aba atual) e CERTO/FEITO.
    Erro nunca é vermelho: vira forma, em tinta — hachura, tracejado, traço mais grosso (como o Ponto Cruz). */
-html[data-minimal][data-jogo="eclipse"] .cell.bad:not(#_):not(#_):not(#_)::before { border: 1.5px dashed var(--m-ink) !important; background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--m-ink) 40%, transparent) 4px 5.5px) !important; }
-html[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="mais"]:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-dasharray: 5 4; stroke-width: var(--m-t3) !important; }
-html[data-minimal][data-jogo="eclipse"] .marcas i[data-e="mais"]:not(#_) { background: repeating-linear-gradient(90deg, var(--m-ink) 0 2px, transparent 2px 4px) !important; }
-html[data-minimal][data-jogo="azulejo"] .p-st.b:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-dasharray: 4 4 !important; stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
-html[data-minimal][data-jogo="cortado"] .sg.bad:not(#_):not(#_) { stroke: var(--m-ink) !important; stroke-width: 3px !important; }
-html[data-minimal][data-jogo="cortado"] .sg-bg:has(+ .sg.bad):not(#_) { stroke: var(--m-ink) !important; stroke-width: 1px !important; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+html[data-minimal][data-jogo="eclipse"] .cell.bad::before { border: 1.5px dashed var(--m-ink) !important; background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--m-ink) 40%, transparent) 4px 5.5px) !important; }
+html[data-minimal][data-jogo="eclipse"] .board .regions .reg-min[data-e="mais"] { stroke: var(--m-ink) !important; stroke-dasharray: 5 4; stroke-width: var(--m-t3) !important; }
+html[data-minimal][data-jogo="eclipse"] .marcas i[data-e="mais"] { background: repeating-linear-gradient(90deg, var(--m-ink) 0 2px, transparent 2px 4px) !important; }
+html[data-minimal][data-jogo="azulejo"] .p-st.b { stroke: var(--m-ink) !important; stroke-dasharray: 4 4 !important; stroke-width: var(--m-t3) !important; vector-effect: non-scaling-stroke; }
+html[data-minimal][data-jogo="cortado"] .sg.bad { stroke: var(--m-ink) !important; stroke-width: 3px !important; }
+html[data-minimal][data-jogo="cortado"] .sg-bg:has(+ .sg.bad) { stroke: var(--m-ink) !important; stroke-width: 1px !important; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
 /* Novelo (22h58, pedido do dono): o contorno do próximo número em vermelho, pulsando (é o "agora" do jogo) */
-html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { stroke: var(--m-red) !important; animation: m-pulsa 1.4s ease-in-out infinite !important; }
+html[data-minimal][data-jogo="novelo"] .next-ring { stroke: var(--m-red) !important; animation: m-pulsa 1.4s ease-in-out infinite !important; }
 @keyframes m-pulsa { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { html[data-minimal][data-jogo="novelo"] .next-ring:not(#_):not(#_) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html[data-minimal][data-jogo="novelo"] .next-ring { animation: none !important; } }
 /* Novelo e Azulejo (28/11/2026, 22h55, pedido do dono): jogos rápidos, sem a barra de baixo (desfazer, progresso, recomeçar) durante a partida;
    a faixa de fim (#controls.done) continua aparecendo quando termina */
 html[data-minimal]:is([data-jogo="novelo"], [data-jogo="azulejo"]) #controls:not(.done) { display: none !important; }
@@ -681,11 +681,11 @@ html[data-minimal][data-jogo="painel"] .gelo-card .gl-tx small:not(#_) { display
 /* bandeja de fim (29/11/2026): fechar e compartilhar só com o ícone, sem caixa (regra das ferramentas) */
 html[data-minimal] .modal.fim :is(.fim-close, .fim-share):not(#_):not(#_) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 /* Brigadeiro (29/11/2026): sem o teclado de setas — deslizar o dedo no tabuleiro inclina; ficam só Desfazer e Recomeçar, nos cantos */
-html[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn:not(#_) { display: none !important; }
-html[data-minimal][data-jogo="brigadeiro"] .tec:not(#_) { grid-template-columns: auto 1fr auto; }
+html[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn { display: none !important; }
+html[data-minimal][data-jogo="brigadeiro"] .tec { grid-template-columns: auto 1fr auto; }
 html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn { grid-column: 3; }
 /* Gerânio (29/11/2026, escolha do dono): sem o número de palavras que faltam junto de cada letra — repetia as pílulas de começos, que ficam */
-html[data-minimal][data-jogo="geranio"] :is(.flor .cnt, .flor .pgc):not(#_) { display: none !important; }   /* sem números nas letras nem a ★ dos pangramas no miolo (30/11/2026) */
+html[data-minimal][data-jogo="geranio"] :is(.flor .cnt, .flor .pgc) { display: none !important; }   /* sem números nas letras nem a ★ dos pangramas no miolo (30/11/2026) */
 /* Linhas pontilhadas, como os pontos da Doto (29/11/2026, pedido do dono): divisórias da lista de jogos e das listas/menus do app viram uma
    fileira de pontos redondos (1,5 px a cada 2,5 px, em --m-fraco — opção "A" do dono, 29/11/2026; antes 2 a cada 3). Feitas com background (a regra da "pureza" tira background-image com 2 ids;
    aqui são 3). --m-pt = um ponto; cada elemento põe a fileira em cima e/ou embaixo. */
@@ -706,8 +706,8 @@ html[data-minimal][data-jogo="painel"] .set-grupo > * + *:not(#_):not(#_):not(#_
 
 /* Sando (29/11/2026, pedido do dono): sem a fileira de letras possíveis; o teclado é que mostra o intervalo —
    letra fora do intervalo do próximo espaço = tecla apagada, como a ausente do 5PILA (continua digitável) */
-html[data-minimal][data-jogo="sando"] .letters-panel:not(#_):not(#_) { display: none !important; }
-html[data-minimal][data-jogo="sando"] .kb-key.fora:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; }
+html[data-minimal][data-jogo="sando"] .letters-panel { display: none !important; }
+html[data-minimal][data-jogo="sando"] .kb-key.fora { background: transparent !important; color: var(--m-fraco) !important; }
 
 /* bandeja de fim (29/11/2026): linha de baixo do resultado vazia depois do subMin() some, sem deixar o vão */
 html[data-minimal] .fim-sub[data-min=""]:not(#_):not(#_) { display: none !important; }
@@ -751,7 +751,7 @@ html[data-minimal] svg[data-px]:not([data-px=""]) .px-dots, html[data-minimal] s
 html[data-minimal] svg[data-px]:not([data-px=""]):not(#_):not(#_) { width: 20px !important; height: 20px !important; }
 html[data-minimal][data-jogo="painel"] .tabbar svg[data-px]:not([data-px=""]):not(#_):not(#_):not(#_) { width: 22px !important; height: 22px !important; }
 /* Gerânio: pétalas (letras de fora) = área de pontos, sem contorno; o miolo segue cheio */
-html[data-minimal][data-jogo="geranio"] .flor rect.m-pet:not(#_):not(#_), html[data-minimal][data-jogo="geranio"] .flor .pt.aperta rect.m-pet:not(#_):not(#_) { fill: url(#mTxFlor) !important; stroke: none !important; }
+html[data-minimal][data-jogo="geranio"] .flor rect.m-pet, html[data-minimal][data-jogo="geranio"] .flor .pt.aperta rect.m-pet { fill: url(#mTxFlor) !important; stroke: none !important; }
 /* todos os teclados em Doto (29/11/2026, pedido do dono): Sando, 5PILA, teclado comum; Ponto Cruz e Gerânio já estavam */
 html[data-minimal] :is(.kb-key, .key, .gh-kb button):not(#_):not(#_) { font-family: var(--m-num) !important; font-weight: 900 !important; }
 
@@ -762,8 +762,8 @@ html[data-minimal] g.pxf.sub:not(#_):not(#_):not(#_) { fill: var(--m-sub) !impor
 html[data-minimal] g.pxf circle:not(#_):not(#_) { stroke: none !important; }
 html[data-minimal] g.pxf .i:not(#_):not(#_) { display: none; }
 /* Brigadeiro: doce na forminha (ou a figura de "cheia") = cheio e vermelho */
-html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia):not(#_):not(#_):not(#_) { fill: var(--m-red) !important; }
-html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia) .i:not(#_):not(#_) { display: inline; }
+html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia) { fill: var(--m-red) !important; }
+html[data-minimal][data-jogo="brigadeiro"] :is(.chegou g.pxf.m-doce, g.pxf.m-doce.m-cheia) .i { display: inline; }
 /* Cordel: o arrasto em pontos (cordel/index.html acerta largura e passo; aqui só a ponta redonda e sem o traço fixo de tela) */
 html[data-minimal][data-jogo="cordel"] #selLk { stroke-linecap: round !important; vector-effect: none !important; }
 
@@ -838,7 +838,7 @@ html[data-minimal] .gh-dica.pronta:not(#_) { color: var(--m-ink); }
 html[data-minimal] .modal.fim .gh-doca:not(#_):not(#_):not(#_):not(#_) { border-top: 0 !important; }
 
 /* Cofre, régua de girar (01/12/2026): tecla = --m-tom, canto reto, sem sombra; riscos em tinta; agulha em tinta, vermelha enquanto gira */
-html[data-minimal][data-jogo="cofre"] .regua:not(#_):not(#_) { background: var(--m-tom) !important; border-radius: 0 !important; box-shadow: none !important; }
-html[data-minimal][data-jogo="cofre"] .regua line:not(#_) { stroke: var(--m-ink); stroke-width: 1.2; opacity: .55; }
-html[data-minimal][data-jogo="cofre"] .regua .agulha:not(#_) { background: var(--m-ink) !important; border-radius: 0 !important; width: 2px; margin-left: -1px; }
-html[data-minimal][data-jogo="cofre"] .regua.ativa .agulha:not(#_) { background: var(--m-red) !important; }
+html[data-minimal][data-jogo="cofre"] .regua { background: var(--m-tom) !important; border-radius: 0 !important; box-shadow: none !important; }
+html[data-minimal][data-jogo="cofre"] .regua line { stroke: var(--m-ink); stroke-width: 1.2; opacity: .55; }
+html[data-minimal][data-jogo="cofre"] .regua .agulha { background: var(--m-ink) !important; border-radius: 0 !important; width: 2px; margin-left: -1px; }
+html[data-minimal][data-jogo="cofre"] .regua.ativa .agulha { background: var(--m-red) !important; }
