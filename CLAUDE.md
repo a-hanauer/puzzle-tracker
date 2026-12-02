@@ -372,6 +372,23 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Regra prática: nunca remover em bloco; medir no **escuro** também, com service worker limpo
   (`unregister()` + `caches.delete`), senão o cache devolve a versão antiga e o diff mente.
 
+- **Regressões que a remoção de `:not(#_)` revelou** (02/12/2026, achadas pelo dono no Sando e no Gerânio):
+  a captura do **estado inicial** não pega o que só aparece depois de jogar. Três casos e o conserto:
+  - `:is()` com seletor de **tipo** conta o tipo na especificidade. `:is(.kb-key.kb-enter, .bubble.closer,
+    .end-actions button.primary)` = (0,4,2) passou a vencer `.bubble.closer` (0,4,1): a bolha do número mais
+    perto do Sando ficava com a cor do fundo (`--m-bg`) e **sumia** no claro e no escuro. `.bubble.closer` saiu
+    do `:is` (o bubble já é transparente com tinta desde 28/11).
+  - `.cnt:not(.empty)` (0,4,0) vencia a regra "sem caixa" das pilas do 5PILA (0,3,1) e a caixa voltava depois
+    do 1º palpite. A regra "sem caixa" agora inclui `.cnt:not(.empty)`.
+  - A **pureza** (`background-image: none !important` com 2 ids) vencia as exceções informativas que perderam
+    o `:not(#_)`: sumiam o traço do 5PILA **ausente**, as listras do **talvez** e da **tecla dividida**, a
+    hachura de **erro do Eclipse** e as marcas "mais". A pureza virou `:where(*)` (0 ids): as exceções
+    `!important` voltam e os degradês normais dos jogos continuam cortados (importante vence normal).
+  - **Gerânio preso**: `finished = saved.done && pleno()` mantinha um dia com **todas** as palavras sem o ✓ se
+    o `done` salvo fosse falso (estado de antes de 28/11). Agora `finished = pleno()` no `setup`; o `persist()`
+    seguinte grava `done: true` e o painel mostra o ✓. Testado com 63/63 e `done: false`.
+  Ao mexer em `minimal.css`, testar também **depois de jogar** (palpite, seleção, erro), não só a tela inicial.
+
 - **Título do jogo em `<h1>`** (02/12/2026): o nome no cabeçalho era `<b>`; agora é `<h1>` em todos os jogos (um por
   página, para a varredura de títulos). O CSS continua em `.gh .gh-brand h1` (margem 0), inclusive no minimalista;
   conferido pixel a pixel no modo normal, claro e escuro.

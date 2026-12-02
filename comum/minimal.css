@@ -40,7 +40,7 @@ html[data-minimal] body, html[data-minimal] button, html[data-minimal] input, ht
 }
 html[data-minimal] *, html[data-minimal] *::before, html[data-minimal] *::after { box-shadow: none !important; text-shadow: none !important; }
 /* sem volume: nenhum degradê nem textura dentro da página (os poucos que são informação voltam com mais força, mais abaixo) */
-html[data-minimal] body *:not(#_):not(#_), html[data-minimal] body *:not(#_):not(#_)::before, html[data-minimal] body *:not(#_):not(#_)::after { background-image: none !important; }
+html[data-minimal] body :where(*), html[data-minimal] body :where(*)::before, html[data-minimal] body :where(*)::after { background-image: none !important; }   /* :where = 0: a "pureza" tira os degradês normais dos jogos, mas as exceções informativas (5PILA ausente/talvez, Eclipse erro, Cortado sinais) voltam com !important */
 html[data-minimal] .gh-brand h1, html[data-minimal] .fim-time, html[data-minimal] .fim-title, html[data-minimal] .modal h2, html[data-minimal] .done-bar .txt b {
   font-family: var(--m-num) !important; font-weight: 900 !important; letter-spacing: .03em !important;
 }
@@ -462,7 +462,7 @@ html[data-minimal][data-jogo="eclipse"] .cell.foco { background: var(--m-tom) !i
 /* contraste (28/11/2026): botões e peças que o jogo pinta com --accent/--bad e texto #fff fixo — no modo esses fundos viram tinta
    (branca no escuro), então o texto passa a ser a cor do fundo da página */
 html[data-minimal] [style*="background:var(--bad)"]:not(#_), html[data-minimal] [style*="background:var(--accent)"]:not(#_) { color: var(--m-bg) !important; }
-html[data-minimal][data-jogo="sando"] :is(.kb-key.kb-enter, .bubble.closer, .end-actions button.primary) { color: var(--m-bg) !important; }
+html[data-minimal][data-jogo="sando"] :is(.kb-key.kb-enter, .end-actions button.primary) { color: var(--m-bg) !important; }
 
 /* ---------- Cores do jogo que escapavam do modo (28/11/2026): tinta/apoio do jogo trocados pelos neutros do modo ---------- */
 html[data-minimal][data-jogo="sando"] { --miolo: transparent; --tile-text: var(--m-ink); --key-text: var(--m-ink); --tag: var(--m-ink); --tag-ink: var(--m-bg); }
@@ -556,7 +556,7 @@ html[data-minimal] .sg-pill:not(#_) { border-radius: 0 !important; }
 [data-minimal][data-jogo="geranio"] .flor .pt.aperta .m-pet { fill: var(--m-bg) !important; filter: none !important; }
 [data-minimal][data-jogo="geranio"] .flor .pt.aperta text.le { fill: var(--m-ink) !important; }
 /* 5PILA (28/11/2026, pedido do dono): os números das pilas sem a caixa em volta, para se distinguirem das letras */
-html[data-minimal][data-jogo="5pila"] .cnt, html[data-minimal][data-jogo="5pila"] .row.falta .cnt,
+html[data-minimal][data-jogo="5pila"] .cnt, html[data-minimal][data-jogo="5pila"] .cnt:not(.empty), html[data-minimal][data-jogo="5pila"] .row.falta .cnt,
 html[data-minimal][data-jogo="5pila"] .legend .pilas { border: 0 !important; background: transparent !important; }
 /* chave (28/11/2026, pedido do dono): menor; o quadrado tem a altura da faixa e divide o contorno com ela */
 html[data-minimal][data-jogo="painel"] .set-sw i:not(#_):not(#_) { box-sizing: border-box; width: 40px; height: 22px; border: var(--m-t2) solid var(--m-ink) !important; background: transparent !important; box-shadow: none; }

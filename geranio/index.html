@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=260"></script>
+<script src="../comum/tema.js?v=261"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -369,7 +369,8 @@
     achadas = ja.filter(n => RESP.has(n)); raras = ja.filter(n => !RESP.has(n));
     ordem = saved?.ordem && saved.ordem.length === puzzle.f.length ? saved.ordem : [...P.f];
     dicaUsada = !!saved?.dica; alvo = saved?.alvo || null;
-    finished = !!saved?.done && pleno(); document.body.classList.toggle("acabou", finished);   // 28/11/2026: feito só com todas as do dia (um dia fechado pela meta antiga reabre) avisouMeta = pontos() >= corte(META); avisouPleno = !!(saved?.avisouPleno || saved?.pleno); digitado = ""; ultimasOrdem = [...achadas, ...raras];
+    finished = pleno(); document.body.classList.toggle("acabou", finished);   // 28/11/2026: feito = todas as palavras do dia (saved.done sozinho não basta; um dia fechado pela meta antiga reabre)
+    avisouMeta = pontos() >= corte(META); avisouPleno = !!(saved?.avisouPleno || saved?.pleno); digitado = ""; ultimasOrdem = [...achadas, ...raras];
     if (!teste) { const now = new Date(); $("dayInfo").textContent = `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${P.l} de 7`; }
     fechaLista(); desenhaFlor(); fit(); render(false);
     if (saved?.done && !finished) persist();   // o painel deixa de mostrar como feito
