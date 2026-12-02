@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=270"></script>
+<script src="comum/tema.js?v=271"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=161"></script>
@@ -823,27 +823,54 @@
     background: var(--surface-2); border-radius: 99px; padding: 1px 7px 1px 4px; margin-right: 8px; flex: none; }
   /* perfil de uma pessoa do grupo (toque no nome) */
   .rk-rr[data-u] { cursor: pointer; }
-  .pf-top { display: flex; align-items: center; gap: 14px; margin: 10px 2px 16px; }
-  .pf-av { width: 56px; height: 56px; border-radius: 50%; flex: none; background: var(--surface-2); display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 1.4rem; }
-  .pf-top b { display: block; font-size: 1.25rem; font-weight: 800; }
-  .pf-top small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; }
-  .pf-duelo { text-align: center; padding: 14px 14px 16px; }
-  .pf-duelo .t { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-  .pf-duelo .pl { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 8px 0 10px; background: none; height: auto; padding: 0; }
-  .pf-duelo .pl div { min-width: 70px; } .pf-duelo .pl b { display: block; font-size: 2.3rem; font-weight: 900; font-family: "IBM Plex Mono", monospace; line-height: 1.1; }
-  .pf-duelo .pl small { color: var(--muted); font-size: .8rem; } .pf-duelo .pl .x { color: var(--muted); font-weight: 700; min-width: 0; }
-  .pf-barra { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
-  .pf-barra i { display: block; height: 100%; } .pf-barra .a { background: var(--text); } .pf-barra .e { background: var(--gold); }
-  .pf-duelo .emp { margin-top: 8px; color: var(--muted); font-size: .76rem; }
-  .pf-tab .rk-rr { grid-template-columns: 28px minmax(0, 1fr) 66px 66px 44px; }
-  .pf-tab .rk-rr > img { width: 26px; height: 26px; border-radius: 7px; }
-  .pf-tab .rk-rr .em { font-size: 1.1rem; text-align: center; }
-  .pf-tab .v { text-align: right; font-size: .84rem; } .pf-tab .v.ela { color: var(--muted); } .pf-tab .v.pl { font-size: .74rem; color: var(--muted); }
-  .pf-tab .v.ganha { color: var(--text); }
-  .pf-h { font-weight: 800; font-size: .98rem; margin: 0 0 6px; }
-  .pf-rec .rk-rr { grid-template-columns: 28px minmax(0, 1fr) auto; }
-  .pf-rec .rk-rr > img { width: 24px; height: 24px; border-radius: 6px; }
+  .pf-page { padding-bottom: calc(var(--tb-h, 64px) + 34px); }
+  .pf-top { display: flex; align-items: center; gap: 14px; margin: 10px 2px 14px; }
+  .pf-av { width: 56px; height: 56px; border-radius: 50%; flex: none; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; }
+  .pf-id { min-width: 0; } .pf-id b { display: block; font-size: 1.25rem; font-weight: 800; } .pf-id small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; }
+  .pf-eu { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: .7rem; font-weight: 700; vertical-align: 2px; }
+  .pf-duelo, .pf-hoje, .pf-rec { margin-top: 10px; }
+  .pf-placar { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0 8px; }
+  .pf-quem { text-align: center; min-width: 80px; }
+  .pf-quem b { display: block; font-size: 1.8rem; font-weight: 900; line-height: 1.1; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pf-quem.on b { color: var(--text); }
+  .pf-quem small { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-x { color: var(--muted); font-weight: 700; }
+  .pf-barra { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--surface-2); }
+  .pf-barra i { display: block; height: 100%; } .pf-barra .a { background: var(--text); } .pf-barra .e { background: var(--border); }
+  .pf-emp { margin-top: 8px; color: var(--muted); font-size: .76rem; text-align: center; }
+  .pf-sub { margin: 14px 0 4px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .pf-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .pf-jogo { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .pf-jogo > img, .pf-jogo > .em { width: 18px; height: 18px; flex: none; border-radius: 4px; font-size: .9rem; text-align: center; }
+  .pf-jogo .nm { flex: 1; min-width: 0; font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-jogo .vv { flex: none; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .pf-jogo .vv b { font-weight: 700; } .pf-jogo .vv b.on { color: var(--text); }
+  .pf-jogo .vv .x { margin: 0 2px; opacity: .6; }
+  .pf-lista { display: block; }
+  .pf-li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 64px 44px; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .pf-li:last-child { border-bottom: 0; }
+  .pf-li.hd { padding: 2px 0 4px; border-bottom: 0; color: var(--muted); font-size: .69rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .pf-li.rec { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .pf-li > img, .pf-li > .em { width: 24px; height: 24px; flex: none; border-radius: 6px; font-size: 1rem; text-align: center; }
+  .pf-li .nm { min-width: 0; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; }
+  .pf-li .nm small { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
+  .pf-li .vv { text-align: right; font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf-li .vv.on { color: var(--text); font-weight: 800; }
+  .pf-li .ps { text-align: right; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+  .pf-dica { color: var(--muted); font-size: .69rem; font-weight: 600; }
+  .pf-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 2px; }
+  .pf-stats > div { background: var(--surface-2); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .pf-stats b { display: block; font-size: 1.45rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .pf-stats small { display: block; color: var(--muted); font-size: .7rem; margin-top: 2px; }
+  .pf-acao { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+  .pf-acao span { color: var(--muted); font-size: 1.1rem; }
+  .pf-vazio { color: var(--muted); font-size: .86rem; padding: 6px 0; margin: 0; }
+  .pf-det { margin-top: 4px; }
+  .pf-det > summary { list-style: none; display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+  .pf-det > summary::-webkit-details-marker { display: none; }
+  .pf-det > summary span { margin-left: auto; color: var(--muted); font-size: 1.1rem; transition: transform .2s; }
+  .pf-det[open] > summary span { transform: rotate(90deg); }
+  .pf-det .pf-jogos { margin-top: 4px; }
 
   /* ---------- barra de abas (09/11/2026, opção "B"): Jogos · Ranking · Amigos · Estatísticas · Ajustes ----------
      A mesma dos outros apps: cápsula de vidro flutuante, gota de vidro sob a aba escolhida (que escorrega ao trocar e
@@ -2659,60 +2686,82 @@ function decoraGrupo() {
 // ---------- perfil de uma pessoa do grupo (toque no nome no ranking) ----------
 let pfPer = "mes";
 async function renderPessoa(el, n, e, uid) {
+  el.classList.add("pf-page");
   el.innerHTML = `<p class="rk-lead">Carregando…</p>`;
   let dados;
   try { dados = await n.resultados(rkCod, "2000-01-01", today()); } catch (x) { el.innerHTML = `<p class="rk-lead">Não consegui carregar. Confira a internet e tente de novo.</p>`; return; }
   const g = dados.grupo || {}, nomes = { ...(g.nomes || {}) }; dados.res.forEach(r => (nomes[r.uid] = r.apelido || nomes[r.uid]));
-  const nome = nomes[uid] || "?", souEu = uid === e.uid;
-  const [de] = pfPer === "semana" ? rkSemana(today()) : pfPer === "mes" ? [today().slice(0, 8) + "01"] : ["2000-01-01"];
+  const nome = nomes[uid] || "?", souEu = uid === e.uid, grupo = g.nome || "Grupo";
+  const hoje = today();
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const [de] = pfPer === "semana" ? rkSemana(hoje) : pfPer === "mes" ? [hoje.slice(0, 8) + "01"] : ["2000-01-01"];
   const doPer = dados.res.filter(r => r.dia >= de);
   const dela = dados.res.filter(r => r.uid === uid);
-  // sequência: dias seguidos com algum jogo terminado, até hoje (ou ontem)
-  const dias = new Set(dela.map(r => r.dia)); let seq = 0, d = today(); if (!dias.has(d)) d = rkMuda(d, -1);
+  const doPerDela = doPer.filter(r => r.uid === uid);
+  const dias = new Set(dela.map(r => r.dia)); let seq = 0, d = hoje; if (!dias.has(d)) d = rkMuda(d, -1);
   while (dias.has(d)) { seq++; d = rkMuda(d, -1); }
-  const desde = dela.map(r => r.dia).sort()[0];
-  const mes = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  let h = `<div class="pf-top"><span class="pf-av" style="background:${rkCor(uid)}">${escHTML(nome.trim()[0]?.toUpperCase() || "?")}</span><span><b>${escHTML(nome)}${souEu ? " (você)" : ""}</b>
-    <small>${seq ? `🔥 ${seq} ${seq === 1 ? "dia" : "dias seguidos"}` : "sem sequência agora"} · ${dela.length} jogos${desde ? ` desde ${+desde.slice(8)} ${mes[+desde.slice(5, 7) - 1]}` : ""}</small></span></div>
-    <div class="segx" id="pfPer">${[["semana", "Semana"], ["mes", "Mês"], ["sempre", "Sempre"]].map(([v, t]) => `<button data-p="${v}" aria-checked="${pfPer === v}">${t}</button>`).join("")}</div>`;
-  const perTxt = pfPer === "semana" ? "nesta semana" : pfPer === "mes" ? `em ${["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][+today().slice(5, 7) - 1]}` : "desde sempre";
-  // duelo: em cada jogo de cada dia que os dois terminaram, quem foi melhor
-  const placar = {}, porJogo = {};
+  const perTxt = pfPer === "semana" ? "nesta semana" : pfPer === "mes" ? `em ${MESES[+hoje.slice(5, 7) - 1]}` : "desde sempre";
+  const dica = r => r && r.dica ? ` <span class="pf-dica">dica</span>` : "";
+  const fmt = r => r ? `${rkFmt(r)}${dica(r)}` : "–";
+
+  // duelo (só contra outra pessoa)
+  let placar = { a: 0, b: 0, emp: 0 }, porJogo = {};
   if (!souEu) {
     const meu = {}; doPer.filter(r => r.uid === e.uid).forEach(r => (meu[r.dia + r.jogo] = r));
-    let a = 0, b = 0, emp = 0;
     doPer.filter(r => r.uid === uid).forEach(r => {
       const m = meu[r.dia + r.jogo]; if (!m) return;
       const c = rkOrdem(m, r), pj = (porJogo[r.jogo] ||= [0, 0]);
-      if (c < 0) { a++; pj[0]++; } else if (c > 0) { b++; pj[1]++; } else emp++;
+      if (c < 0) { placar.a++; pj[0]++; } else if (c > 0) { placar.b++; pj[1]++; } else placar.emp++;
     });
-    Object.assign(placar, { a, b, emp });
-    const tot = a + b || 1;
-    h += `<div class="rk-card pf-duelo"><div class="t">Você × ${escHTML(nome)} ${perTxt}</div>
-      <div class="pl"><div><b>${a}</b><small>Você</small></div><div class="x">×</div><div><b>${b}</b><small>${escHTML(nome)}</small></div></div>
-      <div class="pf-barra"><i class="a" style="width:${(100 * a / tot).toFixed(1)}%"></i><i class="e" style="width:${(100 * b / tot).toFixed(1)}%"></i></div>
-      ${a + b + emp ? (emp ? `<div class="emp">${emp} empate${emp > 1 ? "s" : ""}</div>` : "") : `<div class="emp">Ainda não jogaram o mesmo jogo no mesmo dia ${perTxt}.</div>`}</div>`;
-    // hoje, lado a lado
-    const hoje = dados.res.filter(r => r.dia === today()), jogos = GAMES.filter(gm => hoje.some(r => r.jogo === gm.id && (r.uid === uid || r.uid === e.uid)));
-    if (jogos.length) h += `<div class="rk-card pf-tab"><div class="rk-rr hd" style="font-size:.69rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em"><span></span><span>hoje</span><span class="v">você</span><span class="v">${escHTML(nome.slice(0, 8))}</span><span class="v">${pfPer === "semana" ? "sem." : pfPer === "mes" ? "mês" : "total"}</span></div>` +
-      jogos.map(gm => { const m = hoje.find(r => r.jogo === gm.id && r.uid === e.uid), o = hoje.find(r => r.jogo === gm.id && r.uid === uid), pj = porJogo[gm.id] || [0, 0];
-        const ganhei = m && o && rkOrdem(m, o) < 0, perdi = m && o && rkOrdem(m, o) > 0;
-        return `<div class="rk-rr">${rkIcone(gm.id)}<span class="n">${escHTML(gm.name)}</span><span class="v ${ganhei ? "ganha" : ""}">${m ? rkFmt(m) + (m.dica ? "💡" : "") : "–"}</span><span class="v ela ${perdi ? "ganha" : ""}">${o ? rkFmt(o) + (o.dica ? "💡" : "") : "–"}</span><span class="v pl">${pj[0]} × ${pj[1]}</span></div>`; }).join("") + `</div>`;
   }
-  // recordes da pessoa no período: o melhor de cada jogo, vitórias no grupo e dias com dica
-  const doPerDela = doPer.filter(r => r.uid === uid), melhor = {};
-  doPerDela.forEach(r => { if (r.tipo === "tries" && !r.won) return; if (!melhor[r.jogo] || rkOrdem(r, melhor[r.jogo]) < 0) melhor[r.jogo] = r; });
+
+  // hoje
+  const hojeRes = dados.res.filter(r => r.dia === hoje);
+  const porDJHoje = {}; hojeRes.forEach(r => (porDJHoje[r.jogo] ||= []).push(r));
+  const posHoje = {}; Object.entries(porDJHoje).forEach(([j, rs]) => { rkPosicoes(rs).forEach(({ r, pos }) => { if (r.uid === uid) posHoje[j] = pos; }); });
+  const jogosHoje = GAMES.filter(gm => hojeRes.some(r => r.jogo === gm.id && (souEu ? r.uid === uid : (r.uid === uid || r.uid === e.uid))));
+
+  // recordes do período
+  const melhor = {}; doPerDela.forEach(r => { if (r.tipo === "tries" && !r.won) return; if (!melhor[r.jogo] || rkOrdem(r, melhor[r.jogo]) < 0) melhor[r.jogo] = r; });
   const porDJ = {}; doPer.forEach(r => (porDJ[r.dia + r.jogo] ||= []).push(r));
   let ouros = 0; Object.values(porDJ).forEach(rs => { if (rs.length < 2) return; rs.sort(rkOrdem); if (rs[0].tipo === "tries" && !rs[0].won) return; if (rs.some(r => r.uid === uid && rkOrdem(rs[0], r) === 0)) ouros++; });
   const diasDica = new Set(doPerDela.filter(r => r.dica).map(r => r.dia)).size;
-  const recs = GAMES.filter(gm => melhor[gm.id]).map(gm => `<div class="rk-rr">${rkIcone(gm.id)}<span class="n">${escHTML(gm.name)} · ${melhor[gm.id].tipo === "pts" ? "mais pontos" : melhor[gm.id].tipo === "time" || melhor[gm.id].tipo === "fora" ? "mais rápido" : "melhor"}</span><span class="v">${rkFmt(melhor[gm.id])}</span></div>`).join("");
-  h += `<div class="rk-card pf-rec"><div class="pf-h">${souEu ? "Seus recordes" : `Recordes de ${escHTML(nome)}`} ${perTxt}</div>
-    <div class="rk-rr"><span class="p">🥇</span><span class="n">1º lugar no grupo</span><span class="v">${ouros}×</span></div>
-    <div class="rk-rr"><span class="p">🎯</span><span class="n">Jogos terminados</span><span class="v">${doPerDela.length}</span></div>
-    <div class="rk-rr"><span class="p">💡</span><span class="n">Dias com dica</span><span class="v">${diasDica}</span></div>
-    ${recs || `<p class="rk-nota" style="margin-top:6px">Nenhum jogo terminado ${perTxt}.</p>`}</div>`;
+  const tipoTxt = r => r.tipo === "pts" ? "mais pontos" : r.tipo === "time" || r.tipo === "fora" ? "mais rápido" : "melhor";
+  const recs = GAMES.filter(gm => melhor[gm.id]).map(gm => `<div class="pf-li rec">${rkIcone(gm.id)}<span class="nm">${escHTML(gm.name)}<small>${tipoTxt(melhor[gm.id])}</small></span><span class="vv">${fmt(melhor[gm.id])}</span></div>`).join("");
+
+  let h = `<div class="pf-top"><span class="pf-av" style="background:${rkCor(uid)}">${escHTML(nome.trim()[0]?.toUpperCase() || "?")}</span><span class="pf-id"><b>${escHTML(nome)}${souEu ? ` <span class="pf-eu">você</span>` : ""}</b><small>${seq ? `${seq} ${seq === 1 ? "dia" : "dias"} seguidos` : "sem sequência agora"} · ${escHTML(grupo)}</small></span></div>
+    <div class="segx" id="pfPer">${[["semana", "Semana"], ["mes", "Mês"], ["sempre", "Sempre"]].map(([v, t]) => `<button data-p="${v}" aria-checked="${pfPer === v}">${t}</button>`).join("")}</div>`;
+
+  if (!souEu) {
+    const a = placar.a, b = placar.b, emp = placar.emp, tot = a + b || 1;
+    const jogos = Object.keys(porJogo).filter(j => porJogo[j][0] + porJogo[j][1] > 0).sort((x, y) => GAMES.findIndex(gm => gm.id === x) - GAMES.findIndex(gm => gm.id === y));
+    h += `<div class="gc pf-duelo"><div class="h"><b>Duelo</b><small>${perTxt}</small></div>
+      <div class="pf-placar"><div class="pf-quem ${a >= b ? "on" : ""}"><b>${a}</b><small>Você</small></div><span class="pf-x">×</span><div class="pf-quem ${b >= a ? "on" : ""}"><b>${b}</b><small>${escHTML(nome)}</small></div></div>
+      <div class="pf-barra"><i class="a" style="width:${(100 * a / tot).toFixed(1)}%"></i><i class="e" style="width:${(100 * b / tot).toFixed(1)}%"></i></div>
+      <div class="pf-emp">${a + b + emp ? (emp ? `${emp} empate${emp > 1 ? "s" : ""}` : "sem empates") : `Ainda não jogaram o mesmo jogo ${perTxt}.`}</div>
+      ${jogos.length ? `<details class="pf-det"><summary class="pf-sub">Por jogo · ${jogos.length}<span>›</span></summary><div class="pf-jogos">${jogos.map(j => { const pj = porJogo[j], gm = GAMES.find(x => x.id === j); return `<div class="pf-jogo">${rkIcone(j)}<span class="nm">${escHTML(gm?.name || j)}</span><span class="vv"><b class="${pj[0] >= pj[1] ? "on" : ""}">${pj[0]}</b><span class="x">×</span><b class="${pj[1] >= pj[0] ? "on" : ""}">${pj[1]}</b></span></div>`; }).join("")}</div></details>` : ""}
+    </div>`;
+  }
+
+  if (souEu) {
+    h += `<div class="gc pf-hoje"><div class="h"><b>Hoje</b><small>${jogosHoje.length} de ${GAMES.length}</small></div>` +
+      (jogosHoje.length ? `<div class="pf-lista">${jogosHoje.map(gm => { const m = hojeRes.find(r => r.jogo === gm.id && r.uid === uid); const pos = posHoje[gm.id]; return `<div class="pf-li">${rkIcone(gm.id)}<span class="nm">${escHTML(gm.name)}</span><span class="vv">${fmt(m)}</span><span class="ps">${pos == null ? "–" : pos < 0 ? "—" : rkMed(pos)}</span></div>`; }).join("")}</div>` : `<p class="pf-vazio">Nenhum jogo terminado hoje ainda.</p>`) +
+      `<button class="pf-acao" id="pfDia">Ver o dia <span>›</span></button></div>`;
+  } else {
+    h += `<div class="gc pf-hoje"><div class="h"><b>Hoje</b><small>${jogosHoje.length ? "os dois" : ""}</small></div>` +
+      (jogosHoje.length ? `<div class="pf-lista"><div class="pf-li hd"><span></span><span class="nm"></span><span class="vv">você</span><span class="vv">${escHTML(nome.slice(0, 8))}</span></div>${jogosHoje.map(gm => { const m = hojeRes.find(r => r.jogo === gm.id && r.uid === e.uid), o = hojeRes.find(r => r.jogo === gm.id && r.uid === uid); const c = m && o ? rkOrdem(m, o) : 0; return `<div class="pf-li">${rkIcone(gm.id)}<span class="nm">${escHTML(gm.name)}</span><span class="vv ${m && o && c < 0 ? "on" : ""}">${fmt(m)}</span><span class="vv ${m && o && c > 0 ? "on" : ""}">${fmt(o)}</span></div>`; }).join("")}</div>` : `<p class="pf-vazio">Nenhum dos dois jogou hoje ainda.</p>`) + `</div>`;
+  }
+
+  h += `<div class="gc pf-rec"><div class="h"><b>${souEu ? "Seus números" : `Recordes de ${escHTML(nome)}`}</b><small>${perTxt}</small></div>
+    <div class="pf-stats"><div><b>${ouros}</b><small>1º lugares</small></div><div><b>${doPerDela.length}</b><small>jogos</small></div><div><b>${diasDica}</b><small>dias com dica</small></div></div>
+    ${recs ? `<div class="pf-sub">Melhores por jogo</div><div class="pf-lista">${recs}</div>` : `<p class="pf-vazio">Nenhum jogo terminado ${perTxt}.</p>`}
+    ${souEu ? `<button class="pf-acao" id="pfStats">Ver Estatísticas <span>›</span></button>` : ""}
+  </div>`;
+
   el.innerHTML = h;
   el.querySelectorAll("#pfPer button").forEach(b => (b.onclick = () => { pfPer = b.dataset.p; renderPessoa(el, n, e, uid); }));
+  const dia = el.querySelector("#pfDia"); if (dia) dia.onclick = () => irPara("#jogos");
+  const stats = el.querySelector("#pfStats"); if (stats) stats.onclick = () => irPara("#estatisticas");
 }
 
 // ---------- tela do Ranking ----------
@@ -3018,7 +3067,7 @@ function renderConta() {
   if (!e.conectado) {
     el.innerHTML = `<div class="set-grupo"><div class="set-info">Sem conta ainda<small>Entre no Ranking para salvar seu progresso na nuvem e jogar com amigos.</small></div>
       <button class="set-btn" id="contaRk">${I_TROFEU}<span class="tx">Abrir o Ranking</span></button><button class="set-btn" id="contaJaAnon">${I_ENTRA}<span class="tx">Já tenho conta com e-mail</span></button></div><div class="conta-form" id="contaFormAnon"></div>`;
-    $("contaRk").onclick = () => abrirPagina("#ranking");
+    $("contaRk").onclick = () => irPara("#ranking");
     $("contaJaAnon").onclick = () => contaForm("entrar");
     return;
   }

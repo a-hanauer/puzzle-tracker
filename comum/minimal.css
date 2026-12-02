@@ -850,3 +850,15 @@ html[data-minimal] .sem-min { display: none !important; }
 
 /* Sando: diagrama do intervalo no Como jogar (só no minimal) */
 [data-minimal][data-jogo="sando"] .ajuda-demo { display: flex; flex-direction: column; align-items: center; height: 132px; margin: 6px auto 12px; }
+
+/* ---------- Perfil (Ranking → pessoa) no minimalista: números em Doto, blocos de área, sem o ouro/emoji antigos ---------- */
+html[data-minimal] .pf-quem b, html[data-minimal] .pf-stats b { font-family: var(--m-num) !important; font-weight: 900; }
+html[data-minimal] .pf-eu { background: var(--m-tom); border-radius: 0; color: var(--m-sub); font-family: var(--m-txt); }
+html[data-minimal] .pf-barra { border-radius: 0; height: 6px; background: var(--m-tom); }
+html[data-minimal] .pf-barra .a { background: var(--m-ink); }
+html[data-minimal] .pf-barra .e { background: var(--m-fraco); }
+html[data-minimal] .pf-stats > div { background: var(--m-tom); border-radius: 0; }
+html[data-minimal] .pf-li, html[data-minimal] .pf-jogo { border-bottom-color: var(--m-hair); }
+html[data-minimal] .pf-dica { color: var(--m-sub); }
+html[data-minimal] .pf-acao { color: var(--m-ink); font-family: var(--m-txt); }
+html[data-minimal] .pf-sub { color: var(--m-sub); }

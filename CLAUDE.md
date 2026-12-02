@@ -86,8 +86,16 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   dele (desde 28/11/2026, opção "B": só aparece quando mais alguém do grupo já jogou — sozinho, some; título pequeno "2º DE 3 NO GRUPO · FAMÍLIA"
   + Ranking ›, lista posição/nome/resultado, quem falta numa linha; no minimalista sem cartão, linha fina em cima); no painel, uma faixa embaixo do cartão de cada jogo (opção "A", 09/11/2026; fora do link, não apaga com o jogo feito):
   depois de jogar, "🥇 1º de 2" + quem está perto ("Bia 3:40 💡" / "Bia lidera com 142 pts"); antes, quem jogou, o melhor e "sua vez ›" (toque = Ranking) e um pontinho no troféu quando há
-  resultado novo de amigo (`jogosDoDia.rankVisto`). Toque num nome no ranking = perfil: sequência, duelo "Você × X"
-  (Semana | Mês | Sempre; em cada jogo de cada dia que os dois terminaram), hoje lado a lado e recordes.
+  resultado novo de amigo (`jogosDoDia.rankVisto`). Toque num nome no ranking = perfil (refeito em 02/12/2026, abaixo).
+
+- **Perfil no Ranking, refeito** (02/12/2026, pedido do dono: as duas telas estavam ruins): cabeçalho com avatar, nome,
+  sequência e grupo; **Semana | Mês | Sempre**. **Você:** "Hoje" com o resultado e a posição no grupo de cada jogo, "Seus
+  números" (1º lugares, jogos, dias com dica), "Melhores por jogo" e as ações "Ver o dia" e "Ver Estatísticas". **Outra
+  pessoa:** "Duelo" compacto (total, barra, empates), "Por jogo" **recolhido** num `<details>` (resumo "Por jogo · N"),
+  "Hoje" lado a lado com o vencedor em tinta e "Recordes". Saíram os números gigantes, a barra dourada, os emojis e a
+  tabela antiga; a dica virou uma etiqueta com espaço. Os cartões usam `.gc` (área de pontos no minimal, superfície no
+  normal); números em Doto; `.pf-page` reserva o pé para a barra de abas. O "Abrir o Ranking" da Conta passou a usar
+  `irPara` (chamava `abrirPagina`, que não existia).
 
 ## Consistência visual (muito importante)
 
