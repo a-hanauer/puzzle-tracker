@@ -229,6 +229,8 @@ html[data-minimal][data-jogo="geranio"] { --petala: transparent; --letra: var(--
 [data-minimal][data-jogo="geranio"] .m-miolo { fill: var(--m-ink); }
 [data-minimal][data-jogo="geranio"] .flor text { font-family: var(--m-num) !important; font-weight: 900 !important; }
 [data-minimal][data-jogo="geranio"] .flor .cnt, [data-minimal][data-jogo="geranio"] .flor .pgc { font-family: var(--m-txt) !important; font-weight: 700 !important; }
+/* bandeja do Gerânio: no minimalista o seletor tem três jeitos (Resumo | Grade | Achadas) */
+html[data-minimal][data-jogo="geranio"] .modo { grid-template-columns: repeat(3, 1fr); }
 [data-minimal][data-jogo="geranio"] .flor .pt.aperta .m-pet { fill: var(--m-ink); } [data-minimal][data-jogo="geranio"] .flor .pt.aperta text.le { fill: var(--m-bg); }
 [data-minimal][data-jogo="geranio"] .palavra, [data-minimal][data-jogo="geranio"] .palavra.ok b, [data-minimal][data-jogo="geranio"] .rank b { font-family: var(--m-num) !important; font-weight: 900 !important; }
 [data-minimal][data-jogo="geranio"] .trilha { background: var(--m-fraco) !important; border: 0 !important; height: 2px !important; }

@@ -271,6 +271,13 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Gerânio, dicas** (28/11/2026, 22h15): no minimalista o texto da opção escolhida em Resumo | Grade (`.modo`, e o `#theme-seg` do 5PILA) na cor do
   fundo (estava branco sobre a pílula branca no escuro); quadradinhos por tamanho de canto reto e vão de 2 px; o tamanho só com o número ("4").
 
+- **Gerânio, bandeja em três abas** (02/12/2026, opção "A" escolhida com prévia): no minimalista o seletor da bandeja tem
+  **Resumo | Grade | Achadas**. Resumo e Grade são as dicas de sempre (tamanhos, letra inicial e, no Grade, os começos);
+  Achadas é a lista das palavras achadas + "Ontem" numa página própria, sem as dicas em cima. Um controle só, sem aba
+  dentro de aba; a escolha continua em `girassol:modo-dicas` e a bandeja volta na mesma aba. No modo normal continuam
+  só Resumo | Grade (conferido pixel a pixel; a única diferença é a barra de rolagem, ruído de captura). A tela do jogo
+  e os começos do pé não mudaram. O `.modo` no minimalista tem `grid-template-columns: repeat(3, 1fr)`.
+
 - **Eclipse sem legenda** (28/11/2026, 22h20): no minimalista o `#tip` embaixo do seletor sol/lua some (quem usa o modo já sabe jogar).
 
 - **Sem instruções na tela** (28/11/2026, 22h20, regra do dono: "o modo remove tudo o que é desnecessário da UI; o Como jogar basta"): no minimalista

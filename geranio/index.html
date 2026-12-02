@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=261"></script>
+<script src="../comum/tema.js?v=262"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -601,15 +601,20 @@
   // ---------- lista das achadas ----------
   const wrapEl = () => document.body;
   function montaLista() {
+    const mini = !!(window.jogosMinimal && jogosMinimal.on());
     const todas = P.w.map(chave), falta = todas.filter(n => !achadas.includes(n));
-    let h = `<h3>Faltam ${falta.length} palavras do dia <em>${achadas.length} de ${todas.length}</em></h3>`;
-    if (alvo && !achadas.includes(alvo)) h += `<div class="dica-l">Dica: <b>${alvo.slice(0, 2)}${"·".repeat(alvo.length - 2)}</b> · ${alvo.length} letras</div>`;
-    // dois jeitos de ver as dicas (a escolha fica guardada): "resumo" = quadradinhos por tamanho e faltas por letra inicial;
-    // "grade" = tabela letra inicial × tamanho (quantas faltam) e os começos de duas letras, como no spellbee.org
-    h += `<div class="modo" role="radiogroup" aria-label="Jeito de ver as dicas">${[["resumo", "Resumo"], ["grade", "Grade"]].map(([v, r]) =>
-      `<button type="button" role="radio" data-modo="${v}" aria-checked="${modoDicas === v}">${r}</button>`).join("")}</div>`;
+    // no minimalista a bandeja tem três jeitos (Resumo | Grade | Achadas); no normal, os dois de sempre
+    const modo = !mini && modoDicas === "achadas" ? "resumo" : modoDicas;
+    const abas = [["resumo", "Resumo"], ["grade", "Grade"], ...(mini ? [["achadas", "Achadas"]] : [])];
+    let h = "";
+    if (!(mini && modo === "achadas")) {
+      h += `<h3>Faltam ${falta.length} palavras do dia <em>${achadas.length} de ${todas.length}</em></h3>`;
+      if (alvo && !achadas.includes(alvo)) h += `<div class="dica-l">Dica: <b>${alvo.slice(0, 2)}${"·".repeat(alvo.length - 2)}</b> · ${alvo.length} letras</div>`;
+    }
+    h += `<div class="modo" role="radiogroup" aria-label="O que mostrar">${abas.map(([v, r]) =>
+      `<button type="button" role="radio" data-modo="${v}" aria-checked="${modo === v}">${r}</button>`).join("")}</div>`;
     const tams = [...new Set(todas.map(n => n.length))].sort((x, y) => x - y), ini = [...new Set(todas.map(n => n[0]))].sort();
-    if (modoDicas === "grade") {
+    if (modo === "grade") {
       const cel = n => `<td class="${n ? "" : "z"}">${n || "–"}</td>`;
       h += `<table class="grade"><tr><th></th>${tams.map(t => `<th>${t}</th>`).join("")}<th class="s">Σ</th></tr>` +
         ini.map(c => { const r = tams.map(t => falta.filter(n => n[0] === c && n.length === t).length);
@@ -619,7 +624,7 @@
       if (raras.length) h += `<div class="vazio">+ ${raras.length} rara${raras.length > 1 ? "s" : ""} achada${raras.length > 1 ? "s" : ""} (valem ${RARA() > 1.5 ? "o dobro" : "+50%"}; a grade conta só as do dia)</div>`;
       h += `<h3>Começos</h3><div class="duas">${pares.map(pr => { const f = falta.filter(n => n.startsWith(pr)).length;
         return `<span class="${f ? "" : "ok"}">${pr}${f ? `<b>${f}</b>` : ""}</span>`; }).join("")}</div>`;
-    } else {
+    } else if (modo === "resumo") {
       // por tamanho: um quadradinho por palavra (verde = achada)
       // as raras também aparecem no tamanho delas (quadradinho a mais, em outro tom, e "+N"): toda palavra achada conta
       const tamsR = [...new Set([...tams, ...raras.map(n => n.length)])].sort((x, y) => x - y);
@@ -629,25 +634,28 @@
       h += `<h3>Faltam por letra inicial</h3><div class="ini">${ini.map(c => { const f = falta.filter(n => n[0] === c).length;
         return `<div class="${c === P.c ? "c" : ""}${f ? "" : " ok"}"><b>${c}</b><small>${f || "✓"}</small></div>`; }).join("")}</div>`;
     }
-    const ach = achadas.slice().sort((x, y) => x.localeCompare(y)), rar = raras.slice().sort((x, y) => x.localeCompare(y));
-    h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""}</em></h3>`;
-    h += ach.length || rar.length ? `<div class="cols">${ach.map(n => `<div class="${ehPang(n) ? "pg" : ""}">${RESP.get(n)}</div>`).join("")}${rar.map(n => `<div class="ra${ehPang(n) ? " pg" : ""}">${nomeDe(n)} ×${RARA() > 1.5 ? "2" : "1,5"}</div>`).join("")}</div>`
-      : `<div class="vazio">As palavras que você achar aparecem aqui.</div>`;
-    if (finished && pleno()) h += `<div class="vazio">Achou todas as do dia. Gerânio pleno!</div>`;
-    // ontem: as palavras do dia, as achadas em destaque (só no desafio do dia)
-    if (!teste && DADOS && dayNum > 1) {
-      const ontem = DADOS.puzzles[(dayNum - 2) % DADOS.puzzles.length], sv = load("dia:" + (dayNum - 1), null);
-      const ach2 = new Set(sv && sv.pid === pid(ontem) ? sv.found : []);
-      h += `<h3>Ontem · ${ontem.c} + ${ontem.f.split("").join(" ")}</h3><div class="cols">${ontem.w.map(w => { const n = chave(w);
-        return `<div class="${ehPang(n) ? "pg" : ""}${ach2.has(n) ? "" : " falta"}">${w}</div>`; }).join("")}</div>`;
+    if (!mini || modo === "achadas") {
+      const ach = achadas.slice().sort((x, y) => x.localeCompare(y)), rar = raras.slice().sort((x, y) => x.localeCompare(y));
+      h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""}</em></h3>`;
+      h += ach.length || rar.length ? `<div class="cols">${ach.map(n => `<div class="${ehPang(n) ? "pg" : ""}">${RESP.get(n)}</div>`).join("")}${rar.map(n => `<div class="ra${ehPang(n) ? " pg" : ""}">${nomeDe(n)} ×${RARA() > 1.5 ? "2" : "1,5"}</div>`).join("")}</div>`
+        : `<div class="vazio">As palavras que você achar aparecem aqui.</div>`;
+      if (finished && pleno()) h += `<div class="vazio">Achou todas as do dia. Gerânio pleno!</div>`;
+      // ontem: as palavras do dia, as achadas em destaque (só no desafio do dia)
+      if (!teste && DADOS && dayNum > 1) {
+        const ontem = DADOS.puzzles[(dayNum - 2) % DADOS.puzzles.length], sv = load("dia:" + (dayNum - 1), null);
+        const ach2 = new Set(sv && sv.pid === pid(ontem) ? sv.found : []);
+        h += `<h3>Ontem · ${ontem.c} + ${ontem.f.split("").join(" ")}</h3><div class="cols">${ontem.w.map(w => { const n = chave(w);
+          return `<div class="${ehPang(n) ? "pg" : ""}${ach2.has(n) ? "" : " falta"}">${w}</div>`; }).join("")}</div>`;
+      }
     }
     $("lista").innerHTML = h;
   }
-  let modoDicas = load("modo-dicas", "resumo") === "grade" ? "grade" : "resumo";
+  const modoSalvo = load("modo-dicas", "resumo");
+  let modoDicas = ["resumo", "grade", "achadas"].includes(modoSalvo) ? modoSalvo : "resumo";
   $("lista").addEventListener("click", e => {
     const b = e.target.closest("[data-modo]");
     if (!b || b.dataset.modo === modoDicas) return;
-    modoDicas = b.dataset.modo; save("modo-dicas", modoDicas); montaLista();
+    modoDicas = b.dataset.modo; save("modo-dicas", modoDicas); montaLista(); $("lista").scrollTop = 0;
   });
   function abreLista() { montaLista(); $("wrap").classList.add("aberta"); document.body.classList.add("aberta"); $("achadasBtn").setAttribute("aria-expanded", "true"); $("lista").scrollTop = 0; }
   function fechaLista() { $("wrap").classList.remove("aberta"); document.body.classList.remove("aberta"); $("achadasBtn").setAttribute("aria-expanded", "false"); }
