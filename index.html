@@ -728,6 +728,49 @@
   .dist .n { color: var(--muted); font-weight: 700; font-size: .78rem; }
   .empty { color: var(--muted); font-size: .82rem; padding: 6px 0; }
 
+  /* ---------- Estatísticas no minimalista (02/12/2026) ----------
+     Só o modo minimalista muda aqui; o modo normal fica como estava.
+     Dia escolhido: duas colunas com quadradinho de estado (cheio = feito). */
+  html[data-minimal][data-jogo="painel"] #actDetail .chips:not(#_) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 9px; }
+  html[data-minimal][data-jogo="painel"] #actDetail .chip:not(#_):not(#_) { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 23px;
+    padding: 0; background: none; border-radius: 0; font-size: .75rem; font-weight: 400; color: var(--m-sub);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-minimal][data-jogo="painel"] #actDetail .chip:not(#_):not(#_)::before { content: ""; flex: none; width: 8px; height: 8px; border: 1.2px solid var(--m-fraco); }
+  html[data-minimal][data-jogo="painel"] #actDetail .chip.on:not(#_):not(#_) { color: var(--m-ink); font-weight: 600; }
+  html[data-minimal][data-jogo="painel"] #actDetail .chip.on:not(#_):not(#_)::before { background: var(--m-ink); border-color: var(--m-ink); }
+  /* seletor dos jogos da casa: sem o apagado; escolhido com o traço vermelho da aba atual */
+  html[data-minimal][data-jogo="painel"] .jg-rola button:not(#_):not(#_) { position: relative; }
+  html[data-minimal][data-jogo="painel"] .jg-rola button :is(img, svg):not(#_):not(#_) { opacity: 1 !important; filter: none !important; }
+  html[data-minimal][data-jogo="painel"] .jg-rola button[aria-checked="true"]:not(#_) { background: none !important; color: var(--m-ink) !important; }
+  html[data-minimal][data-jogo="painel"] .jg-rola button[aria-checked="true"]::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 0; height: 3px; background: var(--m-red); }
+  /* gráfico de atividade: escala na lateral (total · metade · zero) e legenda de estados */
+  html[data-minimal][data-jogo="painel"] .vbars.eixo:not(#_) { padding-left: 20px; }
+  html[data-minimal][data-jogo="painel"] .vbars.eixo .guide span:not(#_) { right: auto; left: -20px; width: 16px; text-align: right; }
+  html[data-minimal][data-jogo="painel"] .vbars .guide.meio:not(#_) { top: 50%; }
+  html[data-minimal][data-jogo="painel"] .st-zero:not(#_) { position: absolute; left: -20px; bottom: -1px; width: 16px; text-align: right;
+    font-size: .69rem; color: var(--m-sub); pointer-events: none; }
+  html[data-minimal][data-jogo="painel"] .st-leg:not(#_) { display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    margin-top: 14px; font-size: .69rem; color: var(--m-sub); }
+  html[data-minimal][data-jogo="painel"] .st-leg i:not(#_) { display: inline-block; width: 7px; height: 7px; }
+  html[data-minimal][data-jogo="painel"] .st-leg i.f:not(#_) { background: var(--m-ink); }
+  html[data-minimal][data-jogo="painel"] .st-leg i.p:not(#_) { background: var(--m-fraco); }
+  html[data-minimal][data-jogo="painel"] .st-leg i.n:not(#_) { border: 1px solid var(--m-fraco); }
+  html[data-minimal][data-jogo="painel"] .st-leg i + i:not(#_) { margin-left: 8px; }
+  /* calendário: a legenda fica só com os quadradinhos */
+  html[data-minimal][data-jogo="painel"] .legend:not(#_) { font-size: 0; gap: 3px; }
+  html[data-minimal][data-jogo="painel"] .legend .cell:not(#_) { width: 11px; }
+  /* protetores: quadradinhos cheios (guardado) e vazados (vaga), no lugar do "*" */
+  html[data-minimal][data-jogo="painel"] .gelo-card .gl-ics i:not(#_):not(#_) { width: 16px; height: 16px; font-size: 0;
+    border: var(--m-t2) solid var(--m-ink); background: transparent !important; }
+  html[data-minimal][data-jogo="painel"] .gelo-card .gl-ics i:not(.vazio):not(#_):not(#_) { background: var(--m-ink) !important; }
+  html[data-minimal][data-jogo="painel"] .gelo-card .gl-ics i.vazio:not(#_):not(#_) { border-color: var(--m-fraco); opacity: 1 !important; filter: none !important; }
+  /* outros jogos: barras finas com base; em 7 dias, barras largas */
+  html[data-minimal][data-jogo="painel"] .ext-l .vbars:not(#_) { height: 30px; border-bottom: 1px solid var(--m-hair); }
+  html[data-minimal][data-jogo="painel"] .ext-l.st-7 .vbars:not(#_) { gap: 7px; justify-content: space-between; }
+  html[data-minimal][data-jogo="painel"] .ext-l.st-7 .vbar:not(#_) { flex: 0 0 22px; }
+  html[data-minimal][data-jogo="painel"] .ext-l .m:not(#_) { white-space: nowrap; line-height: 1.35; }
+  html[data-minimal][data-jogo="painel"] .ext-l b:not(#_) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   /* ---------- Ranking com amigos (#ranking; nuvem.js) — opção "A", 09/11/2026: um cartão por jogo ---------- */
   .rk-grp { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 2px 12px; color: var(--muted); font-size: .86rem; }
   .rk-grp b { color: var(--text); font-size: 1rem; }
@@ -2141,6 +2184,7 @@ function renderCalendar(t0, first, total) {
 
 // barras por dia (7 ou 30 dias)
 function renderDayBars(t0, first, total, n) {
+  const min = window.jogosMinimal && jogosMinimal.on();   // escala na lateral e legenda de estados (02/12/2026)
   const days = [...Array(n)].map((_, i) => addDays(t0, i - (n - 1)));
   const bars = days.map(d => {
     const k = dayKey(d), c = countOn(k);
@@ -2150,7 +2194,9 @@ function renderDayBars(t0, first, total, n) {
   const axis = n === 7
     ? `<div class="axis week">${days.map((d, i) => `<span>${i === n - 1 ? "hoje" : WEEK[d.getDay()]}</span>`).join("")}</div>`
     : `<div class="axis"><span>${days[0].getDate()} ${MONTHS[days[0].getMonth()]}</span><span>${days[15].getDate()} ${MONTHS[days[15].getMonth()]}</span><span>hoje</span></div>`;
-  $("actChart").innerHTML = `<div class="vbars${n === 7 ? " week" : ""}" style="gap:${n === 7 ? 8 : 2}px"><div class="guide"><span>${total}</span></div>${bars}</div>${axis}`;
+  const eixo = min ? `<div class="guide meio"><span>${Math.round(total / 2)}</span></div><div class="st-zero">0</div>` : "";
+  const legenda = min ? `<div class="st-leg" aria-hidden="true"><i class="f"></i>feito<i class="p"></i>parcial<i class="n"></i>nada</div>` : "";
+  $("actChart").innerHTML = `<div class="vbars${n === 7 ? " week" : ""}${min ? " eixo" : ""}" style="gap:${n === 7 ? 8 : 2}px"><div class="guide"><span>${total}</span></div>${eixo}${bars}</div>${axis}${legenda}`;
   $("actChart").querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => { histSel = b.dataset.day; showDay(histSel, total); }));
 }
 
@@ -2171,20 +2217,40 @@ function showDay(k, total) {
 // jogos da casa: estatísticas de um jogo por vez, trocando pelo controle
 // legenda dos gráficos: no minimalista não há texto de instrução (a linha fica para o valor da barra tocada)
 const LEG = t => (window.jogosMinimal && jogosMinimal.on() ? "" : t);
-// outros jogos: tempo fora do app nos últimos 30 dias (só os que têm algum tempo)
+// outros jogos: tempo fora do app. Normal: 30 dias. Minimalista: o mesmo período do controle (7 dias, 30 dias ou 12 semanas)
 function renderExterno(t0) {
-  const days = [...Array(30)].map((_, i) => addDays(t0, i - 29));
+  const min = window.jogosMinimal && jogosMinimal.on();     // 02/12/2026
+  const p = min ? (histPeriod === 84 ? 84 : histPeriod) : 30;
+  const days = [...Array(p)].map((_, i) => addDays(t0, i - (p - 1)));
+  const porSemana = min && p === 84;                        // 12 semanas: uma barra por semana (média dos dias com registro)
   const linhas = [];
   for (const g of GAMES) {
     if (LOCAL_PROGRESS[g.id]) continue;
-    const vals = days.map(d => state.results[dayKey(d)]?.[g.id]?.time ?? null), com = vals.filter(v => v != null);
-    if (!com.length) continue;
-    const top = Math.max(...com), med = com.reduce((a, b) => a + b, 0) / com.length;
-    const bars = days.map((d, i) => { const v = vals[i];
-      return `<button class="vbar ${v == null ? "none" : "full"}" data-lab="${esc(fmtDay(d) + " · " + (v == null ? "sem registro" : fmtTime(v)))}"><i style="height:${v == null ? 0 : Math.max(8, 100 * v / top)}%"></i></button>`; }).join("");
-    linhas.push(`<div class="ext-l"><span class="icon" data-g="${g.id}">${g.emoji}</span><b>${esc(g.name)}</b><span class="m">média ${fmtTime(med)} · ${com.length} ${com.length === 1 ? "dia" : "dias"}</span><div class="vbars">${bars}</div></div>`);
+    const diarios = days.map(d => state.results[dayKey(d)]?.[g.id]?.time ?? null).filter(v => v != null);
+    if (!diarios.length) continue;
+    const med = diarios.reduce((a, b) => a + b, 0) / diarios.length;
+    const pontos = porSemana
+      ? [...Array(12)].map((_, w) => {
+          const fim = addDays(t0, -(11 - w) * 7), ini = addDays(fim, -6);
+          const v = [...Array(7)].map((_, k) => state.results[dayKey(addDays(ini, k))]?.[g.id]?.time ?? null).filter(x => x != null);
+          return { d: fim, ini, v: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null };
+        })
+      : days.map((d, i) => ({ d, ini: d, v: state.results[dayKey(d)]?.[g.id]?.time ?? null }));
+    const top = Math.max(...pontos.map(x => x.v).filter(v => v != null), 1);
+    const bars = pontos.map(x => {
+      const lab = x.v == null ? "sem registro" : (porSemana ? "média " : "") + fmtTime(x.v);
+      const quando = porSemana ? `${fmtDay(x.ini)} a ${fmtDay(x.d)}` : fmtDay(x.d);
+      return `<button class="vbar ${x.v == null ? "none" : "full"}" data-lab="${esc(quando + " · " + lab)}"><i style="height:${x.v == null ? 0 : Math.max(8, 100 * x.v / top)}%"></i></button>`;
+    }).join("");
+    const resumo = min
+      ? `média ${fmtTime(med)} · ${diarios.length} dias<br>melhor ${fmtTime(Math.min(...diarios))}`
+      : `média ${fmtTime(med)} · ${diarios.length} ${diarios.length === 1 ? "dia" : "dias"}`;
+    linhas.push(`<div class="ext-l${min && p === 7 ? " st-7" : ""}"><span class="icon" data-g="${g.id}">${g.emoji}</span><b>${esc(g.name)}</b><span class="m">${resumo}</span><div class="vbars">${bars}</div></div>`);
   }
-  $("extCard").hidden = !linhas.length;
+  const card = $("extCard");
+  card.hidden = !linhas.length;
+  const titulo = card.querySelector(".mini-title");
+  if (titulo && linhas.length) titulo.textContent = p === 84 ? "Outros jogos · 12 semanas" : `Outros jogos · tempo · ${p} dias`;
   $("extBody").innerHTML = linhas.join("") + (linhas.length ? `<div class="readout">${LEG("Tempo fora do app, do toque no jogo até a volta. Toque numa barra para ver.")}</div>` : "");
   $("extBody").querySelectorAll(".icon[data-g]").forEach(el => { const g = GAMES.find(x => x.id === el.dataset.g); if (g) loadIcon(g, el); });
   $("extBody").querySelectorAll(".vbar").forEach(b => b.addEventListener("click", () => {

@@ -220,6 +220,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Gráficos das Estatísticas** (28/11/2026, opção "A"): no minimalista barras retas (sem canto); valor comum em `--m-fraco`, dia completo e recorde em tinta,
   não jogou = linha fina, protegido = quadradinho vazado; vermelho só na barra/casa escolhida (a do dia mostrado embaixo; ao abrir, hoje), `--st-sel`.
   Calendário em escala de tinta. Jogos do dia escolhido: feito em tinta, que falta apagado (sem fundo). Texto "Em destaque = recorde" (era "Verde").
+- **Estatísticas, legibilidade** (01/12/2026, escolha do dono entre prévias — a "B", só no minimalista): dia escolhido em duas colunas com
+  quadradinho de estado (cheio = feito, vazado = falta); seletor dos jogos sem o apagado (saem `opacity .55` e grayscale) e escolhido com
+  traço vermelho de 3 px embaixo; escala no gráfico de atividade (total no topo, metade no meio, 0 na base, coluna de 20 px à esquerda) e
+  legenda feito/parcial/nada em quadradinhos (`.st-leg`); protetores em quadradinhos cheios/vazados no lugar do `*`; legenda do calendário
+  só com quadradinhos; "Outros jogos" segue o mesmo controle de período (7 dias em barras de 22 px, 30 dias em barras finas, 12 semanas
+  com uma barra por semana) e o resumo (média · dias / melhor) é sempre da mesma janela. Só o modo minimalista:
+  o normal ficou igual (conferido pixel a pixel). O CSS está no `index.html` (é a página do painel) e `renderDayBars`/`renderExterno` só
+  mudam quando `jogosMinimal.on()`.
 - **Ranking** (28/11/2026, aprovado com prévia): no minimalista `.gc`, `.ldB`, `.ml`, `.inv` sem caixa (linha fina em cima); a sua linha
   (`.r.eu`, `.ldB .p.eu`) em `--m-tom`, não avermelhada; barras da semana = linha de 2 px em tinta; sem coroa; emoji que fica junto de número ou
   texto vai num `<span class="emj">` (o modo esconde: "🥇8" → "8", "💡 dica" → "dica"); Pessoas com o duelo na linha de baixo; "Editar grupo" em `--m-tom`.
