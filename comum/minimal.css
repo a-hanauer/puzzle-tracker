@@ -235,6 +235,9 @@ html[data-minimal][data-jogo="geranio"] .modo { grid-template-columns: repeat(3,
 [data-minimal][data-jogo="geranio"] .palavra, [data-minimal][data-jogo="geranio"] .palavra.ok b, [data-minimal][data-jogo="geranio"] .rank b { font-family: var(--m-num) !important; font-weight: 900 !important; }
 [data-minimal][data-jogo="geranio"] .trilha { background: var(--m-fraco) !important; border: 0 !important; height: 2px !important; }
 [data-minimal][data-jogo="geranio"] .inis span, [data-minimal][data-jogo="geranio"] .ini div { background: var(--m-tom) !important; border: 0 !important; }
+/* régua do Gerânio: os pontos saem da tela do jogo e ficam no cabeçalho da bandeja (Resumo/Grade/Achadas) */
+html[data-minimal][data-jogo="geranio"] .rank .pts { display: none !important; }
+html[data-minimal][data-jogo="geranio"] .inis { gap: 6px 12px !important; padding: 8px 12px 10px !important; }
 [data-minimal][data-jogo="geranio"] .inis span.acesa { background: var(--m-red) !important; color: var(--m-on-red) !important; }
 [data-minimal][data-jogo="geranio"] .tam .bar i { background: var(--m-fraco) !important; border: 0 !important; }
 [data-minimal][data-jogo="geranio"] .tam .bar i.on { background: var(--m-ink) !important; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<script src="../comum/tema.js?v=264"></script>
+<script src="../comum/tema.js?v=265"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -506,7 +506,7 @@
   <header class="gh">
     <a class="gh-back back-home" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <a class="gh-brand" href="./" aria-label="Sando — recarregar"><img src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt=""><h1>SANDO</h1></a>
-    <button class="gh-btn" id="help-btn" title="Como jogar" aria-label="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+    <button class="gh-btn" id="help-btn" title="Como jogar" aria-label="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
     <!-- configurações e estatísticas ficam no painel Jogos do Dia; o botão original segue oculto -->
       <button class="icon-btn" id="settings-btn" hidden aria-hidden="true" tabindex="-1" aria-label="Ajustes">
         <svg viewBox="0 0 24 24" class="gear-icon" aria-hidden="true">
@@ -568,7 +568,7 @@
 
 <!-- SETTINGS MODAL -->
 <div class="overlay" id="settings-overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <div class="close-row"><button data-close="settings-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
     <h2>Configurações</h2>
     <button class="settings-row" id="settings-theme">
@@ -585,7 +585,7 @@
 
 <!-- HELP MODAL -->
 <div class="overlay" id="help-overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <div class="close-row"><button data-close="help-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
     <h2>Como jogar</h2>
     <p>Existe um <b>recheio secreto de 5 letras</b> escondido em algum lugar de um dicionário ordenado <b>alfabeticamente</b> — e ele está sempre entre duas fatias de pão.</p>
@@ -599,7 +599,7 @@
 
 <!-- STATS MODAL -->
 <div class="overlay" id="stats-overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <div class="close-row"><button data-close="stats-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
     <h2>Estatísticas (palavra do dia)</h2>
     <div class="stats-grid">
@@ -614,7 +614,7 @@
 
 <!-- END GAME MODAL -->
 <div class="overlay" id="end-overlay">
-  <div class="modal fim">
+  <div class="modal fim" role="dialog" aria-modal="true">
     <div class="fim-top"><button class="fim-close" data-close="end-overlay" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="fim-art"><img src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt="Sando" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(60,40,20,.15)"></div>
     <h2 class="fim-title" id="end-text">Sando completo!</h2>

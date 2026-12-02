@@ -272,6 +272,15 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Gerânio, dicas** (28/11/2026, 22h15): no minimalista o texto da opção escolhida em Resumo | Grade (`.modo`, e o `#theme-seg` do 5PILA) na cor do
   fundo (estava branco sobre a pílula branca no escuro); quadradinhos por tamanho de canto reto e vão de 2 px; o tamanho só com o número ("4").
 
+- **Gerânio, régua sem os pontos** (02/12/2026): no minimalista o "139 pts" sai da régua (fica só o `23/63`,
+  a barra e a seta) e vai para o cabeçalho da bandeja — "23 de 63 · 139 pts" no Resumo/Grade e
+  "23 do dia · 2 raras · 139 pts" no Achadas. Os começos do pé ganham respiro (vão de 2/10 para 6/12 e
+  padding 8/12/10). No normal, a régua e a bandeja ficam como estavam.
+
+- **Bandejas e overlays acessíveis** (02/12/2026): os `.modal` dos jogos (Como jogar, Ajustes, fim,
+  limpar) agora têm `role="dialog" aria-modal="true"`; os botões que os abrem (ajuda dos jogos,
+  "Gerenciar jogos", "Exportar/Importar progresso" e o menu do grupo) têm `aria-haspopup="dialog"`.
+
 - **Gerânio, bandeja em três abas** (02/12/2026, opção "A" escolhida com prévia): no minimalista o seletor da bandeja tem
   **Resumo | Grade | Achadas**. Resumo e Grade são as dicas de sempre (tamanhos, letra inicial e, no Grade, os começos);
   Achadas é a lista das palavras achadas + "Ontem" numa página própria, sem as dicas em cima. Um controle só, sem aba

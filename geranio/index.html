@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=264"></script>
+<script src="../comum/tema.js?v=265"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -246,7 +246,7 @@
 <header class="gh">
   <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   <a class="gh-brand" href="./" aria-label="Gerânio — recarregar"><img src="icon.png?v=4" data-escuro="icon-escuro.png?v=4" alt=""><h1>GERÂNIO</h1></a>
-  <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+  <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
 </header>
 
 <div class="gh-meta"><span class="gh-info" id="dayInfo"></span><label class="gh-free" hidden><input type="checkbox" id="livreChk" autocomplete="off"></label></div>
@@ -282,7 +282,7 @@
 
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
     <p>Forme palavras com as letras da flor.</p>
     <ul>
@@ -302,7 +302,7 @@
 
 <!-- Fim de jogo -->
 <div class="overlay" id="endOverlay">
-  <div class="modal fim">
+  <div class="modal fim" role="dialog" aria-modal="true">
     <div class="fim-top"><button class="fim-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="fim-art"><img src="icon.png?v=4" data-escuro="icon-escuro.png?v=4" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(40,30,20,.15)"></div>
     <h2 class="fim-title" id="endTitle">Gerânio!</h2>
@@ -603,12 +603,13 @@
   function montaLista() {
     const mini = !!(window.jogosMinimal && jogosMinimal.on());
     const todas = P.w.map(chave), falta = todas.filter(n => !achadas.includes(n));
+    const pts = pontos();
     // no minimalista a bandeja tem três jeitos (Resumo | Grade | Achadas); no normal, os dois de sempre
     const modo = !mini && modoDicas === "achadas" ? "resumo" : modoDicas;
     const abas = [["resumo", "Resumo"], ["grade", "Grade"], ...(mini ? [["achadas", "Achadas"]] : [])];
     let h = "";
     if (!(mini && modo === "achadas")) {
-      h += `<h3>Faltam ${falta.length} palavras do dia <em>${achadas.length} de ${todas.length}</em></h3>`;
+      h += `<h3>Faltam ${falta.length} palavras do dia <em>${achadas.length} de ${todas.length}${mini ? ` · ${pts} pts` : ""}</em></h3>`;
       if (alvo && !achadas.includes(alvo)) h += `<div class="dica-l">Dica: <b>${alvo.slice(0, 2)}${"·".repeat(alvo.length - 2)}</b> · ${alvo.length} letras</div>`;
     }
     h += `<div class="modo" role="radiogroup" aria-label="O que mostrar">${abas.map(([v, r]) =>
@@ -636,7 +637,7 @@
     }
     if (!mini || modo === "achadas") {
       const ach = achadas.slice().sort((x, y) => x.localeCompare(y)), rar = raras.slice().sort((x, y) => x.localeCompare(y));
-      h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""}</em></h3>`;
+      h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""}${mini ? ` · ${pts} pts` : ""}</em></h3>`;
       h += ach.length || rar.length ? `<div class="cols">${ach.map(n => `<div class="${ehPang(n) ? "pg" : ""}">${RESP.get(n)}</div>`).join("")}${rar.map(n => `<div class="ra${ehPang(n) ? " pg" : ""}">${nomeDe(n)} ×${RARA() > 1.5 ? "2" : "1,5"}</div>`).join("")}</div>`
         : `<div class="vazio">As palavras que você achar aparecem aqui.</div>`;
       if (finished && pleno()) h += `<div class="vazio">Achou todas as do dia. Gerânio pleno!</div>`;

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Eclipse">
 <title>ECLIPSE — um sol e uma lua em cada linha</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=264"></script>
+<script src="../comum/tema.js?v=265"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -414,7 +414,7 @@
   <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   <a class="gh-brand" href="./" aria-label="Eclipse — recarregar"><img src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt=""><h1>ECLIPSE</h1></a>
   <div class="gh-pill" id="timer" aria-label="Tempo">0:00</div>
-  <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+  <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
 </header>
 
 <div class="gh-meta">
@@ -448,7 +448,7 @@
 
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
     <p>Coloque sóis <svg class="sym"><use href="#i-orb"/></svg> e luas <svg class="sym"><use href="#i-luna"/></svg> no tabuleiro:</p>
     <ul>
@@ -477,7 +477,7 @@
 
 <!-- Confirmação para limpar -->
 <div class="overlay" id="clearOverlay">
-  <div class="modal" style="max-width:320px;text-align:center">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:320px;text-align:center">
     <h2 style="justify-content:center">Recomeçar o tabuleiro?</h2>
     <p style="color:var(--muted);margin:0 0 18px">Todas as peças e marcações saem. As peças reveladas ficam. Dá para desfazer depois.</p>
     <button class="btn" id="clearYes" style="background:var(--bad);color:#fff">Recomeçar</button>
@@ -487,7 +487,7 @@
 
 <!-- Fim de jogo -->
 <div class="overlay" id="endOverlay">
-  <div class="modal fim">
+  <div class="modal fim" role="dialog" aria-modal="true">
     <div class="fim-top"><button class="fim-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="fim-art"><img src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(30,30,60,.15)"></div>
     <h2 class="fim-title" id="endTitle">Eclipse completo!</h2>

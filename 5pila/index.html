@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="5PILA">
 <link rel="icon" type="image/png" href="icon-claro.png?v=21">
 <link rel="apple-touch-icon" href="icon-claro.png?v=21">
-<script src="../comum/tema.js?v=264"></script>
+<script src="../comum/tema.js?v=265"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -418,7 +418,7 @@ header{
     <!-- estatísticas e configurações ficam no painel Jogos do Dia; os botões originais seguem ocultos -->
     <button class="iconbtn" id="btn-stats" hidden aria-hidden="true" tabindex="-1">📊</button>
     <button class="iconbtn" id="btn-settings" hidden aria-hidden="true" tabindex="-1">⚙️</button>
-    <button class="gh-btn" id="btn-help-top" title="Como jogar" aria-label="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+    <button class="gh-btn" id="btn-help-top" title="Como jogar" aria-label="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
   </header>
   <div class="gh-meta">
     <span class="gh-info" id="ghInfo"></span>
@@ -450,7 +450,7 @@ header{
 
 <!-- Como jogar -->
 <div class="overlay" id="overlay-help">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <h2>Como jogar<button class="close" data-close="overlay-help">✕</button></h2>
     <p>Adivinhe a palavra secreta de <b>5 letras</b> em até <b>8 tentativas</b>.</p>
     <p>Depois de cada palpite, o jogo <b>não</b> mostra quais letras estão certas — só a <b>quantidade</b> de cada tipo, como um valor na caixa registradora ao lado do palpite:</p>
@@ -477,7 +477,7 @@ header{
 
 <!-- Estatísticas -->
 <div class="overlay" id="overlay-stats">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <h2>Estatísticas<button class="close" data-close="overlay-stats">✕</button></h2>
     <div class="stat-grid">
       <div class="stat"><div class="n" id="s-played">0</div><div class="l">JOGADAS</div></div>
@@ -498,7 +498,7 @@ header{
 
 <!-- Configurações -->
 <div class="overlay" id="overlay-settings">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <h2>Configurações<button class="close" data-close="overlay-settings">✕</button></h2>
     <div class="opt-row">
       <div><div class="t">Tema</div><div class="s">Automático segue o sistema</div></div>
@@ -517,7 +517,7 @@ header{
 
 <!-- Fim de jogo -->
 <div class="overlay" id="overlay-end">
-  <div class="modal fim">
+  <div class="modal fim" role="dialog" aria-modal="true">
     <div class="fim-top"><button class="fim-close" data-close="overlay-end" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="fim-art"><img src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(20,60,40,.15)"></div>
     <h2 class="fim-title" id="end-title">5PILA completo!</h2>
