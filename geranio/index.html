@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=4">
-<script src="../comum/tema.js?v=265"></script>
+<script src="../comum/tema.js?v=266"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=4">
@@ -608,8 +608,11 @@
     const modo = !mini && modoDicas === "achadas" ? "resumo" : modoDicas;
     const abas = [["resumo", "Resumo"], ["grade", "Grade"], ...(mini ? [["achadas", "Achadas"]] : [])];
     let h = "";
-    if (!(mini && modo === "achadas")) {
-      h += `<h3>Faltam ${falta.length} palavras do dia <em>${achadas.length} de ${todas.length}${mini ? ` · ${pts} pts` : ""}</em></h3>`;
+    if (mini && modo === "achadas") {
+      // o cabeçalho fica acima do seletor também no Achadas, para o seletor não pular de lugar
+      h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""} · ${pts} pts</em></h3>`;
+    } else {
+      h += `<h3>Faltam ${falta.length} palavras${mini ? "" : " do dia"} <em>${achadas.length} de ${todas.length}${mini ? ` · ${pts} pts` : ""}</em></h3>`;
       if (alvo && !achadas.includes(alvo)) h += `<div class="dica-l">Dica: <b>${alvo.slice(0, 2)}${"·".repeat(alvo.length - 2)}</b> · ${alvo.length} letras</div>`;
     }
     h += `<div class="modo" role="radiogroup" aria-label="O que mostrar">${abas.map(([v, r]) =>
@@ -637,7 +640,7 @@
     }
     if (!mini || modo === "achadas") {
       const ach = achadas.slice().sort((x, y) => x.localeCompare(y)), rar = raras.slice().sort((x, y) => x.localeCompare(y));
-      h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""}${mini ? ` · ${pts} pts` : ""}</em></h3>`;
+      if (!mini) h += `<h3>Achadas <em>${achadas.length} do dia${raras.length ? ` · ${raras.length} rara${raras.length > 1 ? "s" : ""}` : ""}</em></h3>`;
       h += ach.length || rar.length ? `<div class="cols">${ach.map(n => `<div class="${ehPang(n) ? "pg" : ""}">${RESP.get(n)}</div>`).join("")}${rar.map(n => `<div class="ra${ehPang(n) ? " pg" : ""}">${nomeDe(n)} ×${RARA() > 1.5 ? "2" : "1,5"}</div>`).join("")}</div>`
         : `<div class="vazio">As palavras que você achar aparecem aqui.</div>`;
       if (finished && pleno()) h += `<div class="vazio">Achou todas as do dia. Gerânio pleno!</div>`;

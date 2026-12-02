@@ -287,6 +287,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   dentro de aba; a escolha continua em `girassol:modo-dicas` e a bandeja volta na mesma aba. No modo normal continuam
   só Resumo | Grade (conferido pixel a pixel; a única diferença é a barra de rolagem, ruído de captura). A tela do jogo
   e os começos do pé não mudaram. O `.modo` no minimalista tem `grid-template-columns: repeat(3, 1fr)`.
+  O **cabeçalho fica acima do seletor em todas as abas** (inclusive Achadas), para o seletor não pular de lugar;
+  no minimal o texto é "Faltam N palavras" (sem "do dia") e o `.lista h3` usa `display: flow-root` — sem isso o
+  `em` flutuante (o "23 de 63 · 139 pts") encolhia o `.modo` (211 px em vez de 346 px). O seletor fica sempre no
+  mesmo x/y/tamanho entre Resumo, Grade e Achadas.
 
 - **Eclipse sem legenda** (28/11/2026, 22h20): no minimalista o `#tip` embaixo do seletor sol/lua some (quem usa o modo já sabe jogar).
 
