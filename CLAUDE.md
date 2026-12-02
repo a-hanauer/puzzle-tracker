@@ -356,6 +356,16 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`--m-pt`, 1,5 px a cada 2,5 px em `--m-fraco` — opção "A" do dono, 29/11/2026, mais fino; antes 2 a cada 3 e, no começo, 5 px, feita com background e 3 ids para vencer a regra da pureza): lista de jogos (`.row`, `.app`), grupos de Ajustes e cartões das Estatísticas (em cima, embaixo e entre linhas), blocos do Ranking, `.nj`, aviso do tempo de fora
   e blocos da bandeja de fim (`.fim-semana`, `.fim-grupo`). Linha nova de lista no modo: usar `--m-pt`, não `border`. Navegação (barra de abas, doca) fica com linha cheia de 1 px em `--m-fraco` (29/11/2026, pedido do dono: elemento de UI importante merece divisão sólida; pontilhado só entre conteúdos).
 
+- **Ilustrações do "Como jogar"** (02/12/2026, o dono achou o vazamento no Brigadeiro): as demos dentro das bandejas
+  usam o mesmo desenho do tabuleiro no minimalista. Brigadeiro: doce em contorno (`m-doce`) e forminha tracejada
+  (`m-forminha`), sem o gradiente marrom nem as cores; Cortado: `.b-bg` transparente (o papel creme do modo normal saiu);
+  Cruzadinha: os dados do exemplo ficam em `--m-tom`, como os botões (`#dados button`); Novelo: o exemplo ganhou as
+  casas em traço (`m-casa`). Demais jogos já eram minimalistas por classe.
+
+- **Título do jogo em `<h1>`** (02/12/2026): o nome no cabeçalho era `<b>`; agora é `<h1>` em todos os jogos (um por
+  página, para a varredura de títulos). O CSS continua em `.gh .gh-brand h1` (margem 0), inclusive no minimalista;
+  conferido pixel a pixel no modo normal, claro e escuro.
+
 ## Varreduras (proto/)
 
 Ferramentas de higiene do app (não vão para a página; são scripts de desenvolvimento):

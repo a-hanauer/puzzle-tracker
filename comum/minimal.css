@@ -41,7 +41,7 @@ html[data-minimal] body, html[data-minimal] button, html[data-minimal] input, ht
 html[data-minimal] *, html[data-minimal] *::before, html[data-minimal] *::after { box-shadow: none !important; text-shadow: none !important; }
 /* sem volume: nenhum degradê nem textura dentro da página (os poucos que são informação voltam com mais força, mais abaixo) */
 html[data-minimal] body *:not(#_):not(#_), html[data-minimal] body *:not(#_):not(#_)::before, html[data-minimal] body *:not(#_):not(#_)::after { background-image: none !important; }
-html[data-minimal] .gh-brand b, html[data-minimal] .fim-time, html[data-minimal] .fim-title, html[data-minimal] .modal h2, html[data-minimal] .done-bar .txt b {
+html[data-minimal] .gh-brand h1, html[data-minimal] .fim-time, html[data-minimal] .fim-title, html[data-minimal] .modal h2, html[data-minimal] .done-bar .txt b {
   font-family: var(--m-num) !important; font-weight: 900 !important; letter-spacing: .03em !important;
 }
 
@@ -179,10 +179,12 @@ html[data-minimal][data-jogo="cruzadinha"] :is(.tec button, .nota-barra, .dados 
   background: var(--m-tom) !important; background-image: none !important; border: 0 !important; outline: 0 !important; color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="cruzadinha"]:not(#_):not(#_) .nota-barra.on:not(#_) { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 [data-minimal][data-jogo="cruzadinha"] .aviso, [data-minimal][data-jogo="cruzadinha"] .aviso b { color: var(--m-ink) !important; }
+[data-minimal][data-jogo="cruzadinha"] .demo svg { background: var(--m-tom) !important; }   /* dados do "Como jogar" com o tecido creme do modo normal */
 
 /* ---------- Cortado: casas em traço; café = círculo cheio, leite = contorno; pistas = e × em mono ---------- */
 [data-minimal][data-jogo="cortado"] #board > rect[fill="url(#bandeja)"], [data-minimal][data-jogo="cortado"] #board > rect[fill="url(#veio)"],
 [data-minimal][data-jogo="cortado"] #board > rect[stroke="rgba(255,255,255,.18)"] { display: none !important; }
+[data-minimal][data-jogo="cortado"] .b-bg { fill: transparent !important; }   /* a ilustração do "Como jogar" usava o papel creme do modo normal */
 [data-minimal][data-jogo="cortado"] .b-cell, [data-minimal][data-jogo="cortado"] .b-cell.vaz, [data-minimal][data-jogo="cortado"] .b-cell.v1, [data-minimal][data-jogo="cortado"] .b-cell.v2,
 [data-minimal][data-jogo="cortado"] .b-cell.fix, [data-minimal][data-jogo="cortado"] .b-cell.fix.v1, [data-minimal][data-jogo="cortado"] .b-cell.fix.v2 {
   fill: transparent !important; stroke: var(--m-hair) !important; stroke-width: 1px !important; vector-effect: non-scaling-stroke; filter: none !important; }

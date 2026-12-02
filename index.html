@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=256"></script>
+<script src="comum/tema.js?v=258"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=161"></script>
@@ -404,9 +404,9 @@
   /* a página inicial nunca rola para o lado */
   html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
   .tag {
-    font-size: .69rem; font-weight: 700; letter-spacing: .05em;
+    font-size: .69rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
     color: var(--muted); background: var(--surface-2);
-    border-radius: 5px; padding: 1px 5px;
+    border-radius: 5px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px;
   }
 
   /* selo no canto: botão de marcar (externos) ou anel automático (nativos) */
@@ -940,7 +940,6 @@
   .r .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r .n small { display: block; color: var(--muted); font-size: .72rem; }
   .r.eu { background: color-mix(in srgb, var(--green) 11%, transparent); } .r.eu .n { font-weight: 800; }
   .r.perdeu .v { color: var(--muted); }
-  .r .tag, .tag { font-size: .69rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface-2); border-radius: 5px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; }
   .nj { display: flex; align-items: center; gap: 8px; border-top: 1px dashed var(--border); margin-top: 6px; padding: 7px 6px 2px; color: var(--muted); font-size: .78rem; }
   .nj .av { opacity: .6; }
   .sm .r { grid-template-columns: 24px 24px minmax(0, 1fr) minmax(0, 104px); }

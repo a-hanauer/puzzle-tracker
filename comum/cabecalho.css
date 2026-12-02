@@ -38,8 +38,8 @@ header.gh {
   width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
   box-shadow: 0 0 0 1px rgba(127, 127, 127, .18);
 }
-.gh .gh-brand b {
-  font-size: 1.2rem; font-weight: 800; letter-spacing: .05em;
+.gh .gh-brand h1 {
+  margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: .05em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .gh .gh-pill {
