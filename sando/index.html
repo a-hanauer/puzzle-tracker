@@ -355,7 +355,7 @@
   .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 18px;}
   .stat-box{text-align:center;background:var(--bg);border:var(--stroke) solid var(--border);border-radius:12px;padding:10px 4px;}
   .stat-box b{display:block;font-size:1.2rem;}
-  .stat-box span{font-size:.6rem;color:var(--text-dim);}
+  .stat-box span{font-size:.69rem;color:var(--text-dim);}
 
   .end-box{text-align:center;padding:4px 0;}
   .end-box .big{display:flex;align-items:center;justify-content:center;gap:9px;
@@ -508,7 +508,7 @@
     <a class="gh-brand" href="./" aria-label="Sando — recarregar"><img src="icon-claro.png?v=21" data-escuro="icon-escuro.png?v=21" alt=""><b>SANDO</b></a>
     <button class="gh-btn" id="help-btn" title="Como jogar" aria-label="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
     <!-- configurações e estatísticas ficam no painel Jogos do Dia; o botão original segue oculto -->
-      <button class="icon-btn" id="settings-btn" hidden aria-hidden="true" tabindex="-1">
+      <button class="icon-btn" id="settings-btn" hidden aria-hidden="true" tabindex="-1" aria-label="Ajustes">
         <svg viewBox="0 0 24 24" class="gear-icon" aria-hidden="true">
           <g fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
             <path d="M12 3.2l2 1.7 2.6-.5 1 2.4 2.4 1-.5 2.6 1.7 2-1.7 2 .5 2.6-2.4 1-1 2.4-2.6-.5-2 1.7-2-1.7-2.6.5-1-2.4-2.4-1 .5-2.6-1.7-2 1.7-2-.5-2.6 2.4-1 1-2.4 2.6.5z" fill="var(--tile)"/>
@@ -569,7 +569,7 @@
 <!-- SETTINGS MODAL -->
 <div class="overlay" id="settings-overlay">
   <div class="modal">
-    <div class="close-row"><button data-close="settings-overlay"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
+    <div class="close-row"><button data-close="settings-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
     <h2>Configurações</h2>
     <button class="settings-row" id="settings-theme">
       <span class="emoji"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></g></svg></span> Tema <span class="tag" id="settings-theme-tag">automático</span>
@@ -586,7 +586,7 @@
 <!-- HELP MODAL -->
 <div class="overlay" id="help-overlay">
   <div class="modal">
-    <div class="close-row"><button data-close="help-overlay"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
+    <div class="close-row"><button data-close="help-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
     <h2>Como jogar</h2>
     <p>Existe um <b>recheio secreto de 5 letras</b> escondido em algum lugar de um dicionário ordenado <b>alfabeticamente</b> — e ele está sempre entre duas fatias de pão.</p>
     <p>Você pode digitar qualquer palavra válida de 5 letras como palpite — inclusive plurais, flexões de verbo e variações de gênero. Já o recheio em si é sempre sorteado só entre palavras "de dicionário" (sem plural nem flexão), pra não vir algo impossível de adivinhar.</p>
@@ -600,7 +600,7 @@
 <!-- STATS MODAL -->
 <div class="overlay" id="stats-overlay">
   <div class="modal">
-    <div class="close-row"><button data-close="stats-overlay"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
+    <div class="close-row"><button data-close="stats-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
     <h2>Estatísticas (palavra do dia)</h2>
     <div class="stats-grid">
       <div class="stat-box"><b id="st-played">0</b><span>JOGADAS</span></div>

@@ -366,7 +366,7 @@ a.nx {
 a.nx:active { transform: scale(.96); }
 a.nx .nx-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 a.nx .px-ic { width: 34px; height: 34px; border-radius: 8px; font-size: 20px; }
-a.nx small { font-size: .6rem; font-weight: 700; line-height: 1; opacity: .7; white-space: nowrap; }
+a.nx small { font-size: .69rem; font-weight: 700; line-height: 1; opacity: .7; white-space: nowrap; }
 a.nx > svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
 a.nx.tinta { background: var(--nx-cb); color: var(--nx-ci); }
 a.nx.tinta .px-ic { background: none; }

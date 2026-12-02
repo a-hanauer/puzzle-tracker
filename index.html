@@ -404,7 +404,7 @@
   /* a página inicial nunca rola para o lado */
   html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
   .tag {
-    font-size: .58rem; font-weight: 700; letter-spacing: .05em;
+    font-size: .69rem; font-weight: 700; letter-spacing: .05em;
     color: var(--muted); background: var(--surface-2);
     border-radius: 5px; padding: 1px 5px;
   }
@@ -940,7 +940,7 @@
   .r .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r .n small { display: block; color: var(--muted); font-size: .72rem; }
   .r.eu { background: color-mix(in srgb, var(--green) 11%, transparent); } .r.eu .n { font-weight: 800; }
   .r.perdeu .v { color: var(--muted); }
-  .r .tag, .tag { font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface-2); border-radius: 5px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; }
+  .r .tag, .tag { font-size: .69rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface-2); border-radius: 5px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; }
   .nj { display: flex; align-items: center; gap: 8px; border-top: 1px dashed var(--border); margin-top: 6px; padding: 7px 6px 2px; color: var(--muted); font-size: .78rem; }
   .nj .av { opacity: .6; }
   .sm .r { grid-template-columns: 24px 24px minmax(0, 1fr) minmax(0, 104px); }
@@ -2704,7 +2704,7 @@ async function renderPessoa(el, n, e, uid) {
       ${a + b + emp ? (emp ? `<div class="emp">${emp} empate${emp > 1 ? "s" : ""}</div>` : "") : `<div class="emp">Ainda não jogaram o mesmo jogo no mesmo dia ${perTxt}.</div>`}</div>`;
     // hoje, lado a lado
     const hoje = dados.res.filter(r => r.dia === today()), jogos = GAMES.filter(gm => hoje.some(r => r.jogo === gm.id && (r.uid === uid || r.uid === e.uid)));
-    if (jogos.length) h += `<div class="rk-card pf-tab"><div class="rk-rr hd" style="font-size:.66rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em"><span></span><span>hoje</span><span class="v">você</span><span class="v">${escHTML(nome.slice(0, 8))}</span><span class="v">${pfPer === "semana" ? "sem." : pfPer === "mes" ? "mês" : "total"}</span></div>` +
+    if (jogos.length) h += `<div class="rk-card pf-tab"><div class="rk-rr hd" style="font-size:.69rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em"><span></span><span>hoje</span><span class="v">você</span><span class="v">${escHTML(nome.slice(0, 8))}</span><span class="v">${pfPer === "semana" ? "sem." : pfPer === "mes" ? "mês" : "total"}</span></div>` +
       jogos.map(gm => { const m = hoje.find(r => r.jogo === gm.id && r.uid === e.uid), o = hoje.find(r => r.jogo === gm.id && r.uid === uid), pj = porJogo[gm.id] || [0, 0];
         const ganhei = m && o && rkOrdem(m, o) < 0, perdi = m && o && rkOrdem(m, o) > 0;
         return `<div class="rk-rr">${rkIcone(gm.id)}<span class="n">${escHTML(gm.name)}</span><span class="v ${ganhei ? "ganha" : ""}">${m ? rkFmt(m) + (m.dica ? "💡" : "") : "–"}</span><span class="v ela ${perdi ? "ganha" : ""}">${o ? rkFmt(o) + (o.dica ? "💡" : "") : "–"}</span><span class="v pl">${pj[0]} × ${pj[1]}</span></div>`; }).join("") + `</div>`;
