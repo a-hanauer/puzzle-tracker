@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=6">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=259"></script>
+<script src="comum/tema.js?v=260"></script>
 <script src="comum/catalogo.js?v=160"></script>
 <script src="comum/celebra.js?v=160"></script>
 <script src="comum/recorde.js?v=161"></script>
@@ -500,7 +500,7 @@
   .set-sw input:focus-visible + i { outline: 2px solid var(--text); outline-offset: 2px; }
   .set-info { padding: 12px 14px; font-size: .92rem; font-weight: 600; }
   .set-info.cab { display: flex; align-items: center; gap: 12px; } .set-info.cab > span { min-width: 0; } .set-info.cab b { display: block; font-size: 1rem; font-weight: 800; }
-  #contaForm:not(:empty) { margin-top: 4px; }
+  .conta-form:not(:empty) { margin-top: 4px; }
   .set-page .rk-link { min-height: 44px; padding: 0 2px; }
   .bk-code { width: 100%; box-sizing: border-box; height: 96px; margin: 10px 0 12px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
     background: var(--surface-2); color: var(--text); font: .72rem/1.35 ui-monospace, Menlo, monospace; resize: none; word-break: break-all; }
@@ -2829,11 +2829,11 @@ async function renderRanking() {
   if (rkModo === "pessoas") h += rkPessoas(e, d);
   else if (rkModo === "hoje") {
     const diasCom = new Set(d.res.map(r => r.dia));
-    h += `<div class="wk"><button class="ar" id="rkAnt" aria-label="Semana anterior">‹</button>` +
+    h += `<div class="wk"><button class="ar" id="rkAntD" aria-label="Semana anterior">‹</button>` +
       Array.from({ length: 7 }, (_, i) => { const dd = rkMuda(d.seg, i), x = new Date(dd + "T12:00");
         return `<button class="d ${diasCom.has(dd) ? "tem" : ""}" data-d="${dd}" ${dd === rkDia ? 'aria-current="date"' : ""} ${dd > today() ? "disabled" : ""}>${["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][x.getDay()]}<b>${x.getDate()}</b><i></i></button>`; }).join("") +
-      `<button class="ar" id="rkProx" aria-label="Próxima semana" ${proxOk ? "" : "disabled"}>›</button></div>`;
-    if (rkDia !== today()) h += `<div class="volta"><button id="rkHoje">↩ Voltar para hoje</button></div>`;
+      `<button class="ar" id="rkProxD" aria-label="Próxima semana" ${proxOk ? "" : "disabled"}>›</button></div>`;
+    if (rkDia !== today()) h += `<div class="volta"><button id="rkHojeD">↩ Voltar para hoje</button></div>`;
     const doDia = d.res.filter(r => r.dia === rkDia), hoje = rkDia === today();
     const porJogo = {}; doDia.forEach(r => (porJogo[r.jogo] ||= []).push(r));
     const ordem = [...GAMES.map(g => g.id).filter(id => porJogo[id]), ...Object.keys(porJogo).filter(id => !GAMES.some(g => g.id === id))];
@@ -2855,8 +2855,8 @@ async function renderRanking() {
   } else {
     const fmtD = x => { const y = new Date(x + "T12:00"); return [y.getDate(), ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][y.getMonth()]]; };
     const [a1, m1] = fmtD(d.seg), [a2, m2] = fmtD(d.dom), atual = d.dom >= today();
-    h += `<div class="wk sem"><button class="ar" id="rkAnt" aria-label="Semana anterior">‹</button><span class="tt">${atual ? "Esta semana · " : ""}${a1}${m1 !== m2 ? ` de ${m1}` : ""} a ${a2} de ${m2}</span><button class="ar" id="rkProx" aria-label="Próxima semana" ${proxOk ? "" : "disabled"}>›</button></div>`;
-    if (!atual) h += `<div class="volta"><button id="rkHoje">↩ Voltar para esta semana</button></div>`;
+    h += `<div class="wk sem"><button class="ar" id="rkAntS" aria-label="Semana anterior">‹</button><span class="tt">${atual ? "Esta semana · " : ""}${a1}${m1 !== m2 ? ` de ${m1}` : ""} a ${a2} de ${m2}</span><button class="ar" id="rkProxS" aria-label="Próxima semana" ${proxOk ? "" : "disabled"}>›</button></div>`;
+    if (!atual) h += `<div class="volta"><button id="rkHojeS">↩ Voltar para esta semana</button></div>`;
     const t = {}; d.membros.forEach(u => (t[u] = { j: 0, o: 0, dc: 0 }));
     const porDJ = {}; d.res.forEach(r => { (t[r.uid] ||= { j: 0, o: 0, dc: 0 }).j++; if (r.dica) t[r.uid].dc++; (porDJ[r.dia + "|" + r.jogo] ||= []).push(r); });
     Object.values(porDJ).forEach(rs => { if (rs.length < 2) return; rkPosicoes(rs).forEach(({ r, pos }) => { if (pos === 0) t[r.uid].o++; }); });
@@ -2879,13 +2879,14 @@ async function renderRanking() {
   $("rkInfo").onclick = rkComoFunciona;
   el.querySelectorAll("#rkModo button").forEach(b => (b.onclick = () => { rkModo = b.dataset.m; renderRanking(); }));
   el.querySelectorAll(".wk .d").forEach(b => (b.onclick = () => { rkDia = b.dataset.d; renderRanking(); }));
-  if ($("rkAnt")) $("rkAnt").onclick = () => { rkDia = rkMuda(rkDia, -7); renderRanking(); };
-  if ($("rkProx")) $("rkProx").onclick = () => { rkDia = rkMuda(rkDia, 7); if (rkDia > today()) rkDia = today(); renderRanking(); };
+  const rkAnt = $("rkAntD") || $("rkAntS"), rkProx = $("rkProxD") || $("rkProxS"), rkHoje = $("rkHojeD") || $("rkHojeS");
+  if (rkAnt) rkAnt.onclick = () => { rkDia = rkMuda(rkDia, -7); renderRanking(); };
+  if (rkProx) rkProx.onclick = () => { rkDia = rkMuda(rkDia, 7); if (rkDia > today()) rkDia = today(); renderRanking(); };
   el.querySelectorAll("[data-u]").forEach(r => (r.onclick = () => abrePessoa(r.dataset.u)));
   $("rkMenu").onclick = () => gSheetMenu(n.estado, d);
   $("rkConv").onclick = () => rkConvidar();
   if ($("amEditar")) $("amEditar").onclick = () => gSheetEditar(e, d);
-  if ($("rkHoje")) $("rkHoje").onclick = () => { rkDia = today(); renderRanking(); };
+  if (rkHoje) rkHoje.onclick = () => { rkDia = today(); renderRanking(); };
 }
 
 // ---------- perfil (toque num nome no Ranking): com "voltar" ----------
@@ -2950,7 +2951,7 @@ function gSheetMenu(e, d) {
     `<div class="x-lbl">${escHTML(nomeG)}</div>
     <button class="ia-acao" id="gConv">${CONV_SVG}Convidar<small>${rkCod}</small></button>
     ${dono ? `<button class="ia-acao" id="gEd">${IC('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}Editar nome e pessoas</button>` : ""}
-    <button class="ia-acao red" id="gSair">${IC('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>')}Sair do grupo</button>
+    <button class="ia-acao red" id="gSairMenu">${IC('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>')}Sair do grupo</button>
     <div class="x-lbl">${e.grupos.length > 1 ? "Mais um grupo" : "Outro grupo"}</div>
     <button class="ia-acao" id="gEnt">${IC('<path d="M12 5v14M5 12h14"/>')}Entrar com código</button>
     <button class="ia-acao" id="gCri">${IC('<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>')}Criar grupo</button>`);
@@ -2960,7 +2961,7 @@ function gSheetMenu(e, d) {
   if ($("gEd")) $("gEd").onclick = () => gSheetEditar(e, d);
   $("gEnt").onclick = () => gSheetEntrar();
   $("gCri").onclick = () => gSheetCriar(e);
-  const sair = $("gSair");
+  const sair = $("gSairMenu");
   sair.onclick = async () => {
     if (!sair.classList.contains("conf")) { sair.classList.add("conf"); sair.lastChild.textContent = "Toque de novo para sair"; return; }
     sair.disabled = true; await window.nuvem.sairGrupo(rkCod); rkCod = null; rkCache = {}; gFecha(); renderRanking();
@@ -2968,14 +2969,14 @@ function gSheetMenu(e, d) {
 }
 function gSheetEditar(e, d) {
   const g = d.grupo, n = window.nuvem;
-  gSheet("Editar grupo", `<div class="x-lbl" style="margin-top:0">Nome do grupo</div><input class="x-in" id="gNome" maxlength="40" value="${escHTML(g.nome || "")}" autocomplete="off">
+  gSheet("Editar grupo", `<div class="x-lbl" style="margin-top:0">Nome do grupo</div><input class="x-in" id="gNomeEd" maxlength="40" value="${escHTML(g.nome || "")}" autocomplete="off">
     <div class="x-lbl">Membros · ${d.membros.length}</div><div class="ml">` +
     d.membros.map(u => `<div class="p e">${rkAv(u, d.nomes[u])}<span style="min-width:0"><b>${escHTML(d.nomes[u] || "?")}</b><small>${u === e.uid ? "você · criou o grupo" : "membro"}</small></span>${u === e.uid ? "<span></span>" : `<button class="rm" data-u="${escHTML(u)}">Remover</button>`}</div>`).join("") +
-    `</div><div class="x-err" id="gErr"></div><button class="x-sair" id="gSair">Sair do grupo</button>
+    `</div><div class="x-err" id="gErrEd"></div><button class="x-sair" id="gSairEd">Sair do grupo</button>
     <p class="x-nota">Quem for removido some do ranking deste grupo, mas pode voltar com o código de convite. Se você sair, o grupo continua para os outros, sem ninguém para editar.</p>`, "Pronto");
-  const err = $("gErr");
+  const err = $("gErrEd");
   $("gOk").onclick = async () => {
-    const nome = $("gNome").value.trim();
+    const nome = $("gNomeEd").value.trim();
     if (!nome) { err.textContent = "Dê um nome ao grupo."; return; }
     $("gOk").disabled = true;
     try { if (nome !== g.nome) await n.renomearGrupo(rkCod, nome); rkCache = {}; gFecha(); renderAtual(); }
@@ -2987,16 +2988,16 @@ function gSheetEditar(e, d) {
     try { await n.removerMembro(rkCod, b.dataset.u); b.closest(".p").remove(); rkCache = {}; }
     catch (x) { console.warn(x); err.textContent = "Não consegui remover agora. Tente de novo."; b.disabled = false; }
   }));
-  const sair = $("gSair");
+  const sair = $("gSairEd");
   sair.onclick = async () => {
     if (!sair.classList.contains("conf")) { sair.classList.add("conf"); sair.textContent = "Toque de novo para sair"; return; }
     sair.disabled = true; await n.sairGrupo(rkCod); rkCod = null; rkCache = {}; gFecha(); renderAtual();
   };
 }
 function gSheetEntrar() {
-  gSheet("Entrar num grupo", `<input class="x-in cod" id="gCod" maxlength="8" placeholder="Código, ex.: QX7K2M" autocapitalize="characters" autocomplete="off"><div class="x-err" id="gErr"></div>`, "Entrar");
+  gSheet("Entrar num grupo", `<input class="x-in cod" id="gCod" maxlength="8" placeholder="Código, ex.: QX7K2M" autocapitalize="characters" autocomplete="off"><div class="x-err" id="gErrEntrar"></div>`, "Entrar");
   $("gOk").onclick = async () => {
-    const c = $("gCod").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), err = $("gErr");
+    const c = $("gCod").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), err = $("gErrEntrar");
     if (c.length < 6) { err.textContent = "O código tem 6 letras."; return; }
     $("gOk").disabled = true; err.textContent = "Um instante…";
     try { await window.nuvem.entrarGrupo(c); rkCod = c; rkCache = {}; await nuvemJa(); gFecha(); renderAtual(); }
@@ -3004,10 +3005,10 @@ function gSheetEntrar() {
   };
 }
 function gSheetCriar(e) {
-  gSheet("Criar grupo", `<input class="x-in" id="gNome" maxlength="40" placeholder="Nome do grupo" value="" autocomplete="off"><div class="x-err" id="gErr"></div>
+  gSheet("Criar grupo", `<input class="x-in" id="gNomeCriar" maxlength="40" placeholder="Nome do grupo" value="" autocomplete="off"><div class="x-err" id="gErrCriar"></div>
     <p class="x-nota">Depois é só mandar o código de convite para os amigos.</p>`, "Criar");
   $("gOk").onclick = async () => {
-    const nome = $("gNome").value.trim() || `Amigos de ${e.apelido || "você"}`, err = $("gErr");
+    const nome = $("gNomeCriar").value.trim() || `Amigos de ${e.apelido || "você"}`, err = $("gErrCriar");
     $("gOk").disabled = true;
     try { rkCod = await window.nuvem.criarGrupo(nome); rkCache = {}; await nuvemJa(); gFecha(); renderAtual(); }
     catch (x) { console.warn(x); err.textContent = "Não deu certo agora. Confira a internet e tente de novo."; $("gOk").disabled = false; }
@@ -3025,9 +3026,9 @@ function renderConta() {
     I_SAI = IC('<path d="M14 16.5 18.5 12 14 7.5"/><path d="M18.5 12H8"/><path d="M10 4H5.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2H10"/>');
   if (!e.conectado) {
     el.innerHTML = `<div class="set-grupo"><div class="set-info">Sem conta ainda<small>Entre no Ranking para salvar seu progresso na nuvem e jogar com amigos.</small></div>
-      <button class="set-btn" id="contaRk">${I_TROFEU}<span class="tx">Abrir o Ranking</span></button><button class="set-btn" id="contaJa">${I_ENTRA}<span class="tx">Já tenho conta com e-mail</span></button></div><div id="contaForm"></div>`;
+      <button class="set-btn" id="contaRk">${I_TROFEU}<span class="tx">Abrir o Ranking</span></button><button class="set-btn" id="contaJaAnon">${I_ENTRA}<span class="tx">Já tenho conta com e-mail</span></button></div><div class="conta-form" id="contaFormAnon"></div>`;
     $("contaRk").onclick = () => abrirPagina("#ranking");
-    $("contaJa").onclick = () => contaForm("entrar");
+    $("contaJaAnon").onclick = () => contaForm("entrar");
     return;
   }
   const hora = e.ultimaSync ? new Date(e.ultimaSync).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : null;
@@ -3035,7 +3036,7 @@ function renderConta() {
     ${e.grupos.length ? `<div class="set-info" id="contaHist">Histórico no ranking<small>${e.envio?.total ? `${e.envio.total} resultados, desde ${e.envio.desde.split("-").reverse().join("/")}${e.envio.falhas ? ` · ${e.envio.falhas} recusados na última vez` : ""}` : "Ainda enviando…"}</small></div>
       <button class="set-btn" id="contaReenv">${I_SOBE}<span class="tx">Enviar meu histórico de novo</span></button>` : ""}
     ${e.anonimo ? `<button class="set-btn" id="contaLigar">${I_MAIL}<span class="tx">Ligar e-mail e senha<small>Para usar a mesma conta em outro aparelho</small></span></button>` : ""}
-    <button class="set-btn" id="contaJa">${e.anonimo ? I_ENTRA : I_SAI}<span class="tx">${e.anonimo ? "Entrar numa conta que já tenho" : "Sair da conta"}</span></button></div><div id="contaForm"></div>`;
+    <button class="set-btn" id="contaJaLog">${e.anonimo ? I_ENTRA : I_SAI}<span class="tx">${e.anonimo ? "Entrar numa conta que já tenho" : "Sair da conta"}</span></button></div><div class="conta-form" id="contaFormLog"></div>`;
   if ($("contaLigar")) $("contaLigar").onclick = () => contaForm("ligar");
   if ($("contaReenv")) $("contaReenv").onclick = async () => {
     const b = $("contaReenv"); b.disabled = true; b.querySelector(".tx").textContent = "Enviando…";
@@ -3043,10 +3044,10 @@ function renderConta() {
     catch (x) { console.warn(x); toast("Não deu certo agora"); }
     renderConta();
   };
-  $("contaJa").onclick = () => e.anonimo ? contaForm("entrar") : n.sair().then(renderConta);
+  $("contaJaLog").onclick = () => e.anonimo ? contaForm("entrar") : n.sair().then(renderConta);
 }
 function contaForm(modo) {
-  const f = $("contaForm");
+  const f = $("contaFormAnon") || $("contaFormLog");
   f.innerHTML = `<input class="rk-in" id="cfEmail" type="email" placeholder="e-mail" autocomplete="email"><input class="rk-in" id="cfSenha" type="password" placeholder="senha (6+ caracteres)" autocomplete="${modo === "ligar" ? "new-password" : "current-password"}">
     <button class="rk-btn pr" id="cfOk">${modo === "ligar" ? "Ligar à minha conta" : "Entrar"}</button><div class="rk-erro" id="cfErro"></div>
     ${modo === "ligar" ? "" : `<button class="rk-link" id="cfEsqueci">Esqueci a senha</button>`}`;

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Brigadeiro">
 <title>BRIGADEIRO — incline a assadeira até cada doce cair na forminha</title>
 <link rel="icon" type="image/png" href="icon.png?v=1">
-<script src="../comum/tema.js?v=259"></script>
+<script src="../comum/tema.js?v=260"></script>
 <script src="../comum/cabecalho.js?v=155"></script>
 <script src="../comum/dica.js?v=154"></script>
 <link rel="apple-touch-icon" href="icon.png?v=1">
@@ -326,7 +326,7 @@
   }
   function desenhaMin() {
     // padrão dos tabuleiros no modo minimalista: sem contorno da assadeira; cada casa é uma peça (linha fina, canto ~7 px), o chocolate é a casa cheia em tom
-    let s = `<g id="bandeja">`;
+    let s = `<g>`;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) s += `<rect class="${T.parede[y * W + x] ? "m-parede" : "m-casa"}" x="${X(x) + 4}" y="${Y(y) + 4}" width="${U - 8}" height="${U - 8}" rx="15"/>`;
     T.forminhas.forEach(f => { s += formaMin(f.cor, X(f.i % W) + 50, Y(f.i / W | 0) + 50, 34, "m-forminha"); });
     doces.forEach((d, k) => { s += `<g class="peca doce" id="doce${k}"><g><g class="gran">${formaMin(d.cor ?? 0, 0, 0, 25, "m-doce")}</g></g></g>`; });
@@ -335,7 +335,7 @@
   }
   function desenhaFixo() {
     if (MIN) return desenhaMin();
-    let s = DEFS + `<g id="bandeja">`;
+    let s = DEFS + `<g>`;
     s += `<rect x="0" y="0" width="${LW}" height="${LH}" rx="42" fill="url(#aro)" filter="url(#sbt)"/>`;
     s += `<rect x="9" y="9" width="${LW - 18}" height="${LH - 18}" rx="34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`;
     s += `<rect x="${B}" y="${B}" width="${W * U}" height="${H * U}" rx="18" style="fill:var(--papel)"/><rect x="${B}" y="${B}" width="${W * U}" height="${H * U}" rx="18" fill="url(#papel)"/>`;
@@ -546,8 +546,7 @@
   $("demo").innerHTML = MIN
     ? `<svg viewBox="0 0 300 100"><g transform="translate(250 50)">${formaMin(0, 0, 0, 38, "m-forminha")}</g><g transform="translate(70 50)">${formaMin(0, 0, 0, 27, "m-doce")}</g>
       <path d="M118 50h80m-9-9 9 9-9 9" stroke="var(--m-sub)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".75"/></svg>`
-    : `<svg viewBox="0 0 300 100"><defs><radialGradient id="bri" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#8a5636"/><stop offset=".5" stop-color="#4f2c18"/><stop offset="1" stop-color="#2b170b"/></radialGradient></defs>
-    <rect width="300" height="100" rx="18" style="fill:var(--papel)"/>${forminha(250, 50, CUPS[0])}<g transform="translate(70 50)">${brigadeiro(31, 1, 0)}</g>
+    : `<svg viewBox="0 0 300 100"><rect width="300" height="100" rx="18" style="fill:var(--papel)"/>${forminha(250, 50, CUPS[0])}<g transform="translate(70 50)">${brigadeiro(31, 1, 0)}</g>
     <path d="M118 50h80m-9-9 9 9-9 9" stroke="#b0466f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".75"/></svg>`;
 
   // jogo livre (modo de teste escondido, comum/proximo.js). Não grava nada.

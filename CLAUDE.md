@@ -376,6 +376,16 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   página, para a varredura de títulos). O CSS continua em `.gh .gh-brand h1` (margem 0), inclusive no minimalista;
   conferido pixel a pixel no modo normal, claro e escuro.
 
+- **IDs únicos no DOM** (02/12/2026, dívida invisível): os galhos que só existem um por vez tinham ids repetidos.
+  No painel, o Ranking tem `rkAntD`/`rkProxD`/`rkHojeD` (Hoje) e `rkAntS`/`rkProxS`/`rkHojeS` (Semana); os sheets de
+  grupo, `gSairMenu` (menu), `gNomeEd`/`gErrEd`/`gSairEd` (editar), `gCod`/`gErrEntrar` (entrar) e
+  `gNomeCriar`/`gErrCriar` (criar); a Conta, `contaJaAnon`/`contaFormAnon` e `contaJaLog`/`contaFormLog` (o CSS
+  `#contaForm:not(:empty)` virou `.conta-form`). O JS pega o que existe (`$("rkAntD") || $("rkAntS")`). No
+  Brigadeiro saíram o `<g id="bandeja">` (dois, sem uso) e o `<defs>` com `id="bri"` repetido na demo (o degradê
+  global já resolvia). Saíram também as regras `.resumo`/`.dia-nivel` do topo minimalista, que já era escondido
+  por uma regra só. Sem mudança visual: painel idêntico pixel a pixel (4 abas × 2 temas) e Brigadeiro normal
+  também; `varredura` sem IDs duplicados. Ao criar template condicional, id novo por galho (ou classe).
+
 ## Varreduras (proto/)
 
 Ferramentas de higiene do app (não vão para a página; são scripts de desenvolvimento):
