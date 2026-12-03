@@ -350,10 +350,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   um ponto redondo por casa (raio 44% do passo), como a Doto. `iconesMin()` reconhece cada ícone por um pedaço do próprio desenho (`ICO_M`) e troca no
   lugar (`svg[data-px]`; ícone novo: pôr a grade em `ICO` e a assinatura em `ICO_M`). Escala única: ícones de controle sempre com 20 px (barra de abas 22),
   passo ≈ 2,2 px, o mesmo dos glifos na lista. Ficam como estavam: peças e figuras de jogo, demos do "Como jogar", o ✓ dentro do círculo de feito.
-- **Brigadeiro, ícone em pontos** (03/12/2026, achado do dono: o círculo parecia voar e o copo ficou grande): a grade
-  `PX.brigadeiro` dá o volume ao doce (9 pontos de largura, 5 linhas) e deixa a forminha curta (4 linhas), com a borda
-  cortando a base do círculo — o doce fica dentro do copinho e é o que domina o ícone. O glifo de traço (`G.brigadeiro`)
-  segue como estava.
+- **Brigadeiro, ícone em pontos** (03/12/2026, pedido do dono: o círculo parecia voar e o copo ficou estreito): a grade
+  `PX.brigadeiro` dá o volume ao doce (9 pontos de largura, 5 linhas) e abre a forminha 1 ponto para cada lado — borda de
+  11, corpo de 9 e fundo de 7 —, com a borda cortando a base do círculo; o doce fica dentro do copinho e é o que domina.
+  O glifo de traço (`G.brigadeiro`) segue como estava.
 - **Peças e sinais em pontos** (29/11/2026, pedido do dono: "varredura em tudo"): `pontilha()` em tema.js troca figuras dos tabuleiros por pontos
   com o mesmo passo da tela (2,25 px; mede a escala com `getScreenCTM` e amostra a forma com `isPointInFill`/`isPointInStroke`). A figura fica
   escondida (`[data-pxf]`) e um `<g class="pxf …">` com as mesmas classes recebe os pontos. Lista `PXF`: Brigadeiro doce (contorno; cheio e vermelho
