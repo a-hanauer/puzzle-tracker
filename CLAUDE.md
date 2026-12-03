@@ -165,6 +165,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Painel: pílulas de resultado (`.pl`) sem a cor de cada jogo — fundo `--m-tom`, texto em tinta, troféu sem cor.
   Em andamento (03/12/2026, achado do dono): o anel fixo de 25% da pílula (`.pl.leve .si`) saiu — não acompanhava o número e
   ficava pequeno ao lado dele; sobra o número colado ("29/173"), com o denominador em `--m-sub`.
+- **Gerânio no painel** (03/12/2026, pedido do dono: o principal é achar as palavras do dia): no minimalista a pílula passou
+  a contar as palavras do dia (`.nAch/.nTot`, "1/65") e os pontos ficam como extra no mesmo bloco ("· 29 pts", em `--m-sub`);
+  o anel automático e o `aria-label` também medem as palavras. O modo normal segue com os pontos ("29/173").
 - **Auditoria (27/11/2026, 23h; o dono pediu coerência, menos emoji e traço mais leve):**
   - Tipo: Doto só em título e número grande (nome do jogo, tempo do fim, títulos); a fonte de texto (hoje IBM Plex Mono) no resto, inclusive a linha do dia dos
     jogos (`.gh-meta`), cronômetro, progresso e números pequenos (etiquetas do Azulejo, Novelo).

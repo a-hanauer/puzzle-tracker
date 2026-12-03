@@ -10,13 +10,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jogos do Dia">
 <title>Jogos do Dia</title>
-<link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=7">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
+<link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=8">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=8">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=273"></script>
-<script src="comum/catalogo.js?v=161"></script>
-<script src="comum/celebra.js?v=161"></script>
-<script src="comum/recorde.js?v=162"></script>
+<script src="comum/tema.js?v=274"></script>
+<script src="comum/catalogo.js?v=162"></script>
+<script src="comum/celebra.js?v=162"></script>
+<script src="comum/recorde.js?v=163"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1059,7 +1059,7 @@
 
 <header class="top">
   <div class="top-row">
-    <div class="app-mark"><img src="icon-192.png?v=7" alt=""><h1>Jogos do Dia</h1></div>
+    <div class="app-mark"><img src="icon-192.png?v=8" alt=""><h1>Jogos do Dia</h1></div>
     <button class="resumo" id="resumoDia" type="button"></button>
   </div>
   <!-- o nível do dia (o mesmo para todos os jogos da casa: segunda = 1 … domingo = 7) -->
@@ -1443,9 +1443,14 @@ function statusText(g, p, isDone) {
     if (isDone) return `<span class="pl">Feito</span>`;
     return "";                                          // o nível do dia é o mesmo para todos: fica uma vez só, sob o título (#diaNivel)
   }
+  // Gerânio no minimalista: o contador principal são as palavras do dia (2/65); os pontos ficam como extra
+  if (document.documentElement.hasAttribute("data-minimal") && p.nTot) {
+    const q = `<span class="num">${p.nAch}/${p.nTot}<span class="dim"> · ${p.pts} pts</span></span>`;
+    return p.finished ? `<span class="pl">${ST_ICON.ok}${q}</span>` : `<span class="pl leve">${q}</span>`;
+  }
   if (!p.finished && p.pts != null) return `<span class="pl leve">${ST_ICON.meio}${p.pts}<span class="dim">/${p.max}</span></span>`;
   if (!p.finished) return `<span class="pl leve">${ST_ICON.meio}${p.tries}/${p.max}</span>`;
-  const extra = "";   // 28/11/2026: a pílula só leva os números (sem troféu, dica, "pts" nem %)
+  const extra = "";   // 28/11/2026: a pílula só leva os números (sem troféu, dica nem %); no Gerânio minimal, os pontos entram como extra
   if (p.pts != null) return `<span class="pl">${ST_ICON.ok}${p.pts}${extra}</span>`;   // Gerânio: só os pontos
   if (p.inc != null) return `<span class="pl">${ST_ICON.ok}${p.inc}<span class="dim">/${p.min}</span>${extra}</span>`;   // Brigadeiro
   if (p.time != null) return `<span class="pl">${ST_ICON.tempo}${fmtTime(p.time)}${extra}</span>`;
@@ -1479,10 +1484,14 @@ function render() {
 
     const auto = li.querySelector(".badge.auto");
     if (auto) {
-      const frac = p ? (p.finished ? 1 : p.tries / p.max) : 0;
+      const mini = document.documentElement.hasAttribute("data-minimal");
+      const frac = p ? (p.finished ? 1 : mini && p.nTot ? p.nAch / p.nTot : p.tries / p.max) : 0;
       auto.classList.toggle("finished", !!p?.finished);
       auto.querySelector(".mr-arc").style.strokeDashoffset = MINI_CIRC * (1 - frac);
-      auto.setAttribute("aria-label", `${g.name}: ${!p ? "não começou" : p.finished ? "feito" : `${p.tries} de ${p.max} ${"time" in p ? "peças" : "tentativas"}`}`);
+      const detalhe = !p ? "não começou" : p.finished ? "feito"
+        : mini && p.nTot ? `${p.nAch} de ${p.nTot} palavras`
+        : `${p.tries} de ${p.max} ${"time" in p ? "peças" : "tentativas"}`;
+      auto.setAttribute("aria-label", `${g.name}: ${detalhe}`);
     }
     const btn = li.querySelector("button.badge, button.toggle");
     if (btn) btn.setAttribute("aria-checked", isDone);
@@ -3105,7 +3114,7 @@ render();
 route();
 scheduleMidnight();
 </script>
-<script type="module" src="nuvem.js?v=12"></script>
+<script type="module" src="nuvem.js?v=13"></script>
 <script>
 /* contagem para os novos desafios no topo do painel */
 (function () {
