@@ -367,6 +367,10 @@ html[data-minimal] .gh-doca .dk-j.ok::after { content: "" !important; width: 8px
 html[data-minimal][data-jogo="painel"]:not(#_) :is(.pl, .pl.leve, .grid .app .pl, .grid .app .pl.leve) { background: var(--m-tom) !important; color: var(--m-ink) !important; }
 html[data-minimal][data-jogo="painel"] .pl .dim { color: var(--m-sub); opacity: 1; }
 html[data-minimal][data-jogo="painel"] .pl .tr { color: var(--m-ink) !important; filter: grayscale(1); }
+/* em andamento: o anel de progresso fixo não dizia nada (e ficava pequeno demais ao lado do número);
+   o número com a barra já é o estado — "29/173" colado, sem o ícone */
+html[data-minimal][data-jogo="painel"] .pl.leve .si { display: none; }
+html[data-minimal][data-jogo="painel"] .pl.leve { gap: 0; }
 html[data-minimal][data-jogo="painel"] .pl.perdeu { color: var(--m-sub) !important; }
 
 /* ---------- Auditoria (27/11/2026, 23h): uma regra só para tipo, traço e componente ---------- */

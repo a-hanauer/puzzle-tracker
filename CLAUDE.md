@@ -163,6 +163,8 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Com o painel montado, a etiqueta (número + forma) fica na casa dela (a posição é lógica do jogo; 28/11/2026, 22h — antes ia para o meio) e só
   encolhe no lugar, até 82%, o bastante para não encostar no contorno (`tagSVG(c, on, p)`).
   Painel: pílulas de resultado (`.pl`) sem a cor de cada jogo — fundo `--m-tom`, texto em tinta, troféu sem cor.
+  Em andamento (03/12/2026, achado do dono): o anel fixo de 25% da pílula (`.pl.leve .si`) saiu — não acompanhava o número e
+  ficava pequeno ao lado dele; sobra o número colado ("29/173"), com o denominador em `--m-sub`.
 - **Auditoria (27/11/2026, 23h; o dono pediu coerência, menos emoji e traço mais leve):**
   - Tipo: Doto só em título e número grande (nome do jogo, tempo do fim, títulos); a fonte de texto (hoje IBM Plex Mono) no resto, inclusive a linha do dia dos
     jogos (`.gh-meta`), cronômetro, progresso e números pequenos (etiquetas do Azulejo, Novelo).
