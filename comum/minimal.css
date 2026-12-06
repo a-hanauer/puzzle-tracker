@@ -604,8 +604,11 @@ html[data-minimal][data-jogo="painel"] .cell.sel:not(#_):not(#_) { outline: var(
 html[data-minimal][data-jogo="painel"] .chip:not(#_):not(#_) { background: transparent !important; color: var(--m-fraco) !important; padding-left: 0; font-weight: 400; }
 html[data-minimal][data-jogo="painel"] .chip.on:not(#_):not(#_) { color: var(--m-ink) !important; font-weight: 600; }
 /* topo do painel (28/11/2026, escolha do dono: "nada"): sem título, nível nem sequência; a lista começa no alto.
-   Fica só o botão do dia, que aparece quando tudo está feito. */
+   O botão do dia (que aparecia com tudo feito) também saiu em 05/12/2026. */
 html[data-minimal][data-jogo="painel"] header.top .top-row:not(#_), html[data-minimal][data-jogo="painel"] header.top .dia-linha:not(#_) { display: none !important; }
+/* o botão "Tudo feito · Resumo do dia" e o recibo que ele abre saem no minimalista (05/12/2026): o topo fica vazio de verdade */
+html[data-minimal][data-jogo="painel"] .dia-btn,
+html[data-minimal][data-jogo="painel"] .sheet-bg.rc-fundo { display: none !important; }
 /* Revisão de 28/11/2026, 22h (o dono aprovou os 7 itens) */
 /* 1. sem a linha "sábado, 28 nov · nível 6 de 7" nos jogos; volta só no jogo livre (escolha da dificuldade). O toque longo no nome liga o jogo livre */
 html[data-minimal]:not(.gh-livre) .gh-meta:not(#_) { display: none !important; }

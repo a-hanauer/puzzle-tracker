@@ -197,7 +197,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   com a ponta do fio solta, para não parecer globo), Gerânio (pétalas soltas em volta do miolo) e Brigadeiro (o mesmo desenho, os dois em contorno, com o
   círculo mais baixo, entrando no trapézio).
 - **Topo do painel, sem nada** (28/11/2026, 21h40, escolha do dono — substitui a opção "A" abaixo): no minimalista o topo some (`.top-row` e `.dia-linha`);
-  a lista começa no alto. Fica só o botão do dia (`#diaBtn`), que aparece quando tudo está feito. A sequência continua nas Estatísticas.
+  a lista começa no alto. O botão do dia (`#diaBtn`, "Tudo feito · Resumo do dia") e o recibo que ele abre saíram do modo (05/12/2026): com tudo feito, o topo fica vazio de verdade. A sequência continua nas Estatísticas.
 - **Topo do painel** (28/11/2026, opção "A"): no minimalista só nível e sequência, numa linha — "NÍVEL 6 DE 7" + pontinhos à esquerda,
   chama + sequência à direita (sem ícone e título, data, anel de feitos nem tempo para os novos desafios; a data fica em `.data` no
   `#diaNivel` para o modo esconder). Só na aba Jogos (`body.pagina` esconde o topo nas outras abas; a regra do modo não pode passar por cima). Nomes dos jogos na lista em Doto e em caixa alta. Jogo de fora sem imagem: a inicial num círculo de 30 px dentro da mesma caixa de 46 px dos outros ícones.
