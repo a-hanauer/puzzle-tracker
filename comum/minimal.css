@@ -211,6 +211,9 @@ html[data-minimal][data-jogo="cortado"] .b-cell.vaz { fill: url(#mTx) !important
 [data-minimal][data-jogo="brigadeiro"] .m-ponto { display: none; }
 [data-minimal][data-jogo="brigadeiro"] .m-parede { fill: color-mix(in srgb, var(--m-ink) 22%, var(--m-bg)); }
 [data-minimal][data-jogo="brigadeiro"] .m-casa { fill: none; stroke: var(--m-hair); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+/* Brigadeiro: pontilhado no fundo de cada casa; vãos sólidos */
+html[data-minimal][data-jogo="brigadeiro"] #tab:not(#_):not(#_):not(#_):not(#_) { background: var(--m-bg) !important; }
+html[data-minimal][data-jogo="brigadeiro"] .m-casa { fill: url(#mTx) !important; }
 [data-minimal][data-jogo="brigadeiro"] .m-forminha { fill: none; stroke: var(--m-sub); stroke-width: 2; stroke-dasharray: 5 6; }
 [data-minimal][data-jogo="brigadeiro"] .m-doce { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 3.5; }
 [data-minimal][data-jogo="brigadeiro"] .chegou .m-doce, [data-minimal][data-jogo="brigadeiro"] .m-doce.m-cheia { fill: var(--m-red); stroke: var(--m-red); }
