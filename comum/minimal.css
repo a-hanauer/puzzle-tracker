@@ -7,14 +7,14 @@
 @font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono"), local("IBMPlexMono"), url("fontes/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Mono"; src: local("IBM Plex Mono Bold"), local("IBMPlexMono-Bold"), url("fontes/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root[data-minimal]:not(#_) {
-  --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #e8e8e5; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff;
+  --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #e8e8e5; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff; --m-ok: #148a4c;
   --m-t1: 1px; --m-t2: 1.2px; --m-t3: 2px;   /* espessuras: apoio · objeto e ícone · estado e seleção */
   --m-num: "Doto Dois Pontos", Doto, "IBM Plex Mono", ui-monospace, monospace; --m-txt: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-minimal]:not(#_):not([data-theme="light"]) { --m-bg: #000; --m-cel: #0b0b0b; --m-ink: #f2f2f2; --m-sub: #9c9c96; --m-fraco: #5a5a56; --m-dot: #1a1a19; --m-tom: rgba(242,242,242,.1); --m-hair: #3d3d3a; --m-red: #ff2b2b; }
+  :root[data-minimal]:not(#_):not([data-theme="light"]) { --m-bg: #000; --m-cel: #0b0b0b; --m-ink: #f2f2f2; --m-sub: #9c9c96; --m-fraco: #5a5a56; --m-dot: #1a1a19; --m-tom: rgba(242,242,242,.1); --m-hair: #3d3d3a; --m-red: #ff2b2b; --m-ok: #3ad37f; }
 }
-:root[data-minimal][data-theme="dark"]:not(#_) { --m-bg: #000; --m-cel: #0b0b0b; --m-ink: #f2f2f2; --m-sub: #9c9c96; --m-fraco: #5a5a56; --m-dot: #1a1a19; --m-tom: rgba(242,242,242,.1); --m-hair: #3d3d3a; --m-red: #ff2b2b; }
+:root[data-minimal][data-theme="dark"]:not(#_) { --m-bg: #000; --m-cel: #0b0b0b; --m-ink: #f2f2f2; --m-sub: #9c9c96; --m-fraco: #5a5a56; --m-dot: #1a1a19; --m-tom: rgba(242,242,242,.1); --m-hair: #3d3d3a; --m-red: #ff2b2b; --m-ok: #3ad37f; }
 
 /* as cores que os jogos usam, todas para o preto e branco */
 :root[data-minimal]:not(#_) {
@@ -870,3 +870,16 @@ html[data-minimal] .pf-stats > div { background: var(--m-tom); border-radius: 0;
 html[data-minimal] .pf-li, html[data-minimal] .pf-jogo { border-bottom-color: var(--m-hair); }
 html[data-minimal] .pf-dica { color: var(--m-sub); }
 html[data-minimal] .pf-sub { color: var(--m-sub); }
+
+/* ---------- Feito/certo = verde (10/12/2026); "agora/ativo" continua vermelho ---------- */
+html[data-minimal][data-jogo="painel"]:not(#_) { --green: var(--m-ok); }
+html[data-minimal][data-jogo="painel"] :is(.badge.auto.finished, .toggle[aria-checked="true"] .check):not(#_):not(#_):not(#_)::before { background: var(--m-ok) !important; }
+html[data-minimal][data-jogo="painel"] :is(.row .toggle[aria-checked="true"] .check, .badge.auto.finished):not(#_):not(#_):not(#_) { background: var(--m-ok) !important; border-color: var(--m-ok) !important; }
+html[data-minimal] .done-bar .txt::before, html[data-minimal] .gh-fim-bar .t::before { background: var(--m-ok) !important; }
+html[data-minimal] .gh-doca .dk-j.ok::after, html[data-minimal] .gh-doca .dk-j.ok:not(#_):not(#_)::after { background: var(--m-ok) !important; background-color: var(--m-ok) !important; background-image: linear-gradient(var(--m-ok), var(--m-ok)) !important; }
+html[data-minimal][data-jogo="cofre"] .lock .rays span.ok i { background: var(--m-ok) !important; }
+html[data-minimal][data-jogo="sando"] :is(.tile-row.win .tile, .dot-pip.win::after) { background: var(--m-ok) !important; border-color: var(--m-ok) !important; }
+html[data-minimal][data-jogo="5pila"] :is(.tile.correct, .key.correct) { background: var(--m-ok) !important; border-color: var(--m-ok) !important; }
+html[data-minimal][data-jogo="5pila"] :is(.cnt .count-cell.cg, .legend .pilas .g, .legend .count-cell.cg) { color: var(--m-ok) !important; }
+html[data-minimal][data-jogo="brigadeiro"] :is(.chegou .m-doce, .m-doce.m-cheia, g.pxf.m-doce.m-cheia, .chegou g.pxf.m-doce) { fill: var(--m-ok) !important; stroke: var(--m-ok) !important; }
+

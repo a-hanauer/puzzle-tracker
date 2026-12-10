@@ -136,7 +136,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 
 - Chave em Ajustes ("Modo minimalista", `#minimalSw`) → `localStorage["jogosDoDia.minimal"] = "1"` e recarrega; vale em todas as páginas
   (`comum/tema.js`: põe `<html data-minimal>` e `data-jogo="pasta|painel"`, carrega `comum/minimal.css` e a Doto do Google Fonts; o texto é IBM Plex Mono, guardada em `comum/fontes`).
-- Estética Nothing Phone (escolhas do dono): **mono + 1 acento** (vermelho `--m-red` = certo/feito/agora; onde a cor era regra, vira forma —
+- Estética Nothing Phone (escolhas do dono): **mono + 1 acento** (vermelho `--m-red` = agora/ativo; verde `--m-ok` = certo/feito, desde 10/12/2026; onde a cor era regra, vira forma —
   Brigadeiro: círculo, quadrado, triângulo, losango; 5PILA: certa vermelha cheia, lugar errado preta cheia, ausente riscada); **contorno sempre,
   cheio = estado**; fundo pontilhado; números/títulos em Doto (pontos), texto em IBM Plex Mono (28/11/2026, escolha do dono; antes Space Mono, que ele não gostava em negrito e caixa baixa); sem sombras.
 - Ícones viram glifos de traço (`GLIFOS` em tema.js, troca as `<img>` …/icon*.png sozinho). **Sem animação de fim** (27/11/2026: `celebrar`
