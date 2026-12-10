@@ -520,7 +520,9 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   **Normal** = painel do contador do 5PILA (janela escura, aro de metal, números em Courier, LEDs verdes); **minimal** =
   textura pontilhada, cilindros em traço, eixo cheio, seleção e linhas fechadas em vermelho, números em Doto. Sem gancho.
   O `#regua` saiu; cada cilindro é a régua. O "Como jogar" e as duas demonstrações foram atualizados. A lógica
-  (`raiosOk`, dica, histórico, progresso) não mudou. Os detalhes de desenho circular abaixo são históricos (até 09/12/2026).
+  (`raiosOk`, dica, histórico, progresso) não mudou. No iPhone, o label transparente de vibração do `#tab` cobre o
+  tabuleiro (o alvo do toque é o label, não o cilindro); por isso a coluna é achada por `document.elementsFromPoint`
+  (o `closest(".drum")` no alvo não serve). Os detalhes de desenho circular abaixo são históricos (até 09/12/2026).
 
 - **Números** (27/11/2026 à tarde, escolha do dono "para manter a estética" do cofre; de manhã foram contas, depois símbolos de
   cor + forma): discos concêntricos e um número gravado por fatia, de 1 a N (N = nº de discos; o valor guardado 0 aparece como 1):
