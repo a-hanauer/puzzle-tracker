@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <title>COFRE — gire os discos até cada raio ter um número de cada</title>
-<link rel="icon" type="image/png" href="icon.png?v=6">
-<script src="../comum/tema.js?v=280"></script>
-<script src="../comum/cabecalho.js?v=159"></script>
-<script src="../comum/dica.js?v=158"></script>
-<link rel="apple-touch-icon" href="icon.png?v=6">
+<link rel="icon" type="image/png" href="icon.png?v=7">
+<script src="../comum/tema.js?v=281"></script>
+<script src="../comum/cabecalho.js?v=160"></script>
+<script src="../comum/dica.js?v=159"></script>
+<link rel="apple-touch-icon" href="icon.png?v=7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&display=swap" rel="stylesheet">
@@ -142,8 +142,64 @@
   .demo figure { margin: 0; text-align: center; font-size: .72rem; color: var(--muted); font-weight: 600; }
   .demo svg { display: block; width: 132px; height: 132px; margin: 0 auto 6px; }
   .btn-main { width: 100%; padding: 13px; border-radius: 14px; border: none; cursor: pointer; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; font-size: .95rem; }
+
+  /* ---------- novo formato (10/12/2026): cilindros verticais, sem gancho ----------
+     Normal: painel de contador do 5PILA (janela escura, aro de metal, tambores e LEDs verdes).
+     Minimal: área pontilhada (data-tabuleiro), cilindros em traço, eixo cheio, seleção/feito em vermelho. */
+  :root { --cf-f1:#d9d2c1; --cf-f2:#b8b09c; --cf-ink:#efe4c4; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cf-f1:#3a3832; --cf-f2:#2a2925; } }
+  :root[data-theme="dark"] { --cf-f1:#3a3832; --cf-f2:#2a2925; }
+  .tab { line-height: 1.2; }
+  #board.lock { display:flex; align-items:stretch; box-sizing:border-box; padding:6px; background:#1b1a17; border-radius:7px;
+    box-shadow:0 0 0 2.5px var(--cf-f1), 0 0 0 3.5px var(--cf-f2), inset 0 2px 5px rgba(0,0,0,.6); touch-action:none; }
+  .lock .drums { display:flex; gap:3px; }
+  .lock .drum { position:relative; width:var(--colW); height:calc(var(--n) * var(--rowH)); border-radius:3px; overflow:hidden;
+    background:linear-gradient(to bottom, rgba(255,255,255,.055) 0 1px, transparent 1px) 0 0 / 100% var(--rowH),
+      linear-gradient(#141311,#34322d 30%,#3b3833 50%,#34322d 70%,#141311);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); cursor:grab; }
+  .lock .drum.eixo { background:#0d0d0c; background-image:none; box-shadow:inset 0 0 0 1px #3a3832; cursor:default; }
+  .lock .drum.sel { box-shadow:inset 0 0 0 2px #f5e9c8; z-index:2; }
+  .lock .drum:active { cursor:grabbing; }
+  .lock .win { position:absolute; inset:0 9px 0 0; overflow:hidden; }
+  .lock .eixo .win { inset:0; }
+  .lock .strip { position:absolute; left:0; top:0; width:100%; will-change:transform; }
+  .lock .cell { height:var(--rowH); display:grid; place-items:center; font:700 var(--fs)/1 "Courier New",ui-monospace,monospace;
+    color:var(--cf-ink); font-variant-numeric:tabular-nums; }
+  .lock .eixo .cell { color:#f2f4f6; }
+  .lock .ticks { position:absolute; right:0; top:0; width:9px; height:calc(3 * var(--n) * var(--rowH));
+    background-image:linear-gradient(to bottom, rgba(239,228,196,.24) 0 1px, transparent 1px);
+    background-size:100% var(--rowH); background-repeat:repeat-y; will-change:transform; }
+  .lock .needle { position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:#f5e9c8; display:none; }
+  .lock .drum.sel .needle { display:block; }
+  .lock .rays { width:18px; height:calc(var(--n) * var(--rowH)); display:flex; flex-direction:column; margin-left:4px; }
+  .lock .rays span { flex:0 0 var(--rowH); height:var(--rowH); display:grid; place-items:center; }
+  .lock .rays i { width:6px; height:6px; border-radius:50%; background:#3a3832; }
+  .lock .rays span.ok i { background:#5bf08f; box-shadow:0 0 8px #5bf08f; }
+  .demo .lock { margin:0 auto 6px; }
+  .demo-lock { width:132px; height:132px; display:flex; align-items:center; justify-content:center; }
+
+  /* minimalista */
+  html[data-minimal][data-jogo="cofre"] .lock { padding:0 !important; background:transparent !important; box-shadow:none !important;
+    border:1px solid var(--m-hair) !important; border-radius:0 !important; gap:0 !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .drums { gap:0 !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .drum { background:transparent !important; border-right:1px solid var(--m-hair);
+    border-radius:0 !important; box-shadow:none !important;
+    background-image:linear-gradient(to bottom, var(--m-hair) 0 1px, transparent 1px) !important;
+    background-size:100% var(--rowH) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .drum:last-child { border-right:0; }
+  html[data-minimal][data-jogo="cofre"] .lock .drum.eixo { background:var(--m-ink) !important; background-image:none !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .drum.sel { box-shadow:inset 0 0 0 2.4px var(--m-red) !important; z-index:2; }
+  html[data-minimal][data-jogo="cofre"] .lock .cell { font-family:var(--m-num) !important; font-weight:900 !important; color:var(--m-ink) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .eixo .cell { color:var(--m-bg) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .ticks { background-image:linear-gradient(to bottom, var(--m-fraco) 0 1px, transparent 1px) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .needle { background:var(--m-red) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .rays { margin-left:0 !important; width:19px !important; border-left:1px solid var(--m-hair); }
+  html[data-minimal][data-jogo="cofre"] .lock .rays i { width:4px !important; height:4px !important; border-radius:0 !important; background:var(--m-fraco) !important; box-shadow:none !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .rays span.ok i { background:var(--m-red) !important; }
+  html[data-minimal] .demo-lock .lock { background:var(--m-tx) !important; }
+
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=171">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=172">
 <style>
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   /* nome longo: letras um pouco mais juntas, para caber ao lado do tempo e dos botões */
@@ -154,7 +210,7 @@
 
 <header class="gh">
   <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-  <a class="gh-brand" href="./" aria-label="Cofre — recarregar"><img src="icon.png?v=6" data-escuro="icon-escuro.png?v=6" alt=""><h1>COFRE</h1></a>
+  <a class="gh-brand" href="./" aria-label="Cofre — recarregar"><img src="icon.png?v=7" data-escuro="icon-escuro.png?v=7" alt=""><h1>COFRE</h1></a>
   <div class="gh-pill" id="timer" aria-label="Tempo">0:00</div>
   <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
 </header>
@@ -167,8 +223,7 @@
   </label>
 </div>
 
-<div class="stage" id="stage"><div class="tab" id="tab" data-tabuleiro data-haptico><svg id="board" viewBox="-200 -200 400 400" role="img" aria-label="Cofre"></svg></div></div>
-<div class="regua" id="regua" data-haptico role="slider" aria-label="Girar o disco escolhido"><svg aria-hidden="true"><g id="reguaRiscos"></g></svg><i class="agulha"></i></div>
+<div class="stage" id="stage"><div class="tab" id="tab" data-tabuleiro data-haptico><div id="board" class="lock" role="img" aria-label="Cofre"></div></div></div>
 
 <div class="controls" id="controls">
   <button id="undoBtn" disabled aria-label="Desfazer" title="Desfazer">
@@ -177,7 +232,7 @@
   <div class="prog" aria-live="polite">
     <span class="bar"><i id="progBar"></i><u id="progKnob"></u></span><span class="n" id="progN"><b>0</b>/0</span>
     <button class="done-bar" id="doneBar" tabindex="-1" aria-label="Jogo completo: ver resultado">
-      <img class="ic" src="icon.png?v=6" data-escuro="icon-escuro.png?v=6" alt="">
+      <img class="ic" src="icon.png?v=7" data-escuro="icon-escuro.png?v=7" alt="">
       <span class="txt"><b id="doneTitle">Cofre aberto</b><span id="doneSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
@@ -191,25 +246,25 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Gire os discos até que cada raio tenha um número de cada, sem repetir. O centro é fixo; os outros discos giram. Arraste um disco ou use a régua embaixo; um toque gira um passo. O raio completo fica marcado.</p></div>
-    <p class="ajuda-full">Abra o cofre: gire os <b>discos</b> até que cada <b>raio</b> tenha <b>um número de cada</b> — como num sudoku em roda.</p>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Gire os cilindros até que cada linha tenha um número de cada, sem repetir. O cilindro cheio é o eixo fixo; os outros giram. Arraste um cilindro para cima ou para baixo; um toque gira um passo. A linha completa fica marcada.</p></div>
+    <p class="ajuda-full">Abra o cofre: gire os <b>cilindros</b> até que cada <b>linha</b> tenha <b>um número de cada</b> — como um sudoku em colunas.</p>
     <ul class="ajuda-full">
-      <li>Um raio vai do centro até a marca branca do trilho e passa por uma fatia de cada disco. Com 4 discos, cada raio precisa ter 1, 2, 3 e 4, sem repetir nenhum.</li>
-      <li>O disco <span class="cor-eixo">preto</span> do centro, em volta da manopla, é o <b>eixo</b>: não gira. Os outros giram, e girar um muda <b>todos os raios</b> ao mesmo tempo.</li>
-      <li>Quando o raio tem um número de cada, a marca dele fica verde: destravou.</li>
+      <li>Cada linha atravessa uma casa de cada cilindro. Com 4 cilindros, cada linha precisa ter 1, 2, 3 e 4, sem repetir nenhum.</li>
+      <li>O cilindro <span class="cor-eixo">preto</span> é o <b>eixo</b>: não gira. Os outros giram, e girar um muda todos os números daquela coluna.</li>
+      <li>Quando a linha tem um número de cada, a marca dela fica verde: destravou.</li>
     </ul>
     <div class="demo">
-      <figure><svg id="demoA" viewBox="-200 -200 400 400"></svg>desafio</figure>
-      <figure><svg id="demoB" viewBox="-200 -200 400 400"></svg>resolvido</figure>
+      <figure><div id="demoA" class="demo-lock"></div>desafio</figure>
+      <figure><div id="demoB" class="demo-lock"></div>resolvido</figure>
     </div>
-    <p class="ajuda-full"><b>Arraste</b> um disco para girá-lo: ele anda fatia por fatia. Um toque gira um passo — na metade direita do cofre, no sentido horário; na esquerda, no anti-horário. O disco tocado fica marcado, e a <b>régua</b> embaixo gira ele sem o dedo cobrir os números. Para voltar várias jogadas de uma vez, <b>arraste a barra de progresso</b>.</p>
+    <p class="ajuda-full"><b>Arraste</b> um cilindro para cima ou para baixo: ele anda casa por casa. Um toque gira um passo — na metade de cima, num sentido; na de baixo, no outro. O cilindro tocado fica marcado. Para voltar várias jogadas de uma vez, <b>arraste a barra de progresso</b>.</p>
     <p class="ajuda-full"><b>Como pensar</b> (sem chute): o eixo está parado, então comece por ele.</p>
     <ul class="ajuda-full">
-      <li>Escolha um disco e gire-o pelas posições. Em quase todas, algum raio repete um número do eixo — essas não servem.</li>
-      <li>Procure o disco que tem <b>uma posição só</b> sem repetir nada com o eixo. Sempre existe um. Deixe-o ali: ele está certo.</li>
-      <li>Agora compare os outros com o eixo <b>e</b> com o disco que você acertou. De novo, um deles só cabe numa posição. Siga assim até o último.</li>
+      <li>Escolha um cilindro e gire-o pelas posições. Em quase todas, alguma linha repete um número do eixo — essas não servem.</li>
+      <li>Procure o cilindro que tem <b>uma posição só</b> sem repetir nada com o eixo. Sempre existe um. Deixe-o ali: ele está certo.</li>
+      <li>Agora compare os outros com o eixo <b>e</b> com o cilindro que você acertou. De novo, um deles só cabe numa posição. Siga assim até o último.</li>
     </ul>
-    <p class="ajuda-full">A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (4 discos, 6 raios) e <b>domingo é nível 7</b> (5 discos, 12 raios).</p>
+    <p class="ajuda-full">A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (4 cilindros, 6 linhas) e <b>domingo é nível 7</b> (5 cilindros, 12 linhas).</p>
     <p class="ajuda-full">No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
   </div>
 </div>
@@ -228,7 +283,7 @@
 <div class="overlay" id="endOverlay">
   <div class="modal fim" role="dialog" aria-modal="true">
     <div class="fim-top"><button class="fim-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="fim-art"><img src="icon.png?v=6" data-escuro="icon-escuro.png?v=6" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(50,30,60,.15)"></div>
+    <div class="fim-art"><img src="icon.png?v=7" data-escuro="icon-escuro.png?v=7" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(50,30,60,.15)"></div>
     <h2 class="fim-title" id="endTitle">Cofre aberto!</h2>
     <div class="fim-result"><div class="fim-time" id="endTime">0:00</div><button class="fim-share" id="shareBtn" aria-label="Compartilhar resultado" title="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M7.5 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 17.5 11h-1"/></g><path class="ok" d="M5.5 12.5l4 4 9-9"/></svg></button></div>
     <p class="fim-sub" id="endSub"></p>
@@ -256,10 +311,9 @@
   let P = null, A = 0, n = 0, NUMS = null, rot = [], PID = "";
   let history = [], futuro = [], scrub = null, finished = false, kind = "dia", dayNum = 0, DAILY = null, FREE = null, freeIdx = -1;
   let timer = null, startedAt = 0, elapsed = 0, giros = 0;
-  let desvio = null;          // giro em andamento (arrastar ou encaixar): { a, graus }
-  let sel = 1;                // disco escolhido (o último tocado): a régua gira este
-  const RISCO = 26;           // régua: px por fatia
-  let reguaDrag = null;       // arrasto na régua: { id, x0, notch, antes, t, longe }
+  let desvio = null;          // giro em andamento (arrastar ou encaixar): { a, px }
+  let sel = 1;                // cilindro escolhido (o último tocado)
+  let ROWH = 30, COLW = 60;   // dimensões da grade, calculadas em fit()
   let dicaUsada = false, dica = null;
 
   function recomputeStats(st) {
@@ -438,22 +492,56 @@
     }
     return { svg: s, ok };
   }
+  // novo desenho: cilindros verticais; devolve o miolo (drums + raias) e quais linhas fecharam
+  function lockInner(nums, rot, sel, desvio, n, rowH) {
+    const A = nums.length;
+    const cell = (a, j) => nums[a][(j + rot[a]) % n] + 1;
+    let drums = "";
+    for (let a = 0; a < A; a++) {
+      const eixo = a === 0, selected = a === sel;
+      const base = -n * rowH;
+      const off = desvio && desvio.a === a ? desvio.px : 0;
+      let cells = "";
+      if (eixo) { for (let j = 0; j < n; j++) cells += `<div class="cell">${cell(a, j)}</div>`; }
+      else { for (let c = 0; c < 3; c++) for (let j = 0; j < n; j++) cells += `<div class="cell">${cell(a, j)}</div>`; }
+      drums += `<div class="drum${eixo ? " eixo" : ""}${selected ? " sel" : ""}" data-a="${a}">
+        <div class="win"><div class="strip" style="transform:translateY(${eixo ? 0 : base + off}px)">${cells}</div></div>
+        ${eixo ? "" : `<div class="ticks" style="transform:translateY(${base + off}px)"></div><i class="needle"></i>`}
+      </div>`;
+    }
+    const ok = raiosOk(nums, rot, n);
+    let rays = "";
+    for (let j = 0; j < n; j++) rays += `<span class="${ok[j] ? "ok" : ""}"><i></i></span>`;
+    return { html: `<div class="drums">${drums}</div><div class="rays">${rays}</div>`, ok };
+  }
   function fit() {
     const st = $("stage"), b = $("board");
-    if (!st || !b) return;
-    b.style.width = b.style.height = "0px";
+    if (!st || !b || !A || !n) return;
+    const mini = !!(window.jogosMinimal && jogosMinimal.on());
     const sub = st.querySelector(".fim-subrow:not([hidden])");
-    const size = Math.floor(Math.min(st.clientWidth, st.clientHeight - 8 - (sub ? sub.offsetHeight + 10 : 0), 470));
-    b.style.width = b.style.height = Math.max(200, size) + "px";
+    const maxW = Math.min(st.clientWidth, 520);
+    const maxH = st.clientHeight - 8 - (sub ? sub.offsetHeight + 10 : 0);
+    const raysW = mini ? 19 : 22;
+    const gap = mini ? 0 : 3;
+    const frame = mini ? 2 : 12;
+    const colW = Math.max(28, Math.min(76, (maxW - raysW - gap * (A - 1) - frame) / A));
+    const rowH = Math.max(20, Math.min(46, (maxH - frame) / n));
+    ROWH = rowH; COLW = colW;
+    b.style.setProperty("--n", n);
+    b.style.setProperty("--colW", colW.toFixed(2) + "px");
+    b.style.setProperty("--rowH", rowH.toFixed(2) + "px");
+    b.style.setProperty("--fs", Math.min(rowH * .72, colW * .52, 34).toFixed(2) + "px");
+    b.style.width = (frame + A * colW + gap * (A - 1) + raysW).toFixed(2) + "px";
+    b.style.height = (frame + n * rowH).toFixed(2) + "px";
   }
-  window.addEventListener("resize", () => { if (n) fit(); });
-  if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (n) fit(); });
+  window.addEventListener("resize", () => { if (n) { fit(); render(); } });
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (n) { fit(); render(); } });
 
   function certos() { return raiosOk(NUMS, rot, n).filter(Boolean).length; }
   function render() {
     if (dica) dica.atualiza();
-    const m = mecanismo({ nums: NUMS, rot, desvio: desvio && { a: desvio.a, graus: desvio.graus }, vivo: drag ? drag.a : desvio ? desvio.a : finished ? -1 : sel, leve: !drag && !desvio && !reguaDrag });
-    $("board").innerHTML = m.svg;
+    const m = lockInner(NUMS, rot, sel, desvio, n, ROWH);
+    $("board").innerHTML = m.html;
     const ok = m.ok.filter(Boolean).length;
     if (!scrub) {
       $("progBar").style.width = $("progKnob").style.left = (100 * ok / n) + "%";
@@ -464,8 +552,6 @@
     $("clearBtn").disabled = finished || pack() === P.ini.join(",");
     $("board").classList.toggle("won", finished);
     $("controls").classList.toggle("done", finished);
-    $("regua").classList.toggle("done", finished);
-    if (!$("reguaRiscos").firstChild) riscos(0);
     if (!finished) $("controls").classList.remove("play");
     $("doneBar").tabIndex = finished ? 0 : -1;
     if (finished) {
@@ -474,7 +560,7 @@
       $("doneSub").textContent = `${kind === "dia" ? (rec ? `recorde de ${rec.dia}` : "Cofre aberto") : "Resolvido"}${dicaUsada ? " · com dica" : ""}${kind === "dia" ? "" : " · jogar outro"}`;
     }
     updateTip(ok);
-    $("board").setAttribute("aria-label", `Cofre com ${A} discos e ${n} raios: ${ok} de ${n} raios fechados`);
+    $("board").setAttribute("aria-label", `Cofre com ${A} cilindros e ${n} linhas: ${ok} de ${n} linhas fechadas`);
   }
 
   function persist() {
@@ -488,124 +574,72 @@
   // ---------- girar ----------
   // Arrastar: o anel segue o dedo; ao soltar, encaixa na fatia mais próxima (uma animação curta).
   // Toque (sem arrastar): um passo no sentido horário. Cada fatia que passa por um raio dá um toque de vibração.
-  const passoG = () => 360 / n;
-  function anelEm(e) {
-    const r = $("board").getBoundingClientRect(), k = 400 / r.width;
-    const x = (e.clientX - r.left) * k - 200, y = (e.clientY - r.top) * k - 200, d = Math.hypot(x, y);
-    if (d < R0 || d > 202) return -1;                      // manopla (parada) ou fora do mostrador
-    if (d >= R1) return A - 1;                             // trilho e aro: anel de fora
-    if (MINI) {                                            // minimalista: eixo cheio até RE (só a beirada vale como o 1º anel)
-      const E = eixoR(A, n);
-      if (d < E) return d > E * .85 ? 1 : -1;
-      return Math.min(A - 1, 1 + Math.floor((d - E) / ((R1 - E) / (A - 1))));
-    }
-    const w = (R1 - R0) / A, f = (d - R0) / w, a = Math.min(A - 1, Math.floor(f));
-    if (a === 0) return f > .7 ? 1 : -1;                   // eixo: não gira (a beirada de fora vale como o 1º anel)
-    return a;
-  }
-  const angulo = e => { const r = $("board").getBoundingClientRect(); return Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180 / Math.PI; };
+  // ---------- girar: cada cilindro é uma régua vertical ----------
+  // Arrastar um cilindro para cima/baixo; um toque na metade de cima/baixo gira um passo.
   let drag = null, anima = 0;
-  function encaixa(a, graus, passos, depois) {
-    // graus: onde o anel está agora (desvio); passos: quantas fatias girou (horário +)
+  function encaixa(a, px, passos, depois) {
     cancelAnimationFrame(anima);
-    const alvoG = passos * passoG(), t0 = performance.now(), dur = Math.abs(alvoG - graus) < .01 ? 0 : 170;   // já no dente: sem espera
-    const vai = t => {
-      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      desvio = { a, graus: graus + (alvoG - graus) * e }; render();
-      if (p < 1) { anima = requestAnimationFrame(vai); return; }
+    const alvo = passos * ROWH, t0 = performance.now(), dur = Math.abs(alvo - px) < .4 ? 0 : 150;
+    const fim = () => {
       desvio = null;
       if (passos) rot[a] = ((rot[a] - passos) % n + n) % n;
       depois && depois();
     };
+    if (!dur) { desvio = null; fim(); return; }
+    const vai = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      desvio = { a, px: px + (alvo - px) * e }; render();
+      if (p < 1) { anima = requestAnimationFrame(vai); return; }
+      fim();
+    };
     anima = requestAnimationFrame(vai);
   }
-  // (01/12/2026) giro em dentes: o disco anda fatia por fatia sob o dedo (os números ficam sempre nos raios), com vibração em cada
-  // dente; o ângulo é somado a cada movimento (antes era medido desde o começo e virava em ±180°: passar de meia volta dava tranco).
-  // Toque x arrasto pela distância do dedo (10 px), igual em todos os discos. Toque: metade direita do mostrador gira no sentido
-  // horário, metade esquerda no anti-horário. O disco tocado vira o escolhido (a régua embaixo gira ele).
-  const dentes = g => Math.round(g / passoG());
+  const colAt = e => {
+    const d = e.target.closest && e.target.closest(".drum");
+    return d && d.dataset.a !== undefined ? +d.dataset.a : -1;
+  };
   $("tab").addEventListener("pointerdown", e => {
     if (finished || !n || desvio) return;
-    const a = anelEm(e); if (a < 0) return;
+    const a = colAt(e); if (a <= 0) return;
     e.preventDefault();
     sel = a;
-    const r = $("board").getBoundingClientRect();
-    drag = { id: e.pointerId, a, g: angulo(e), acc: 0, notch: 0, antes: pack(), t: Date.now(), x0: e.clientX, y0: e.clientY, longe: 0,
-      lado: e.clientX >= r.left + r.width / 2 ? 1 : -1 };
-    try { e.target.setPointerCapture(e.pointerId); } catch {}
-    render();   // acende o anel sob o dedo antes de girar
+    document.querySelectorAll("#board .drum").forEach(d => d.classList.toggle("sel", +d.dataset.a === a));
+    const drum = document.querySelector(`#board .drum[data-a="${a}"]`);
+    const strip = drum.querySelector(".strip"), ticks = drum.querySelector(".ticks");
+    drag = { id: e.pointerId, a, x0: e.clientX, y0: e.clientY, t: Date.now(), longe: 0, notch: 0, antes: pack(),
+      strip, ticks, base: -n * ROWH, rect: drum.getBoundingClientRect() };
+    try { $("tab").setPointerCapture(e.pointerId); } catch {}
     startTimer();
   });
   $("tab").addEventListener("pointermove", e => {
     if (!drag || e.pointerId !== drag.id) return;
-    drag.longe = Math.max(drag.longe, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
-    const g = angulo(e); let d = g - drag.g; if (d > 180) d -= 360; if (d < -180) d += 360;
-    drag.g = g; drag.acc += d;
-    if (drag.longe < 10) return;                           // ainda é toque
-    const nt = dentes(drag.acc);
+    const dy = e.clientY - drag.y0;
+    drag.longe = Math.max(drag.longe, Math.abs(dy));
+    if (drag.longe < 8) return;
+    drag.strip.style.transform = `translateY(${drag.base + dy}px)`;
+    drag.ticks.style.transform = `translateY(${drag.base + dy}px)`;
+    desvio = { a: drag.a, px: dy };
+    const nt = Math.round(dy / ROWH);
     if (nt !== drag.notch) { drag.notch = nt; if (window.jogosHaptico) jogosHaptico(); }
-    drag.alvo = nt * passoG();
-    if (!drag.anda) { const d0 = drag; const anda = () => {
-      if (drag !== d0) return;
-      const g = desvio && desvio.a === d0.a ? desvio.graus : 0, falta = d0.alvo - g;
-      desvio = { a: d0.a, graus: Math.abs(falta) < .4 ? d0.alvo : g + falta * .45 }; render();
-      if (Math.abs(falta) >= .4) requestAnimationFrame(anda); else d0.anda = false;
-    }; drag.anda = true; requestAnimationFrame(anda); }
   });
   const fimDrag = e => {
-    if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
     const d = drag; drag = null;
-    let passos = d.longe < 10 ? 0 : dentes(d.acc);
-    if (d.longe < 10 && Date.now() - d.t < 450) { passos = d.lado; if (window.jogosHaptico) jogosHaptico(); }   // toque: um passo para o lado tocado
-    encaixa(d.a, desvio && desvio.a === d.a ? desvio.graus : 0, passos, () => {
+    const dy = e.clientY - d.y0;
+    let passos = Math.round(dy / ROWH);
+    if (d.longe < 8 && Date.now() - d.t < 450) {
+      const cy = d.rect.top + d.rect.height / 2;
+      passos = e.clientY >= cy ? 1 : -1;
+      if (window.jogosHaptico) jogosHaptico();
+    }
+    const px = d.longe < 8 ? 0 : dy;
+    encaixa(d.a, px, passos, () => {
       if (pack() !== d.antes) { history.push(d.antes); futuro = []; if (history.length > 300) history.shift(); giros++; }
       checkWin(); render(); persist();
     });
   };
   window.addEventListener("pointerup", fimDrag);
   window.addEventListener("pointercancel", fimDrag);
-
-  // ---------- régua (01/12/2026): arrastar para os lados gira o disco escolhido, um risco = uma fatia ----------
-  function riscos(off) {
-    const w = $("regua").clientWidth, h = $("regua").clientHeight; if (!w) return;
-    const c = w / 2, o = ((off % RISCO) + RISCO) % RISCO; let out = "";
-    for (let x = c - Math.ceil(c / RISCO + 1) * RISCO + o; x < w + RISCO; x += RISCO) out += `<line x1="${x.toFixed(1)}" y1="${h / 2 - 9}" x2="${x.toFixed(1)}" y2="${h / 2 + 9}"/>`;
-    $("reguaRiscos").innerHTML = out;
-  }
-  $("regua").addEventListener("pointerdown", e => {
-    if (finished || !n || desvio || drag) return;
-    e.preventDefault();
-    reguaDrag = { id: e.pointerId, x0: e.clientX, notch: 0, antes: pack(), t: Date.now(), longe: 0 };
-    $("regua").classList.add("ativa");
-    try { $("regua").setPointerCapture(e.pointerId); } catch {}
-    startTimer(); render();
-  });
-  $("regua").addEventListener("pointermove", e => {
-    if (!reguaDrag || e.pointerId !== reguaDrag.id) return;
-    const dx = e.clientX - reguaDrag.x0; reguaDrag.longe = Math.max(reguaDrag.longe, Math.abs(dx));
-    riscos(dx);
-    const nt = Math.round(dx / RISCO);
-    if (nt !== reguaDrag.notch) { reguaDrag.notch = nt; if (window.jogosHaptico) jogosHaptico(); }
-    desvio = { a: sel, graus: dx / RISCO * passoG() };   // o disco gira junto com os riscos (contínuo); solta = encaixa no dente mais perto
-    render();
-  });
-  const fimRegua = e => {
-    if (!reguaDrag || (e.pointerId !== undefined && e.pointerId !== reguaDrag.id)) return;
-    const d = reguaDrag; reguaDrag = null; $("regua").classList.remove("ativa"); riscos(0);
-    let passos = Math.round((e.clientX - d.x0) / RISCO);
-    if (d.longe < 8 && Date.now() - d.t < 450) {            // toque na régua: um passo para o lado tocado
-      const r = $("regua").getBoundingClientRect(); passos = e.clientX >= r.left + r.width / 2 ? 1 : -1;
-      if (window.jogosHaptico) jogosHaptico();
-    }
-    const g = desvio ? desvio.graus : 0; desvio = null;
-    encaixa(sel, g, passos, () => {
-      if (pack() !== d.antes) { history.push(d.antes); futuro = []; if (history.length > 300) history.shift(); giros++; }
-      checkWin(); render(); persist();
-    });
-  };
-  $("regua").addEventListener("pointerup", fimRegua);
-  $("regua").addEventListener("pointercancel", fimRegua);
-  window.addEventListener("resize", () => riscos(0));
 
   const unpack = s => { rot = s.split(",").map(Number); };
   $("undoBtn").addEventListener("click", () => {
@@ -670,7 +704,7 @@
   setInterval(() => { if (timer) persist(); }, 5000);
 
   // ---------- dica (comum/dica.js): põe no lugar o anel que a dedução acha primeiro, com o motivo ----------
-  const nomeAnel = a => a === A - 1 ? "O disco de fora" : `O ${a + 1}º disco`;
+  const nomeAnel = a => a === A - 1 ? "O último cilindro" : `O ${a + 1}º cilindro`;
     async function pedirDica() {
     if (desvio) return "";
     const M = await import("./motor.mjs");
@@ -680,6 +714,7 @@
     if (a == null) return "";
     const antes = ordem.slice(0, ordem.indexOf(a));
     history.push(pack()); futuro = []; dicaUsada = true;
+    sel = a;
     const passos = ((rot[a]) % n + n) % n, curto = passos > n / 2 ? passos - n : passos;   // gira pelo lado mais curto
     encaixa(a, 0, curto, () => { giros++; checkWin(); render(); persist(); });
     const com = antes.length ? `o eixo e ${antes.length === 1 ? nomeAnel(antes[0]).replace(/^O /, "o ") : "os discos já certos"}` : "o eixo";
@@ -702,7 +737,7 @@
   function showEnd() {
     $("endTime").textContent = fmt(elapsed);
     const daily = kind === "dia";
-    $("endSub").textContent = (daily ? `#${dayNum} · nível ${P.l} de 7` : `Jogo livre · nível ${P.l} de 7`) + ` · ${A} discos · ${giros} ${giros === 1 ? "giro" : "giros"}` + (dicaUsada ? " · com dica" : "");
+    $("endSub").textContent = (daily ? `#${dayNum} · nível ${P.l} de 7` : `Jogo livre · nível ${P.l} de 7`) + ` · ${A} cilindros · ${giros} ${giros === 1 ? "giro" : "giros"}` + (dicaUsada ? " · com dica" : "");
     const rec = daily && window.recordeDoDia ? recordeDoDia("engrenagem:", dayNum) : null;
     if (window.seloRecorde) seloRecorde($("endSub"), rec && `Seu melhor tempo de ${rec.dia} · antes ${fmt(rec.antes)}`);
     if (window.semanaFim) semanaFim($("endSub"), daily ? semanaTempos("engrenagem:", dayNum) : null, "tempo");
@@ -712,8 +747,8 @@
   function updateTip(ok) {
     const t = $("tip");
     if (finished) { t.innerHTML = kind === "dia" ? "" : "Desafio extra resolvido · não conta nas estatísticas"; return; }
-    if (!giros) t.innerHTML = jogoVeterano(LS) ? "" : (window.jogosMinimal && jogosMinimal.on() ? "Gire os discos até ter um número de cada em cada raio." : "Arraste um disco, ou a régua para o disco marcado.<br>Em cada raio, um número de cada.");
-    else t.innerHTML = n - ok === 1 ? "Falta <b>1</b> raio" : `Faltam <b>${n - ok}</b> raios`;
+    if (!giros) t.innerHTML = jogoVeterano(LS) ? "" : (window.jogosMinimal && jogosMinimal.on() ? "Gire os cilindros até ter um número de cada em cada linha." : "Arraste um cilindro para cima ou para baixo.<br>Em cada linha, um número de cada.");
+    else t.innerHTML = n - ok === 1 ? "Falta <b>1</b> linha" : `Faltam <b>${n - ok}</b> linhas`;
   }
 
   $("shareBtn").addEventListener("click", () => {
@@ -733,13 +768,20 @@
 
   // exemplo no Como jogar: 3 anéis e 6 raios, o desafio e a solução
   const EX = { nums: [[0, 1, 2, 0, 2, 1], [1, 2, 0, 2, 1, 0], [2, 0, 1, 1, 0, 2]] };
-  $("demoA").innerHTML = mecanismo({ ...EX, rot: [0, 2, 1] }).svg;
-  $("demoB").innerHTML = mecanismo({ ...EX, rot: [0, 0, 0], ids: false }).svg;
+  function demoLock(rot) {
+    const mini = !!(window.jogosMinimal && jogosMinimal.on());
+    const nn = EX.nums[0].length, AA = EX.nums.length, colW = 26, rowH = 16;
+    const frame = mini ? 2 : 12, gap = mini ? 0 : 3, rays = mini ? 19 : 22;
+    const w = frame + AA * colW + gap * (AA - 1) + rays, h = frame + nn * rowH;
+    return `<div class="lock" style="--n:${nn};--colW:${colW}px;--rowH:${rowH}px;--fs:13px;width:${w}px;height:${h}px">${lockInner(EX.nums, rot, -1, null, nn, rowH).html}</div>`;
+  }
+  $("demoA").innerHTML = demoLock([0, 2, 1]);
+  $("demoB").innerHTML = demoLock([0, 0, 0]);
 })();
 </script>
-<script src="../comum/catalogo.js?v=164"></script>
-<script src="../comum/celebra.js?v=164"></script>
-<script src="../comum/recorde.js?v=165"></script>
-<script src="../comum/proximo.js?v=174" data-jogo="engrenagem"></script>
+<script src="../comum/catalogo.js?v=165"></script>
+<script src="../comum/celebra.js?v=165"></script>
+<script src="../comum/recorde.js?v=166"></script>
+<script src="../comum/proximo.js?v=175" data-jogo="engrenagem"></script>
 </body>
 </html>
