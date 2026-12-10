@@ -515,14 +515,18 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 ## Cofre (pasta `cofre/` desde 27/11/2026, `engrenagem/` só redireciona; id e chaves "engrenagem"; jogo de lógica com números, desde 27/11/2026; chamou-se Engrenagem no 1º dia)
 
 - **Formato em cilindros verticais** (10/12/2026, opção "B" aprovada; substitui o mostrador circular): os discos viram
-  5 cilindros em pé; cada coluna é um disco, cada linha é um raio; o cilindro cheio é o eixo; arrastar o cilindro para
-  cima/baixo gira, e um toque na metade de cima/baixo gira um passo. A coluna de status à direita marca as linhas fechadas.
+  5 cilindros em pé; cada coluna é um disco, cada linha é um raio; **todos giram, inclusive o 1º** (sem eixo travado nem
+  cilindro diferenciado; a solução de referência é tudo em 0); arrastar o cilindro para cima/baixo gira, e um toque na
+  metade de cima/baixo gira um passo. A coluna de status à direita marca as linhas fechadas.
   **Normal** = painel do contador do 5PILA (janela escura, aro de metal, números em Courier, LEDs verdes); **minimal** =
   textura pontilhada, cilindros em traço, eixo cheio, seleção e linhas fechadas em vermelho, números em Doto. Sem gancho.
   O `#regua` saiu; cada cilindro é a régua. O "Como jogar" e as duas demonstrações foram atualizados. A lógica
   (`raiosOk`, dica, histórico, progresso) não mudou. No iPhone, o label transparente de vibração do `#tab` cobre o
   tabuleiro (o alvo do toque é o label, não o cilindro); por isso a coluna é achada por `document.elementsFromPoint`
-  (o `closest(".drum")` no alvo não serve). Os detalhes de desenho circular abaixo são históricos (até 09/12/2026).
+  (o `closest(".drum")` no alvo não serve). **Refinado no mesmo dia:** saíram a linha central do bloco selecionado, as faixas
+  de risco de cada cilindro (a coluna é a régua), os marcadores das linhas ainda abertas (só as fechadas aparecem) e a borda
+  externa do tabuleiro no minimal; o contorno do cilindro escolhido continua (o 1º já abre selecionado). Os detalhes de
+  desenho circular abaixo são históricos (até 09/12/2026).
 
 - **Números** (27/11/2026 à tarde, escolha do dono "para manter a estética" do cofre; de manhã foram contas, depois símbolos de
   cor + forma): discos concêntricos e um número gravado por fatia, de 1 a N (N = nº de discos; o valor guardado 0 aparece como 1):
