@@ -619,6 +619,9 @@ html[data-minimal][data-jogo="brigadeiro"] .tec .acao span { display: none !impo
 /* ferramentas: barra única (desfazer · recomeçar · apagar · anotar) — só ícone, 44 px, mesmo vão em todos os jogos */
 html[data-minimal] :is(#undoBtn, #clearBtn, #desfazBtn, #recomecaBtn, #apagaBtn, #notaBtn) { min-width: 44px !important; min-height: 44px !important; }
 html[data-minimal] :is(.tec, .nota-linha) { gap: 8px !important; }
+
+/* feito: some o desfazer/recomeçar (o :disabled do modo ficava visível em .3) */
+html[data-minimal] .controls.done :is(#undoBtn, #clearBtn) { display: none !important; }
 /* 4. Gerânio: uma linha só (0/78, barra, pts e a seta que abre as achadas) */
 html[data-minimal][data-jogo="geranio"] .rk2, html[data-minimal][data-jogo="geranio"] .achadas { display: none !important; }
 html[data-minimal][data-jogo="geranio"] .rank::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 10px; border: solid var(--m-sub); border-width: 0 var(--m-t2) var(--m-t2) 0; transform: rotate(45deg); }
