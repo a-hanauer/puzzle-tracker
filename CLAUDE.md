@@ -316,8 +316,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`#selLk`) e o ponto que o dedo arrasta no Novelo (`.head`) ficam em vermelho.
 
 - **Regra do vermelho** (28/11/2026; revista em 10/12/2026): no minimalista vermelho = **agora** (cursor, arrasto, seleção, aba
-  atual, barra escolhida, lâmpada de dica). **Certo/feito = verde**, nunca vermelho: `--m-ok` para texto/traço e `--m-ok-bg` para fundo
-  com conteúdo claro (✓ ou letra branca). **Erro nunca é vermelho**: vira forma em tinta — Eclipse: casa com hachura e contorno tracejado,
+  atual, barra escolhida, lâmpada de dica). **Certo/feito = verde**, nunca vermelho: **um verde só por tema** (`--m-ok`: escuro no
+  claro, claro no escuro) para texto, traço, contador e cheio; o cheio leva o conteúdo na cor do fundo (`--m-bg`) e `--m-ok-bg`
+  ficou só como apelido antigo. **Erro nunca é vermelho**: vira forma em tinta — Eclipse: casa com hachura e contorno tracejado,
   região com peça demais tracejada (`--m-t3`), tracinho da linha/coluna listrado; Azulejo: painel que não bate com pesponto tracejado grosso;
   Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado (`.sg-bg:has(+ .sg.bad)`); Sando: palpite errado em tinta.
   Cofre: raio fechado (normal) e linha fechada (minimal) em verde, sem véu vermelho. Novelo: contorno do próximo número em vermelho,
@@ -328,6 +329,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   letra/palavra de agora continua em `--acc` vermelho; 5PILA — contador e legenda de "certas" e barra vencedora em verde, cursor e
   seleção vermelhos; raiz `--good`/`--ok` = `--m-ok` e `--bad` = tinta (rede de segurança). Painel: o anel do líder do ranking era
   vermelho e virou tinta — vermelho só para agora/ativo/seleção.
+- **Um verde só** (10/12/2026, achado do dono: no 5PILA a metade `#48e08a` da tecla dividida ficava ao lado da tecla certa
+  `#178a4f` e o contador verde-claro encostava na casa verde-escura — "estão MUITO diferentes"): o minimalista passou a ter **um
+  verde por tema** — `#0d6b38` no claro e `#48e08a` no escuro — para texto, traço, contador e cheio. O cheio (casa certa, linha
+  vencida, tecla, selo do painel e da doca) pinta o conteúdo com `--m-bg` (preto no escuro, branco no claro), inclusive o glifo
+  do ✓; `--m-ok-bg` virou apelido de `--m-ok`. No claro o verde ficou mais escuro (5,9:1 no texto; antes `#138a49` dava 3,9:1).
 - **Sando e 5PILA, mesmo jeito de digitar** (10/12/2026, pedido do dono: os dois "seguem UI e lógicas similares"): a ficha de agora
   é a mesma nos dois — contorno vermelho de 2,2 px (no normal, o acento do jogo) e um **cursor piscando** de 2 × 46% dentro dela
   (Sando ganhou o cursor; a animação `sandoCaret`/`caret` é das poucas que o minimalista deixa passar, junto com `.tile.cursor`).
