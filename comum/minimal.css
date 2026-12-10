@@ -122,6 +122,9 @@ html[data-minimal] .celebra { display: none !important; }
 html[data-minimal] #board, html[data-minimal] .tab svg { filter: none !important; }
 [data-minimal][data-jogo="novelo"] .b-bg { fill: transparent !important; stroke: none !important; }
 [data-minimal][data-jogo="novelo"] .m-casa { fill: none; stroke: var(--m-hair); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+/* Novelo: pontilhado no fundo de cada casa; o tabuleiro/vãos ficam sólidos */
+html[data-minimal][data-jogo="novelo"] #tab:not(#_):not(#_):not(#_):not(#_) { background: var(--m-bg) !important; }
+html[data-minimal][data-jogo="novelo"] .m-casa { fill: url(#mTx) !important; }
 [data-minimal][data-jogo="novelo"] .b-weave, [data-minimal][data-jogo="novelo"] .b-hem, [data-minimal][data-jogo="novelo"] .wall-st,
 [data-minimal][data-jogo="novelo"] .fio-base, [data-minimal][data-jogo="novelo"] .fio-sob, [data-minimal][data-jogo="novelo"] .tw-a,
 [data-minimal][data-jogo="novelo"] .tw-b, [data-minimal][data-jogo="novelo"] .btn-shadow, [data-minimal][data-jogo="novelo"] .btn-rim { display: none !important; }
@@ -159,6 +162,9 @@ html[data-minimal][data-jogo="eclipse"] { --veil: var(--m-ink); --veu-auto: 0; -
 /* ---------- Azulejo: casas em traço fino; etiqueta = forma de traço com o número; painel montado = cheio, número vazado ---------- */
 [data-minimal][data-jogo="azulejo"] .b-bg { fill: transparent !important; }
 [data-minimal][data-jogo="azulejo"] .b-cell { fill: transparent !important; stroke: var(--m-hair) !important; stroke-width: 1px !important; vector-effect: non-scaling-stroke; }
+/* Azulejo: pontilhado no fundo de cada célula; vãos sólidos */
+html[data-minimal][data-jogo="azulejo"] #tab:not(#_):not(#_):not(#_):not(#_) { background: var(--m-bg) !important; }
+html[data-minimal][data-jogo="azulejo"] .b-cell { fill: url(#mTx) !important; }
 [data-minimal][data-jogo="azulejo"] .b-cell-sombra, [data-minimal][data-jogo="azulejo"] .p-shadow { display: none !important; }
 [data-minimal][data-jogo="azulejo"] .p-min { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 4; }   /* painel montado = só o contorno (opção "A"); o fundo esconde a grade */
 [data-minimal][data-jogo="azulejo"] .p-empty, [data-minimal][data-jogo="azulejo"] .p-bad { fill: transparent !important; }
@@ -188,6 +194,9 @@ html[data-minimal][data-jogo="cruzadinha"] .nota-barra.on { background: var(--m-
 [data-minimal][data-jogo="cortado"] .b-cell, [data-minimal][data-jogo="cortado"] .b-cell.vaz, [data-minimal][data-jogo="cortado"] .b-cell.v1, [data-minimal][data-jogo="cortado"] .b-cell.v2,
 [data-minimal][data-jogo="cortado"] .b-cell.fix, [data-minimal][data-jogo="cortado"] .b-cell.fix.v1, [data-minimal][data-jogo="cortado"] .b-cell.fix.v2 {
   fill: transparent !important; stroke: var(--m-hair) !important; stroke-width: 1px !important; vector-effect: non-scaling-stroke; filter: none !important; }
+/* Cortado: pontilhado no fundo de cada célula vazia; vãos sólidos */
+html[data-minimal][data-jogo="cortado"] #tab:not(#_):not(#_):not(#_):not(#_) { background: var(--m-bg) !important; }
+html[data-minimal][data-jogo="cortado"] .b-cell.vaz { fill: url(#mTx) !important; }
 [data-minimal][data-jogo="cortado"] .b-cell.bad { fill: transparent !important; stroke: var(--m-ink) !important; stroke-dasharray: 8 7; stroke-width: 3 !important; }
 [data-minimal][data-jogo="cortado"] .fix-mark.m1, [data-minimal][data-jogo="cortado"] .fix-mark.m2 { stroke: var(--m-sub) !important; stroke-width: 2 !important; stroke-dasharray: 3 5; }
 [data-minimal][data-jogo="cortado"] .m-cafe { fill: var(--m-ink); }
