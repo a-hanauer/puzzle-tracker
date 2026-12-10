@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <title>COFRE — gire os discos até cada raio ter um número de cada</title>
-<link rel="icon" type="image/png" href="icon.png?v=9">
-<script src="../comum/tema.js?v=283"></script>
-<script src="../comum/cabecalho.js?v=162"></script>
-<script src="../comum/dica.js?v=161"></script>
-<link rel="apple-touch-icon" href="icon.png?v=9">
+<link rel="icon" type="image/png" href="icon.png?v=7">
+<script src="../comum/tema.js?v=281"></script>
+<script src="../comum/cabecalho.js?v=160"></script>
+<script src="../comum/dica.js?v=159"></script>
+<link rel="apple-touch-icon" href="icon.png?v=7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&display=swap" rel="stylesheet">
@@ -173,21 +173,20 @@
   /* minimalista */
   html[data-minimal][data-jogo="cofre"] .lock { padding:0 !important; background:transparent !important; box-shadow:none !important;
     border:0 !important; border-radius:0 !important; gap:0 !important; }
-  html[data-minimal][data-jogo="cofre"] .lock .drums { gap:0 !important; }
-  html[data-minimal][data-jogo="cofre"] .lock .drum { background:transparent !important; border-right:1px solid var(--m-hair);
-    border-radius:0 !important; box-shadow:none !important;
-    background-image:linear-gradient(to bottom, var(--m-hair) 0 1px, transparent 1px) !important;
-    background-size:100% var(--rowH) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .drums { gap:4px !important; }
+  html[data-minimal][data-jogo="cofre"] #tab:not(#_):not(#_):not(#_):not(#_) { background:var(--m-bg) !important; }
+  html[data-minimal][data-jogo="cofre"] .lock .drum { background:var(--m-tx) !important; border-right:0 !important;
+    border-radius:0 !important; box-shadow:none !important; }
   html[data-minimal][data-jogo="cofre"] .lock .drum:last-child { border-right:0; }
   html[data-minimal][data-jogo="cofre"] .lock .drum.sel { box-shadow:inset 0 0 0 2.4px var(--m-red) !important; z-index:2; }
   html[data-minimal][data-jogo="cofre"] .lock .cell { font-family:var(--m-num) !important; font-weight:900 !important; color:var(--m-ink) !important; }
-  html[data-minimal][data-jogo="cofre"] .lock .rays { margin-left:0 !important; width:13px !important; border-left:1px solid var(--m-hair); }
+  html[data-minimal][data-jogo="cofre"] .lock .rays { margin-left:4px !important; width:13px !important; border-left:0 !important; }
   html[data-minimal][data-jogo="cofre"] .lock .rays i { width:4px !important; height:4px !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; }
   html[data-minimal][data-jogo="cofre"] .lock .rays span.ok i { background:var(--m-red) !important; }
-  html[data-minimal] .demo-lock .lock { background:var(--m-tx) !important; }
+  html[data-minimal] .demo-lock .lock { background:var(--m-bg) !important; }
 
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=174">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=172">
 <style>
   :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
   /* nome longo: letras um pouco mais juntas, para caber ao lado do tempo e dos botões */
@@ -198,7 +197,7 @@
 
 <header class="gh">
   <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-  <a class="gh-brand" href="./" aria-label="Cofre — recarregar"><img src="icon.png?v=9" data-escuro="icon-escuro.png?v=9" alt=""><h1>COFRE</h1></a>
+  <a class="gh-brand" href="./" aria-label="Cofre — recarregar"><img src="icon.png?v=7" data-escuro="icon-escuro.png?v=7" alt=""><h1>COFRE</h1></a>
   <div class="gh-pill" id="timer" aria-label="Tempo">0:00</div>
   <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
 </header>
@@ -220,7 +219,7 @@
   <div class="prog" aria-live="polite">
     <span class="bar"><i id="progBar"></i><u id="progKnob"></u></span><span class="n" id="progN"><b>0</b>/0</span>
     <button class="done-bar" id="doneBar" tabindex="-1" aria-label="Jogo completo: ver resultado">
-      <img class="ic" src="icon.png?v=9" data-escuro="icon-escuro.png?v=9" alt="">
+      <img class="ic" src="icon.png?v=7" data-escuro="icon-escuro.png?v=7" alt="">
       <span class="txt"><b id="doneTitle">Cofre aberto</b><span id="doneSub"></span></span>
       <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
@@ -271,7 +270,7 @@
 <div class="overlay" id="endOverlay">
   <div class="modal fim" role="dialog" aria-modal="true">
     <div class="fim-top"><button class="fim-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="fim-art"><img src="icon.png?v=9" data-escuro="icon-escuro.png?v=9" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(50,30,60,.15)"></div>
+    <div class="fim-art"><img src="icon.png?v=7" data-escuro="icon-escuro.png?v=7" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(50,30,60,.15)"></div>
     <h2 class="fim-title" id="endTitle">Cofre aberto!</h2>
     <div class="fim-result"><div class="fim-time" id="endTime">0:00</div><button class="fim-share" id="shareBtn" aria-label="Compartilhar resultado" title="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M7.5 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 17.5 11h-1"/></g><path class="ok" d="M5.5 12.5l4 4 9-9"/></svg></button></div>
     <p class="fim-sub" id="endSub"></p>
@@ -506,8 +505,8 @@
     const sub = st.querySelector(".fim-subrow:not([hidden])");
     const maxW = Math.min(st.clientWidth, 520);
     const maxH = st.clientHeight - 8 - (sub ? sub.offsetHeight + 10 : 0);
-    const raysW = mini ? 13 : 18;
-    const gap = mini ? 0 : 3;
+    const raysW = mini ? 17 : 18;
+    const gap = mini ? 4 : 3;
     const frame = mini ? 0 : 12;
     const colW = Math.max(28, Math.min(76, (maxW - raysW - gap * (A - 1) - frame) / A));
     const rowH = Math.max(20, Math.min(46, (maxH - frame) / n));
@@ -770,7 +769,7 @@
   function demoLock(rot) {
     const mini = !!(window.jogosMinimal && jogosMinimal.on());
     const nn = EX.nums[0].length, AA = EX.nums.length, colW = 26, rowH = 16;
-    const frame = mini ? 0 : 12, gap = mini ? 0 : 3, rays = mini ? 13 : 18;
+    const frame = mini ? 0 : 12, gap = mini ? 4 : 3, rays = mini ? 17 : 18;
     const w = frame + AA * colW + gap * (AA - 1) + rays, h = frame + nn * rowH;
     return `<div class="lock" style="--n:${nn};--colW:${colW}px;--rowH:${rowH}px;--fs:13px;width:${w}px;height:${h}px">${lockInner(EX.nums, rot, -1, null, nn, rowH).html}</div>`;
   }
@@ -778,9 +777,9 @@
   $("demoB").innerHTML = demoLock([0, 0, 0]);
 })();
 </script>
-<script src="../comum/catalogo.js?v=167"></script>
-<script src="../comum/celebra.js?v=167"></script>
-<script src="../comum/recorde.js?v=168"></script>
-<script src="../comum/proximo.js?v=177" data-jogo="engrenagem"></script>
+<script src="../comum/catalogo.js?v=165"></script>
+<script src="../comum/celebra.js?v=165"></script>
+<script src="../comum/recorde.js?v=166"></script>
+<script src="../comum/proximo.js?v=175" data-jogo="engrenagem"></script>
 </body>
 </html>
