@@ -108,7 +108,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
     (`.tec .acao`, sem fundo de tecla, ícone + nome), como o teclado físico.
   - **Cabeçalho dos jogos**: mesmo topo (12 px + área segura) e laterais (16 px) em todos, inclusive Sando e 5PILA, para não pular ao trocar pela doca.
   - **Ajustes**: listas agrupadas do iOS (`.set-grupo`: um cartão por assunto, linhas `.set-btn` com ícone, texto `.tx` e seta; `.set-info` para linha só de leitura). Nada de link sublinhado solto.
-  - **Adicionar jogo** (02/12/2026): o botão do pé da lista **saiu** — adicionar e gerenciar ficam só em Ajustes → Jogos → “Gerenciar jogos” (a bandeja tem o formulário no topo e a lista abaixo). No minimalista os primários dessa bandeja e do backup são **tinta** (`.add-btn`; o secundário `.bk-sec` fica em `--m-tom`), e o “Pronto” dos sheets (`.x-ok`) também — o `--green` do painel vira `--m-red` (feito), e sem a regra os botões ficavam vermelhos.
+  - **Adicionar jogo** (02/12/2026): o botão do pé da lista **saiu** — adicionar e gerenciar ficam só em Ajustes → Jogos → “Gerenciar jogos” (a bandeja tem o formulário no topo e a lista abaixo). No minimalista os primários dessa bandeja e do backup são **tinta** (`.add-btn`; o secundário `.bk-sec` fica em `--m-tom`), e o “Pronto” dos sheets (`.x-ok`) também — o `--green` do painel vira `--m-ok-bg` (feito), e sem a regra os botões ficariam verdes.
   - **Seletor com muitos itens** (jogo das Estatísticas): fileira de ícones que rola (`.jg-rola`), não seletor segmentado.
   - **Faixa de resultado**: com grupo, mostra a pílula da posição ("🥇 1º de 3", `.fim-pos`, `grupoPos` em comum/recorde.js).
   - **Instrução fixa embaixo do tabuleiro**: some para quem já terminou o jogo 5 vezes (`jogoVeterano(prefixo)` em comum/tema.js); avisos e contagens continuam.
@@ -137,17 +137,17 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - Chave em Ajustes ("Modo minimalista", `#minimalSw`) → `localStorage["jogosDoDia.minimal"] = "1"` e recarrega; vale em todas as páginas
   (`comum/tema.js`: põe `<html data-minimal>` e `data-jogo="pasta|painel"`, carrega `comum/minimal.css` e a Doto do Google Fonts; o texto é IBM Plex Mono, guardada em `comum/fontes`).
 - Estética Nothing Phone (escolhas do dono): **mono + 1 acento** (vermelho `--m-red` = agora/ativo; verde `--m-ok` = certo/feito, desde 10/12/2026; onde a cor era regra, vira forma —
-  Brigadeiro: círculo, quadrado, triângulo, losango; 5PILA: certa vermelha cheia, lugar errado preta cheia, ausente riscada); **contorno sempre,
+  Brigadeiro: círculo, quadrado, triângulo, losango; 5PILA: certa verde cheia, lugar errado preta cheia, ausente riscada); **contorno sempre,
   cheio = estado**; fundo pontilhado; números/títulos em Doto (pontos), texto em IBM Plex Mono (28/11/2026, escolha do dono; antes Space Mono, que ele não gostava em negrito e caixa baixa); sem sombras.
 - Ícones viram glifos de traço (`GLIFOS` em tema.js, troca as `<img>` …/icon*.png sozinho). **Sem animação de fim** (27/11/2026: `celebrar`
-  volta na hora; `.won`, faixa, bandeja de fim e doca sem animação) e fim simples: faixa = ponto vermelho + texto, bandeja sem a figura,
+  volta na hora; `.won`, faixa, bandeja de fim e doca sem animação) e fim simples: faixa = ponto verde + texto, bandeja sem a figura,
   doca só com glifo e nome. Pessoas do ranking em bolinhas de traço, sem as cores. Quem carrega ícone com `onload` deve tratar só a 1ª carga (o modo troca o `src` depois; senão vira laço).
 - CSS em `comum/minimal.css` (seletores `[data-minimal][data-jogo="x"]`); desenho próprio no JS quando o CSS não basta:
   `jogosMinimal.on()` (Eclipse, Azulejo, Ponto Cruz, Cortado, Brigadeiro, Cordel, Gerânio, Cofre — `mecanismoMin`, Novelo — o fio vira uma linha só). Mexeu num jogo: conferir os dois modos.
 - **Revisão de 27/11/2026 à noite** (o dono achou confuso): **só os objetos do jogo levam contorno** (casas, peças, tabuleiro); botões, teclas,
   seletores e etiquetas ficam sem borda, com fundo leve (`--m-tom`); cabeçalho e controles = só ícones; progresso = linha de 2 px; divisórias
   em `--m-hair`. Fundo = textura fina (pontos de .7 px a cada 4 px; no claro `--m-dot` #e8e8e5, quase imperceptível, desde 28/11/2026). Glifos sem moldura. Painel = lista com linha fina entre os jogos, feito =
-  pontinho vermelho; barra de abas plana presa embaixo (linha fina em cima, aba atual em tinta com traço vermelho, não encolhe).
+  ponto verde; barra de abas plana presa embaixo (linha fina em cima, aba atual em tinta com traço vermelho, não encolhe).
 - **Pureza (27/11/2026, 19h)**: nada de volume — `minimal.css` tira todo `background-image` (degradês, texturas) dentro da página; só voltam os que
   são informação (5PILA ausente/talvez, erro do Eclipse). Regras do jogo com `#id … !important` pedem seletor com `:is(#id)` para ganhar.
   Cartão do painel = glifo, nome e círculo (sem descrição nem faixa de amigos). Brigadeiro sem giro das formas nem inclinação da assadeira;
@@ -159,7 +159,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Cinzas de apoio (19h50, estavam quase invisíveis): claro `--m-hair` #c2c2bc, `--m-fraco` #a9a9a3, `--m-sub` #66665f; escuro #3d3d3a, #5a5a56, #9c9c96.
   Jogos de fora na doca em tons de cinza.
   Azulejo (opção "A", 20h25): painel montado = só o contorno, com o fundo da página por dentro (esconde a grade); a prévia do arrasto
-  tracejada. Selo de feito da doca em vermelho.
+  tracejada. Selo de feito da doca em verde.
   Com o painel montado, a etiqueta (número + forma) fica na casa dela (a posição é lógica do jogo; 28/11/2026, 22h — antes ia para o meio) e só
   encolhe no lugar, até 82%, o bastante para não encostar no contorno (`tagSVG(c, on, p)`).
   Painel: pílulas de resultado (`.pl`) sem a cor de cada jogo — fundo `--m-tom`, texto em tinta, troféu sem cor.
@@ -177,7 +177,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
     Eclipse sem véu. Cofre sem o aro de fora e com instrução curta. Brigadeiro sem a grade de pontos e Desfazer/Recomeçar só ícone.
     5PILA: linhas que não chegaram = só a linha de baixo da casa. Sando: balões da régua só texto. Novelo: só o anel do próximo.
     Cortado: casa fixa em contorno de pontinhos. Gerânio: topo em duas linhas que cabem; começos em texto corrido.
-  - Selo dos protetores no painel em traço (vermelho é "feito"); instrução embaixo do tabuleiro com largura fixa e quebra equilibrada.
+  - Selo dos protetores no painel em traço (verde é "feito"); instrução embaixo do tabuleiro com largura fixa e quebra equilibrada.
 - **Cordel** (27/11/2026, 23h50, opção "B"): palavra achada = cápsula em traço fino (60 de largura, casa = 100; letra 42), com folga em volta
   da letra e vão entre palavras vizinhas; sem vermelho (a palavra-chave fica igual às outras). Etiquetas achadas também em traço.
 - **Padrão dos tabuleiros** (28/11/2026, pedido do dono, "como no Cortado"): nenhum tabuleiro com contorno por fora; casa = peça com linha
@@ -227,7 +227,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Conferir com uma varredura das cores pintadas (croma > 9, fora o vermelho) jogando uma partida, nos dois temas.
 - **Botões** (28/11/2026, fim de minimal.css): primário (confirma: Enviar, Enter) = cheio em tinta; secundário e teclas = `--m-tom`, sem
   borda (teclas de letra com canto de 8 px); ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta;
-  vermelho nunca em botão, só estado (casa atual, certo, feito); desabilitado = mesma forma, apagado. Exceção escolhida pelo dono: o modo
+  vermelho nunca em botão, só estado (casa atual, seleção, agora); desabilitado = mesma forma, apagado. Exceção escolhida pelo dono: o modo
   escolhido do Eclipse segue com contorno vermelho.
 - **Estatísticas e Ajustes** (28/11/2026, opção "B"): no minimalista, grupos e cartões (`.set-grupo`, `.gelo-card`, `.card`) sem caixa, só linha
   fina em cima e embaixo, como a lista de jogos; números do topo (`.tile`) em `--m-tom`; chave ligada (`.set-sw`) cheia em tinta, sem vermelho. Chave menor (28/11/2026): faixa de 40 × 22 px e o quadrado com a altura da faixa, dividindo o contorno com ela (desligada = quadrado em tinta à esquerda; ligada = faixa em tinta e o quadrado vazado à direita).
@@ -260,9 +260,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Cordel, palavra achada** (28/11/2026, opção "A", depois do bloco quadrado que deformava as diagonais): no minimalista só uma linha fina
   (1,2 px) ligando as letras vizinhas da palavra, parando antes de cada letra (`pintaBloco`); o arrasto (`#selLk`) também em linha fina. Substitui a cápsula.
 - **Feito dos jogos de fora** (28/11/2026): no minimalista o `.check` da lista de fora é o mesmo círculo dos jogos da casa (22 px, anel
-  apagado quando vazio; cheio em vermelho com ✓ branco quando feito), no lugar do pontinho vermelho.
+  apagado quando vazio; cheio em verde com ✓ branco quando feito), no lugar do ponto.
 - **Doca: feito** (27/11/2026): o selo ✓ ficava cortado pela fileira que rola (que recorta também em cima); agora a fileira tem 3 px de folga em cima e o
-  selo fica dentro dela (normal). No minimalista, feito = bolinha vermelha de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
+  selo fica dentro dela (normal). No minimalista, feito = bolinha verde de 14 px com ✓ no canto do ícone (28/11/2026; só o ponto parecia notificação não lida).
 
 - **Revisão de 28/11/2026, 22h** (o dono aprovou os 7 itens, fim de minimal.css): (1) sem a linha do dia (`.gh-meta`) nos jogos — volta só no jogo livre
   (`html.gh-livre`, posto por comum/proximo.js); o toque longo (~1 s) no nome do jogo (`.gh-brand`) liga/desliga o jogo livre, sem recarregar a página — no iPhone o toque cai no
@@ -272,7 +272,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   "Letras possíveis" (a fileira das letras ficou, 21h55; a classe `.kb-key.fora` existe, sem estilo); (6) 5PILA: "Limpar cores" só com alguma cor pintada (`:has`, o espaço
   fica); (7) Brigadeiro sem as forminhas (`#cups`) embaixo do tabuleiro.
 
-- **Cofre minimalista sem o furo do centro** (28/11/2026, pedido do dono: anéis se confundiam no toque): o eixo vira um disco cheio de 0 a `RE` 56 e os
+- **Cofre minimalista sem o furo do centro** (28/11/2026, pedido do dono: anéis se confundiam no toque; **substituído em 10/12/2026** pelos cilindros do Cofre): o eixo vira um disco cheio de 0 a `RE` 56 e os
   discos que giram vão de `RE` a `R1` 182 (sem aro; risquinhos dos raios até 197) — `faixa()` e `anelEm()` tratam o modo (`MINI`); anéis bem mais largos
   (3 discos: 63 em vez de 47; 5 discos: 31,5 em vez de 28).
 
@@ -315,12 +315,19 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Vermelho = atividade** (28/11/2026, 22h30, ideia do dono, como o cursor dos jogos de palavras): no minimalista a linha do Cordel enquanto é desenhada
   (`#selLk`) e o ponto que o dedo arrasta no Novelo (`.head`) ficam em vermelho.
 
-- **Regra do vermelho** (28/11/2026, 22h35, opção "A" do dono): no minimalista vermelho = **agora** (cursor, arrasto, seleção, aba atual, barra
-  escolhida) e **certo/feito** (5PILA certa, Sando acertou, doce na forminha, painel válido, raio destravado, ✓). **Erro nunca é vermelho**: vira
-  forma em tinta — Eclipse: casa com hachura e contorno tracejado, região com peça demais tracejada (`--m-t3`), tracinho da linha/coluna listrado;
-  Azulejo: painel que não bate com pesponto tracejado grosso; Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado
-  (`.sg-bg:has(+ .sg.bad)`). Cofre sem o véu vermelho no raio destravado (só a marca na ponta). Novelo: contorno do próximo número em vermelho, pulsando
-  (22h58, pedido do dono; `m-pulsa`), e o ponto arrastado também vermelho. A regra da chave "Jogo livre" (`.gh-free`, escondida desde o toque longo) saiu do minimal.css.
+- **Regra do vermelho** (28/11/2026; revista em 10/12/2026): no minimalista vermelho = **agora** (cursor, arrasto, seleção, aba
+  atual, barra escolhida, lâmpada de dica). **Certo/feito = verde**, nunca vermelho: `--m-ok` para texto/traço e `--m-ok-bg` para fundo
+  com conteúdo claro (✓ ou letra branca). **Erro nunca é vermelho**: vira forma em tinta — Eclipse: casa com hachura e contorno tracejado,
+  região com peça demais tracejada (`--m-t3`), tracinho da linha/coluna listrado; Azulejo: painel que não bate com pesponto tracejado grosso;
+  Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado (`.sg-bg:has(+ .sg.bad)`); Sando: palpite errado em tinta.
+  Cofre: raio fechado (normal) e linha fechada (minimal) em verde, sem véu vermelho. Novelo: contorno do próximo número em vermelho,
+  pulsando (22h58, pedido do dono; `m-pulsa`), e o ponto arrastado também vermelho. A regra da chave "Jogo livre" (`.gh-free`, escondida
+  desde o toque longo) saiu do minimal.css.
+- **Auditoria do verde** (10/12/2026): Azulejo — prévia válida (`.prev.ok`, traço) e selo (`.prev-badge.ok`, fundo) em verde;
+  Sando — `--good` (vitória, linha e sanduíche) em verde e `--bad` em tinta; Gerânio — palavra achada/rara/pangrama em verde, a
+  letra/palavra de agora continua em `--acc` vermelho; 5PILA — contador e legenda de "certas" e barra vencedora em verde, cursor e
+  seleção vermelhos; raiz `--good`/`--ok` = `--m-ok` e `--bad` = tinta (rede de segurança). Painel: o anel do líder do ranking era
+  vermelho e virou tinta — vermelho só para agora/ativo/seleção.
 
 - **Jogo livre sem "Jogar outro"** (28/11/2026, 22h40): a linha "Jogar outro · nível X" embaixo do tabuleiro terminado (`atalhoExtra`, comum/proximo.js)
   não aparece mais (nos dois modos); a linha do topo do jogo livre já tem a dificuldade e o "sortear outro".
@@ -363,12 +370,12 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Linhas de ligação em pontos (29/11/2026): Cordel — palavra achada (`pintaBloco`, canvas) e asterisco das casas bloqueadas (`pintaEstrela`) em
   pontos no passo de 2,25 px (calculado com `g.getTransform()` e o devicePixelRatio), e o arrasto (`#selLk`) com `stroke-dasharray: 0 passo`
   e ponta redonda; Novelo — o fio (`.fio-min`) do mesmo jeito. Paredes do Novelo, linhas das casas e regiões ficam em traço (estrutura).
-- **Feito em quadrado** (29/11/2026, pedido do dono): no minimalista o marcador de feito do painel (jogos da casa `.badge.auto` e de fora `.row .check`, 22 px) e o selo da doca (`.dk-j.ok`, 14 px) são quadrados: vazio = contorno de pontos em `--m-fraco`; feito = quadrado cheio em vermelho com o ✓ em pontos na cor do fundo (máscaras SVG no fim de minimal.css). Substitui o círculo de "Feito dos jogos de fora" e a bolinha da doca.
+- **Feito em quadrado** (29/11/2026, pedido do dono): no minimalista o marcador de feito do painel (jogos da casa `.badge.auto` e de fora `.row .check`, 22 px) e o selo da doca (`.dk-j.ok`, 14 px) são quadrados: vazio = contorno de pontos em `--m-fraco`; feito = quadrado cheio em verde com o ✓ em pontos na cor do fundo (máscaras SVG no fim de minimal.css). Substitui o círculo de "Feito dos jogos de fora" e a bolinha da doca.
 - **Abas Ranking, Estatísticas e Ajustes** (29/11/2026, pedido do dono: "mais cuidado visual"): ícones que faltavam em `ICO` (sino refeito, enviar,
   convidar, sair/entrar, criar grupo, troféu cheio, lâmpada, cronômetro, info, lixeira, e-mail, ✓); Escuro = disco cheio de pontos (a lua parecia
   um "C"); setas das listas (`.set-btn::after`, `.gelo-card::after`) e da semana (`.wk .ar`, texto "‹ ›") em pontos por máscara; pessoas
   (`.av`, `.av2`, `.pf-av`, `.amg i`) = disco de pontos em `--m-fraco` com a inicial em Doto, sem contorno nem cor própria (anel do fundo separa as
-  sobrepostas; quem lidera ganha anel vermelho); ícone que era emoji (`.min-ini`) = inicial em Doto sobre quadrado de pontos (o nome vem de
+  sobrepostas; quem lidera ganha anel em tinta); ícone que era emoji (`.min-ini`) = inicial em Doto sobre quadrado de pontos (o nome vem de
   `data-nome`, posto em `rkIcone` e `iconHTML` — antes pegava "tempo aprox." e saía "T"); imagens dos jogos de fora em cinza; nomes dos jogos
   (`.gc .h b`, `.hrow .nm`) e números do topo das Estatísticas (`.tile .v`) em Doto; menu do grupo (`.ia-acao`) = área de pontos sem caixa e
   "Sair do grupo" em tinta (vermelho não marca perigo).
@@ -514,21 +521,25 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 
 ## Cofre (pasta `cofre/` desde 27/11/2026, `engrenagem/` só redireciona; id e chaves "engrenagem"; jogo de lógica com números, desde 27/11/2026; chamou-se Engrenagem no 1º dia)
 
-- **Formato em cilindros verticais** (10/12/2026, opção "B" aprovada; substitui o mostrador circular): os discos viram
-  5 cilindros em pé; cada coluna é um disco, cada linha é um raio; **todos giram, inclusive o 1º** (sem eixo travado nem
-  cilindro diferenciado; a solução de referência é tudo em 0); arrastar o cilindro para cima/baixo gira, e um toque na
-  metade de cima/baixo gira um passo. A coluna de status à direita marca as linhas fechadas.
+- **Dois desenhos** (10/12/2026, pedido do dono): **normal = mostrador circular** (o de 27/11, restaurado) — eixo central
+  fixo (`rot[0] = 0`), discos 1..A-1 giram e a **régua** embaixo do tabuleiro voltou; cada raio fechado acende a marca e a
+  cunha verde. **Minimal = cilindros verticais** — cada coluna é um disco, cada linha é um raio; **todos giram, inclusive o
+  1º** (a solução de referência é tudo em 0); arrastar o cilindro para cima/baixo gira, e um toque na metade de cima/baixo
+  gira um passo; a coluna de status à direita marca as linhas fechadas. No minimal não há régua nem cadeados. A lógica
+  (`raiosOk`, dica, histórico, progresso) não mudou.
+- **Travas no normal** (10/12/2026, pedido do dono): cada disco que gira (1..A-1) tem um cadeado de 44 px embaixo do
+  tabuleiro; travado, o disco ignora arrasto, toque e régua e ganha hachura no anel. O estado fica no save (`travado`);
+  a dica destrava o disco do alvo antes de girar. O eixo não se trava.
+- **Cores no minimal** (10/12/2026): seleção = contorno vermelho (agora); linhas fechadas = verde `--m-ok`; erro = forma
+  em tinta. O contorno do cilindro escolhido continua (o 1º já abre selecionado); saíram a linha central do bloco
+  selecionado, as faixas de risco de cada cilindro (a coluna é a régua), os marcadores das linhas ainda abertas (só as
+  fechadas aparecem) e a borda externa do tabuleiro. O pontilhado é o fundo de cada coluna, com vãos sólidos de 4 px.
   **Normal** = painel do contador do 5PILA (janela escura, aro de metal, números em Courier, LEDs verdes); **minimal** =
-  cada coluna com a textura pontilhada de fundo e um vão sólido de 4 px entre elas, seleção e linhas fechadas em vermelho,
-  números em Doto; sem linhas horizontais. Sem gancho.
-  O `#regua` saiu; cada cilindro é a régua. O "Como jogar" e as duas demonstrações foram atualizados. A lógica
-  (`raiosOk`, dica, histórico, progresso) não mudou. No iPhone, o label transparente de vibração do `#tab` cobre o
-  tabuleiro (o alvo do toque é o label, não o cilindro); por isso a coluna é achada por `document.elementsFromPoint`
-  (o `closest(".drum")` no alvo não serve). **Refinado no mesmo dia:** saíram a linha central do bloco selecionado, as faixas
-  de risco de cada cilindro (a coluna é a régua), os marcadores das linhas ainda abertas (só as fechadas aparecem) e a borda
-  externa do tabuleiro no minimal; o contorno do cilindro escolhido continua (o 1º já abre selecionado). O pontilhado do
-  minimal virou o fundo de cada coluna, com vãos sólidos entre elas (10/12/2026, à tarde). Os detalhes de desenho circular
-  abaixo são históricos (até 09/12/2026).
+  números em Doto; sem linhas horizontais. Sem gancho. O "Como jogar" e as duas demonstrações mudam com o modo (circular
+  no normal, cilindros no minimal; discos/raios x cilindros/linhas). No minimal, no iPhone, o label transparente de
+  vibração do `#tab` cobre o tabuleiro (o alvo do toque é o label, não o cilindro); por isso a coluna é achada por
+  `document.elementsFromPoint` (o `closest(".drum")` no alvo não serve). Os detalhes do desenho circular abaixo valem
+  para o normal; no minimal valem os cilindros.
 
 - **Números** (27/11/2026 à tarde, escolha do dono "para manter a estética" do cofre; de manhã foram contas, depois símbolos de
   cor + forma): discos concêntricos e um número gravado por fatia, de 1 a N (N = nº de discos; o valor guardado 0 aparece como 1):
@@ -537,7 +548,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   **eixo, fixo**; os outros giram. Interação (01/12/2026, pedido do dono: "melhor de jogar", não mais fácil): arrastar gira **em dentes**
   (o disco anda fatia por fatia sob o dedo, números sempre nos raios, vibração em cada dente; o ângulo é somado a cada movimento — antes passar
   de meia volta dava tranco); toque x arrasto por 10 px de dedo; toque = um passo, **horário na metade direita do cofre, anti-horário na esquerda**;
-  o disco tocado fica **escolhido** (`sel`, contorno; no minimalista vermelho) e a **régua** embaixo do tabuleiro (`#regua`, 26 px por fatia,
+  o disco tocado fica **escolhido** (`sel`, contorno; no minimal, o cilindro em vermelho) e, no normal, a **régua** embaixo do tabuleiro (`#regua`, 26 px por fatia,
   riscos que seguem o dedo, agulha no meio; toque nas metades = ±1) gira ele sem o dedo cobrir os números. Sem setas (o dono recusou).
   Movimento (01/12/2026, o dono achou confuso ver os números trocarem de lugar sem girar): pela régua o disco gira contínuo junto com os riscos e
   encaixa no dente mais perto ao soltar; no arrasto direto, cada dente é alcançado com um giro curto (`drag.alvo`, ~100 ms), não um salto.

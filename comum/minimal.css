@@ -1,5 +1,5 @@
 /* Modo minimalista (27/11/2026) — o que é comum a todas as páginas. Ligado por <html data-minimal> (comum/tema.js).
-   Referência: Nothing Phone. Tela de pontos, só traço, preto e branco; vermelho só para "certo / feito / agora".
+   Referência: Nothing Phone. Tela de pontos, só traço, preto e branco; verde = certo/feito, vermelho só para "agora" (ativo, seleção, foco).
    Títulos e números em Doto (matriz de pontos), o resto em IBM Plex Mono (comum/fontes, desde 28/11/2026; antes Space Mono). Cheio = estado (marcado, no lugar, achado).
    Os seletores usam :not(#_) para ganhar das cores que cada jogo define em :root (inclusive as do modo escuro). */
 /* dois-pontos da Doto só com os pontos do meio (o da fonte parecia dois "+"; 28/11/2026): fonte própria só com o ":", mesma grade de pontos */
@@ -24,7 +24,7 @@
   --gh-ink: var(--m-ink); --gh-muted: var(--m-sub); --gh-surface: transparent; --gh-track: var(--m-fraco); --gh-accent: var(--m-ink); --gh-line: var(--m-ink);
   --fim-btn-bg: var(--m-ink); --fim-btn-ink: var(--m-bg); --fim-btn-border: var(--m-ink);
   --kb-bg: transparent; --kb-ink: var(--m-ink); --kb-dim: var(--m-sub); --key-bg: transparent; --key-ink: var(--m-ink);
-  --good: var(--m-red); --good-soft: transparent; --bad: var(--m-ink); --bad-soft: transparent; --ok: var(--m-red);
+  --good: var(--m-ok); --good-soft: transparent; --bad: var(--m-ink); --bad-soft: transparent; --ok: var(--m-ok);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root[data-minimal]:not(#_):not([data-theme="light"]) { color-scheme: dark; } }
@@ -175,8 +175,8 @@ html[data-minimal][data-jogo="azulejo"] .b-cell { fill: url(#mTx) !important; }
 [data-minimal][data-jogo="azulejo"] .tg.on .tg-sh { fill: transparent !important; stroke: var(--m-ink) !important; }
 [data-minimal][data-jogo="azulejo"] .tg.on .tg-n { fill: var(--m-ink) !important; }
 [data-minimal][data-jogo="azulejo"] .prev { fill: transparent !important; stroke: var(--m-ink) !important; stroke-dasharray: 6 5; }
-[data-minimal][data-jogo="azulejo"] .prev.ok { stroke: var(--m-red) !important; }
-[data-minimal][data-jogo="azulejo"] .prev-badge { fill: var(--m-ink) !important; } [data-minimal][data-jogo="azulejo"] .prev-badge.ok { fill: var(--m-red) !important; }
+[data-minimal][data-jogo="azulejo"] .prev.ok { stroke: var(--m-ok) !important; }
+[data-minimal][data-jogo="azulejo"] .prev-badge { fill: var(--m-ink) !important; } [data-minimal][data-jogo="azulejo"] .prev-badge.ok { fill: var(--m-ok-bg) !important; }
 [data-minimal][data-jogo="azulejo"] .prev-t { fill: var(--m-bg) !important; font-family: var(--m-num) !important; }
 [data-minimal][data-jogo="azulejo"] .b-reboco { display: none !important; }
 
@@ -235,7 +235,7 @@ html[data-minimal][data-jogo="cordel"] { --letra-tam: 42px !important; --chave: 
 [data-minimal][data-jogo="cordel"] .atual { font-family: var(--m-num) !important; }
 
 /* ---------- Gerânio: círculos de traço, miolo cheio; régua e dicas em traço; vermelho = a letra/palavra de agora ---------- */
-html[data-minimal][data-jogo="geranio"] { --petala: transparent; --letra: var(--m-ink); --miolo: var(--m-ink); --miolo-txt: var(--m-bg); --acc: var(--m-red); --bom: var(--m-ink);
+html[data-minimal][data-jogo="geranio"] { --petala: transparent; --letra: var(--m-ink); --miolo: var(--m-ink); --miolo-txt: var(--m-bg); --acc: var(--m-red); --bom: var(--m-ok);
   --folha: var(--m-ink); --rara: var(--m-sub); --rara-txt: var(--m-sub); --line: var(--m-fraco); }
 [data-minimal][data-jogo="geranio"] .m-pet { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 2; }
 [data-minimal][data-jogo="geranio"] .m-miolo { fill: var(--m-ink); }
@@ -261,7 +261,7 @@ html[data-minimal][data-jogo="geranio"] .inis { gap: 6px 12px !important; paddin
 /* ---------- Sando: casas em traço; a fileira-limite em traço cheio, a do palpite tracejada; teclado de traço ---------- */
 html[data-minimal][data-jogo="sando"] { --crust: transparent; --crust-win: transparent; --crust-lose: transparent; --tile: transparent; --tile-ghost: transparent;
   --text: var(--m-ink); --text-dim: var(--m-sub); --accent: var(--m-ink); --accent-soft: transparent; --key: transparent; --cheese: transparent; --rail: var(--m-sub);
-  --card: var(--m-bg); --border: var(--m-ink); --good: var(--m-red); --good-soft: transparent; --bad: var(--m-red); --ink: var(--m-ink); --bread-2: transparent; --casca1: transparent; --casca2: transparent; }
+  --card: var(--m-bg); --border: var(--m-ink); --good: var(--m-ok); --good-soft: transparent; --bad: var(--m-ink); --ink: var(--m-ink); --bread-2: transparent; --casca1: transparent; --casca2: transparent; }
 [data-minimal][data-jogo="sando"] .tile { border: 1px solid var(--m-ink); font-family: var(--m-num) !important; font-weight: 900 !important; }
 [data-minimal][data-jogo="sando"] .tile-row.input .tile { border-color: var(--m-hair); }
 [data-minimal][data-jogo="sando"] .tile-row.input .tile.cur { border: 2.2px solid var(--m-red) !important; }
@@ -280,7 +280,7 @@ html[data-minimal][data-jogo="sando"] { --crust: transparent; --crust-win: trans
 [data-minimal][data-jogo="sando"] .letters-panel { background: transparent !important; border: 0 !important; border-top: 1px solid var(--m-hair) !important; border-radius: 0 !important; }
 [data-minimal][data-jogo="sando"] .lp-letter { font-family: var(--m-num) !important; font-weight: 900 !important; }
 
-/* ---------- 5PILA: casas em traço; certa = vermelho cheio, lugar errado = preto cheio, ausente = apagada ---------- */
+/* ---------- 5PILA: casas em traço; certa = verde cheio, lugar errado = preto cheio, ausente = apagada ---------- */
 html[data-minimal][data-jogo="5pila"] { --bg-tint: transparent; --panel: transparent; --panel-2: var(--m-fraco); --ink-dim: var(--m-sub); --line: var(--m-ink);
   --accent: var(--m-red); --accent-ink: var(--m-on-red); --present: var(--m-ink); --present-ink: var(--m-bg); --absent: var(--m-fraco); --danger: var(--m-sub); --danger-ink: var(--m-bg);
   --key-bg: transparent; --key-ink: var(--m-ink); --font-display: "Doto Dois Pontos", Doto, "IBM Plex Mono", monospace; --font-body: "IBM Plex Mono", monospace; --font-num: "Doto Dois Pontos", Doto, "IBM Plex Mono", monospace; }
@@ -536,7 +536,7 @@ html[data-minimal][data-jogo="geranio"] .ib:is(.ap, .cima, .mx, .dc) { backgroun
 [data-minimal][data-jogo="painel"]:not(#_) .ml .p:not(.e) > .sq small { display: inline !important; margin-left: 4px; }
 [data-minimal][data-jogo="painel"]:not(#_) .ml .p:not(.e) > .ch { grid-column: 3; grid-row: 1 / span 2; }
 [data-minimal][data-jogo="painel"]:not(#_) .ml .p .du small { max-width: none !important; }
-/* doca: feito = bolinha vermelha pequena com ✓ (só o ponto parecia notificação não lida; 28/11/2026) */
+/* doca: feito = bolinha verde pequena com ✓ (só o ponto parecia notificação não lida; 28/11/2026) */
 html[data-minimal] .gh-doca .dk-j.ok:not(#_)::after { content: "✓" !important; width: 14px !important; height: 14px !important; top: 3px !important; right: 8px !important;
   display: flex !important; align-items: center; justify-content: center; background: var(--m-red) !important; color: var(--m-on-red) !important;
   font: 700 9px/1 -apple-system, system-ui, sans-serif !important; box-shadow: 0 0 0 2px var(--m-bg) !important; border-radius: 50% !important; }
@@ -809,7 +809,7 @@ html[data-minimal][data-jogo="painel"] .wk :is(#rkAntD, #rkAntS).ar::before { -w
 /* pessoas: disco de pontos, sem contorno, com a inicial em Doto (as cores de cada pessoa saem; o anel do fundo separa as sobrepostas) */
 html[data-minimal] :is(.av, .av2, .pf-av, .amg i):not(#_):not(#_):not(#_) { border: 0 !important; color: var(--m-ink) !important; font-family: var(--m-num) !important; font-weight: 900 !important;
   background: var(--m-bg) radial-gradient(circle, var(--m-fraco) .9px, transparent 1.2px) 0 0 / 3px 3px !important; box-shadow: 0 0 0 2px var(--m-bg) !important; border-radius: 50% !important; }
-html[data-minimal][data-jogo="painel"]:not(#_):not(#_) .ldB .p.l .av { box-shadow: 0 0 0 2px var(--m-bg), 0 0 0 3.5px var(--m-red) !important; }
+html[data-minimal][data-jogo="painel"]:not(#_):not(#_):not(#_) .ldB .p.l .av { box-shadow: 0 0 0 2px var(--m-bg), 0 0 0 3.5px var(--m-ink) !important; }
 /* ícone de jogo que era emoji: a inicial em Doto num quadrado de pontos (área), não num círculo de traço — no painel, na doca, no Ranking e nas Estatísticas */
 html[data-minimal] .min-ini:not(#_):not(#_):not(#_) { border: 0 !important; border-radius: 0 !important; font-family: var(--m-num) !important; font-weight: 900 !important; color: var(--m-ink) !important;
   background: var(--m-tx) !important; }
@@ -899,4 +899,7 @@ html[data-minimal][data-jogo="5pila"] :is(.tile.correct, .key.correct) { backgro
 html[data-minimal][data-jogo="5pila"] :is(.cnt .count-cell.cg, .legend .pilas .g, .legend .count-cell.cg) { color: var(--m-ok) !important; }
 html[data-minimal][data-jogo="5pila"] .key.split { background: linear-gradient(135deg, var(--m-ok) 50%, var(--m-ink) 50%) !important; }
 html[data-minimal][data-jogo="brigadeiro"] :is(.chegou .m-doce, .m-doce.m-cheia, g.pxf.m-doce.m-cheia, .chegou g.pxf.m-doce) { fill: var(--m-ok) !important; stroke: var(--m-ok) !important; }
+/* Achados e prévias válidas também são "certo": verde (10/12/2026) */
+html[data-minimal][data-jogo="geranio"] :is(.palavra.rara, .palavra.pang b) { color: var(--m-ok) !important; }
+html[data-minimal][data-jogo="5pila"] .dist-row.win .bar { background: var(--m-ok) !important; }
 
