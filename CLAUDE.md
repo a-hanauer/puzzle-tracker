@@ -328,6 +328,13 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   letra/palavra de agora continua em `--acc` vermelho; 5PILA — contador e legenda de "certas" e barra vencedora em verde, cursor e
   seleção vermelhos; raiz `--good`/`--ok` = `--m-ok` e `--bad` = tinta (rede de segurança). Painel: o anel do líder do ranking era
   vermelho e virou tinta — vermelho só para agora/ativo/seleção.
+- **Sando e 5PILA, mesmo jeito de digitar** (10/12/2026, pedido do dono: os dois "seguem UI e lógicas similares"): a ficha de agora
+  é a mesma nos dois — contorno vermelho de 2,2 px (no normal, o acento do jogo) e um **cursor piscando** de 2 × 46% dentro dela
+  (Sando ganhou o cursor; a animação `sandoCaret`/`caret` é das poucas que o minimalista deixa passar, junto com `.tile.cursor`).
+  O teclado fica sempre vivo: letra, apagar e ENTER não desabilitam com a linha cheia ou vazia — confirmar cedo mostra o aviso
+  ("Escolha uma letra para cada espaço." no Sando, "Faltam letras" no 5PILA) e treme a linha, como já era no 5PILA. Corrigido também
+  o `.tile.correct` do 5PILA que ficava em tinta (o `--accent` do minimalista é tinta) e o `.tile.cursor` que perdia para a regra
+  da casa vazia (especificidade): agora só "certo" é verde e só "agora" é vermelho nos dois.
 
 - **Jogo livre sem "Jogar outro"** (28/11/2026, 22h40): a linha "Jogar outro · nível X" embaixo do tabuleiro terminado (`atalhoExtra`, comum/proximo.js)
   não aparece mais (nos dois modos); a linha do topo do jogo livre já tem a dificuldade e o "sortear outro".
