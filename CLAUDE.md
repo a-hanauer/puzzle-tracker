@@ -520,6 +520,14 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   literatura, música, geografia, mitologia) a temas infantis; bichos, expressões e gramática só de vez em quando.
 - 5PILA: desde 29/10/2026 a palavra do dia sai de `COMUNS` (só uso comum; nada de regionalismo, conjugação, feminino de
   adjetivo, estrangeirismo ou palavra pesada).
+- 5PILA, letra repetida no palpite (13/12/2026, aprovado com prévia): a palavra secreta não repete letras, então só uma cópia conta
+  (o jogo confere as certas primeiro; sem nenhuma no lugar, conta a mais à esquerda) e as outras entram como ausentes. Na marcação, a cópia
+  que não conta é o valor 5 em `paint`, **desenhado em vermelho** (`paintClass` → `absent`; o dono não quis um sinal novo: assim a linha bate
+  com a contagem). O 5 vale só para aquela ficha: não mata a letra (`letterIsRed` só olha o 1), não pinta a tecla, não apaga as outras cores.
+  `propagateAll`: numa linha, se uma cópia está verde/amarela (à mão), as outras viram 5 sozinhas; sem marca à mão, só pinta o que é certo
+  (verde conhecido: a cópia na coluna dele, senão a da esquerda; só amarelo: quando nenhuma cópia pode ser verde ali); na dúvida, deixa neutro.
+  Toque (`paintTile`): numa cópia repetida de letra que já tem verde/amarelo, o passo do vermelho vira 5; pintar uma cópia de verde/amarelo
+  tira a cor das outras da mesma linha (troca qual conta). Dica e revelação do fim usam `certoDe` (ausente de letra que existe = 5).
 - Sando e 5PILA: o desafio do dia segue a semana pelas tentativas: seg–ter Fácil (20 / 10), qua–sex Normal (14 / 8),
   sáb–dom Difícil (10 / 6). Partida já começada guarda o seu `max`.
 - Cordel: desde #20 (23/10/2026) é no estilo do Wend (LinkedIn): tabuleiro em pé, com forma sorteada (retângulo, cruz, losango,

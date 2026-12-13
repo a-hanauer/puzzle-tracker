@@ -451,7 +451,7 @@ header{
 <!-- Como jogar -->
 <div class="overlay" id="overlay-help">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar<button class="close" data-close="overlay-help">✕</button></h2><div class="ajuda-min"><p>Descubra a palavra de 5 letras. Cada palpite mostra só a quantidade de letras certas, no lugar errado e ausentes — não quais. Toque nas letras para marcar: 1 toque = ausente, 2 = lugar errado, 3 = certa.</p></div>
+    <h2>Como jogar<button class="close" data-close="overlay-help">✕</button></h2><div class="ajuda-min"><p>Descubra a palavra de 5 letras. Cada palpite mostra só a quantidade de letras certas, no lugar errado e ausentes — não quais. Toque nas letras para marcar: 1 toque = ausente, 2 = lugar errado, 3 = certa.</p><p>Letra repetida no palpite conta uma vez só; as outras cópias entram como ausentes e ficam vermelhas.</p></div>
     <p class="ajuda-full">Adivinhe a palavra secreta de <b>5 letras</b> em até <b>8 tentativas</b>.</p>
     <p class="ajuda-full">Depois de cada palpite, o jogo <b>não</b> mostra quais letras estão certas — só a <b>quantidade</b> de cada tipo, como um valor na caixa registradora ao lado do palpite:</p>
     <div class="legend"><div class="row2"><span class="pilas"><span class="g">1</span>,<span class="y">2</span><span class="r">2</span></span><span>1 certa · 2 no lugar errado · 2 que não existem.<span class="sem-min"> Acertar a palavra é fechar a conta em <b>5,00</b>: 5 pilas!</span></span></div></div>
@@ -472,6 +472,7 @@ header{
     <p class="ajuda-full">Errou uma pintura? Toque em qualquer aparição da letra até voltar ao neutro, ou use o botão <b>Limpar cores</b> acima do teclado pra apagar todas de uma vez — sem perder seus palpites. Os palpites com as 5 letras erradas continuam vermelhos, porque isso não é dedução.</p>
     <p class="ajuda-full">Na linha que você está digitando dá pra escrever fora de ordem: toque numa ficha pra levar o cursor até ela e digite. Também dá pra navegar com <b>Tab</b> / <b>Shift+Tab</b> ou com as setas.</p>
     <p class="ajuda-full">A palavra secreta nunca repete letras (e não usa K, W ou Y — as menos comuns no português), mas seu palpite pode ser qualquer palavra válida de 5 letras.</p>
+    <p class="ajuda-full"><b>Letra repetida no palpite conta uma vez só.</b> O jogo confere primeiro as letras no lugar certo; se nenhuma cópia estiver no lugar, conta a mais à esquerda. As outras cópias entram como <b>ausentes</b> na conta, mesmo a letra estando na palavra. Quando uma cópia está verde ou amarela, as outras da mesma linha ficam <b>vermelhas</b> sozinhas — só aquelas fichas: a letra continua na palavra, no teclado e nos outros palpites. Tocar numa delas troca qual cópia conta, e o vermelho numa cópia repetida de uma letra que já está na palavra também vale só para ela.</p>
   </div>
 </div>
 
@@ -850,7 +851,10 @@ header{
     // O último toque vence: vermelho vale para a letra inteira e apaga os verdes/amarelos dela;
     // amarelo ou verde numa letra vermelha tira o vermelho dela.
     var shown = effectivePaint(r,c);
-    var newVal = shown === 4 ? 2 : (shown + 1) % 4;
+    var newVal = shown === 4 || shown === 5 ? 2 : (shown + 1) % 4;
+    // cópia repetida na mesma linha de uma letra que já existe (tem verde/amarelo): o vermelho vale
+    // só para esta ficha (5 = "não conta", desenhado em vermelho) — a letra segue viva (13/12/2026)
+    if(newVal === 1 && letterHasGY(letter) && copiasNaLinha(r, letter) > 1) newVal = 5;
     if(!state.auto) state.auto = makeEmptyPaint();
     var rr, cc, w;
     // a última instrução sobrescreve as anteriores dessa letra, em qualquer aparição dela:
@@ -866,7 +870,9 @@ header{
       for(cc=0; cc<WORD_LEN; cc++){
         if(w[cc] !== letter || (rr === r && cc === c)) continue;
         var v = state.paint[rr][cc], aMao = state.auto[rr][cc] !== 1 && (v === 2 || v === 3);
-        var fica = aMao && (
+        // na mesma linha só uma cópia conta: pintar esta de verde/amarelo tira a cor das outras
+        // (que viram "não conta" sozinhas); "não conta" só mexe nesta ficha
+        var fica = newVal === 5 ? true : aMao && rr !== r && (
           newVal === 2 ? !(v === 3 && cc === c) :
           newVal === 3 ? !(v === 3 && cc !== c) && !(v === 2 && cc === c) : false);
         if(!fica){ state.paint[rr][cc] = 0; state.auto[rr][cc] = 0; }
@@ -922,18 +928,43 @@ header{
         else if(v === 2){ I.y[c] = true; I.hasY = true; }
       }
     }
+    // valor de uma cópia que conta, pelo que se sabe da letra: verde aqui, amarelo, ou dúvida (listrada)
+    function valorCopia(L, c){
+      var I = info[L];
+      if(I.g[c]) return 3;
+      if(I.y[c] || I.hasG || (greenCol[c] && greenCol[c] !== L)) return 2;
+      return 4;
+    }
+    function poe(r, c, v){ if(state.paint[r][c] === 0 && state.auto[r][c] !== 2){ state.paint[r][c] = v; state.auto[r][c] = 1; } }
     for(r=0;r<R;r++){
-      for(c=0;c<WORD_LEN;c++){
-        if(state.paint[r][c] !== 0 || state.auto[r][c] === 2) continue;
-        var L2 = state.guesses[r][c], I2 = info[L2];
-        if(!I2 || !(I2.hasG || I2.hasY)) continue;
-        var nv;
-        if(I2.g[c]) nv = 3;
-        else if(I2.y[c] || I2.hasG || (greenCol[c] && greenCol[c] !== L2)) nv = 2;
-        else nv = 4;
-        state.paint[r][c] = nv; state.auto[r][c] = 1;
+      var pos = {};
+      for(c=0;c<WORD_LEN;c++){ var Lr = state.guesses[r][c]; (pos[Lr] || (pos[Lr] = [])).push(c); }
+      for(var L2 in pos){
+        var I2 = info[L2], ps = pos[L2];
+        if(dead[L2] || !I2 || !(I2.hasG || I2.hasY)) continue;
+        if(ps.length === 1){ poe(r, ps[0], valorCopia(L2, ps[0])); continue; }
+        // letra repetida no palpite: a palavra secreta não repete letras, então só uma cópia conta
+        // (o jogo confere as certas primeiro; sem nenhuma no lugar, conta a mais à esquerda).
+        // As outras são "não conta" (5). Só pinta sozinho o que é certo; na dúvida, deixa neutro.
+        var contada = ps.filter(function(cc){ var v = state.paint[r][cc]; return v === 2 || v === 3; });
+        var livres = ps.filter(function(cc){ return state.paint[r][cc] !== 5; });
+        var alvo = null;
+        if(contada.length) alvo = contada[0];
+        else if(livres.length === 1) alvo = livres[0];
+        else if(I2.hasG) alvo = livres.filter(function(cc){ return I2.g[cc]; })[0];
+        if(alvo == null && I2.hasG) alvo = livres[0];   // nenhuma cópia no verde: a da esquerda é a amarela
+        if(alvo == null && livres.every(function(cc){ return valorCopia(L2, cc) === 2; })) alvo = livres[0];   // nenhuma pode ser verde aqui
+        if(alvo == null) continue;   // dúvida de verdade (qual cópia conta depende de onde a letra está): fica com você
+        if(!contada.length) poe(r, alvo, valorCopia(L2, alvo));
+        ps.forEach(function(cc){ if(cc !== alvo) poe(r, cc, 5); });
       }
     }
+  }
+  // quantas vezes a letra aparece no palpite r
+  function copiasNaLinha(r, letter){
+    var w = state.guesses[r], n = 0;
+    for(var c=0;c<WORD_LEN;c++) if(w[c] === letter) n++;
+    return n;
   }
 
   function clearAllPaint(){
@@ -993,22 +1024,28 @@ header{
     if(letterIsDead(letter)) return 1;
     if(letterHasGY(letter)){
       var v = (state.paint[r] && state.paint[r][c]) || 0;
-      return (v===2 || v===3 || v===4) ? v : 0;
+      return (v===2 || v===3 || v===4 || v===5) ? v : 0;
     }
     if(letterIsRed(letter)) return 1;
     return (state.paint[r] && state.paint[r][c]) || 0;
   }
 
   function paintClass(p){
-    return p===1?'absent':(p===2?'present':(p===3?'correct':(p===4?'maybe':'')));
+    return p===1?'absent':(p===2?'present':(p===3?'correct':(p===4?'maybe':(p===5?'absent':''))));   // 5 = cópia que não conta: vermelha como as ausentes (é assim que a conta a trata)
   }
 
+  // a cor certa de uma ficha; cópia ausente de uma letra que está na palavra = "não conta" (5)
+  function certoDe(r, c){
+    var s = state.statuses[r][c];
+    if(s === 'absent' && state.secret.indexOf(state.guesses[r][c]) >= 0) return 5;
+    return statusToPaint(s);
+  }
   function statusToPaint(s){
     return s==='correct'?3:(s==='present'?2:1);
   }
   function revealAllPaint(){
     for(var r=0;r<state.guesses.length;r++){
-      state.paint[r] = state.statuses[r].map(statusToPaint);
+      state.paint[r] = state.statuses[r].map(function(s, c){ return certoDe(r, c); });
     }
   }
 
@@ -1102,12 +1139,12 @@ header{
   var dica5 = null;
   function pedirDica5(){
     if(!state.guesses.length) return 'Faça um palpite primeiro: a dica pinta uma letra dele.';
-    var PESO = {absent:0, present:1, correct:2}, cand = [], errada = null;
+    var PESO = {absent:0, present:1, correct:2, extra:1}, cand = [], errada = null;
     for(var r=0;r<state.guesses.length;r++){
       for(var c=0;c<WORD_LEN;c++){
         var p = (state.paint[r] && state.paint[r][c]) || 0, auto = state.auto && state.auto[r] && state.auto[r][c] === 1;
-        var certo = statusToPaint(state.statuses[r][c]);
-        if(p === 0 || p === 4 || auto){ if(p !== certo) cand.push({r:r, c:c, v:certo, w:PESO[state.statuses[r][c]]}); }
+        var certo = certoDe(r, c);
+        if(p === 0 || p === 4 || auto){ if(p !== certo) cand.push({r:r, c:c, v:certo, w:certo === 5 ? PESO.extra : PESO[state.statuses[r][c]]}); }
         else if(p !== certo && !errada) errada = {r:r, c:c, v:certo};
       }
     }
@@ -1125,6 +1162,7 @@ header{
     var porque = cand.length
       ? ' Escolhi uma letra que ainda estava sem cor' + (alvo.v === 1 ? ' — saber o que não está na palavra corta mais opções sem entregar a resposta.' : '.')
       : ' Ela estava pintada com a cor errada, e isso atrapalhava as contas dos outros palpites.';
+    if(alvo.v === 5) return 'Este ' + letra + ' do ' + (alvo.r+1) + 'º palpite fica vermelho: o ' + letra + ' está na palavra, mas é a outra cópia dele nesse palpite que entra na conta.';
     return 'O ' + letra + ' do ' + (alvo.r+1) + 'º palpite ' + (alvo.v === 1 ? 'não está na palavra.' : alvo.v === 2 ? 'está na palavra, mas em outra posição.' : 'está na posição certa.') + porque;
   }
   dica5 = ghDica({ usada: function(){ return !!(state && state.dica); }, bloqueada: function(){ return !state || !!state.finished; }, pedir: pedirDica5, antes: document.getElementById('btn-help-top') });
