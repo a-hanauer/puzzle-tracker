@@ -476,6 +476,19 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   por uma regra só. Sem mudança visual: painel idêntico pixel a pixel (4 abas × 2 temas) e Brigadeiro normal
   também; `varredura` sem IDs duplicados. Ao criar template condicional, id novo por galho (ou classe).
 
+- **Revisão do minimalista** (13/12/2026; o dono aprovou os 4 blocos com prévia):
+  - Vazamentos: demo do "Como jogar" do Eclipse sem o azul do normal (`.rules-demo .mini` em tinta e linhas finas); Sando com o ✕ dentro
+    do `<h2>` das bandejas (`.modal h2 .close`), como os outros; Cordel com demo no curto (`.cd-demo`: CASA ligada em pontos + etiquetas);
+    sem nuvem, Ranking e Conta têm "Tentar de novo" (`tentaNuvem`, reimporta nuvem.js).
+  - Molde comum (fim de minimal.css): escala `--m-f1..f6` (11/13/15/19/24/32) e espaços `--m-s1..s4` (8/16/24/32); título do jogo 19 px em
+    todos (sem `font-stretch`); `h2` das bandejas 20 px; texto do "Como jogar" 14 px. `.fim-row` vazia durante a partida (Brigadeiro, Ponto Cruz,
+    Cordel, Novelo, Azulejo, Cofre) sem os 14 px: a última fileira fica a 832–836 px em 844 em todos. Cortado: `#tip` acima da barra de baixo.
+    Brigadeiro: contador entre Desfazer e Recomeçar (`#cont` vai para `.tec`). Gerânio: embaralhar e olho sem fundo (ferramenta = só ícone).
+  - `proto/sistema.html`: página de referência do modo (cores, traços, escala, espaços, botões, estados, linhas/áreas), claro e escuro,
+    lendo os valores de minimal.css. Peça nova no sistema: pôr lá também.
+  - Cofre: cilindro escolhido = traço vermelho de 3 px em cima e embaixo (não o contorno inteiro). Ajustes: notas longas com versão curta
+    no modo (`.so-min` / `.sem-min` no index.html). Estatísticas: a lista do dia ficou como está (as duas colunas de 01/12).
+
 ## Varreduras (proto/)
 
 Ferramentas de higiene do app (não vão para a página; são scripts de desenvolvimento):

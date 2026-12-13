@@ -9,6 +9,9 @@
 :root[data-minimal]:not(#_) {
   --m-bg: #f2f2f0; --m-cel: #fbfbfa; --m-ink: #0d0d0d; --m-sub: #66665f; --m-fraco: #a9a9a3; --m-dot: #e8e8e5; --m-tom: rgba(13,13,13,.07); --m-hair: #c2c2bc; --m-red: #d71921; --m-on-red: #fff; --m-ok: #0d6b38; --m-ok-bg: var(--m-ok);
   --m-t1: 1px; --m-t2: 1.2px; --m-t3: 2px;   /* espessuras: apoio · objeto e ícone · estado e seleção */
+  /* escala (13/12/2026, molde comum): texto em 6 tamanhos e espaços em 4 — regra nova usa só estes */
+  --m-f1: 11px; --m-f2: 13px; --m-f3: 15px; --m-f4: 19px; --m-f5: 24px; --m-f6: 32px;
+  --m-s1: 8px; --m-s2: 16px; --m-s3: 24px; --m-s4: 32px;
   --m-num: "Doto Dois Pontos", Doto, "IBM Plex Mono", ui-monospace, monospace; --m-txt: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -143,6 +146,17 @@ html[data-minimal][data-jogo="novelo"] .m-casa { fill: url(#mTx) !important; }
 [data-minimal][data-jogo="eclipse"] .board .regions .seams { stroke: var(--m-hair) !important; stroke-width: 1px !important; vector-effect: non-scaling-stroke; }
 [data-minimal][data-jogo="eclipse"] .board .regions .reg-min { fill: none; stroke: var(--m-ink); stroke-width: 1.2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 [data-minimal][data-jogo="eclipse"] .cell { background: transparent !important; }
+/* "Como jogar" (13/12/2026): a demo usava o azul e o fundo do modo normal; no modo é a mesma região em traço do tabuleiro —
+   casas com linha fina, sem fundo; a casa com erro leva a hachura em tinta (erro = forma, nunca cor) */
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini { background: transparent !important; padding: 0 !important; border: 1.2px solid var(--m-ink); border-radius: 0 !important; gap: 0; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span { background: transparent !important; box-shadow: inset -1px -1px 0 var(--m-hair) !important; border-radius: 0 !important; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span:nth-child(3n) { box-shadow: inset 0 -1px 0 var(--m-hair) !important; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span:nth-last-child(-n+3) { box-shadow: inset -1px 0 0 var(--m-hair) !important; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span:last-child { box-shadow: none !important; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span > svg { filter: none !important; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span > i { background: var(--m-fraco) !important; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo .mini span.b::before { inset: 0; border-radius: 0; background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--m-ink) 3px 4px) !important; opacity: .55; }
+html[data-minimal][data-jogo="eclipse"] .rules-demo figure { color: var(--m-sub); }
 [data-minimal][data-jogo="eclipse"] .cell > svg.sun, [data-minimal][data-jogo="eclipse"] .cell > svg.moon, [data-minimal][data-jogo="eclipse"] .seg button svg { filter: none !important; }
 [data-minimal][data-jogo="eclipse"] .cell > svg.dot { fill: var(--m-sub) !important; }
 [data-minimal][data-jogo="eclipse"] .cell.given::after { border: 1px solid var(--m-ink) !important; background: none !important; }
@@ -902,3 +916,24 @@ html[data-minimal][data-jogo="brigadeiro"] :is(.chegou .m-doce, .m-doce.m-cheia,
 html[data-minimal][data-jogo="geranio"] :is(.palavra.rara, .palavra.pang b) { color: var(--m-ok) !important; }
 html[data-minimal][data-jogo="5pila"] .dist-row.win .bar { background: var(--m-ok) !important; }
 
+
+
+/* ===== Molde comum dos jogos (13/12/2026, revisão do minimalista pedida pelo dono) =====
+   1. Título do cabeçalho igual em todos (Cordel, Brigadeiro e Ponto Cruz vinham condensados a 18,4 px; o Cofre a 17,6 px). */
+html[data-minimal] .gh .gh-brand h1:not(#_) { font-size: var(--m-f4) !important; font-stretch: 100% !important; letter-spacing: .03em !important; }
+/* 2. Bandejas: título, texto do "Como jogar" e legenda das demos no mesmo tamanho em todos os jogos */
+html[data-minimal] .modal h2:not(#_) { font-size: 20px !important; letter-spacing: .03em !important; line-height: 1.2; }
+html[data-minimal] .modal .ajuda-min p:not(#_) { font-size: 14px !important; line-height: 1.55 !important; color: var(--m-sub) !important; }
+html[data-minimal] .modal figure:not(#_) { font-size: var(--m-f1) !important; font-weight: 700; color: var(--m-sub) !important; }
+/* 3. Fileira de baixo: a última linha de botões termina 8 px acima do pé em todos (Brigadeiro e Ponto Cruz subiam 18 px por causa da
+      folga da faixa de fim ainda vazia; o Cortado, 41 px, porque o aviso #tip ficava embaixo dos controles) */
+/* fim-row vazia durante a partida (a barra de baixo só aparece no fim) não reserva os 14 px: a última fileira fica a ~834–836 em todos */
+html[data-minimal]:is([data-jogo="brigadeiro"], [data-jogo="cruzadinha"], [data-jogo="cordel"], [data-jogo="novelo"], [data-jogo="azulejo"], [data-jogo="cofre"]) body:not(.acabou) .fim-row:not(:has(> #controls.done)) { padding-top: 0 !important; }
+html[data-minimal][data-jogo="cortado"] #tip { order: 1; }
+html[data-minimal][data-jogo="cortado"] .fim-row { order: 2; }
+/* 4. Ferramentas = só ícone (regra de 28/11): no Gerânio embaralhar e o olho perdem o fundo de tecla; apagar (secundário) e enviar
+      (primário) continuam teclas */
+html[data-minimal][data-jogo="geranio"] .ib.cima:not(#_) { background: transparent !important; }
+/* 5. Contador no meio da fileira de baixo (Brigadeiro, como o Cortado): desfazer · 0/9 · recomeçar */
+html[data-minimal][data-jogo="brigadeiro"] .tec #cont:not(#_) { grid-column: 2; grid-row: 1; justify-self: center; align-self: center; font-size: var(--m-f3) !important; text-align: center; }
+html[data-minimal][data-jogo="brigadeiro"] .status[hidden] { display: none !important; }

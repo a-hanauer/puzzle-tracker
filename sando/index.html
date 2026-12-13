@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<script src="../comum/tema.js?v=293"></script>
+<script src="../comum/tema.js?v=294"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -347,7 +347,8 @@
     overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
     border:3px solid var(--border);}
   @media (min-width:560px){.modal{border-radius:18px;margin:20px;}}
-  .modal h2{margin:0 0 14px;font-size:1.05rem;letter-spacing:.3px;}
+  .modal h2{margin:0 0 14px;font-size:1.25rem;letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .modal h2 .close{flex:none;background:none;border:none;color:var(--text-dim);font-size:20px;line-height:1;cursor:pointer;padding:6px;margin:-6px -6px -6px 0;}
   .modal p, .modal li{font-size:.85rem;color:var(--text-dim);line-height:1.6;margin:0 0 12px;}
   .modal .close-row{display:flex;justify-content:flex-end;margin:-4px -4px 2px 0;}
   .modal .close-row button{background:none;border:none;color:var(--text-dim);cursor:pointer;
@@ -572,8 +573,7 @@
 <!-- SETTINGS MODAL -->
 <div class="overlay" id="settings-overlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="close-row"><button data-close="settings-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
-    <h2>Configurações</h2>
+    <h2>Configurações<button class="close" data-close="settings-overlay" aria-label="Fechar">✕</button></h2>
     <button class="settings-row" id="settings-theme">
       <span class="emoji"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></g></svg></span> Tema <span class="tag" id="settings-theme-tag">automático</span>
     </button>
@@ -589,8 +589,7 @@
 <!-- HELP MODAL -->
 <div class="overlay" id="help-overlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="close-row"><button data-close="help-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/ class="ajuda-full"></g></svg></button></div>
-    <h2>Como jogar</h2><div class="ajuda-min"><p>Descubra a palavra secreta de 5 letras. Cada palpite válido vira um limite acima ou abaixo dela, com a distância: quanto menor o número, mais perto. Digite no teclado e confirme; acentos não contam.</p><div class="ajuda-demo" aria-hidden="true"><div class="bubble top">3.2</div><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div><div class="bubble bot">7.4</div></div></div>
+    <h2>Como jogar<button class="close" data-close="help-overlay" aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Descubra a palavra secreta de 5 letras. Cada palpite válido vira um limite acima ou abaixo dela, com a distância: quanto menor o número, mais perto. Digite no teclado e confirme; acentos não contam.</p><div class="ajuda-demo" aria-hidden="true"><div class="bubble top">3.2</div><div class="connector-line"></div><div class="connector-dot"></div><div class="connector-line"></div><div class="bubble bot">7.4</div></div></div>
     <p class="ajuda-full">Existe um <b>recheio secreto de 5 letras</b> escondido em algum lugar de um dicionário ordenado <b>alfabeticamente</b> — e ele está sempre entre duas fatias de pão.</p>
     <p class="ajuda-full">Você pode digitar qualquer palavra válida de 5 letras como palpite — inclusive plurais, flexões de verbo e variações de gênero. Já o recheio em si é sempre sorteado só entre palavras "de dicionário" (sem plural nem flexão), pra não vir algo impossível de adivinhar.</p>
     <p class="ajuda-full">Digite usando o teclado abaixo — o mesmo alfabeto de A a Z sempre disponível, igual ao Betweenle original. Não se preocupe com acentos: digitar "c" também aceita palavras com "ç", "a" aceita "á"/"ã", e assim por diante. Ao confirmar, se a combinação não existir no dicionário ou já tiver sido eliminada pelo intervalo atual, o jogo avisa e não gasta uma tentativa — descobrir quais letras ainda fazem sentido é parte do desafio.</p>
@@ -603,8 +602,7 @@
 <!-- STATS MODAL -->
 <div class="overlay" id="stats-overlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="close-row"><button data-close="stats-overlay" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></svg></button></div>
-    <h2>Estatísticas (palavra do dia)</h2>
+    <h2>Estatísticas (palavra do dia)<button class="close" data-close="stats-overlay" aria-label="Fechar">✕</button></h2>
     <div class="stats-grid">
       <div class="stat-box"><b id="st-played">0</b><span>JOGADAS</span></div>
       <div class="stat-box"><b id="st-win">0%</b><span>VITÓRIAS</span></div>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-minimal data-jogo="sistema" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema do modo minimalista — Jogos do Dia</title>
+<!-- Página de referência do modo minimalista (13/12/2026). Não faz parte do app: é para conferir as peças do sistema
+     (cores, traços, escala, botões, estados) antes de mexer e para comparar com as telas. Lê os valores do próprio
+     comum/minimal.css — mudou lá, muda aqui. Não liga o modo no app (não toca no localStorage). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&display=swap">
+<link rel="stylesheet" href="../comum/minimal.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--m-bg) !important; color: var(--m-ink); font: 400 14px/1.5 var(--m-txt); padding: 24px 16px 64px; max-width: 760px; margin: 0 auto; }
+  h1 { font: 900 var(--m-f6)/1.1 var(--m-num); letter-spacing: .03em; margin: 0 0 4px; }
+  h2 { font: 900 var(--m-f4)/1.2 var(--m-num); letter-spacing: .03em; margin: var(--m-s4) 0 var(--m-s2); }
+  .sub { color: var(--m-sub); font-size: var(--m-f2); margin: 0 0 var(--m-s2); }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .tema { display: inline-flex; background: var(--m-tom); }
+  .tema button { font: 700 var(--m-f2) var(--m-txt); border: 0; padding: 0 16px; height: 44px; background: transparent; color: var(--m-ink); cursor: pointer; }
+  .tema button[aria-pressed="true"] { background: var(--m-ink); color: var(--m-bg); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--m-s2); }
+  body .area { background: var(--m-tx) !important; padding: var(--m-s2); }
+  .rot { font-size: var(--m-f1); color: var(--m-sub); display: block; margin-top: 6px; }
+  code { font: 400 var(--m-f1) var(--m-txt); color: var(--m-sub); }
+  /* cores */
+  .cor { display: flex; flex-direction: column; }
+  .cor i { display: block; height: 56px; border: var(--m-t1) solid var(--m-hair); }
+  /* traços */
+  .traco { height: 56px; display: flex; align-items: center; }
+  .traco i { display: block; width: 100%; background: var(--m-ink); }
+  /* escala */
+  .esc { display: grid; grid-template-columns: 110px auto 1fr; gap: 8px 16px; align-items: baseline; }
+  .esc .n { font-family: var(--m-num); font-weight: 900; }
+  .esc .t { font-family: var(--m-txt); }
+  /* espaços */
+  .esp { display: flex; align-items: flex-end; gap: var(--m-s3); }
+  .esp i { display: block; background: var(--m-red); }
+  /* botões */
+  .linha { display: flex; flex-wrap: wrap; gap: var(--m-s2); align-items: center; }
+  .bt { font: 700 var(--m-f2) var(--m-txt); height: 44px; padding: 0 20px; border: 0; cursor: pointer; }
+  .bt.pri { background: var(--m-ink); color: var(--m-bg); }
+  .bt.sec { background: var(--m-tom); color: var(--m-ink); }
+  .bt:disabled { opacity: .4; }
+  .ico { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 0; color: var(--m-ink); }
+  .ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .tecla { width: 32px; height: 48px; display: grid; place-items: center; background: var(--m-tom); font: 900 var(--m-f4) var(--m-num); color: var(--m-ink); }
+  .tecla.ok { background: var(--m-ok); color: var(--m-bg); }
+  .tecla.fora { background: transparent; color: var(--m-fraco); }
+  /* estados */
+  .casa { box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; border: var(--m-t1) solid var(--m-hair); font: 900 var(--m-f5) var(--m-num); position: relative; }
+  .casa.agora { border: 2.2px solid var(--m-red); }
+  .casa.agora::after { content: ""; position: absolute; left: 50%; top: 27%; width: 2px; height: 46%; background: var(--m-red); animation: pisca 1s steps(1) infinite; }
+  @keyframes pisca { 50% { opacity: 0; } }
+  .casa.certo { background: var(--m-ok); color: var(--m-bg); border-color: var(--m-ok); }
+  .casa.objeto { border: var(--m-t2) solid var(--m-ink); }
+  .casa.erro { border-color: transparent; outline: var(--m-t3) dashed var(--m-ink); outline-offset: -3px;
+    background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--m-ink) 4px 5px) !important; }
+  .feito { width: 22px; height: 22px; display: inline-block; vertical-align: middle; }
+  .feito { box-sizing: border-box; }
+  .feito.vazio { border: var(--m-t1) solid var(--m-fraco); }
+  .feito.ok { background: var(--m-ok); }
+  /* linhas */
+  body .pt { height: 2px; background: var(--m-pt) !important; background-size: var(--m-pt-tam) !important; }
+  .nav { height: 1px; background: var(--m-fraco); }
+  ul.regras { margin: 0; padding-left: 18px; color: var(--m-sub); font-size: var(--m-f2); }
+  ul.regras b { color: var(--m-ink); }
+</style>
+</head>
+<body>
+<div class="topo">
+  <div><h1>Sistema</h1><p class="sub">Modo minimalista · peças comuns aos 11 jogos e ao painel</p></div>
+  <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="light" aria-pressed="false">Claro</button><button type="button" data-t="dark" aria-pressed="true">Escuro</button></div>
+</div>
+
+<h2>Regras</h2>
+<ul class="regras">
+  <li><b>Mono + 2 sinais.</b> Vermelho = agora (cursor, seleção, aba atual). Verde = certo/feito. Erro nunca tem cor: vira forma em tinta.</li>
+  <li><b>Contorno = objeto do jogo; cheio = estado.</b> Botões e teclas não têm borda.</li>
+  <li><b>Pontos = área</b> (bloco, tabuleiro), <b>tom = botão/tecla</b>, <b>linha cheia = navegação</b>, linha de pontos = entre conteúdos.</li>
+  <li><b>Doto</b> só em título e número grande; <b>IBM Plex Mono</b> no resto. Nada abaixo de 11 px. Alvos de toque de 44 px.</li>
+  <li><b>Sem canto arredondado, sem sombra, sem degradê, sem animação</b> — fora o que informa (cursor, tremida de erro).</li>
+</ul>
+
+<h2>Cores</h2>
+<div class="grade" id="cores"></div>
+
+<h2>Traços</h2>
+<div class="grade">
+  <div><div class="traco"><i style="height:var(--m-t1)"></i></div><span class="rot">--m-t1 · 1 px · apoio (casas, divisórias)</span></div>
+  <div><div class="traco"><i style="height:var(--m-t2)"></i></div><span class="rot">--m-t2 · 1,2 px · objeto e ícone</span></div>
+  <div><div class="traco"><i style="height:var(--m-t3)"></i></div><span class="rot">--m-t3 · 2 px · estado e seleção</span></div>
+</div>
+
+<h2>Escala de texto</h2>
+<div class="esc" id="escala"></div>
+
+<h2>Espaços</h2>
+<div class="esp">
+  <div><i style="width:var(--m-s1);height:var(--m-s1)"></i><span class="rot">s1 · 8</span></div>
+  <div><i style="width:var(--m-s2);height:var(--m-s2)"></i><span class="rot">s2 · 16</span></div>
+  <div><i style="width:var(--m-s3);height:var(--m-s3)"></i><span class="rot">s3 · 24</span></div>
+  <div><i style="width:var(--m-s4);height:var(--m-s4)"></i><span class="rot">s4 · 32</span></div>
+</div>
+
+<h2>Botões</h2>
+<div class="linha">
+  <div><button class="bt pri" type="button">Enviar</button><span class="rot">primário · tinta</span></div>
+  <div><button class="bt sec" type="button">Agora não</button><span class="rot">secundário · tom</span></div>
+  <div><button class="bt pri" type="button" disabled>Enviar</button><span class="rot">desabilitado</span></div>
+  <div><button class="ico" type="button" aria-label="Desfazer"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><span class="rot">ferramenta · só ícone</span></div>
+  <div class="linha" style="gap:4px"><span class="tecla">A</span><span class="tecla ok">B</span><span class="tecla fora">C</span></div>
+</div>
+<span class="rot">teclas: normal · certa · fora</span>
+
+<h2>Estados</h2>
+<div class="area" style="background: var(--m-tx) !important;"><div class="linha">
+  <div><div class="casa"></div><span class="rot">vazio</span></div>
+  <div><div class="casa objeto">4</div><span class="rot">objeto</span></div>
+  <div><div class="casa agora"></div><span class="rot">agora</span></div>
+  <div><div class="casa certo">A</div><span class="rot">certo</span></div>
+  <div><div class="casa erro">2</div><span class="rot">erro</span></div>
+  <div><span class="feito vazio"></span> <span class="feito ok"></span><span class="rot">falta · feito</span></div>
+</div></div>
+
+<h2>Linhas e áreas</h2>
+<div class="grade">
+  <div><div class="area" style="height:56px; background: var(--m-tx) !important;"></div><span class="rot">área · --m-tx</span></div>
+  <div><div style="height:56px;display:flex;align-items:center"><div class="pt" style="width:100%; background: var(--m-pt) !important; background-size: var(--m-pt-tam) !important;"></div></div><span class="rot">entre conteúdos · --m-pt</span></div>
+  <div><div style="height:56px;display:flex;align-items:center"><div class="nav" style="width:100%"></div></div><span class="rot">navegação · 1 px cheio</span></div>
+</div>
+
+<script>
+  const CORES = [["--m-bg", "fundo"], ["--m-ink", "tinta"], ["--m-sub", "texto de apoio"], ["--m-fraco", "apagado"], ["--m-hair", "linha de apoio"],
+    ["--m-tom", "botão / tecla"], ["--m-red", "agora"], ["--m-ok", "certo / feito"]];
+  const ESC = [["--m-f1", "legenda, rótulo"], ["--m-f2", "texto de apoio"], ["--m-f3", "texto, contador"], ["--m-f4", "título do jogo"], ["--m-f5", "número em destaque"], ["--m-f6", "título de página"]];
+  function desenha() {
+    const cs = getComputedStyle(document.documentElement);
+    document.getElementById("cores").innerHTML = CORES.map(([v, n]) =>
+      `<div class="cor"><i style="background:var(${v})"></i><span class="rot">${n}<br><code>${v} · ${cs.getPropertyValue(v).trim()}</code></span></div>`).join("");
+    document.getElementById("escala").innerHTML = ESC.map(([v, n]) => { const px = cs.getPropertyValue(v).trim();
+      return `<code>${v.slice(4)} · ${px}</code><span class="n" style="font-size:${px}">12:34</span><span class="t" style="font-size:${px}">${n}</span>`; }).join("");
+  }
+  document.querySelectorAll(".tema button").forEach(b => b.onclick = () => {
+    document.documentElement.dataset.theme = b.dataset.t;
+    document.querySelectorAll(".tema button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    desenha();
+  });
+  desenha();
+</script>
+</body>
+</html>

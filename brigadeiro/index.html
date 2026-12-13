@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Brigadeiro">
 <title>BRIGADEIRO — incline a assadeira até cada doce cair na forminha</title>
 <link rel="icon" type="image/png" href="icon.png?v=18">
-<script src="../comum/tema.js?v=293"></script>
+<script src="../comum/tema.js?v=294"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <link rel="apple-touch-icon" href="icon.png?v=18">
@@ -317,6 +317,8 @@
   // modo minimalista: a cor do granulado vira FORMA — doce e forminha com a mesma forma (círculo, quadrado, triângulo, losango);
   // a forminha é tracejada, o doce é contorno e fica cheio quando cai nela; as barras de chocolate são quadrados cheios
   const MIN = !!(window.jogosMinimal && jogosMinimal.on());
+  // molde comum do minimalista (13/12/2026): o contador vai para o meio da fileira de baixo, entre desfazer e recomeçar, como no Cortado
+  if (MIN) { $("tec").insertBefore($("cont"), $("recomecaBtn")); $("status").hidden = true; }
   function formaMin(t, x, y, z, cls) {
     const c = `class="${cls}"`;
     if (t === 1) return `<rect ${c} x="${x - z * .82}" y="${y - z * .82}" width="${z * 1.64}" height="${z * 1.64}" rx="${z * .14}"/>`;

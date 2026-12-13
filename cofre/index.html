@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <title>COFRE — gire os discos até cada raio ter um número de cada</title>
 <link rel="icon" type="image/png" href="icon.png?v=16">
-<script src="../comum/tema.js?v=290"></script>
+<script src="../comum/tema.js?v=291"></script>
 <script src="../comum/cabecalho.js?v=169"></script>
 <script src="../comum/dica.js?v=168"></script>
 <link rel="apple-touch-icon" href="icon.png?v=16">
@@ -197,7 +197,9 @@
   html[data-minimal][data-jogo="cofre"] .lock .drum { background:var(--m-tx) !important; border-right:0 !important;
     border-radius:0 !important; box-shadow:none !important; }
   html[data-minimal][data-jogo="cofre"] .lock .drum:last-child { border-right:0; }
-  html[data-minimal][data-jogo="cofre"] .lock .drum.sel { box-shadow:inset 0 0 0 2.4px var(--m-red) !important; z-index:2; }
+  /* escolhido (13/12/2026, revisão do minimalista): o contorno vermelho de cima a baixo dominava a tela; agora só as pontas,
+     um traço de 3 px em cima e embaixo do cilindro, como o traço da aba atual */
+  html[data-minimal][data-jogo="cofre"] .lock .drum.sel { box-shadow:inset 0 3px 0 var(--m-red), inset 0 -3px 0 var(--m-red) !important; z-index:2; }
   html[data-minimal][data-jogo="cofre"] .lock .cell { font-family:var(--m-num) !important; font-weight:900 !important; color:var(--m-ink) !important; }
   html[data-minimal][data-jogo="cofre"] .lock .rays { margin-left:4px !important; width:13px !important; border-left:0 !important; }
   html[data-minimal][data-jogo="cofre"] .lock .rays i { width:4px !important; height:4px !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; }

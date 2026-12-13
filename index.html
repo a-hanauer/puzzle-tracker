@@ -13,7 +13,7 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=23">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=23">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=293"></script>
+<script src="comum/tema.js?v=294"></script>
 <script src="comum/catalogo.js?v=177"></script>
 <script src="comum/celebra.js?v=177"></script>
 <script src="comum/recorde.js?v=178"></script>
@@ -506,6 +506,11 @@
     background: var(--surface-2); color: var(--text); font: .72rem/1.35 ui-monospace, Menlo, monospace; resize: none; word-break: break-all; }
   .bk-actions { display: flex; gap: 8px; }
   .bk-actions > * { flex: 1; justify-content: center; text-align: center; }
+  /* textos curtos só no minimalista (13/12/2026): .so-min aparece no modo, .sem-min some nele */
+  .so-min { display: none; }
+  html[data-minimal] .so-min { display: inline; }
+  html[data-minimal] .sem-min { display: none; }
+  .rk-tenta { margin-top: 16px; width: auto; padding: 0 20px; }   /* Ranking/Conta sem nuvem (13/12/2026) */
   .add-btn.bk-sec { background: var(--surface-2); color: var(--text); }
   .set-btn.danger { color: #e5484d; }
   .set-btn.confirm { background: #e5484d; border-color: #e5484d; color: #fff; }
@@ -1103,7 +1108,7 @@
     <button class="set-btn" id="exportBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 13.5v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span>Exportar progresso</span></button>
     <button class="set-btn" id="importBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V15"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 13.5v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span>Importar progresso</span></button>
     </div>
-    <div class="set-note">Sem conta na nuvem, o progresso fica só neste aparelho. Exporte para guardar uma cópia ou levar para outro celular: sequências, tempos, histórico, jogos da casa em andamento, a sua lista de jogos e os seus grupos de amigos.</div>
+    <div class="set-note"><span class="sem-min">Sem conta na nuvem, o progresso fica só neste aparelho. Exporte para guardar uma cópia ou levar para outro celular: sequências, tempos, histórico, jogos da casa em andamento, a sua lista de jogos e os seus grupos de amigos.</span><span class="so-min">Uma cópia de tudo deste aparelho, para guardar ou levar a outro celular.</span></div>
   </div>
 </section>
 
@@ -2618,6 +2623,12 @@ async function reentraGrupos(n) {
   } catch (x) { console.warn("reentrar", x); }
 }
 window.addEventListener("nuvem", nuvemInicia);
+// (13/12/2026) sem nuvem (o SDK não carregou): o botão "Tentar de novo" do Ranking e da Conta carrega o módulo outra vez
+// com outro endereço (o navegador guarda a falha do primeiro import) e redesenha a aba quando ele responder
+window.tentaNuvem = ev => {
+  const b = ev && ev.currentTarget; if (b) { b.disabled = true; b.textContent = "Tentando…"; }
+  import(`./nuvem.js?v=28&r=${Date.now()}`).catch(() => {}).finally(() => setTimeout(() => { renderAtual(); renderConta(); }, 400));
+};
 if (window.nuvem) nuvemInicia();
 window.addEventListener("focus", () => nuvemAgenda(1200));
 window.addEventListener("pageshow", () => nuvemAgenda(1200));
@@ -2833,7 +2844,7 @@ function rkPlacar(e, d, v, maxO, quando, soTitulo) {
 }
 async function renderRanking() {
   const el = $("rkBody"), n = window.nuvem;
-  if (!n) { el.innerHTML = `<div class="x-top"><h1>Ranking</h1></div><p class="rk-lead">Não consegui falar com a nuvem agora. Confira a internet e abra de novo.</p>`; return; }
+  if (!n) { el.innerHTML = `<div class="x-top"><h1>Ranking</h1></div><p class="rk-lead">Não consegui falar com a nuvem agora. Confira a internet e tente de novo.</p><button class="add-btn rk-tenta" type="button">Tentar de novo</button>`; el.querySelector(".rk-tenta").onclick = tentaNuvem; return; }
   await n.pronto;
   const e = n.estado;
   if (!e.conectado || !e.grupos.length) { el.innerHTML = `<div></div>`; renderEntrada(el.lastElementChild, e); return; }
@@ -3054,7 +3065,7 @@ function gSheetCriar(e) {
 // ---------- Configurações → Conta na nuvem ----------
 function renderConta() {
   const el = $("contaBox"), n = window.nuvem; if (!el) return;
-  if (!n) { el.innerHTML = `<div class="set-note" style="margin-top:0">A nuvem não carregou (sem internet?). O progresso continua salvo neste aparelho.</div>`; return; }
+  if (!n) { el.innerHTML = `<div class="set-note" style="margin-top:0"><span class="sem-min">A nuvem não carregou (sem internet?). O progresso continua salvo neste aparelho.</span><span class="so-min">Sem conexão. O progresso segue salvo aqui.</span></div><button class="add-btn rk-tenta" type="button">Tentar de novo</button>`; el.querySelector(".rk-tenta").onclick = tentaNuvem; return; }
   const e = n.estado;
   const IC = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const I_ENTRA = IC('<path d="M10 16.5 14.5 12 10 7.5"/><path d="M14.5 12H3.5"/><path d="M14 4h4.5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H14"/>'), I_MAIL = IC('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>'),

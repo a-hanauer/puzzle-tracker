@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cordel">
 <title>CORDEL — palavras de um tema, ligadas como num fio</title>
 <link rel="icon" type="image/png" href="icon.png?v=39">
-<script src="../comum/tema.js?v=293"></script>
+<script src="../comum/tema.js?v=294"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <link rel="apple-touch-icon" href="icon.png?v=39">
@@ -157,6 +157,13 @@
   .palavras .pa { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 12px; border-radius: 99px;
     background: var(--tema); color: var(--tema-ink); font-weight: 700; font-size: .84rem; line-height: 1; white-space: nowrap; }
   .palavras .pa.pk { background: var(--chave); color: var(--chave-ink); letter-spacing: .06em; }
+  /* "Como jogar" curto do minimalista (13/12/2026): a mesma linha de pontos da palavra achada e as etiquetas de tamanho */
+  .cd-demo { display: flex; justify-content: center; align-items: flex-end; gap: 28px; margin: 14px 0 4px; }
+  .cd-demo figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: .69rem; font-weight: 700; color: var(--m-sub, var(--muted)); }
+  .cd-demo svg { width: 96px; height: 96px; display: block; }
+  .cd-demo .lt text { font: 900 34px var(--m-num, inherit); fill: var(--m-ink, var(--ink)); text-anchor: middle; dominant-baseline: central; }
+  .cd-demo .lk line { stroke: var(--m-ink, var(--ink)); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 6.5; }
+  .cd-tags { display: flex; gap: 6px; height: 96px; align-items: center; }
 </style>
 <link rel="preload" href="fontes/CaesarDressing-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../comum/cabecalho.css?v=184">
@@ -205,7 +212,7 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Ligue letras vizinhas (lados e diagonais) para formar as palavras escondidas. Todas as letras são usadas uma vez. Arraste ou toque letra por letra; o número embaixo é o tamanho da palavra. A dica marca o começo e o fim de uma palavra.</p></div>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Ligue letras vizinhas (lados e diagonais) para formar as palavras escondidas. Todas as letras são usadas uma vez. Arraste ou toque letra por letra; o número embaixo é o tamanho da palavra. A dica marca o começo e o fim de uma palavra.</p><div class="cd-demo" aria-hidden="true"><figure><svg viewBox="0 0 150 150"><g class="lk"><line x1="42.0" y1="25.0" x2="58.0" y2="25.0"/><line x1="92.0" y1="25.0" x2="108.0" y2="25.0"/><line x1="125.0" y1="42.0" x2="125.0" y2="58.0"/></g><g class="lt"><text x="25" y="25">C</text><text x="75" y="25">A</text><text x="125" y="25">S</text><text x="25" y="75">O</text><text x="75" y="75">R</text><text x="125" y="75">A</text><text x="25" y="125">M</text><text x="75" y="125">O</text><text x="125" y="125">L</text></g></svg>CASA: letras vizinhas</figure><figure><div class="cd-tags"><span class="et tema">4</span><span class="et">5</span><span class="et">3</span></div>achada · faltam</figure></div></div>
     <p class="ajuda-full">Divida o tabuleiro nas palavras escondidas.</p>
     <ul class="ajuda-full">
       <li>Ligue letras <b>vizinhas</b> (para os lados, para cima, para baixo ou na diagonal): arraste o dedo, ou toque letra por letra e toque de novo na última para enviar.</li>
