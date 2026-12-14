@@ -613,6 +613,22 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   `v: 2`, na rotação da solução) e `livre.json`. Partida salva de outro desafio no mesmo dia é descartada, com o tempo nas
   estatísticas (`loadDaily`).
 
+## Almanaque (pasta `almanaque/`, id `almanaque`, desde 14/12/2026; em teste)
+
+- Adivinhar o **ano exato** de acontecimentos (1500–2020). Começa com 1 pista; cada chute errado diz só **antes/depois**
+  (o dono recusou faixas de temperatura e zoom: "entrega demais") e abre a próxima pista, da mais difícil para a mais fácil.
+  Depois da última pista sobra 1 chute. Pistas por nível (seg → dom): 6, 6, 6, 5, 5, 4, 4.
+- Entrada = **só a fita** (linha do tempo sob agulha fixa, 10 px por ano, arrasto com inércia; toque de cada lado da agulha = ±1 ano).
+  Sem teclado, sem rodas e sem o mapa de visão geral (o dono achou as duas fitas redundantes). Pista nova em destaque (`#destaque`), antigas em lista curta.
+- Tema: almanaque de farmácia (papel creme, preto e vermelho; Playfair Display, Libre Caslon Text). Minimalista: destaque e fita em área de pontos,
+  agulha vermelha (agora), verde quando acerta.
+- `pistas.json`: banco por ano (`[categoria, texto, chave]`, da mais difícil para a mais fácil, 7–8 por ano). Conferido com as páginas de ano da
+  Wikipédia em/pt (`confere.py`, cache em `.cache-wiki/`, ignorado) e com os artigos do assunto (`confere2.py`); a pt.wikipedia tem erros nas páginas de ano.
+- `gerador.mjs` → `desafios.json` (60 dias, #1 = 14/12/2026): seg–qui só anos recentes (desde 1950/1930/1900/1880), sexta desde 1800, sábado e domingo
+  podem ser antes de 1800 (só anos do banco); ano não volta antes de 60 dias, nem a mesma década dois dias seguidos. Dias publicados não mudam.
+- Salva `almanaque:dia:N` (`chutes`, `done`, `won`, `tries`, `max`); `almanaque:stats.tries[N]` (null = perdeu). Ranking e painel como o Sando
+  (`tipo: "tries"`, quem não acertou vai para o fim). Jogo livre (toque longo no nome): ano sorteado do banco, pistas escolhidas como no gerador.
+
 ## Brigadeiro (no lugar da Panelinha desde 17/10/2026)
 
 - Inclinar a assadeira (7 × 8): cada seta faz TODOS os brigadeiros rolarem juntos até bater (chocolate, borda, outro doce,

@@ -14,7 +14,7 @@ import re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GAMES = ["sando", "5pila", "eclipse", "novelo", "azulejo", "cordel", "brigadeiro", "cruzadinha", "cortado", "geranio", "cofre"]
+GAMES = ["sando", "5pila", "eclipse", "novelo", "azulejo", "cordel", "brigadeiro", "cruzadinha", "cortado", "geranio", "cofre", "almanaque"]
 HTMLS = ["index.html"] + [f"{g}/index.html" for g in GAMES]
 CSS = ["index.html", "comum/cabecalho.css", "comum/minimal.css"]
 LIMIAR = 1.6

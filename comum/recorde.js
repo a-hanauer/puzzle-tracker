@@ -74,9 +74,9 @@
      partida, junta o resultado de quem joga (lido do próprio jogo) com os dos amigos e mostra a posição no grupo.
      Sem grupo (ou sem conta), não aparece nada. */
   var PASTA = { engrenagem: "engrenagem", eclipse: "eclipse", novelo: "novelo", azulejo: "retalhos", cortado: "pingado", cordel: "cordel", cruzadinha: "cruzadinha",
-    geranio: "girassol", brigadeiro: "brigadeiro", sando: "sanduba", "5pila": "quinhentos" };
+    geranio: "girassol", brigadeiro: "brigadeiro", sando: "sanduba", "5pila": "quinhentos", almanaque: "almanaque" };
   var EPOCA = { engrenagem: [2026, 10, 27], eclipse: [2026, 8, 27], novelo: [2026, 8, 28], retalhos: [2026, 8, 28], pingado: [2026, 8, 28], cordel: [2026, 9, 4],
-    cruzadinha: [2026, 9, 10], brigadeiro: [2026, 9, 17], girassol: [2026, 10, 4] };
+    cruzadinha: [2026, 9, 10], brigadeiro: [2026, 9, 17], girassol: [2026, 10, 4], almanaque: [2026, 11, 14] };
   var MED = ["🥇", "🥈", "🥉"];
   function hojeK() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -97,6 +97,7 @@
     var n = Math.round((d - new Date(ep[0], ep[1], ep[2])) / 86400000) + 1, p = ler(id + ":dia:" + n);
     if (!p || !p.done) return null;
     if (id === "girassol") return { tipo: "pts", valor: p.pts || 0, won: true, dica: !!p.dica };
+    if (id === "almanaque") return { tipo: "tries", valor: p.tries, max: p.max || 7, won: !!p.won, dica: false };
     if (id === "brigadeiro") return { tipo: "inc", valor: p.inc, won: true, max: p.min || 0, dica: !!p.dica };
     return { tipo: "time", valor: p.time, won: true, dica: !!p.dica };
   }

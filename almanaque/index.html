@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="gh-carregando" data-espera data-fixa>
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f1e8d3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Almanaque">
+<title>ALMANAQUE — em que ano foi?</title>
+<link rel="icon" type="image/png" href="icon.png?v=1">
+<script src="../comum/tema.js?v=295"></script>
+<script src="../comum/cabecalho.js?v=172"></script>
+<link rel="apple-touch-icon" href="icon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Almanaque (14/12/2026): adivinhar o ano por acontecimentos. Página de almanaque de farmácia — papel creme,
+     impressão a duas cores (preto e vermelho). O ano é escolhido só na fita (a linha do tempo corre sob uma agulha
+     fixa, de 1500 a 2020); cada chute errado diz só "antes" ou "depois" e abre a próxima pista. */
+  :root {
+    --papel: #f1e8d3; --papel-2: #e6dbc0; --tinta: #221b14; --sub: #6f6352; --fraco: #a99b7f; --verm: #a8261d; --linha: #cbbd9c;
+    --on-verm: #fff8ea; --sup: #f8f2e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --papel: #17130f; --papel-2: #241e18; --tinta: #efe4cc; --sub: #a39579; --fraco: #6a5f4e; --verm: #e0574a; --linha: #3b3228;
+      --on-verm: #1a0f0c; --sup: #241e18;
+    }
+  }
+  :root[data-theme="dark"] {
+    --papel: #17130f; --papel-2: #241e18; --tinta: #efe4cc; --sub: #a39579; --fraco: #6a5f4e; --verm: #e0574a; --linha: #3b3228;
+    --on-verm: #1a0f0c; --sup: #241e18;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body, a, button { touch-action: manipulation; }
+  html { height: 100%; background: var(--papel); -webkit-text-size-adjust: 100%; }
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  body {
+    margin: 0 auto; max-width: 520px; height: 100%; background: var(--papel); color: var(--tinta);
+    font-family: "Libre Caslon Text", Georgia, serif;
+    padding: calc(12px + env(safe-area-inset-top)) 16px max(10px, calc(env(safe-area-inset-bottom) - 8px));
+    display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
+  }
+  .gh .gh-brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; letter-spacing: .06em; }
+
+  /* ---------- pistas: as antigas em lista curta, a nova em destaque ---------- */
+  .pistas { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .antigas { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0 12px;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 14px); mask-image: linear-gradient(transparent 0, #000 14px); }
+  .antigas:empty { display: none; }
+  .ant { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; font-size: 14px; line-height: 1.35; color: var(--sub); }
+  .ant b { font-family: "Playfair Display", serif; font-weight: 900; color: var(--verm); opacity: .75; font-size: 15px; line-height: 1.25; }
+  .destaque { position: relative; padding: 14px 0 16px; border-top: 1px solid var(--linha); }
+  .antigas:empty + .destaque { border-top: 0; }
+  .d-topo { display: flex; align-items: baseline; gap: 10px; font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--verm); }
+  .d-topo .de { color: var(--sub); font-weight: 600; letter-spacing: .06em; margin-left: auto; }
+  .d-txt { margin: 6px 0 0; font-size: 21px; line-height: 1.3; font-weight: 700; text-wrap: pretty; }
+  .d-num { font-family: "Playfair Display", serif; font-weight: 900; font-size: 15px; letter-spacing: 0; }
+  .entra { animation: entra .45s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- fita (a linha do tempo é o controle do ano): a fita corre sob a agulha fixa ---------- */
+  .fita-box { margin: 0 -16px; padding: 12px 0 0; border-top: 1px solid var(--linha); }
+  .f-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 18px; padding: 0 16px;
+    font-family: "Noto Sans", sans-serif; font-size: 12.5px; color: var(--sub); }
+  .f-topo b { color: var(--tinta); }
+  .f-topo .ult { color: var(--verm); font-weight: 700; }
+  .ano-grande { text-align: center; font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 48px; line-height: 1; margin: 10px 0 4px;
+    font-variant-numeric: lining-nums tabular-nums; transition: opacity .15s; }
+  .ano-grande.fora { opacity: .35; }
+  .ano-grande.certo { color: var(--verm); }
+  .fita { position: relative; height: 70px; touch-action: none; cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+  .fita svg { display: block; width: 100%; height: 100%; }
+  .agulha { position: absolute; left: 50%; top: 0; height: 44px; width: 3px; margin-left: -1.5px; background: var(--verm); border-radius: 2px; pointer-events: none; }
+  .agulha::before { content: ""; position: absolute; left: 50%; top: -1px; margin-left: -6px; border: 6px solid transparent; border-top: 7px solid var(--verm); border-bottom: 0; }
+  .ft-base { stroke: var(--tinta); stroke-width: 1.2; }
+  .ft-t { stroke: var(--sub); stroke-width: 1; }
+  .ft-t.m { stroke: var(--tinta); }
+  .ft-t.g { stroke: var(--tinta); stroke-width: 1.6; }
+  .ft-rot { font-family: "Noto Sans", sans-serif; font-size: 12px; font-weight: 600; fill: var(--sub); text-anchor: middle; }
+  .ft-x { fill: var(--tinta); opacity: .08; }
+  .ft-m { stroke: var(--tinta); stroke-width: 2; }
+  .ft-mr { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
+  .ft-fim { stroke: var(--tinta); stroke-width: 2; }
+  body.acabou .fita { cursor: default; }
+
+  .carimbar { display: block; width: 100%; height: 52px; margin-top: 12px; border: none; border-radius: 12px; background: var(--verm); color: var(--on-verm); cursor: pointer;
+    font-family: "Playfair Display", serif; font-weight: 900; font-size: 18px; letter-spacing: .08em; }
+  .carimbar:active { transform: translateY(2px); }
+  .contas { display: flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 20px; font-family: "Noto Sans", sans-serif; font-size: 12px; color: var(--sub); }
+  .contas i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--fraco); }
+  .contas i.on { background: var(--tinta); border-color: var(--tinta); }
+  .contas i.ex { border-style: dashed; }
+  .contas span { margin-left: auto; }
+  body.acabou .carimbar, body.acabou .contas { display: none; }
+  .gh-fim { margin-top: 12px; }
+  .treme { animation: treme .35s; }
+  @keyframes treme { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+  /* ---------- janelas ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 15, 10, .42); backdrop-filter: blur(3px); }
+  .overlay.open { display: flex; animation: fade .2s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .modal { width: 100%; max-width: 400px; max-height: 88vh; overflow: auto; background: var(--sup); border-radius: 22px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .modal h2 { margin: 0 0 12px; font-family: "Playfair Display", serif; font-size: 1.3rem; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+  .modal .close { border: none; background: var(--papel-2); color: var(--sub); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+  .modal p, .modal li { font-size: .95rem; line-height: 1.5; color: var(--tinta); }
+  .modal ul { padding-left: 20px; margin: 8px 0; }
+  .modal li { margin: 4px 0; }
+  .aj-demo { margin: 14px 0 6px; padding: 12px; border-radius: 12px; background: var(--papel); font-family: "Noto Sans", sans-serif; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .aj-demo b { color: var(--tinta); }
+  .aj-demo .v { color: var(--verm); font-weight: 700; }
+
+  /* fim: o ano, as pistas que você viu e as que sobraram */
+  .fim .fim-time { font-family: "Playfair Display", serif; font-weight: 900; font-size: 3.4rem; color: var(--verm); letter-spacing: 0; }
+  .fim .fim-time.perdeu { color: var(--tinta); }
+  .fim-lista { text-align: left; }
+  .fim-lista h3 { font-family: "Noto Sans", sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--verm); margin: 18px 0 8px; }
+  .fim-lista ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .fim-lista li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.4; margin: 0; }
+  .fim-lista li b { font-family: "Playfair Display", serif; font-weight: 900; color: var(--verm); }
+  .fim-lista li.nao { color: var(--sub); }
+  .fim-lista li .c { display: block; font-family: "Noto Sans", sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fraco); }
+
+  /* ================= minimalista ================= */
+  [data-minimal] body { font-family: var(--m-txt); }
+  [data-minimal] .ant { font-size: 12px; color: var(--m-sub); }
+  [data-minimal] .ant b { font-family: var(--m-num); font-weight: 800; color: var(--m-sub); opacity: 1; font-size: 13px; }
+  [data-minimal] .destaque { border: 0; background: var(--m-tx) !important; padding: 12px 12px 14px; }
+  [data-minimal] .d-topo { font-family: var(--m-txt); font-weight: 400; letter-spacing: .06em; color: var(--m-sub); }
+  [data-minimal] .d-topo .de { color: var(--m-sub); font-weight: 400; }
+  [data-minimal] .d-topo .d-num { font-family: var(--m-num); font-weight: 800; color: var(--m-red); font-size: 15px; }
+  [data-minimal] .d-txt { font-size: 16px; line-height: 1.45; }
+  [data-minimal] .entra { animation: none; }
+  [data-minimal] .fita-box { border-top: 0; }
+  [data-minimal] .f-topo { font-family: var(--m-txt); color: var(--m-sub); font-size: 12px; }
+  [data-minimal] .f-topo b, [data-minimal] .f-topo .ult { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .ano-grande { font-family: var(--m-num); font-weight: 800; font-size: 44px; transition: none; }
+  [data-minimal] .ano-grande.certo { color: var(--m-ok); }
+  [data-minimal] .fita { background: var(--m-tx) !important; }
+  [data-minimal] .agulha { background: var(--m-red); border-radius: 0; width: 2px; margin-left: -1px; }
+  [data-minimal] .agulha::before { border-top-color: var(--m-red); }
+  [data-minimal] body.acabou .agulha { background: var(--m-ok); }
+  [data-minimal] body.acabou .agulha::before { border-top-color: var(--m-ok); }
+  [data-minimal] .ft-base { stroke: var(--m-ink); }
+  [data-minimal] .ft-t { stroke: var(--m-fraco); }
+  [data-minimal] .ft-t.m, [data-minimal] .ft-t.g { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .ft-rot { font-family: var(--m-txt); font-weight: 400; fill: var(--m-sub); }
+  [data-minimal] .ft-x { fill: var(--m-bg); opacity: .7; }
+  [data-minimal] .ft-m { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .ft-mr { font-family: var(--m-num); font-weight: 800; fill: var(--m-ink); font-size: 13px; }
+  [data-minimal] .ft-fim { stroke: var(--m-ink); }
+  [data-minimal] .carimbar { border-radius: 0; background: var(--m-ink); color: var(--m-bg); font-family: var(--m-num); font-weight: 800; font-size: 19px; }
+  [data-minimal] .contas { font-family: var(--m-txt); color: var(--m-sub); }
+  [data-minimal] .contas i { border-radius: 0; border: 1.2px solid var(--m-fraco); }
+  [data-minimal] .contas i.on { background: var(--m-ink); border-color: var(--m-ink); }
+  [data-minimal] .modal h2 { font-family: var(--m-num); font-weight: 800; }
+  [data-minimal] .aj-demo { border-radius: 0; background: var(--m-tx) !important; font-family: var(--m-txt); color: var(--m-sub); }
+  [data-minimal] .aj-demo b { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .aj-demo .v { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .fim .fim-time { font-family: var(--m-num); font-weight: 800; color: var(--m-ok); }
+  [data-minimal] .fim .fim-time.perdeu { color: var(--m-ink); }
+  [data-minimal] .fim-lista h3 { font-family: var(--m-txt); color: var(--m-sub); font-weight: 400; }
+  [data-minimal] .fim-lista li { font-size: 13px; }
+  [data-minimal] .fim-lista li b { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); }
+  [data-minimal] .fim-lista li .c { font-family: var(--m-txt); color: var(--m-sub); }
+</style>
+<link rel="stylesheet" href="../comum/cabecalho.css?v=184">
+<style>
+  :root { --fim-btn-bg: var(--verm); --fim-btn-ink: var(--on-verm); --gh-fim-ink: var(--on-verm); --mpad: 22px; --gh-ink: var(--tinta); --gh-muted: var(--sub); --gh-surface: var(--sup); --gh-track: var(--papel-2); --gh-accent: var(--verm); --gh-line: var(--linha); }
+</style>
+</head>
+<body>
+
+<header class="gh">
+  <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="gh-brand" href="./" aria-label="Almanaque — recarregar"><img src="icon.png?v=1" data-escuro="icon-escuro.png?v=1" alt=""><h1>ALMANAQUE</h1></a>
+  <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+</header>
+
+<div class="gh-meta">
+  <span class="gh-info" id="dayInfo"></span>
+  <label class="gh-free" title="Desafios extras, que não contam nas estatísticas">
+    <span>Jogo livre</span>
+    <input type="checkbox" id="freeToggle"><span class="gh-switch"></span>
+  </label>
+</div>
+
+<div class="pistas">
+  <div class="antigas" id="antigas"></div>
+  <div class="destaque" id="destaque" aria-live="polite"></div>
+</div>
+
+<div class="fita-box">
+  <div class="f-topo"><span id="fEsq"></span><span id="fDir"></span></div>
+  <div class="ano-grande" id="ano" aria-live="polite">1900</div>
+  <div class="fita" id="fita" role="slider" aria-label="Ano" aria-valuemin="1500" aria-valuemax="2020" tabindex="0"><svg id="ft" aria-hidden="true"></svg><div class="agulha"></div></div>
+</div>
+<button class="carimbar" id="carimbar">CARIMBAR</button>
+<div class="contas" id="contas"></div>
+<div class="gh-fim" id="fim"></div>
+
+<!-- Como jogar -->
+<div class="overlay" id="helpOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
+    <div class="ajuda-min">
+      <p>Descubra o ano. Arraste a fita até ele e carimbe. Errou: a fita diz se é antes ou depois e abre a próxima pista. Só vale o ano exato.</p>
+    </div>
+    <p class="ajuda-full">Todas as pistas aconteceram no <b>mesmo ano</b>, entre 1500 e 2020. Você começa com uma; a primeira é a mais difícil.</p>
+    <ul class="ajuda-full">
+      <li><b>Arraste a fita</b> até o ano e toque em <b>Carimbar</b>. Um toque de cada lado da agulha anda um ano.</li>
+      <li>Errou: o jogo diz só se o ano certo é <b>antes</b> ou <b>depois</b>, apaga o que ficou de fora e abre a <b>próxima pista</b>.</li>
+      <li>Depois da última pista ainda há <b>um chute</b>. Só vale o ano exato.</li>
+    </ul>
+    <div class="aj-demo">Chute <b>1950</b> → <span class="v">o ano é depois ▸</span><br>Chute <b>1975</b> → <span class="v">◂ antes</span> · agora fica entre <b>1951</b> e <b>1974</b></div>
+    <p class="ajuda-full">A semana fica mais difícil: de segunda a quarta são 6 pistas, na quinta e na sexta 5, no sábado e no domingo 4. Nos primeiros dias o ano é mais recente; no fim de semana pode ser bem antigo.</p>
+    <p class="ajuda-full">No fim, veja as pistas que você não usou e outros fatos do mesmo ano.</p>
+  </div>
+</div>
+
+<!-- Fim de jogo -->
+<div class="overlay" id="endOverlay">
+  <div class="modal fim" role="dialog" aria-modal="true">
+    <div class="fim-top"><button class="fim-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fim-art"><img src="icon.png?v=1" data-escuro="icon-escuro.png?v=1" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(60,40,20,.15)"></div>
+    <h2 class="fim-title" id="endTitle">Acertou!</h2>
+    <div class="fim-result"><div class="fim-time" id="endAno">1900</div><button class="fim-share" id="shareBtn" aria-label="Compartilhar resultado" title="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M7.5 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 17.5 11h-1"/></g><path class="ok" d="M5.5 12.5l4 4 9-9"/></svg></button></div>
+    <p class="fim-sub" id="endSub"></p>
+    <div class="fim-lista" id="endLista"></div>
+    <button class="fim-btn" id="againBtn" hidden>Jogar outro</button>
+    <div class="fim-count" id="nextBox">Próximo Almanaque em <b data-contagem>--:--:--</b></div>
+    <div data-proximo hidden></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const WEEK = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const LS = "almanaque:";
+  const EPOCA = [2026, 11, 14];                 // desafio #1 = segunda, 14/12/2026
+  const PISTAS = [6, 6, 6, 5, 5, 4, 4];          // pistas por nível (segunda → domingo); sempre +1 chute
+  const MIN = 1500, MAX = 2020;
+  const load = (k, d) => { try { const v = localStorage.getItem(LS + k); return v === null ? d : JSON.parse(v); } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch {} };
+  const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const dayNumber = () => Math.max(1, Math.round((today0() - new Date(EPOCA[0], EPOCA[1], EPOCA[2])) / 86400000) + 1);
+  const minimal = () => !!(window.jogosMinimal && jogosMinimal.on());
+
+  // ---------- estado ----------
+  // D = desafio { n, l, ano, pistas: [[cat, txt]], extras }; S = partida { chutes: [{ a, dir }], fim: null | "ganhou" | "perdeu" }
+  let D = null, N = 0, S = null, kind = "dia", dayNum = 0, DIAS = null, BANCO = null;
+
+  function abertas() { return S.fim ? Math.min(S.chutes.length, N) : Math.min(S.chutes.length + 1, N); }
+  function excl() {   // o que os chutes já tiraram: só antes/depois
+    let lo = MIN, hi = MAX;
+    S.chutes.forEach(c => { if (c.dir > 0) lo = Math.max(lo, c.a + 1); else if (c.dir < 0) hi = Math.min(hi, c.a - 1); });
+    return [lo, hi];
+  }
+
+  function persist() {
+    const r = {
+      ano: D.ano, chutes: S.chutes, pos: Math.round(pos), done: !!S.fim, won: S.fim === "ganhou", started: S.chutes.length > 0,
+      prog: [S.chutes.length, N + 1], tries: S.chutes.length, max: N + 1,
+    };
+    if (kind === "dia") {
+      save("dia:" + dayNum, r);
+      if (S.fim) {   // estatísticas do próprio jogo (tentativas por dia; perdeu = null)
+        const st = load("stats", { tries: {} });
+        st.tries[dayNum] = S.fim === "ganhou" ? S.chutes.length : null;
+        save("stats", st);
+      }
+    } else save("livre", { ...r, l: D.l });
+  }
+
+  // ---------- montar ----------
+  function setup(d, saved, k) {
+    kind = k; D = d; N = D.pistas.length;
+    if (saved && saved.ano !== D.ano) saved = null;
+    S = { chutes: saved && Array.isArray(saved.chutes) ? saved.chutes.slice() : [], fim: null };
+    if (saved && saved.done) S.fim = saved.won ? "ganhou" : "perdeu";
+    const now = new Date();
+    if (kind === "dia") { $("dayInfo").classList.remove("gh-nivel"); $("dayInfo").textContent = `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${D.l} de 7`; }
+    else ghNivel($("dayInfo"), { niveis: NIVEIS, atual: D.l, aoMudar: l => newFree(l), aoSortear: () => newFree() });
+    pos = S.fim ? D.ano : (saved && saved.pos >= MIN && saved.pos <= MAX ? saved.pos : 1900);
+    cancelAnimationFrame(raf);
+    desenhaPistas(false); desenhaFita(); desenhaTopo(); desenhaContas(); renderFim();
+  }
+
+  function loadDaily() {
+    dayNum = dayNumber();
+    const d = DIAS.dias[Math.min(dayNum, DIAS.dias.length) - 1];
+    setup(d, load("dia:" + dayNum, null), "dia");
+    persist();
+  }
+
+  // jogo livre: um ano sorteado do banco, com as pistas escolhidas como no gerador
+  const NIVEIS = [1, 2, 3, 4, 5, 6, 7].map(l => ({ v: l, rotulo: `Nível ${l}`, curto: String(l) }));
+  const DESDE = [1950, 1930, 1900, 1880, 1800, 1500, 1500];
+  function escolhe(lista, n, l) {
+    const k = lista.length;
+    let idx;
+    if (l <= 3) idx = Array.from({ length: n }, (_, i) => k - n + i);
+    else { const ini = l <= 5 ? 1 : 0; idx = Array.from({ length: n }, (_, i) => Math.round(ini + i * (k - 1 - ini) / (n - 1))); }
+    const usadas = new Set(idx);
+    return { pistas: idx.map(i => lista[i].slice(0, 2)), extras: lista.filter((_, i) => !usadas.has(i)).map(p => p.slice(0, 2)) };
+  }
+  function desafioLivre(l, ano) {
+    const anos = Object.keys(BANCO).filter(a => a !== "_" && +a >= DESDE[l - 1] && (l >= 6 || +a >= 1800));
+    if (ano == null || !BANCO[ano]) { let a; do { a = anos[Math.floor(Math.random() * anos.length)]; } while (anos.length > 1 && +a === S?.ano); ano = +a; }
+    return { n: 0, l, ano: +ano, ...escolhe(BANCO[ano], PISTAS[l - 1], l) };
+  }
+  async function loadFree(forceNew) {
+    if (!BANCO) BANCO = await fetch("pistas.json").then(r => r.json());
+    const nivel = load("nivel-livre", 4), saved = load("livre", null);
+    const d = !forceNew && saved && !saved.done && saved.l === nivel ? desafioLivre(nivel, saved.ano) : desafioLivre(nivel);
+    setup(d, saved && saved.ano === d.ano && !forceNew ? saved : null, "livre");
+    persist();
+  }
+  function newFree(nivel) { if (nivel) save("nivel-livre", nivel); closeAll(); loadFree(true); }
+  $("freeToggle").addEventListener("change", async e => {
+    closeAll();
+    if (e.target.checked) await loadFree(false); else loadDaily();
+  });
+
+  // ---------- pistas ----------
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function desenhaPistas(nova) {
+    const k = abertas(); let h = "";
+    for (let i = 0; i < k - 1; i++) h += `<div class="ant"><b>${i + 1}</b><span>${esc(D.pistas[i][1])}</span></div>`;
+    $("antigas").innerHTML = h; $("antigas").scrollTop = 1e6;
+    const p = D.pistas[k - 1];
+    $("destaque").innerHTML = `<div class="d-topo"><span class="d-num">${k}</span><span>${esc(p[0])}</span><span class="de">pista ${k} de ${N}</span></div><p class="d-txt">${esc(p[1])}</p>`;
+    if (nova) { const d = $("destaque"); d.classList.remove("entra"); void d.offsetWidth; d.classList.add("entra"); }
+  }
+
+  // ---------- fita ----------
+  const PX = 10, H = 70;
+  let pos = 1900, raf = 0;
+  function desenhaFita() {
+    const svg = $("ft"), W = svg.clientWidth || 390; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const c = W / 2, x = a => c + (a - pos) * PX, j = excl(), Y = 44;
+    const a0 = Math.max(MIN, Math.floor(pos - c / PX) - 1), a1 = Math.min(MAX, Math.ceil(pos + c / PX) + 1);
+    let h = "";
+    if (S.chutes.length && !S.fim) {
+      if (j[0] > MIN) h += `<rect class="ft-x" x="${x(MIN - .5)}" y="0" width="${(j[0] - MIN) * PX}" height="${Y}"/>`;
+      if (j[1] < MAX) h += `<rect class="ft-x" x="${x(j[1] + .5)}" y="0" width="${(MAX - j[1]) * PX}" height="${Y}"/>`;
+    }
+    h += `<line class="ft-base" x1="${Math.max(0, x(MIN))}" x2="${Math.min(W, x(MAX))}" y1="${Y}" y2="${Y}"/>`;
+    for (let a = a0; a <= a1; a++) {
+      const g = a % 10 === 0, m = a % 5 === 0, t = g ? 18 : m ? 12 : 7;
+      h += `<line class="ft-t${g ? " g" : m ? " m" : ""}" x1="${x(a)}" x2="${x(a)}" y1="${Y - t}" y2="${Y}"/>`;
+      if (g) h += `<text class="ft-rot" x="${x(a)}" y="${Y + 18}">${a}</text>`;
+    }
+    if (x(MIN) > 0) h += `<line class="ft-fim" x1="${x(MIN)}" x2="${x(MIN)}" y1="${Y - 30}" y2="${Y}"/>`;
+    if (x(MAX) < W) h += `<line class="ft-fim" x1="${x(MAX)}" x2="${x(MAX)}" y1="${Y - 30}" y2="${Y}"/>`;
+    S.chutes.forEach(ch => {
+      if (ch.dir === 0 || ch.a < a0 - 3 || ch.a > a1 + 3) return;
+      h += `<line class="ft-m" x1="${x(ch.a)}" x2="${x(ch.a)}" y1="16" y2="${Y}"/>`;
+      if (Math.abs(x(ch.a) - c) > 18) h += `<text class="ft-mr" x="${x(ch.a)}" y="11">${ch.a}</text>`;   // sob a agulha o rótulo some (o topo já diz o ano)
+    });
+    svg.innerHTML = h;
+    const ano = Math.round(pos), e = $("ano");
+    e.textContent = ano;
+    e.classList.toggle("fora", !S.fim && S.chutes.length > 0 && (ano < j[0] || ano > j[1]));
+    e.classList.toggle("certo", S.fim === "ganhou");
+    $("fita").setAttribute("aria-valuenow", ano);
+  }
+  function vaiPara(alvo, ms) {   // anima a fita até um ano
+    cancelAnimationFrame(raf); alvo = Math.max(MIN, Math.min(MAX, alvo));
+    const de = pos, t0 = performance.now(); ms = Math.max(1, minimal() ? Math.min(ms, 90) : ms);
+    const f = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); pos = de + (alvo - de) * e; desenhaFita(); if (p < 1) raf = requestAnimationFrame(f); else guardaPos(); };
+    f(t0);
+  }
+  let tPos = 0;
+  function guardaPos() { clearTimeout(tPos); tPos = setTimeout(() => { if (!S.fim) persist(); }, 400); }
+  window.almanaqueDefine = a => { cancelAnimationFrame(raf); pos = Math.max(MIN, Math.min(MAX, a)); desenhaFita(); };   // testes
+  // arrastar a fita: corre com o dedo e segue com a inércia; toque à esquerda/direita da agulha = um ano
+  (function () {
+    const el = $("fita");
+    let ativo = false, x0 = 0, p0 = 0, mov = 0, amostras = [];
+    const mole = p => p < MIN ? MIN - (MIN - p) * .3 : p > MAX ? MAX + (p - MAX) * .3 : p;
+    el.addEventListener("pointerdown", ev => {
+      if (S.fim) return; cancelAnimationFrame(raf); ativo = true;
+      try { el.setPointerCapture(ev.pointerId); } catch {}
+      x0 = ev.clientX; p0 = pos; mov = 0; amostras = [{ t: ev.timeStamp, x: ev.clientX }];
+    });
+    el.addEventListener("pointermove", ev => {
+      if (!ativo) return; const dx = ev.clientX - x0; mov = Math.max(mov, Math.abs(dx));
+      pos = mole(p0 - dx / PX); amostras.push({ t: ev.timeStamp, x: ev.clientX }); if (amostras.length > 6) amostras.shift(); desenhaFita();
+    });
+    function solta(ev) {
+      if (!ativo) return; ativo = false;
+      if (mov < 6) {
+        const b = el.getBoundingClientRect(), d = ev.clientX - (b.left + b.width / 2);
+        if (Math.abs(d) > 14) { vaiPara(Math.round(pos) + (d > 0 ? 1 : -1), 160); if (window.jogosHaptico) jogosHaptico(); } else vaiPara(Math.round(pos), 120);
+        return;
+      }
+      const a = amostras[0], z = amostras[amostras.length - 1], dt = Math.max(1, z.t - a.t);
+      let v = ev.timeStamp - z.t > 80 ? 0 : -(z.x - a.x) / dt / PX, ult = performance.now();
+      v = Math.max(-.5, Math.min(.5, v));   // teto: um peteleco forte anda uns 140 anos
+      const f = t => {
+        const d = t - ult; ult = t; pos += v * d; v *= Math.pow(.9965, d);
+        if (pos < MIN || pos > MAX) v = 0;
+        if (Math.abs(v) < .004) { vaiPara(Math.round(pos), 160); return; }
+        desenhaFita(); raf = requestAnimationFrame(f);
+      };
+      raf = requestAnimationFrame(f);
+    }
+    el.addEventListener("pointerup", solta); el.addEventListener("pointercancel", solta);
+    el.addEventListener("keydown", ev => {
+      if (S.fim) return;
+      const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -10, ArrowUp: 10, PageDown: -10, PageUp: 10 }[ev.key];
+      if (passo) { ev.preventDefault(); vaiPara(Math.round(pos) + passo, 120); }
+      else if (ev.key === "Enter") { ev.preventDefault(); carimba(); }
+    });
+  })();
+  function desenhaTopo() {
+    const ult = S.chutes[S.chutes.length - 1], j = excl();
+    if (S.fim) { $("fEsq").innerHTML = S.fim === "ganhou" ? "<b>acertou</b>" : "era este o ano"; $("fDir").innerHTML = ""; return; }
+    $("fEsq").innerHTML = ult ? `<span class="ult">${ult.a}</span> · o ano é <b>${ult.dir > 0 ? "depois ▸" : "◂ antes"}</b>` : "arraste a fita para escolher o ano";
+    $("fDir").innerHTML = S.chutes.length ? `entre <b>${j[0]}</b> e <b>${j[1]}</b>` : "";
+  }
+
+  // ---------- chutes ----------
+  function desenhaContas() {
+    const usados = S.chutes.length, resta = N + 1 - usados; let h = "";
+    for (let i = 0; i < N + 1; i++) h += `<i class="${i < usados ? "on" : ""}${i === N ? " ex" : ""}"></i>`;
+    h += `<span>${resta === 1 ? "último chute" : resta + " chutes"}</span>`;
+    $("contas").innerHTML = h;
+  }
+  function carimba() {
+    if (S.fim) return;
+    cancelAnimationFrame(raf);
+    const a = Math.round(pos);
+    if (S.chutes.some(c => c.a === a)) {
+      const d = $("ano"); d.classList.remove("treme"); void d.offsetWidth; d.classList.add("treme");
+      $("fEsq").innerHTML = `<span class="ult">${a}</span> · já foi`; return;
+    }
+    if (window.jogosHaptico) jogosHaptico(true);
+    if (a === D.ano) { S.chutes.push({ a, dir: 0 }); return acaba(true); }
+    S.chutes.push({ a, dir: D.ano > a ? 1 : -1 });
+    if (S.chutes.length > N) return acaba(false);
+    persist();
+    desenhaPistas(true); desenhaFita(); desenhaTopo(); desenhaContas();
+  }
+  $("carimbar").addEventListener("click", carimba);
+
+  function acaba(ganhou) {
+    S.fim = ganhou ? "ganhou" : "perdeu";
+    persist();
+    vaiPara(D.ano, ganhou ? 0 : 500);
+    desenhaPistas(false); desenhaTopo(); desenhaContas(); renderFim();
+    const abre = () => setTimeout(openEnd, window.fimEspera ? fimEspera(ganhou ? 350 : 700) : 500);
+    if (ganhou && window.celebrar) celebrar("almanaque", { alvo: document.querySelector(".fita-box") }).then(abre); else abre();
+  }
+
+  // ---------- fim ----------
+  function recordeHoje() { return kind === "dia" && S.fim === "ganhou" && window.recordePalavras ? recordePalavras("almanaque", S.chutes.length) : null; }
+  function renderFim() {
+    document.body.classList.toggle("acabou", !!S.fim);
+    ghFim($("fim"), !S.fim ? null : {
+      img: "icon.png?v=1", imgEscuro: "icon-escuro.png?v=1", nome: "Almanaque",
+      titulo: S.fim === "ganhou" ? (recordeHoje() ? "novo recorde" : "Almanaque completo") : "Não foi dessa vez",
+      sub: S.fim === "ganhou" ? `${S.chutes.length}/${N + 1} chutes` : String(D.ano),
+      perdeu: S.fim !== "ganhou", diario: kind === "dia",
+      aoTocar: () => { if (kind === "livre") newFree(); else openEnd(); },
+    });
+  }
+  function shareText() {
+    const marcas = S.chutes.map(c => c.dir === 0 ? "🟥" : "⬜").join("") + "⬛".repeat(Math.max(0, N + 1 - S.chutes.length));
+    return `Almanaque #${dayNum} · ${S.fim === "ganhou" ? S.chutes.length : "X"}/${N + 1}\n📜 ${marcas}`;
+  }
+  function openEnd() {
+    const ganhou = S.fim === "ganhou", usadas = abertas();
+    $("endTitle").textContent = ganhou ? "Acertou!" : "Não foi dessa vez";
+    $("endTitle").classList.toggle("perdeu", !ganhou);
+    $("endAno").textContent = D.ano;
+    $("endAno").classList.toggle("perdeu", !ganhou);
+    const pre = kind === "dia" ? `#${dayNum}` : "Jogo livre";
+    $("endSub").textContent = ganhou
+      ? `${pre} · ${S.chutes.length === 1 ? "de primeira" : `${S.chutes.length}º chute`} · ${usadas} de ${N} pistas`
+      : `${pre} · ${N} pistas e ${N + 1} chutes`;
+    let h = `<h3>Suas pistas</h3><ol>`;
+    for (let i = 0; i < usadas; i++) h += `<li><b>${i + 1}</b><span>${esc(D.pistas[i][1])}</span></li>`;
+    h += "</ol>";
+    const resto = D.pistas.slice(usadas).concat(D.extras || []);
+    if (resto.length) {
+      h += `<h3>Você sabia? Também em ${D.ano}</h3><ol>`;
+      resto.forEach(p => { h += `<li class="nao"><b>·</b><span><span class="c">${esc(p[0])}</span>${esc(p[1])}</span></li>`; });
+      h += "</ol>";
+    }
+    $("endLista").innerHTML = h;
+    const rec = recordeHoje();
+    if (window.seloRecorde) seloRecorde($("endSub"), rec && `Sua melhor partida · antes ${rec.antes} chutes`);
+    if (window.semanaFim) semanaFim($("endSub"), kind === "dia" ? semanaPalavras("almanaque", { tries: S.chutes.length, won: ganhou }) : null, "chutes");
+    $("shareBtn").hidden = kind !== "dia";
+    $("againBtn").hidden = kind === "dia";
+    $("nextBox").hidden = kind !== "dia";
+    openModal($("endOverlay"));
+  }
+  $("shareBtn").addEventListener("click", function () { ghCompartilhar(this, shareText()); });
+  $("againBtn").addEventListener("click", () => newFree());
+
+  // ---------- janelas ----------
+  function openModal(o) { o.classList.add("open"); }
+  function closeModal(o) { o.classList.remove("open"); }
+  function closeAll() { document.querySelectorAll(".overlay.open").forEach(closeModal); }
+  document.querySelectorAll(".overlay").forEach(o => {
+    o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-close]")) closeModal(o); });
+  });
+  $("helpBtn").addEventListener("click", () => openModal($("helpOverlay")));
+
+  addEventListener("resize", () => { if (S) desenhaFita(); });
+  // virou o dia com a página aberta: carrega o desafio novo
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && kind === "dia" && DIAS && dayNumber() !== dayNum) loadDaily(); });
+
+  // ---------- início ----------
+  fetch("desafios.json").then(r => r.json()).then(dados => {
+    DIAS = dados;
+    loadDaily();
+    if (!load("visto", false)) { save("visto", true); openModal($("helpOverlay")); }
+    requestAnimationFrame(() => window.ghPronto && ghPronto());
+  });
+})();
+</script>
+<script src="../comum/catalogo.js?v=178"></script>
+<script src="../comum/celebra.js?v=177"></script>
+<script src="../comum/recorde.js?v=179"></script>
+<script src="../comum/proximo.js?v=187" data-jogo="almanaque"></script>
+</body>
+</html>

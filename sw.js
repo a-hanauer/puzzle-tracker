@@ -1,6 +1,6 @@
 // Service worker do Jogos do Dia.
 // Deixa o painel e os jogos da casa instaláveis e funcionando offline (sempre tenta a versão mais nova primeiro).
-const CACHE = "jogos-do-dia-v495";
+const CACHE = "jogos-do-dia-v496";
 const FONTES = "fontes-externas-v1";   // não é apagado a cada versão
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./apple-touch-icon-minimal.png"];
 // Tudo o que os jogos da casa precisam para funcionar sem internet: páginas, scripts comuns,
@@ -18,6 +18,7 @@ const JOGOS = [
   "./brigadeiro/", "./brigadeiro/index.html", "./brigadeiro/desafios.json", "./brigadeiro/motor.mjs", "./brigadeiro/icon.png", "./brigadeiro/icon-escuro.png",
   "./cruzadinha/", "./cruzadinha/index.html", "./cruzadinha/desafios.json", "./cruzadinha/icon.png", "./cruzadinha/icon-escuro.png",
   "./geranio/", "./geranio/index.html", "./geranio/desafios.json", "./geranio/palavras.txt", "./geranio/icon.png", "./geranio/icon-escuro.png",
+  "./almanaque/", "./almanaque/index.html", "./almanaque/desafios.json", "./almanaque/pistas.json", "./almanaque/icon.png", "./almanaque/icon-escuro.png",
   "./cofre/", "./cofre/index.html", "./cofre/desafios.json", "./cofre/livre.json", "./cofre/motor.mjs", "./cofre/icon.png", "./cofre/icon-escuro.png",
   "./cordel/", "./cordel/index.html", "./cordel/desafios.json", "./cordel/palavras.txt", "./cordel/icon.png", "./cordel/icon-escuro.png",
 ];
