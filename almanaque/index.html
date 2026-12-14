@@ -55,21 +55,24 @@
     -webkit-mask-image: linear-gradient(transparent 0, #000 14px); mask-image: linear-gradient(transparent 0, #000 14px); }
   .pistas::-webkit-scrollbar { display: none; }
   .lista { margin-top: auto; display: flex; flex-direction: column; padding: 10px 0 12px; }
-  .ant, .falta { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; font-size: 14px; line-height: 1.35; padding: 4px 0; }
-  .ant { color: var(--sub); }
-  .ant b, .falta b { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 15px; line-height: 1.25; }
-  .ant b { color: var(--verm); opacity: .75; }
-  .falta { color: var(--fraco); font-size: 13px; }
-  .falta b { color: var(--fraco); }
-  .falta + .falta { border-top: 1px dashed color-mix(in srgb, var(--linha) 70%, transparent); }
+  /* trilha: cada pista que passou com o chute que veio dela (o ponto fica na linha do ano); as que faltam = marcadores vazios */
+  .tr { position: relative; padding: 4px 0 8px 24px; font-size: 14px; line-height: 1.35; color: var(--sub); }
+  .tr::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--linha); }
+  .tr:first-child::before { top: 8px; }
+  .tr .q { display: block; position: relative; margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--sub); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+  .tr .q::before { content: ""; position: absolute; left: -23px; top: 50%; margin-top: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--sub); }
+  .tr .q.ok { color: var(--ok, #1f7a43); } .tr .q.ok::before { background: var(--ok, #1f7a43); }
+  .tr.atual { padding-left: 0; color: var(--tinta); } .tr.atual::before { display: none; }
+  .tr.fut { height: 16px; padding: 0; }
+  .tr.fut::after { content: ""; position: absolute; left: 1px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--papel); border: 1.5px solid var(--fraco); }
+  .tr:not(.fut):last-child::before, .tr:has(+ .atual)::before { bottom: 16px; }   /* a linha termina no último ponto */
+  .tr.fut:last-child::before { bottom: 8px; }
   .destaque { position: relative; margin: 8px 0; padding: 14px 16px 16px; border-radius: 16px; background: var(--sup); box-shadow: var(--shadow); }
   .d-topo { display: flex; align-items: baseline; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verm); }
-  .d-topo .de { color: var(--sub); font-weight: 600; letter-spacing: .06em; margin-left: auto; }
+  .d-topo .ult { letter-spacing: .06em; }
   .d-txt { margin: 6px 0 0; font-size: 20px; line-height: 1.3; font-weight: 700; text-wrap: pretty; }
-  .d-num { font-family: "Playfair Display", serif; font-weight: 900; font-size: 15px; letter-spacing: 0; }
   .entra { animation: entra .45s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  body.acabou .falta { display: none; }
 
   /* ---------- fita (a linha do tempo é o controle do ano): a fita corre sob a agulha fixa ---------- */
   .fita-box { margin: 0 -16px; padding: 10px 0 0; border-top: 1px solid var(--linha); }
@@ -140,16 +143,16 @@
   /* ================= minimalista ================= */
   [data-minimal] body { font-family: var(--m-txt); }
   [data-minimal] .serif { font-family: var(--m-txt); }
-  [data-minimal] .ant { font-size: 12px; color: var(--m-sub); }
-  [data-minimal] .ant b, [data-minimal] .falta b { font-family: var(--m-num); font-weight: 800; font-size: 13px; opacity: 1; }
-  [data-minimal] .ant b { color: var(--m-sub); }
-  [data-minimal] .falta { color: var(--m-fraco); font-size: 12px; }
-  [data-minimal] .falta b { color: var(--m-fraco); }
-  [data-minimal] .falta + .falta { border-top: 0; }
+  [data-minimal] .tr { font-size: 12px; color: var(--m-sub); }
+  [data-minimal] .tr::before { width: 0; border-left: 1.2px dotted var(--m-fraco); background: none; }
+  [data-minimal] .tr .q { font-weight: 400; color: var(--m-ink); }
+  [data-minimal] .tr .q::before { border-radius: 0; background: var(--m-sub); }
+  [data-minimal] .tr .q.ok { color: var(--m-ok); } [data-minimal] .tr .q.ok::before { background: var(--m-ok); }
+  [data-minimal] .tr.atual { color: var(--m-ink); }
+  [data-minimal] .tr.fut::after { border-radius: 0; background: var(--m-bg); border: 1.2px solid var(--m-fraco); }
   [data-minimal] .destaque { border-radius: 0; box-shadow: none; background: var(--m-tx) !important; padding: 12px 12px 14px; }
   [data-minimal] .d-topo { font-weight: 400; letter-spacing: .06em; color: var(--m-sub); }
-  [data-minimal] .d-topo .de { color: var(--m-sub); font-weight: 400; }
-  [data-minimal] .d-topo .d-num { font-family: var(--m-num); font-weight: 800; color: var(--m-red); font-size: 15px; }
+  [data-minimal] .d-topo .ult { display: none; }   /* os marcadores vazios já dizem que é a última */
   [data-minimal] .d-txt { font-size: 16px; line-height: 1.45; }
   [data-minimal] .entra { animation: none; }
   [data-minimal] .fita-box { border-top: 0; }
@@ -224,7 +227,7 @@
       <p>Descubra o ano das pistas. Arraste a fita até ele e carimbe. Errou: o jogo diz se é antes ou depois e abre a próxima pista. Um chute por pista; só vale o ano exato.</p>
       <p>Nota: o número de chutes até acertar (1 é o máximo). Sem acertar: chutes + a distância do último chute.</p>
     </div>
-    <p class="ajuda-full">Todas as pistas aconteceram no <b>mesmo ano</b>, entre 1500 e 2020. Você começa com uma, a mais difícil; as que faltam aparecem apagadas.</p>
+    <p class="ajuda-full">Todas as pistas aconteceram no <b>mesmo ano</b>, entre 1500 e 2020. Você começa com uma, a mais difícil; cada chute fica marcado na trilha, embaixo da pista que veio antes dele.</p>
     <ul class="ajuda-full">
       <li><b>Arraste a fita</b> até o ano e toque em <b>Carimbar</b>. Um toque de cada lado da agulha anda um ano.</li>
       <li>Errou: o jogo diz só se o ano certo é <b>antes</b> ou <b>depois</b>, apaga o que ficou de fora e abre a <b>próxima pista</b>.</li>
@@ -382,12 +385,17 @@
   // ---------- pistas: abertas, a de agora em destaque e as que faltam ----------
   function desenhaPistas(nova) {
     const k = abertas(); let h = "";
-    for (let i = 0; i < k - 1; i++) h += `<div class="ant"><b>${i + 1}</b><span class="serif">${esc(D.pistas[i][1])}</span></div>`;
-    const p = D.pistas[k - 1];
-    h += `<div class="destaque" id="destaque"><div class="d-topo"><span class="d-num">${k}</span><span>${esc(p[0])}</span><span class="de">${k === N && !S.fim ? "última pista · último chute" : `pista ${k} de ${N}`}</span></div><p class="d-txt serif">${esc(p[1])}</p></div>`;
-    for (let i = k; i < N; i++) h += `<div class="falta"><b>${i + 1}</b><span>${i === k ? "abre no próximo chute" : i === N - 1 ? "última pista" : "pista " + (i + 1)}</span></div>`;
+    const chute = i => { const c = S.chutes[i]; return c ? `<span class="q${c.dir === 0 ? " ok" : ""}">${c.a} ${c.dir > 0 ? "▸" : c.dir < 0 ? "◂" : "✓"}</span>` : ""; };
+    const passou = S.fim ? k : k - 1;   // no fim, todas viram trilha (com o último chute); durante, a de agora fica em destaque
+    for (let i = 0; i < passou; i++) h += `<div class="tr"><span class="serif">${esc(D.pistas[i][1])}</span>${chute(i)}</div>`;
+    if (!S.fim) {
+      const p = D.pistas[k - 1];
+      h += `<div class="tr atual"><div class="destaque" id="destaque"><div class="d-topo"><span>${esc(p[0])}</span>${k === N ? `<span class="ult">último chute</span>` : ""}</div><p class="d-txt serif">${esc(p[1])}</p></div></div>`;
+      for (let i = k; i < N; i++) h += `<div class="tr fut"></div>`;
+    }
     $("lista").innerHTML = h;
     const d = $("destaque");
+    if (!d) { $("pistas").scrollTop = 1e5; return; }
     if (nova) d.classList.add("entra");
     mostraDestaque();
   }
