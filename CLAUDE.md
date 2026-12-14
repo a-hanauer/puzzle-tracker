@@ -620,7 +620,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   Depois da última pista sobra 1 chute. Pistas por nível (seg → dom): 6, 6, 6, 5, 5, 4, 4.
 - Entrada = **só a fita** (linha do tempo sob agulha fixa, 10 px por ano, arrasto com inércia; toque de cada lado da agulha = ±1 ano).
   Sem teclado, sem rodas e sem o mapa de visão geral (o dono achou as duas fitas redundantes). Pista nova em destaque (`#destaque`), antigas em lista curta.
-- Tema: almanaque de farmácia (papel creme, preto e vermelho; Playfair Display, Libre Caslon Text). Minimalista: destaque e fita em área de pontos,
+- Tema: almanaque de farmácia (papel creme, preto e vermelho; Playfair Display, Libre Caslon Text). Minimalista: destaque e fita em área de pontos (os anos descartados perdem os pontos; tracinhos e anos apagados nos dois modos),
   agulha vermelha (agora), verde quando acerta.
 - `pistas.json`: banco por ano (`[categoria, texto, chave]`, da mais difícil para a mais fácil, 7–8 por ano). Conferido com as páginas de ano da
   Wikipédia em/pt (`confere.py`, cache em `.cache-wiki/`, ignorado) e com os artigos do assunto (`confere2.py`); a pt.wikipedia tem erros nas páginas de ano.
@@ -633,7 +633,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   `almanaque:stats` = `{ tries: {N: nota}, won: {N: bool} }`. Ranking como o Sando (`tipo: "tries"`, quem não acertou vai para o fim).
   Jogo livre (toque longo no nome): ano sorteado do banco, pistas escolhidas como no gerador.
 - **Padrões do app** (14/12/2026, revisão pedida pelo dono): cabeçalho, bandejas, botão e textos de apoio em Noto Sans como os outros jogos;
-  a letra de jornal (Libre Caslon, Playfair) só no conteúdo — pistas, o ano grande e a fita. Cabeçalho voltar · nome · 💡 · ?. **Dica**
+  a letra de jornal (Libre Caslon, Playfair) só no conteúdo — pistas, o ano grande e a fita (anos da fita e dos chutes na mesma Playfair do ano grande). Cabeçalho voltar · nome · 💡 · ?. **Dica**
   (`ghDica`, opção "B"): estreita a fita para ~30 anos que contêm o ano (posição fixa por desafio), não muda a nota, marca 💡.
   As pistas que faltam aparecem apagadas e numeradas ("abre no próximo chute", "+1 último chute"), presas embaixo junto do destaque.
   Instrução `#tip` embaixo do botão Carimbar (some com `jogoVeterano`). Bandeja de fim: ano em Noto (Doto no minimalista), "Suas pistas" e

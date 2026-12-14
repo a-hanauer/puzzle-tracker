@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   /* Almanaque (14/12/2026): adivinhar o ano por acontecimentos. A cara de almanaque de farmácia (papel creme, preto e
      vermelho, letra de jornal) fica só no conteúdo: pistas, o ano grande e a fita. Cabeçalho, botões, bandejas e textos
@@ -89,10 +89,11 @@
   .ft-t { stroke: var(--sub); stroke-width: 1; }
   .ft-t.m { stroke: var(--tinta); }
   .ft-t.g { stroke: var(--tinta); stroke-width: 1.6; }
-  .ft-rot { font-size: 12px; font-weight: 600; fill: var(--sub); text-anchor: middle; }
+  .ft-rot { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 13px; fill: var(--sub); text-anchor: middle; font-variant-numeric: lining-nums; }
+  .ft-t.x, .ft-rot.x { opacity: .3; }   /* anos já descartados */
   .ft-x { fill: var(--tinta); opacity: .08; }
   .ft-m { stroke: var(--tinta); stroke-width: 2; }
-  .ft-mr { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
+  .ft-mr { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 13px; font-variant-numeric: lining-nums; fill: var(--tinta); text-anchor: middle; }
   .ft-fim { stroke: var(--tinta); stroke-width: 2; }
   body.acabou .fita { cursor: default; }
 
@@ -159,7 +160,7 @@
   [data-minimal] .ft-t { stroke: var(--m-fraco); }
   [data-minimal] .ft-t.m, [data-minimal] .ft-t.g { stroke: var(--m-ink); stroke-width: 1.2; }
   [data-minimal] .ft-rot { font-family: var(--m-txt); font-weight: 400; fill: var(--m-sub); }
-  [data-minimal] .ft-x { fill: var(--m-bg); opacity: .7; }
+  [data-minimal] .ft-x { fill: var(--m-bg); opacity: 1; }   /* descartado = sem a área de pontos */
   [data-minimal] .ft-m { stroke: var(--m-ink); stroke-width: 1.2; }
   [data-minimal] .ft-mr { font-family: var(--m-num); font-weight: 800; fill: var(--m-ink); font-size: 13px; }
   [data-minimal] .ft-fim { stroke: var(--m-ink); }
@@ -365,15 +366,17 @@
     const c = W / 2, x = a => c + (a - pos) * PX, j = excl(), Y = 44;
     const a0 = Math.max(MIN, Math.floor(pos - c / PX) - 1), a1 = Math.min(MAX, Math.ceil(pos + c / PX) + 1);
     let h = "";
-    if ((S.chutes.length || S.dica) && !S.fim) {
-      if (j[0] > MIN) h += `<rect class="ft-x" x="${x(MIN - .5)}" y="0" width="${(j[0] - MIN) * PX}" height="${Y}"/>`;
-      if (j[1] < MAX) h += `<rect class="ft-x" x="${x(j[1] + .5)}" y="0" width="${(MAX - j[1]) * PX}" height="${Y}"/>`;
+    const vivo = (S.chutes.length || S.dica) && !S.fim;
+    if (vivo) {
+      if (j[0] > MIN) h += `<rect class="ft-x" x="${x(MIN - .5)}" y="0" width="${(j[0] - MIN) * PX}" height="${H}"/>`;
+      if (j[1] < MAX) h += `<rect class="ft-x" x="${x(j[1] + .5)}" y="0" width="${(MAX - j[1]) * PX}" height="${H}"/>`;
     }
     h += `<line class="ft-base" x1="${Math.max(0, x(MIN))}" x2="${Math.min(W, x(MAX))}" y1="${Y}" y2="${Y}"/>`;
     for (let a = a0; a <= a1; a++) {
       const g = a % 10 === 0, m = a % 5 === 0, t = g ? 18 : m ? 12 : 7;
-      h += `<line class="ft-t${g ? " g" : m ? " m" : ""}" x1="${x(a)}" x2="${x(a)}" y1="${Y - t}" y2="${Y}"/>`;
-      if (g) h += `<text class="ft-rot" x="${x(a)}" y="${Y + 18}">${a}</text>`;
+      const xx = vivo && (a < j[0] || a > j[1]) ? " x" : "";
+      h += `<line class="ft-t${g ? " g" : m ? " m" : ""}${xx}" x1="${x(a)}" x2="${x(a)}" y1="${Y - t}" y2="${Y}"/>`;
+      if (g) h += `<text class="ft-rot${xx}" x="${x(a)}" y="${Y + 18}">${a}</text>`;
     }
     if (x(MIN) > 0) h += `<line class="ft-fim" x1="${x(MIN)}" x2="${x(MIN)}" y1="${Y - 30}" y2="${Y}"/>`;
     if (x(MAX) < W) h += `<line class="ft-fim" x1="${x(MAX)}" x2="${x(MAX)}" y1="${Y - 30}" y2="${Y}"/>`;
