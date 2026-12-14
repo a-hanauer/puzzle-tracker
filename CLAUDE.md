@@ -617,7 +617,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 
 - Adivinhar o **ano exato** de acontecimentos (1500–2020). Começa com 1 pista; cada chute errado diz só **antes/depois**
   (o dono recusou faixas de temperatura e zoom: "entrega demais") e abre a próxima pista, da mais difícil para a mais fácil.
-  Depois da última pista sobra 1 chute. Pistas por nível (seg → dom): 6, 6, 6, 5, 5, 4, 4.
+  Um chute por pista (15/12/2026, pedido do dono: antes sobrava 1 chute depois da última pista): a última pista abre o último chute. As pistas vão da mais difícil para a mais óbvia — a última é sempre a mais conhecida do ano (último item do banco), para só um expert acertar de primeira. Pistas por nível (seg → dom): 6, 6, 6, 5, 5, 4, 4.
 - Entrada = **só a fita** (linha do tempo sob agulha fixa, 10 px por ano, arrasto com inércia; toque de cada lado da agulha = ±1 ano).
   Sem teclado, sem rodas e sem o mapa de visão geral (o dono achou as duas fitas redundantes). Pista nova em destaque (`#destaque`), antigas em lista curta.
 - Tema: almanaque de farmácia (papel creme, preto e vermelho; Playfair Display, Libre Caslon Text). Minimalista: destaque e fita em área de pontos (os anos descartados perdem os pontos; tracinhos e anos apagados nos dois modos),
@@ -626,10 +626,10 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   Wikipédia em/pt (`confere.py`, cache em `.cache-wiki/`, ignorado) e com os artigos do assunto (`confere2.py`); a pt.wikipedia tem erros nas páginas de ano.
 - `gerador.mjs` → `desafios.json` (60 dias, #1 = 14/12/2026): seg–qui só anos recentes (desde 1950/1930/1900/1880), sexta desde 1800, sábado e domingo
   podem ser antes de 1800 (só anos do banco); ano não volta antes de 60 dias, nem a mesma década dois dias seguidos. Dias publicados não mudam.
-- **Nota** (14/12/2026, ideia do dono; menor = melhor): acertou = nº de chutes (de primeira = 1); não acertou = chutes (N + 1) + distância
+- **Nota** (14/12/2026, ideia do dono; menor = melhor): acertou = nº de chutes (de primeira = 1); não acertou = chutes (N) + distância
   do último chute ao ano — qualquer derrota fica atrás de qualquer vitória. Pílula do painel, faixa de fim e ranking mostram só o número
   ("✓ 3", "✗ 47"; `max: 0` = sem "/max" em `fmtR`/`rkFmt`).
-- Salva `almanaque:dia:N` (`chutes`, `done`, `won`, `nota`, `dica`, `faixa`; `tries` = chutes durante a partida e a nota depois, `max` = N + 1);
+- Salva `almanaque:dia:N` (`chutes`, `done`, `won`, `nota`, `dica`, `faixa`; `tries` = chutes durante a partida e a nota depois, `max` = N);
   `almanaque:stats` = `{ tries: {N: nota}, won: {N: bool} }`. Ranking como o Sando (`tipo: "tries"`, quem não acertou vai para o fim).
   Jogo livre (toque longo no nome): ano sorteado do banco, pistas escolhidas como no gerador.
 - **Padrões do app** (14/12/2026, revisão pedida pelo dono): cabeçalho, bandejas, botão e textos de apoio em Noto Sans como os outros jogos;

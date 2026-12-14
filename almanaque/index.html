@@ -211,14 +211,14 @@
   <div class="modal" role="dialog" aria-modal="true">
     <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2>
     <div class="ajuda-min">
-      <p>Descubra o ano das pistas. Arraste a fita até ele e carimbe. Errou: o jogo diz se é antes ou depois e abre a próxima pista. Só vale o ano exato.</p>
+      <p>Descubra o ano das pistas. Arraste a fita até ele e carimbe. Errou: o jogo diz se é antes ou depois e abre a próxima pista. Um chute por pista; só vale o ano exato.</p>
       <p>Nota: o número de chutes até acertar (1 é o máximo). Sem acertar: chutes + a distância do último chute.</p>
     </div>
     <p class="ajuda-full">Todas as pistas aconteceram no <b>mesmo ano</b>, entre 1500 e 2020. Você começa com uma, a mais difícil; as que faltam aparecem apagadas.</p>
     <ul class="ajuda-full">
       <li><b>Arraste a fita</b> até o ano e toque em <b>Carimbar</b>. Um toque de cada lado da agulha anda um ano.</li>
       <li>Errou: o jogo diz só se o ano certo é <b>antes</b> ou <b>depois</b>, apaga o que ficou de fora e abre a <b>próxima pista</b>.</li>
-      <li>Depois da última pista ainda há <b>um chute</b>. Só vale o ano exato.</li>
+      <li>Cada pista vale <b>um chute</b>: a última pista abre o último chute. Só vale o ano exato.</li>
     </ul>
     <div class="aj-demo">Chute <b>1950</b> → <span class="v">o ano é depois ▸</span><br>Chute <b>1975</b> → <span class="v">◂ antes</span> · sobra <b>1951–1974</b></div>
     <p class="ajuda-full"><b>Nota</b> (quanto menor, melhor): o número de chutes até acertar — de primeira é <b>1</b>. Sem acertar, é o total de chutes mais a distância do último chute até o ano certo: chegar perto conta.</p>
@@ -250,7 +250,7 @@
   const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const LS = "almanaque:";
   const EPOCA = [2026, 11, 14];                 // desafio #1 = segunda, 14/12/2026
-  const PISTAS = [6, 6, 6, 5, 5, 4, 4];          // pistas por nível (segunda → domingo); sempre +1 chute
+  const PISTAS = [6, 6, 6, 5, 5, 4, 4];          // pistas por nível (segunda → domingo); um chute por pista
   const MIN = 1500, MAX = 2020, JANELA = 30;     // dica: a fita fica com uns 30 anos
   const load = (k, d) => { try { const v = localStorage.getItem(LS + k); return v === null ? d : JSON.parse(v); } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch {} };
@@ -271,7 +271,7 @@
     if (S.dica) { lo = Math.max(lo, S.dica[0]); hi = Math.min(hi, S.dica[1]); }
     return [lo, hi];
   }
-  // nota (quanto menor, melhor): acertou = nº de chutes; não acertou = chutes (N + 1) + distância do último chute ao ano
+  // nota (quanto menor, melhor): acertou = nº de chutes; não acertou = chutes (N) + distância do último chute ao ano
   function nota() {
     if (!S.fim) return null;
     if (S.fim === "ganhou") return S.chutes.length;
@@ -281,7 +281,7 @@
   function persist() {
     const r = {
       ano: D.ano, chutes: S.chutes, pos: Math.round(pos), done: !!S.fim, won: S.fim === "ganhou", started: S.chutes.length > 0 || !!S.dica,
-      prog: [S.chutes.length, N + 1], tries: S.fim ? nota() : S.chutes.length, chutes_n: S.chutes.length, max: N + 1, nota: nota(), dica: !!S.dica, faixa: S.dica,
+      prog: [S.chutes.length, N], tries: S.fim ? nota() : S.chutes.length, chutes_n: S.chutes.length, max: N, nota: nota(), dica: !!S.dica, faixa: S.dica,
     };
     if (kind === "dia") {
       save("dia:" + dayNum, r);
@@ -299,6 +299,7 @@
     if (saved && saved.ano !== D.ano) saved = null;
     S = { chutes: saved && Array.isArray(saved.chutes) ? saved.chutes.slice() : [], fim: null, dica: saved && Array.isArray(saved.faixa) ? saved.faixa : null };
     if (saved && saved.done) S.fim = saved.won ? "ganhou" : "perdeu";
+    else if (S.chutes.length >= D.pistas.length) S.fim = "perdeu";   // partida de antes de 15/12/2026 (havia um chute a mais)
     const now = new Date();
     if (kind === "dia") { $("dayInfo").classList.remove("gh-nivel"); $("dayInfo").textContent = `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${D.l} de 7`; }
     else ghNivel($("dayInfo"), { niveis: NIVEIS, atual: D.l, aoMudar: l => newFree(l), aoSortear: () => newFree() });
@@ -350,9 +351,8 @@
     const k = abertas(); let h = "";
     for (let i = 0; i < k - 1; i++) h += `<div class="ant"><b>${i + 1}</b><span class="serif">${esc(D.pistas[i][1])}</span></div>`;
     const p = D.pistas[k - 1];
-    h += `<div class="destaque" id="destaque"><div class="d-topo"><span class="d-num">${k}</span><span>${esc(p[0])}</span><span class="de">pista ${k} de ${N}</span></div><p class="d-txt serif">${esc(p[1])}</p></div>`;
-    for (let i = k; i < N; i++) h += `<div class="falta"><b>${i + 1}</b><span>${i === k ? "abre no próximo chute" : "pista " + (i + 1)}</span></div>`;
-    h += `<div class="falta"><b>+1</b><span>último chute, sem pista nova</span></div>`;
+    h += `<div class="destaque" id="destaque"><div class="d-topo"><span class="d-num">${k}</span><span>${esc(p[0])}</span><span class="de">${k === N && !S.fim ? "última pista · último chute" : `pista ${k} de ${N}`}</span></div><p class="d-txt serif">${esc(p[1])}</p></div>`;
+    for (let i = k; i < N; i++) h += `<div class="falta"><b>${i + 1}</b><span>${i === k ? "abre no próximo chute" : i === N - 1 ? "última pista" : "pista " + (i + 1)}</span></div>`;
     $("lista").innerHTML = h;
     const d = $("destaque");
     if (nova) d.classList.add("entra");
@@ -488,7 +488,7 @@
     if (window.jogosHaptico) jogosHaptico(true);
     if (a === D.ano) { S.chutes.push({ a, dir: 0 }); return acaba(true); }
     S.chutes.push({ a, dir: D.ano > a ? 1 : -1 });
-    if (S.chutes.length > N) return acaba(false);
+    if (S.chutes.length >= N) return acaba(false);   // um chute por pista: errou com a última, acabou
     persist();
     desenhaPistas(true); desenhaFita(); desenhaTopo();
   }

@@ -2,7 +2,7 @@
 // O ano do dia segue o nível (segunda = 1 … domingo = 7): de segunda a quinta só anos com bastante coisa conhecida
 // (de 1950 a 1880 em diante, descendo na semana); sexta de 1800 em diante; sábado e domingo podem cair antes de 1800
 // (só os anos do banco, que são escolhidos a dedo). Um ano não volta antes de 60 dias.
-// Pistas por nível: 6 6 6 5 5 4 4 (+ 1 chute depois da última). As pistas vêm do banco em ordem (da mais difícil
+// Pistas por nível: 6 6 6 5 5 4 4, um chute por pista (a última pista abre o último chute). As pistas vêm do banco em ordem (da mais difícil
 // para a mais fácil): nos dias fáceis as mais fáceis; nos difíceis, espalhadas a partir das mais difíceis.
 // Dias já publicados não mudam: o arquivo existente é mantido e só se acrescentam dias novos.
 import fs from "node:fs";
