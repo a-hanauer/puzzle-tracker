@@ -633,7 +633,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   `almanaque:stats` = `{ tries: {N: nota}, won: {N: bool} }`. Ranking como o Sando (`tipo: "tries"`, quem não acertou vai para o fim).
   Jogo livre (toque longo no nome): ano sorteado do banco, pistas escolhidas como no gerador.
 - **Padrões do app** (14/12/2026, revisão pedida pelo dono): cabeçalho, bandejas, botão e textos de apoio em Noto Sans como os outros jogos;
-  a letra de jornal (Libre Caslon, Playfair) só no conteúdo — pistas, o ano grande e a fita (anos da fita e dos chutes na mesma Playfair do ano grande). Cabeçalho voltar · nome · 💡 · ?. **Dica**
+  a letra de jornal (Libre Caslon, Playfair) só no conteúdo — pistas, o ano grande e a fita (Playfair só no ano selecionado; anos da régua e dos chutes em Noto Sans, sem encavalar). Cabeçalho voltar · nome · 💡 · ?. **Dica**
   (`ghDica`, opção "B"): estreita a fita para ~30 anos que contêm o ano (posição fixa por desafio), não muda a nota, marca 💡.
   As pistas que faltam aparecem apagadas e numeradas ("abre no próximo chute", "+1 último chute"), presas embaixo junto do destaque.
   Instrução `#tip` embaixo do botão Carimbar (some com `jogoVeterano`). Bandeja de fim: ano em Noto (Doto no minimalista), "Suas pistas" e

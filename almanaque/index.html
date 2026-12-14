@@ -89,11 +89,11 @@
   .ft-t { stroke: var(--sub); stroke-width: 1; }
   .ft-t.m { stroke: var(--tinta); }
   .ft-t.g { stroke: var(--tinta); stroke-width: 1.6; }
-  .ft-rot { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 13px; fill: var(--sub); text-anchor: middle; font-variant-numeric: lining-nums; }
+  .ft-rot { font-weight: 600; font-size: 12px; fill: var(--sub); text-anchor: middle; font-variant-numeric: lining-nums; }
   .ft-t.x, .ft-rot.x { opacity: .3; }   /* anos já descartados */
   .ft-x { fill: var(--tinta); opacity: .08; }
   .ft-m { stroke: var(--tinta); stroke-width: 2; }
-  .ft-mr { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 13px; font-variant-numeric: lining-nums; fill: var(--tinta); text-anchor: middle; }
+  .ft-mr { font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
   .ft-fim { stroke: var(--tinta); stroke-width: 2; }
   body.acabou .fita { cursor: default; }
 
@@ -380,10 +380,11 @@
     }
     if (x(MIN) > 0) h += `<line class="ft-fim" x1="${x(MIN)}" x2="${x(MIN)}" y1="${Y - 30}" y2="${Y}"/>`;
     if (x(MAX) < W) h += `<line class="ft-fim" x1="${x(MAX)}" x2="${x(MAX)}" y1="${Y - 30}" y2="${Y}"/>`;
-    S.chutes.forEach(ch => {
+    const rots = [];   // x dos rótulos já postos: dois chutes perto não se encavalam
+    S.chutes.slice().reverse().forEach(ch => {   // o chute mais recente ganha o rótulo
       if (ch.dir === 0 || ch.a < a0 - 3 || ch.a > a1 + 3) return;
       h += `<line class="ft-m" x1="${x(ch.a)}" x2="${x(ch.a)}" y1="16" y2="${Y}"/>`;
-      if (Math.abs(x(ch.a) - c) > 18) h += `<text class="ft-mr" x="${x(ch.a)}" y="11">${ch.a}</text>`;   // sob a agulha o rótulo some (o topo já diz o ano)
+      if (Math.abs(x(ch.a) - c) > 18 && rots.every(r => Math.abs(r - x(ch.a)) > 34) && rots.push(x(ch.a))) h += `<text class="ft-mr" x="${x(ch.a)}" y="11">${ch.a}</text>`;   // sob a agulha o rótulo some (o topo já diz o ano)
     });
     svg.innerHTML = h;
     const ano = Math.round(pos), e = $("ano");
