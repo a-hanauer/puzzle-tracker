@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-fixa>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Almanaque — prévia</title>
+<script>
+  // prévia: ?op=A|B  ?min=1|0  ?tema=light|dark  (grava antes do tema.js ler)
+  (function () {
+    var q = new URLSearchParams(location.search);
+    try {
+      localStorage.setItem("jogosDoDia.tema", q.get("tema") || "light");
+      if (q.get("min") === "1") localStorage.setItem("jogosDoDia.minimal", "1"); else localStorage.removeItem("jogosDoDia.minimal");
+    } catch (e) {}
+    document.documentElement.setAttribute("data-op", q.get("op") || "A");
+  })();
+</script>
+<script src="../comum/tema.js"></script>
+<script>document.documentElement.setAttribute("data-jogo", "almanaque");</script>
+<link rel="stylesheet" href="../comum/cabecalho.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Almanaque: página de almanaque de farmácia — papel creme, impressão a duas cores (preto e vermelho),
+     o chute é dado num carimbo datador de rodas e fica carimbado em vermelho na página. */
+  :root {
+    --papel: #f1e8d3; --papel-2: #e6dbc0; --tinta: #221b14; --sub: #6f6352; --verm: #a8261d; --linha: #cbbd9c;
+    --borracha: #2a2420; --borracha-2: #3a322c; --metal: #c9c2b4;
+    --gh-ink: var(--tinta); --gh-muted: var(--sub); --gh-surface: #f8f2e3; --gh-line: var(--linha);
+  }
+  :root[data-theme="dark"] {
+    --papel: #17130f; --papel-2: #241e18; --tinta: #efe4cc; --sub: #a39579; --verm: #e0574a; --linha: #3b3228;
+    --borracha: #0c0a08; --borracha-2: #1d1915; --metal: #6b6458;
+    --gh-surface: #241e18;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { height: 100%; background: var(--papel); }
+  html, body { overflow-x: clip; }
+  body {
+    margin: 0 auto; max-width: 520px; height: 100%; background: var(--papel); color: var(--tinta);
+    font-family: "Libre Caslon Text", Georgia, serif;
+    padding: calc(12px + env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; user-select: none;
+  }
+  .gh .gh-brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; letter-spacing: .06em; font-size: 1.3rem; }
+  .gh .gh-brand img { display: none; }
+  .gh-meta { font-family: "Noto Sans", sans-serif; }
+
+  /* ---------- pistas ---------- */
+  .feed { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 6px 0 10px; display: flex; flex-direction: column; gap: 10px; }
+  .pista { position: relative; padding: 2px 0 2px 34px; }
+  .pista .n { position: absolute; left: 0; top: 0; font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.35rem; line-height: 1; color: var(--verm); }
+  .pista .cat { font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--verm); text-transform: uppercase; }
+  .pista p { margin: 2px 0 0; font-size: 15px; line-height: 1.38; }
+  .pista.nova p { font-weight: 700; }
+  .fio { height: 1px; background: var(--linha); margin: 2px 0 2px 34px; }
+  .falta { padding-left: 34px; font-family: "Noto Sans", sans-serif; font-size: 12px; color: var(--sub); display: flex; gap: 6px; align-items: center; }
+  .falta i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--sub); display: inline-block; }
+  .falta i.on { background: var(--verm); border-color: var(--verm); }
+
+  /* chute carimbado (opção A: entre as pistas) */
+  .chute { display: flex; align-items: center; gap: 12px; padding-left: 34px; }
+  .selo { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 20px; color: var(--verm); letter-spacing: .08em;
+    border: 2px solid var(--verm); border-radius: 4px; padding: 1px 8px; transform: rotate(-3deg); opacity: .9;
+    box-shadow: inset 0 0 0 2px var(--papel), inset 0 0 0 3px var(--verm); }
+  .resp { font-family: "Noto Sans", sans-serif; font-size: 13px; color: var(--sub); }
+  .resp b { color: var(--tinta); font-weight: 700; }
+
+  /* ---------- linha do tempo (opção B) ---------- */
+  .linha-tempo { display: none; margin: 6px 0 4px; }
+  [data-op="B"] .linha-tempo { display: block; }
+  [data-op="B"] .chute { display: none; }
+  .lt-top { display: flex; justify-content: center; font-family: "Noto Sans", sans-serif; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+  .lt-top b { color: var(--tinta); }
+  .lt svg { display: block; width: 100%; height: 58px; overflow: visible; margin-top: 12px; }
+  .lt .eixo { stroke: var(--tinta); stroke-width: 1.2; }
+  .lt .tick { stroke: var(--sub); stroke-width: 1; }
+  .lt .rot { font-family: "Noto Sans", sans-serif; font-size: 10.5px; fill: var(--sub); text-anchor: middle; }
+  .lt .fora { fill: var(--tinta); opacity: .08; }
+  .lt .janela { fill: var(--verm); }
+  .lt .marca { stroke: var(--verm); stroke-width: 2; }
+  .lt .mrot { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 12px; fill: var(--verm); text-anchor: middle; }
+
+  /* ---------- carimbo datador ---------- */
+  .datador { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+  .rodas { display: flex; gap: 4px; padding: 6px; border-radius: 10px; background: linear-gradient(#ddd6c8, #a9a193); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.18); }
+  :root[data-theme="dark"] .rodas { background: linear-gradient(#5b554b, #2e2a25); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.5); }
+  .roda { width: 50px; height: 96px; border-radius: 6px; overflow: hidden; position: relative;
+    background: linear-gradient(var(--borracha) 0, var(--borracha-2) 30%, var(--borracha-2) 70%, var(--borracha) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .roda span { font-family: "Courier Prime", monospace; font-weight: 700; color: #f1e8d3; line-height: 1; height: 32px; display: flex; align-items: center; }
+  .roda span:nth-child(1), .roda span:nth-child(3) { font-size: 20px; opacity: .3; }
+  .roda span:nth-child(2) { font-size: 34px; }
+  .roda::after { content: ""; position: absolute; left: 0; right: 0; top: 32px; height: 32px; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+  .roda.cur { box-shadow: 0 0 0 2px var(--verm); }
+  .carimbar { flex: 1; height: 96px; border: none; border-radius: 12px; background: var(--verm); color: #fff8ea;
+    font-family: "Playfair Display", serif; font-weight: 900; font-size: 18px; letter-spacing: .06em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .carimbar small { font-family: "Noto Sans", sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .04em; opacity: .85; }
+
+  .teclas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .teclas button { height: 46px; border: none; border-radius: 8px; background: var(--papel-2); color: var(--tinta);
+    font-family: "Courier Prime", monospace; font-weight: 700; font-size: 20px; }
+  .teclas .apaga { grid-column: span 2; font-family: "Noto Sans", sans-serif; font-size: 14px; font-weight: 600; }
+  .teclas svg { width: 22px; height: 22px; vertical-align: middle; }
+
+  /* ================= minimalista ================= */
+  [data-minimal] body { font-family: var(--m-txt); }
+  [data-minimal] .gh .gh-brand h1 { font-family: var(--m-num); font-weight: 800; font-size: 19px; }
+  [data-minimal] .pista { padding-left: 28px; }
+  [data-minimal] .pista .n { font-family: var(--m-num); font-weight: 800; font-size: 19px; color: var(--m-ink); }
+  [data-minimal] .pista .cat { font-family: var(--m-txt); color: var(--m-sub); letter-spacing: .06em; font-weight: 400; }
+  [data-minimal] .pista p { font-size: 13px; line-height: 1.45; }
+  [data-minimal] .pista.nova .n { color: var(--m-red); }
+  [data-minimal] .pista.nova p { font-weight: 700; }
+  [data-minimal] .fio { display: none; }
+  [data-minimal] .feed { gap: 6px; }
+  [data-minimal] .pista, [data-minimal] .chute { background: var(--m-tx) !important; padding-top: 8px; padding-bottom: 8px; padding-right: 12px; }
+  [data-minimal] .pista .n { left: 10px; top: 9px; }
+  [data-minimal] .pista { padding-left: 38px; }
+  [data-minimal] .chute { padding-left: 38px; background: none !important; }
+  [data-minimal] .selo { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); border: none; box-shadow: none; transform: none; padding: 0; font-size: 24px; letter-spacing: .02em; }
+  [data-minimal] .resp { font-family: var(--m-txt); color: var(--m-sub); font-size: 13px; }
+  [data-minimal] .resp b { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .falta { padding-left: 38px; font-family: var(--m-txt); color: var(--m-sub); }
+  [data-minimal] .falta i { border-radius: 0; border: 1.2px solid var(--m-fraco); }
+  [data-minimal] .falta i.on { background: var(--m-ink); border-color: var(--m-ink); }
+  [data-minimal] .lt-top { font-family: var(--m-txt); color: var(--m-sub); }
+  [data-minimal] .lt .eixo { stroke: var(--m-ink); }
+  [data-minimal] .lt .tick { stroke: var(--m-fraco); }
+  [data-minimal] .lt .rot { font-family: var(--m-txt); fill: var(--m-sub); }
+  [data-minimal] .lt .fora { fill: none; }
+  [data-minimal] .lt .janela { fill: var(--m-ink); opacity: 1; }
+  [data-minimal] .lt .marca { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .lt .mrot { font-family: var(--m-num); font-weight: 800; fill: var(--m-ink); font-size: 13px; }
+  [data-minimal] .rodas { background: none; box-shadow: none; padding: 0; gap: 4px; }
+  [data-minimal] .roda { background: var(--m-tx) !important; border-radius: 0; width: 54px; }
+  [data-minimal] .roda::after { border: none; }
+  [data-minimal] .roda span { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); }
+  [data-minimal] .roda span:nth-child(1), [data-minimal] .roda span:nth-child(3) { color: var(--m-fraco); opacity: 1; }
+  [data-minimal] .roda.cur { box-shadow: none; border-top: 3px solid var(--m-red); border-bottom: 3px solid var(--m-red); }
+  [data-minimal] .carimbar { border-radius: 0; background: var(--m-ink); color: var(--m-bg); font-family: var(--m-num); font-weight: 800; font-size: 19px; }
+  [data-minimal] .carimbar small { display: none; }
+  [data-minimal] .teclas button { border-radius: 0; background: var(--m-tom); color: var(--m-ink); font-family: var(--m-num); font-weight: 800; }
+  [data-minimal] .teclas .apaga { font-family: var(--m-txt); font-weight: 400; }
+</style>
+</head>
+<body>
+<header class="gh">
+  <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="gh-brand" href="./"><h1>ALMANAQUE</h1></a>
+  <div class="gh-pill" id="timer">1:42</div>
+  <button class="gh-btn" aria-label="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+</header>
+<div class="gh-meta"><span class="gh-info">#4 · qui, 17 dez · nível 4 de 7</span></div>
+
+<div class="feed">
+  <div class="pista"><span class="n">1</span><div class="cat">Ciência</div><p>Jack Kilby, da Texas Instruments, monta o primeiro circuito integrado.</p></div>
+  <div class="chute"><span class="selo">1975</span><span class="resp">◂ antes · <b>frio</b></span></div>
+  <div class="fio"></div>
+  <div class="pista"><span class="n">2</span><div class="cat">Mundo</div><p>De Gaulle volta ao poder e a França aprova a constituição da Quinta República.</p></div>
+  <div class="chute"><span class="selo">1962</span><span class="resp">◂ antes · <b>quente</b></span></div>
+  <div class="fio"></div>
+  <div class="pista nova"><span class="n">3</span><div class="cat">Mundo</div><p>Morre o papa Pio XII; o cardeal Roncalli é eleito e vira João XXIII.</p></div>
+  <div class="falta"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><span>3 de 6 pistas · 5 chutes</span></div>
+</div>
+
+<div class="linha-tempo">
+  <div class="lt-top"><span>pode ser entre <b>1957</b> e <b>1959</b></span></div>
+  <div class="lt"><svg viewBox="0 0 358 58" id="lt"></svg></div>
+</div>
+
+<div class="datador">
+  <div class="rodas" aria-label="Ano">
+    <div class="roda"><span>0</span><span>1</span><span>2</span></div>
+    <div class="roda"><span>8</span><span>9</span><span>0</span></div>
+    <div class="roda"><span>5</span><span>6</span><span>7</span></div>
+    <div class="roda cur"><span>7</span><span>8</span><span>9</span></div>
+  </div>
+  <button class="carimbar">CARIMBAR<small>1968</small></button>
+</div>
+<div class="teclas">
+  <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button>
+  <button>7</button><button>8</button><button>9</button><button>0</button><button class="apaga" aria-label="Apagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg></button>
+</div>
+
+<script>
+  // linha do tempo da opção B: 1800–2020; chutes 1975 e 1962; janela possível 1957–1959
+  (function () {
+    var s = document.getElementById("lt"), W = 358, x = function (a) { return 6 + (a - 1800) / 220 * (W - 12); }, h = "";
+    h += '<rect class="fora" x="' + x(1800) + '" y="14" width="' + (x(1957) - x(1800)) + '" height="16"/>';
+    h += '<rect class="fora" x="' + x(1960) + '" y="14" width="' + (x(2020) - x(1960)) + '" height="16"/>';
+    h += '<rect class="janela" x="' + (x(1957) - 1) + '" y="10" width="' + Math.max(4, x(1960) - x(1957) + 2) + '" height="20"/>';
+    h += '<line class="eixo" x1="' + x(1800) + '" x2="' + x(2020) + '" y1="30" y2="30"/>';
+    for (var a = 1800; a <= 2020; a += 20) {
+      h += '<line class="tick" x1="' + x(a) + '" x2="' + x(a) + '" y1="30" y2="' + (a % 100 ? 34 : 37) + '"/>';
+      if (a % 100 === 0) h += '<text class="rot" x="' + x(a) + '" y="50">' + a + '</text>';
+    }
+    [1975, 1962].forEach(function (a, i) {
+      h += '<line class="marca" x1="' + x(a) + '" x2="' + x(a) + '" y1="' + (i ? 11 : -1) + '" y2="30"/><text class="mrot" x="' + x(a) + '" y="' + (i ? 4 : -8) + '" dy=".35em" ' + (i ? 'text-anchor="end" dx="-4"' : 'text-anchor="start" dx="4"') + '>' + a + '</text>';
+    });
+    s.innerHTML = h;
+  })();
+</script>
+</body>
+</html>
