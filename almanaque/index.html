@@ -149,6 +149,8 @@
   [data-minimal] .entra { animation: none; }
   [data-minimal] .fita-box { border-top: 0; }
   [data-minimal] .f-topo { color: var(--m-sub); font-size: 12px; }
+  /* minimalista: a fita já mostra o último chute e o que foi descartado; a linha só aparece para aviso ("já foi"), sem mexer no layout */
+  [data-minimal] .f-topo:not(.aviso), [data-minimal] #fDir { visibility: hidden; }
   [data-minimal] .f-topo b, [data-minimal] .f-topo .ult { color: var(--m-ink); font-weight: 400; }
   [data-minimal] .ano-grande { font-family: var(--m-num); font-weight: 800; font-size: 44px; transition: none; }
   [data-minimal] .ano-grande.certo { color: var(--m-ok); }
@@ -476,6 +478,7 @@
   })();
   function desenhaTopo() {
     const ult = S.chutes[S.chutes.length - 1], j = excl();
+    document.querySelector(".f-topo").classList.remove("aviso");
     if (S.fim) { $("fEsq").innerHTML = S.fim === "ganhou" ? "<b>acertou</b>" : "era este o ano"; $("fDir").innerHTML = ""; return; }
     $("fEsq").innerHTML = ult ? `<span class="ult">${ult.a}</span> · o ano é <b>${ult.dir > 0 ? "depois ▸" : "◂ antes"}</b>` : S.dica ? "dica" : "";
     $("fDir").innerHTML = S.chutes.length || S.dica ? `entre <b>${j[0]}</b> e <b>${j[1]}</b>` : "";
@@ -506,7 +509,7 @@
     const a = Math.round(pos);
     if (S.chutes.some(c => c.a === a)) {
       const d = $("ano"); d.classList.remove("treme"); void d.offsetWidth; d.classList.add("treme");
-      $("fEsq").innerHTML = `<span class="ult">${a}</span> · já foi`; return;
+      $("fEsq").innerHTML = `<span class="ult">${a}</span> · já foi`; document.querySelector(".f-topo").classList.add("aviso"); return;
     }
     if (window.jogosHaptico) jogosHaptico(true);
     if (a === D.ano) { S.chutes.push({ a, dir: 0 }); return acaba(true); }

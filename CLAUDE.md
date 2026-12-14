@@ -621,7 +621,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 - Entrada = **só a fita** (linha do tempo sob agulha fixa, 10 px por ano, arrasto com inércia; toque de cada lado da agulha = ±1 ano).
   Sem teclado, sem rodas e sem o mapa de visão geral (o dono achou as duas fitas redundantes). Pista nova em destaque (`#destaque`), antigas em lista curta.
 - Tema: almanaque de farmácia (papel creme, preto e vermelho; Playfair Display, Libre Caslon Text). Minimalista: destaque e fita em área de pontos (os anos descartados perdem os pontos; tracinhos e anos apagados nos dois modos),
-  agulha vermelha (agora), verde quando acerta.
+  agulha vermelha (agora), verde quando acerta. No minimalista a linha acima da fita (último chute · antes/depois · intervalo) fica escondida — a fita já mostra; só aparece o aviso "já foi" (`.f-topo.aviso`), sem mexer no layout.
 - **Banco de pistas** (refeito em 14/12/2026, pedido do dono: popularidade e importância primeiro, com curiosidades e eventos populares):
   edita-se em `banco/*.txt` (uma linha por pista: `Categoria | texto | chave | artigo na pt.wikipedia`; `# ANO` abre o ano; da mais difícil
   para a mais conhecida — **a última é a mais óbvia do ano**, escolhida a dedo) e `python3 almanaque/banco.py` gera `pistas.json`
