@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
 <style>
   /* Almanaque: página de almanaque de farmácia — papel creme, impressão a duas cores (preto e vermelho).
-     O ano é escolhido no carimbo datador (rodas) ou arrastando na régua; os dois são o mesmo controle. */
+     O ano é escolhido só na fita (a linha do tempo corre sob uma agulha fixa); o mapa em cima leva longe. Retorno: só antes/depois. */
   :root {
     --papel: #f1e8d3; --papel-2: #e6dbc0; --tinta: #221b14; --sub: #6f6352; --fraco: #a99b7f; --verm: #a8261d; --linha: #cbbd9c;
     --borracha: #2a2420; --borracha-2: #3a322c; --on-verm: #fff8ea;
@@ -62,43 +62,41 @@
   .entra { animation: entra .45s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  /* ---------- régua (linha do tempo) ---------- */
-  .regua { position: relative; margin: 0 -16px; padding: 10px 16px 0; touch-action: none; cursor: ew-resize; border-top: 1px solid var(--linha); }
-  .r-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 20px;
+  /* ---------- fita (a linha do tempo é o controle do ano): a fita corre sob a agulha fixa ---------- */
+  .fita-box { margin: 0 -16px; padding: 12px 0 0; border-top: 1px solid var(--linha); }
+  .f-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 18px; padding: 0 16px;
     font-family: "Noto Sans", sans-serif; font-size: 12.5px; color: var(--sub); }
-  .r-topo b { color: var(--tinta); }
-  .r-topo .ult { color: var(--verm); font-weight: 700; }
-  .regua svg { display: block; width: 100%; height: 74px; overflow: visible; }
-  .rg-eixo { stroke: var(--tinta); stroke-width: 1.2; }
-  .rg-t { stroke: var(--sub); stroke-width: 1; }
-  .rg-t.g { stroke: var(--tinta); }
-  .rg-rot { font-family: "Noto Sans", sans-serif; font-size: 11px; fill: var(--sub); text-anchor: middle; }
-  .rg-fora { fill: var(--tinta); opacity: .07; }
-  .rg-jan { fill: var(--verm); opacity: .16; }
-  .rg-janb { stroke: var(--verm); stroke-width: 2; }
-  .rg-m { stroke: var(--tinta); stroke-width: 1.5; }
-  .rg-mr { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
-  .rg-mt { font-family: "Noto Sans", sans-serif; font-size: 10.5px; fill: var(--sub); text-anchor: middle; }
-  .rg-borda { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 11px; fill: var(--sub); }
-  .rg-cur { stroke: var(--verm); stroke-width: 2.5; }
-  .rg-curp { fill: var(--verm); }
+  .f-topo b { color: var(--tinta); }
+  .f-topo .ult { color: var(--verm); font-weight: 700; }
+  .mapa { position: relative; margin: 6px 16px 0; height: 30px; touch-action: none; cursor: pointer; }
+  .mapa svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .mp-eixo { stroke: var(--sub); stroke-width: 1; }
+  .mp-t { stroke: var(--fraco); stroke-width: 1; }
+  .mp-rot { font-family: "Noto Sans", sans-serif; font-size: 11px; fill: var(--sub); }
+  .mp-x { fill: var(--tinta); opacity: .1; }
+  .mp-m { stroke: var(--tinta); stroke-width: 1.5; }
+  .mp-cur { fill: var(--verm); }
+  .ano-grande { text-align: center; font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 48px; line-height: 1; margin: 8px 0 4px;
+    font-variant-numeric: lining-nums tabular-nums; transition: opacity .15s; }
+  .ano-grande.fora { opacity: .35; }
+  .fita { position: relative; height: 70px; touch-action: none; cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+  .fita svg { display: block; width: 100%; height: 100%; }
+  .agulha { position: absolute; left: 50%; top: 0; height: 44px; width: 3px; margin-left: -1.5px; background: var(--verm); border-radius: 2px; pointer-events: none; }
+  .agulha::before { content: ""; position: absolute; left: 50%; top: -1px; margin-left: -6px; border: 6px solid transparent; border-top: 7px solid var(--verm); border-bottom: 0; }
+  .ft-base { stroke: var(--tinta); stroke-width: 1.2; }
+  .ft-t { stroke: var(--sub); stroke-width: 1; }
+  .ft-t.m { stroke: var(--tinta); }
+  .ft-t.g { stroke: var(--tinta); stroke-width: 1.6; }
+  .ft-rot { font-family: "Noto Sans", sans-serif; font-size: 12px; font-weight: 600; fill: var(--sub); text-anchor: middle; }
+  .ft-x { fill: var(--tinta); opacity: .08; }
+  .ft-m { stroke: var(--tinta); stroke-width: 2; }
+  .ft-mr { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
+  .ft-fim { stroke: var(--tinta); stroke-width: 2; }
 
-  /* ---------- carimbo datador ---------- */
-  .datador { display: flex; align-items: stretch; gap: 12px; margin-top: 10px; }
-  .rodas { display: flex; gap: 4px; padding: 6px; border-radius: 12px; background: linear-gradient(#ddd6c8, #a9a193); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.18); }
-  :root[data-theme="dark"] .rodas { background: linear-gradient(#5b554b, #2e2a25); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.5); }
-  .roda { width: 52px; height: 108px; border-radius: 7px; overflow: hidden; position: relative; touch-action: none; cursor: ns-resize;
-    background: linear-gradient(var(--borracha) 0, var(--borracha-2) 32%, var(--borracha-2) 68%, var(--borracha) 100%); }
-  .faixa { position: absolute; left: 0; right: 0; top: -36px; will-change: transform; }
-  .faixa span { display: flex; align-items: center; justify-content: center; height: 36px; font-family: "Courier Prime", monospace; font-weight: 700; color: #f1e8d3; font-size: 22px; opacity: .32; }
-  .faixa span.c { font-size: 36px; opacity: 1; }
-  .faixa span.x { opacity: .08; }
-  .roda::after { content: ""; position: absolute; left: 0; right: 0; top: 36px; height: 36px; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); pointer-events: none; }
-  .carimbar { flex: 1; border: none; border-radius: 12px; background: var(--verm); color: var(--on-verm); cursor: pointer;
-    font-family: "Playfair Display", serif; font-weight: 900; font-size: 18px; letter-spacing: .06em;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .carimbar { display: block; width: 100%; height: 52px; margin-top: 12px; border: none; border-radius: 12px; background: var(--verm); color: var(--on-verm); cursor: pointer;
+    font-family: "Playfair Display", serif; font-weight: 900; font-size: 18px; letter-spacing: .08em; }
   .carimbar:active { transform: translateY(2px); }
-  .carimbar small { font-family: "Noto Sans", sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: .04em; opacity: .85; }
   .contas { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-family: "Noto Sans", sans-serif; font-size: 12px; color: var(--sub); }
   .contas i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--fraco); }
   .contas i.on { background: var(--tinta); border-color: var(--tinta); }
@@ -142,30 +140,28 @@
   [data-minimal] .d-topo .d-num { font-family: var(--m-num); font-weight: 800; color: var(--m-red); font-size: 15px; }
   [data-minimal] .d-txt { font-size: 16px; line-height: 1.45; }
   [data-minimal] .entra { animation: none; }
-  [data-minimal] .regua { border-top: 0; }
-  [data-minimal] .r-topo { font-family: var(--m-txt); color: var(--m-sub); font-size: 12px; }
-  [data-minimal] .r-topo b { color: var(--m-ink); font-weight: 400; }
-  [data-minimal] .r-topo .ult { color: var(--m-ink); font-weight: 400; }
-  [data-minimal] .rg-eixo { stroke: var(--m-ink); }
-  [data-minimal] .rg-t { stroke: var(--m-fraco); }
-  [data-minimal] .rg-t.g { stroke: var(--m-sub); }
-  [data-minimal] .rg-rot, [data-minimal] .rg-mt { font-family: var(--m-txt); fill: var(--m-sub); }
-  [data-minimal] .rg-fora { fill: none; }
-  [data-minimal] .rg-jan { fill: var(--m-ink); opacity: .1; }
-  [data-minimal] .rg-janb { stroke: var(--m-ink); stroke-width: 2; }
-  [data-minimal] .rg-m { stroke: var(--m-ink); stroke-width: 1.2; }
-  [data-minimal] .rg-mr { font-family: var(--m-num); font-weight: 800; fill: var(--m-ink); font-size: 13px; }
-  [data-minimal] .rg-borda { font-family: var(--m-num); font-weight: 800; fill: var(--m-sub); }
-  [data-minimal] .rg-cur { stroke: var(--m-red); stroke-width: 2; }
-  [data-minimal] .rg-curp { fill: var(--m-red); }
-  [data-minimal] .rodas { background: none !important; box-shadow: none; padding: 0; }
-  [data-minimal] .roda { background: var(--m-tx) !important; border-radius: 0; width: 56px; }
-  [data-minimal] .roda::after { border: 0; }
-  [data-minimal] .faixa span { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); opacity: 1; color: var(--m-fraco); }
-  [data-minimal] .faixa span.c { color: var(--m-ink); }
-  [data-minimal] .faixa span.x { opacity: .25; }
+  [data-minimal] .fita-box { border-top: 0; }
+  [data-minimal] .f-topo { font-family: var(--m-txt); color: var(--m-sub); font-size: 12px; }
+  [data-minimal] .f-topo b, [data-minimal] .f-topo .ult { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .mp-eixo { stroke: var(--m-sub); }
+  [data-minimal] .mp-t { stroke: var(--m-fraco); }
+  [data-minimal] .mp-rot { font-family: var(--m-txt); fill: var(--m-sub); }
+  [data-minimal] .mp-x { fill: var(--m-ink); opacity: .12; }
+  [data-minimal] .mp-m { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .mp-cur { fill: var(--m-red); }
+  [data-minimal] .ano-grande { font-family: var(--m-num); font-weight: 800; font-size: 44px; transition: none; }
+  [data-minimal] .fita { background: var(--m-tx) !important; }
+  [data-minimal] .agulha { background: var(--m-red); border-radius: 0; width: 2px; margin-left: -1px; }
+  [data-minimal] .agulha::before { border-top-color: var(--m-red); }
+  [data-minimal] .ft-base { stroke: var(--m-ink); }
+  [data-minimal] .ft-t { stroke: var(--m-fraco); }
+  [data-minimal] .ft-t.m, [data-minimal] .ft-t.g { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .ft-rot { font-family: var(--m-txt); font-weight: 400; fill: var(--m-sub); }
+  [data-minimal] .ft-x { fill: var(--m-bg); opacity: .7; }
+  [data-minimal] .ft-m { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .ft-mr { font-family: var(--m-num); font-weight: 800; fill: var(--m-ink); font-size: 13px; }
+  [data-minimal] .ft-fim { stroke: var(--m-ink); }
   [data-minimal] .carimbar { border-radius: 0; background: var(--m-ink); color: var(--m-bg); font-family: var(--m-num); font-weight: 800; font-size: 19px; }
-  [data-minimal] .carimbar small { font-family: var(--m-txt); font-weight: 400; }
   [data-minimal] .contas { font-family: var(--m-txt); color: var(--m-sub); }
   [data-minimal] .contas i { border-radius: 0; border: 1.2px solid var(--m-fraco); }
   [data-minimal] .contas i.on { background: var(--m-ink); border-color: var(--m-ink); }
@@ -195,15 +191,13 @@
   <div class="destaque" id="destaque"></div>
 </div>
 
-<div class="regua" id="regua">
-  <div class="r-topo"><span id="rEsq"></span><span id="rDir"></span></div>
-  <svg id="rg" viewBox="0 0 358 74"></svg>
+<div class="fita-box">
+  <div class="f-topo"><span id="fEsq"></span><span id="fDir"></span></div>
+  <div class="mapa" id="mapa"><svg id="mp"></svg></div>
+  <div class="ano-grande" id="ano">1900</div>
+  <div class="fita" id="fita"><svg id="ft"></svg><div class="agulha"></div></div>
 </div>
-
-<div class="datador" id="datador">
-  <div class="rodas" id="rodas" aria-label="Ano"></div>
-  <button class="carimbar" id="carimbar">CARIMBAR<small id="cAno"></small></button>
-</div>
+<button class="carimbar" id="carimbar">CARIMBAR</button>
 <div class="contas" id="contas"></div>
 
 <div class="fim-bg" id="fimBg"><div class="fim" id="fim"></div></div>
@@ -217,7 +211,6 @@ var BANCO = {
   1985: [["Mundo","Mikhail Gorbachev assume o comando da União Soviética."],["Ciência","A Microsoft lança o Windows 1.0."],["Ciência","Uma expedição acha os destroços do Titanic."],["Cultura","Live Aid: shows em Londres e na Filadélfia contra a fome na Etiópia."],["Cultura","“De Volta para o Futuro” estreia nos cinemas."],["Cultura","“Roque Santeiro” estreia na Globo."],["Cultura","Queen e Iron Maiden tocam no primeiro Rock in Rio."],["Brasil","Tancredo Neves é eleito pelo Colégio Eleitoral, mas morre antes da posse."]]
 };
 var MIN = 1800, MAX = 2020;
-var FAIXAS = [[1, 2, "quentíssimo"], [3, 5, "quente"], [6, 15, "morno"], [16, 40, "frio"], [41, 999, "gelado"]];
 var L = localStorage, minimal = document.documentElement.hasAttribute("data-minimal");
 var cfg = { ano: +(L.getItem("alm.ano") || 1958), n: +(L.getItem("alm.n") || 6) };
 
@@ -247,15 +240,6 @@ var S = { chutes: [], cur: 1900, fim: null, t0: Date.now() };
 var $ = function (id) { return document.getElementById(id); };
 document.getElementById("dia").textContent = "Protótipo · " + N + " pistas · " + (N + 1) + " chutes";
 
-function faixa(d) { for (var i = 0; i < FAIXAS.length; i++) if (d >= FAIXAS[i][0] && d <= FAIXAS[i][1]) return FAIXAS[i]; }
-function janela() {
-  var lo = MIN, hi = MAX;
-  S.chutes.forEach(function (c) {
-    if (c.dir > 0) { lo = Math.max(lo, c.a + c.f[0]); hi = Math.min(hi, c.a + c.f[1]); }
-    else { lo = Math.max(lo, c.a - c.f[1]); hi = Math.min(hi, c.a - c.f[0]); }
-  });
-  return [lo, hi];
-}
 function abertas() { return Math.min(S.chutes.length + 1, N); }
 
 /* ---------- pistas ---------- */
@@ -268,120 +252,103 @@ function desenhaPistas(nova) {
   if (nova) { var d = $("destaque"); d.classList.remove("entra"); void d.offsetWidth; d.classList.add("entra"); }
 }
 
-/* ---------- régua ---------- */
-var W = 358, vis = { a: MIN, b: MAX }, alvoVis = { a: MIN, b: MAX }, anim = null;
-function vistaAlvo() {
-  if (!S.chutes.length) return { a: MIN, b: MAX };
-  var j = janela(), span = j[1] - j[0], pad = Math.max(6, Math.round(span * .35));
-  var a = j[0] - pad, b = j[1] + pad;
-  if (b - a < 30) { var m = (a + b) / 2; a = m - 15; b = m + 15; }
-  if (a < MIN) { b += MIN - a; a = MIN; } if (b > MAX) { a -= b - MAX; b = MAX; }
-  return { a: Math.max(MIN, a), b: Math.min(MAX, b) };
+/* ---------- fita e mapa ---------- */
+var PX = 10, pos = 1900, H = 70, vel = 0, raf = null;
+function excl() {   // o que os chutes já tiraram: só antes/depois
+  var lo = MIN, hi = MAX;
+  S.chutes.forEach(function (c) { if (c.dir > 0) lo = Math.max(lo, c.a + 1); else if (c.dir < 0) hi = Math.min(hi, c.a - 1); });
+  return [lo, hi];
 }
-function X(ano) { return 8 + (ano - vis.a) / (vis.b - vis.a) * (W - 16); }
-function passo(span) { return span <= 36 ? [1, 5] : span <= 90 ? [5, 10] : span <= 160 ? [10, 20] : [10, 50]; }
-function desenhaRegua() {
-  W = $("rg").clientWidth || 358; $("rg").setAttribute("viewBox", "0 0 " + W + " 74");
-  var j = janela(), h = "", span = vis.b - vis.a, ps = passo(span), Y = 46;
-  var x0 = X(Math.max(vis.a, j[0])), x1 = X(Math.min(vis.b, j[1] + 1));
+function desenhaFita() {
+  var svg = $("ft"), W = svg.clientWidth || 390; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var c = W / 2, x = function (a) { return c + (a - pos) * PX; }, j = excl(), h = "", Y = 44;
+  var a0 = Math.max(MIN, Math.floor(pos - c / PX) - 1), a1 = Math.min(MAX, Math.ceil(pos + c / PX) + 1);
   if (S.chutes.length) {
-    h += '<rect class="rg-fora" x="8" y="' + (Y - 18) + '" width="' + Math.max(0, x0 - 8) + '" height="18"/>';
-    h += '<rect class="rg-fora" x="' + x1 + '" y="' + (Y - 18) + '" width="' + Math.max(0, W - 8 - x1) + '" height="18"/>';
-    h += '<rect class="rg-jan" x="' + x0 + '" y="' + (Y - 18) + '" width="' + Math.max(3, x1 - x0) + '" height="18"/>';
-    h += '<line class="rg-janb" x1="' + x0 + '" x2="' + Math.max(x0 + 3, x1) + '" y1="' + Y + '" y2="' + Y + '"/>';
+    if (j[0] > MIN) h += '<rect class="ft-x" x="' + x(MIN - .5) + '" y="0" width="' + (j[0] - MIN) * PX + '" height="' + Y + '"/>';
+    if (j[1] < MAX) h += '<rect class="ft-x" x="' + x(j[1] + .5) + '" y="0" width="' + (MAX - j[1]) * PX + '" height="' + Y + '"/>';
   }
-  h += '<line class="rg-eixo" x1="8" x2="' + (W - 8) + '" y1="' + Y + '" y2="' + Y + '"/>';
-  for (var a = Math.ceil(vis.a / ps[0]) * ps[0]; a <= vis.b; a += ps[0]) {
-    var g = a % ps[1] === 0;
-    h += '<line class="rg-t' + (g ? ' g' : '') + '" x1="' + X(a) + '" x2="' + X(a) + '" y1="' + Y + '" y2="' + (Y + (g ? 7 : 4)) + '"/>';
-    if (g) h += '<text class="rg-rot" x="' + X(a) + '" y="' + (Y + 20) + '">' + a + '</text>';
+  h += '<line class="ft-base" x1="' + Math.max(0, x(MIN)) + '" x2="' + Math.min(W, x(MAX)) + '" y1="' + Y + '" y2="' + Y + '"/>';
+  for (var a = a0; a <= a1; a++) {
+    var g = a % 10 === 0, m = a % 5 === 0, t = g ? 18 : m ? 12 : 7;
+    h += '<line class="ft-t' + (g ? ' g' : m ? ' m' : '') + '" x1="' + x(a) + '" x2="' + x(a) + '" y1="' + (Y - t) + '" y2="' + Y + '"/>';
+    if (g) h += '<text class="ft-rot" x="' + x(a) + '" y="' + (Y + 18) + '">' + a + '</text>';
   }
-  // chutes: dentro da vista, marca com o ano e a temperatura; fora, seta na borda
-  var esq = [], dir = [];
-  S.chutes.forEach(function (c, i) {
-    if (c.a < vis.a) { esq.push(c.a); return; } if (c.a > vis.b) { dir.push(c.a); return; }
-    var x = X(c.a), alto = i % 2 ? 14 : 2;
-    h += '<line class="rg-m" x1="' + x + '" x2="' + x + '" y1="' + (alto + 13) + '" y2="' + Y + '"/>';
-    h += '<text class="rg-mr" x="' + x + '" y="' + (alto + 10) + '">' + c.a + '</text>';
+  if (x(MIN) > 0) h += '<line class="ft-fim" x1="' + x(MIN) + '" x2="' + x(MIN) + '" y1="' + (Y - 30) + '" y2="' + Y + '"/>';
+  if (x(MAX) < W) h += '<line class="ft-fim" x1="' + x(MAX) + '" x2="' + x(MAX) + '" y1="' + (Y - 30) + '" y2="' + Y + '"/>';
+  S.chutes.forEach(function (ch) {
+    if (ch.a < a0 - 3 || ch.a > a1 + 3) return;
+    h += '<line class="ft-m" x1="' + x(ch.a) + '" x2="' + x(ch.a) + '" y1="16" y2="' + Y + '"/>';
+    h += '<text class="ft-mr" x="' + x(ch.a) + '" y="11">' + ch.a + '</text>';
   });
-  if (esq.length) h += '<text class="rg-borda" x="8" y="12">◂ ' + esq.join(" ") + '</text>';
-  if (dir.length) h += '<text class="rg-borda" x="' + (W - 8) + '" y="12" text-anchor="end">' + dir.join(" ") + ' ▸</text>';
-  // cursor = o ano das rodas
-  var xc = X(Math.max(vis.a, Math.min(vis.b, S.cur)));
-  h += '<line class="rg-cur" x1="' + xc + '" x2="' + xc + '" y1="' + (Y - 24) + '" y2="' + (Y + 8) + '"/>';
-  h += '<path class="rg-curp" d="M' + (xc - 5) + ' ' + (Y - 30) + 'h10l-5 6z"/>';
-  $("rg").innerHTML = h;
-  var ult = S.chutes[S.chutes.length - 1];
-  $("rEsq").innerHTML = ult ? '<span class="ult">' + ult.a + '</span> · ' + (ult.dir > 0 ? "depois ▸" : "◂ antes") + ' · <b>' + ult.f[2] + '</b>' : "arraste na régua ou gire as rodas";
-  $("rDir").innerHTML = S.chutes.length ? 'entre <b>' + j[0] + '</b> e <b>' + j[1] + '</b>' : "";
+  svg.innerHTML = h;
+  var ano = Math.round(pos), e = $("ano");
+  e.textContent = ano; e.classList.toggle("fora", S.chutes.length > 0 && (ano < j[0] || ano > j[1]));
+  S.cur = ano; desenhaMapa();
 }
-function animaVista() {
-  alvoVis = vistaAlvo();
-  if (minimal) { vis = { a: alvoVis.a, b: alvoVis.b }; desenhaRegua(); return; }
-  var de = { a: vis.a, b: vis.b }, t0 = performance.now(), dur = 550;
-  cancelAnimationFrame(anim);
-  (function f(t) {
-    var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-    vis = { a: de.a + (alvoVis.a - de.a) * e, b: de.b + (alvoVis.b - de.b) * e };
-    desenhaRegua(); if (p < 1) anim = requestAnimationFrame(f);
-  })(t0);
-}
-// arrastar na régua = escolher o ano
-(function () {
-  var r = $("regua"), ativo = false;
-  function anoEm(ev) { var b = $("rg").getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * W; return Math.round(vis.a + (x - 8) / (W - 16) * (vis.b - vis.a)); }
-  r.addEventListener("pointerdown", function (ev) { if (S.fim) return; ativo = true; r.setPointerCapture(ev.pointerId); define(anoEm(ev)); });
-  r.addEventListener("pointermove", function (ev) { if (ativo) define(anoEm(ev)); });
-  r.addEventListener("pointerup", function () { ativo = false; });
-  r.addEventListener("pointercancel", function () { ativo = false; });
-})();
-
-/* ---------- rodas ---------- */
-var STEP = 36, POT = [1000, 100, 10, 1], rodas = [];
-function cabe(a) { return a >= MIN && a <= MAX; }
-function define(a) { a = Math.max(MIN, Math.min(MAX, a)); if (a === S.cur) return; S.cur = a; desenhaRodas(); desenhaRegua(); }
-function desenhaRodas(off) {
-  rodas.forEach(function (r, i) {
-    var p = POT[i], d = Math.floor(S.cur / p) % 10, h = "";
-    for (var k = -2; k <= 2; k++) {
-      var ok = cabe(S.cur + k * p);
-      h += '<span class="' + (k === 0 ? "c" : ok ? "" : "x") + '">' + ((d + k + 10) % 10) + '</span>';
-    }
-    r.f.innerHTML = h;
-    r.f.style.transform = "translateY(" + ((off && off.i === i) ? off.y : 0) + "px)";
-  });
-  $("cAno").textContent = S.cur;
-}
-(function () {
-  for (var i = 0; i < 4; i++) {
-    var el = document.createElement("div"); el.className = "roda";
-    var f = document.createElement("div"); f.className = "faixa"; el.appendChild(f);
-    $("rodas").appendChild(el); rodas.push({ el: el, f: f });
-    (function (i, el) {
-      var y0 = 0, base = 0, mov = 0, ativo = false;
-      el.addEventListener("pointerdown", function (ev) { if (S.fim) return; ativo = true; el.setPointerCapture(ev.pointerId); y0 = ev.clientY; base = 0; mov = 0; f.style.transition = "none"; });
-      el.addEventListener("pointermove", function (ev) {
-        if (!ativo) return;
-        var dy = ev.clientY - y0; mov = Math.max(mov, Math.abs(dy));
-        var off = dy - base;
-        // arrastar para cima = o número de baixo sobe = aumenta
-        while (off <= -STEP / 2) { if (!cabe(S.cur + POT[i])) break; S.cur += POT[i]; base -= STEP; off += STEP; }
-        while (off >= STEP / 2) { if (!cabe(S.cur - POT[i])) break; S.cur -= POT[i]; base += STEP; off -= STEP; }
-        if ((off < 0 && !cabe(S.cur + POT[i])) || (off > 0 && !cabe(S.cur - POT[i]))) off *= .25;
-        desenhaRodas({ i: i, y: off }); desenhaRegua();
-      });
-      function solta(ev) {
-        if (!ativo) return; ativo = false;
-        if (mov < 6) {   // toque: metade de cima volta um, de baixo avança um
-          var b = el.getBoundingClientRect(), y = ev.clientY - b.top;
-          if (y < b.height / 3) define(S.cur - POT[i]); else if (y > b.height * 2 / 3) define(S.cur + POT[i]);
-        }
-        f.style.transition = minimal ? "none" : "transform .18s ease-out"; desenhaRodas();
-      }
-      el.addEventListener("pointerup", solta); el.addEventListener("pointercancel", solta);
-    })(i, el);
+function desenhaMapa() {
+  var svg = $("mp"), W = svg.clientWidth || 358; svg.setAttribute("viewBox", "0 0 " + W + " 30");
+  var x = function (a) { return 1 + (a - MIN) / (MAX - MIN) * (W - 2); }, j = excl(), h = "", Y = 10;
+  if (S.chutes.length) {
+    if (j[0] > MIN) h += '<rect class="mp-x" x="' + x(MIN) + '" y="3" width="' + (x(j[0]) - x(MIN)) + '" height="14"/>';
+    if (j[1] < MAX) h += '<rect class="mp-x" x="' + x(j[1]) + '" y="3" width="' + (x(MAX) - x(j[1])) + '" height="14"/>';
   }
+  h += '<line class="mp-eixo" x1="' + x(MIN) + '" x2="' + x(MAX) + '" y1="' + Y + '" y2="' + Y + '"/>';
+  [1800, 1850, 1900, 1950, 2000, 2020].forEach(function (a) {
+    h += '<line class="mp-t" x1="' + x(a) + '" x2="' + x(a) + '" y1="' + (Y - 4) + '" y2="' + (Y + 4) + '"/>';
+    if (a % 100 === 0) h += '<text class="mp-rot" x="' + x(a) + '" y="28" text-anchor="' + (a === 1800 ? "start" : "middle") + '">' + a + '</text>';
+  });
+  S.chutes.forEach(function (ch) { h += '<line class="mp-m" x1="' + x(ch.a) + '" x2="' + x(ch.a) + '" y1="2" y2="18"/>'; });
+  var xc = x(Math.max(MIN, Math.min(MAX, pos)));
+  h += '<path class="mp-cur" d="M' + (xc - 1.5) + ' 0h3v20h-3z"/>';
+  svg.innerHTML = h;
+}
+function vaiPara(alvo, ms) {   // anima a fita até um ano
+  cancelAnimationFrame(raf); alvo = Math.max(MIN, Math.min(MAX, alvo));
+  var de = pos, t0 = performance.now(); ms = minimal ? Math.min(ms, 120) : ms;
+  (function f(t) { var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); pos = de + (alvo - de) * e; desenhaFita(); if (p < 1) raf = requestAnimationFrame(f); })(t0);
+}
+function define(a) { cancelAnimationFrame(raf); pos = Math.max(MIN, Math.min(MAX, a)); desenhaFita(); }
+// arrastar a fita: corre com o dedo e segue com a inércia; toque à esquerda/direita da agulha = um ano
+(function () {
+  var el = $("fita"), ativo = false, x0 = 0, p0 = 0, mov = 0, amostras = [];
+  function mole(p) { return p < MIN ? MIN - (MIN - p) * .3 : p > MAX ? MAX + (p - MAX) * .3 : p; }
+  el.addEventListener("pointerdown", function (ev) {
+    if (S.fim) return; cancelAnimationFrame(raf); ativo = true; el.setPointerCapture(ev.pointerId);
+    x0 = ev.clientX; p0 = pos; mov = 0; amostras = [{ t: ev.timeStamp, x: ev.clientX }];
+  });
+  el.addEventListener("pointermove", function (ev) {
+    if (!ativo) return; var dx = ev.clientX - x0; mov = Math.max(mov, Math.abs(dx));
+    pos = mole(p0 - dx / PX); amostras.push({ t: ev.timeStamp, x: ev.clientX }); if (amostras.length > 6) amostras.shift(); desenhaFita();
+  });
+  function solta(ev) {
+    if (!ativo) return; ativo = false;
+    if (mov < 6) { var b = el.getBoundingClientRect(), d = ev.clientX - (b.left + b.width / 2); if (Math.abs(d) > 14) vaiPara(Math.round(pos) + (d > 0 ? 1 : -1), 160); else vaiPara(Math.round(pos), 120); return; }
+    var a = amostras[0], z = amostras[amostras.length - 1], dt = Math.max(1, z.t - a.t);
+    var v = ev.timeStamp - z.t > 80 ? 0 : -(z.x - a.x) / dt / PX, ult = performance.now();
+    v = Math.max(-.5, Math.min(.5, v));   // teto: um peteleco forte anda uns 140 anos
+    (function f(t) {
+      var d = t - ult; ult = t; pos += v * d; v *= Math.pow(.9965, d);
+      if (pos < MIN || pos > MAX) { v = 0; }
+      if (Math.abs(v) < .004) { vaiPara(Math.round(pos), 160); return; }
+      desenhaFita(); raf = requestAnimationFrame(f);
+    })(ult);
+  }
+  el.addEventListener("pointerup", solta); el.addEventListener("pointercancel", solta);
 })();
+// o mapa (todo o período): tocar ou arrastar leva a fita para lá
+(function () {
+  var el = $("mapa"), ativo = false;
+  function ano(ev) { var b = el.getBoundingClientRect(); return MIN + (ev.clientX - b.left) / b.width * (MAX - MIN); }
+  el.addEventListener("pointerdown", function (ev) { if (S.fim) return; ativo = true; el.setPointerCapture(ev.pointerId); vaiPara(Math.round(ano(ev)), 300); });
+  el.addEventListener("pointermove", function (ev) { if (ativo) define(Math.round(ano(ev))); });
+  el.addEventListener("pointerup", function () { ativo = false; });
+  el.addEventListener("pointercancel", function () { ativo = false; });
+})();
+function desenhaTopo() {
+  var ult = S.chutes[S.chutes.length - 1], j = excl();
+  $("fEsq").innerHTML = ult ? '<span class="ult">' + ult.a + '</span> · o ano é <b>' + (ult.dir > 0 ? "depois ▸" : "◂ antes") + '</b>' : "arraste a fita para escolher o ano";
+  $("fDir").innerHTML = S.chutes.length ? 'entre <b>' + j[0] + '</b> e <b>' + j[1] + '</b>' : "";
+}
 
 /* ---------- chutes ---------- */
 function desenhaContas() {
@@ -394,19 +361,18 @@ function desenhaContas() {
 $("carimbar").addEventListener("click", function () {
   if (S.fim) return;
   var a = S.cur;
-  if (S.chutes.some(function (c) { return c.a === a; })) { var d = $("datador"); d.classList.remove("treme"); void d.offsetWidth; d.classList.add("treme"); $("rEsq").innerHTML = '<span class="ult">' + a + '</span> já foi'; return; }
-  if (a === cfg.ano) { S.chutes.push({ a: a, dir: 0, f: [0, 0, "na mosca"] }); return fim(true); }
-  var dist = Math.abs(cfg.ano - a);
-  S.chutes.push({ a: a, dir: cfg.ano > a ? 1 : -1, f: faixa(dist) });
+  if (S.chutes.some(function (c) { return c.a === a; })) { var d = $("ano"); d.classList.remove("treme"); void d.offsetWidth; d.classList.add("treme"); $("fEsq").innerHTML = '<span class="ult">' + a + '</span> já foi'; return; }
+  if (a === cfg.ano) { S.chutes.push({ a: a, dir: 0 }); return fim(true); }
+  S.chutes.push({ a: a, dir: cfg.ano > a ? 1 : -1 });
   desenhaContas();
   if (S.chutes.length > N) return fim(false);
   var novaPista = S.chutes.length < N;
   if (novaPista) desenhaPistas(true);
-  animaVista();
+  desenhaFita(); desenhaTopo();
 });
 
 function fim(ganhou) {
-  S.fim = ganhou ? "ganhou" : "perdeu"; desenhaContas(); desenhaRegua();
+  S.fim = ganhou ? "ganhou" : "perdeu"; desenhaContas(); desenhaFita();
   var usadas = abertas(), h = '<div class="ano' + (ganhou ? " ok" : "") + '">' + cfg.ano + '</div>';
   h += '<div class="res">' + (ganhou ? 'Acertou com <b>' + usadas + ' de ' + N + '</b> pistas · ' + S.chutes.length + (S.chutes.length > 1 ? ' chutes' : ' chute') : 'Não foi dessa vez · ' + N + ' pistas, ' + (N + 1) + ' chutes') + '</div>';
   h += '<h3>Suas pistas</h3><ol>';
@@ -421,7 +387,8 @@ function fim(ganhou) {
 }
 
 setInterval(function () { if (S.fim) return; var s = Math.floor((Date.now() - S.t0) / 1000); $("timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 1000);
-desenhaPistas(false); desenhaRodas(); desenhaRegua(); desenhaContas();
+desenhaPistas(false); desenhaFita(); desenhaTopo(); desenhaContas();
+addEventListener("resize", desenhaFita);
 </script>
 </body>
 </html>
