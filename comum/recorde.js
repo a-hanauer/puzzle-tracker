@@ -97,7 +97,7 @@
     var n = Math.round((d - new Date(ep[0], ep[1], ep[2])) / 86400000) + 1, p = ler(id + ":dia:" + n);
     if (!p || !p.done) return null;
     if (id === "girassol") return { tipo: "pts", valor: p.pts || 0, won: true, dica: !!p.dica };
-    if (id === "almanaque") return { tipo: "tries", valor: p.tries, max: p.max || 7, won: !!p.won, dica: false };
+    if (id === "almanaque") return { tipo: "tries", valor: p.nota ?? p.tries, max: 0, won: !!p.won, dica: !!p.dica };   // nota, sem "/max"
     if (id === "brigadeiro") return { tipo: "inc", valor: p.inc, won: true, max: p.min || 0, dica: !!p.dica };
     return { tipo: "time", valor: p.time, won: true, dica: !!p.dica };
   }
@@ -106,7 +106,7 @@
     return a.tipo === "pts" ? b.valor - a.valor : a.valor - b.valor;
   }
   function fmtR(r) {
-    return r.tipo === "pts" ? r.valor + " pts" : r.tipo === "tries" ? (r.won ? "" : "✗ ") + r.valor + "/" + (r.max || "?") : r.tipo === "inc" ? String(r.valor) : fmtT(r.valor);
+    return r.tipo === "pts" ? r.valor + " pts" : r.tipo === "tries" ? (r.won ? "" : "✗ ") + r.valor + (r.max ? "/" + r.max : "") : r.tipo === "inc" ? String(r.valor) : fmtT(r.valor);
   }
   // posição de quem joga no grupo, hoje, neste jogo (para a pílula da faixa de resultado): { med, pos, total } ou null
   window.grupoPos = function () {

@@ -32,7 +32,7 @@ const BASE_GAMES = [
   { id: "retalhos",   name: "Azulejo",    emoji: "🟦", desc: "Uma parede de painéis",         url: "azulejo/", icon: "azulejo/icon.png?v=21", iconDark: "azulejo/icon-escuro.png?v=21", iconFull: true, cor: ["#c6e5f1", "#16313b", "#20343c", "#ebf2f4"] },
   { id: "cordel",     name: "Cordel",     emoji: "🧵", desc: "Palavras escondidas na grade",  url: "cordel/", icon: "cordel/icon.png?v=22", iconDark: "cordel/icon-escuro.png?v=22", iconFull: true, cor: ["#dcd9d2", "#141210", "#2b2a28", "#f1e7d6"] },
   { id: "girassol",   name: "Gerânio",    emoji: "🌺", desc: "Palavras com as letras da flor", url: "geranio/", icon: "geranio/icon.png?v=4", iconDark: "geranio/icon-escuro.png?v=4", iconFull: true, cor: ["#f7cdc6", "#4a1410", "#3c2220", "#f7ebe9"] },
-  { id: "almanaque",  name: "Almanaque",  emoji: "📜", desc: "Em que ano foi?",              url: "almanaque/", icon: "almanaque/icon.png?v=1", iconDark: "almanaque/icon-escuro.png?v=1", iconFull: true, cor: ["#f1e8d3", "#3a1410", "#2e2620", "#f6efe0"] },
+  { id: "almanaque",  name: "Almanaque",  emoji: "📜", desc: "Em que ano foi?",              url: "almanaque/", icon: "almanaque/icon.png?v=2", iconDark: "almanaque/icon-escuro.png?v=2", iconFull: true, cor: ["#f1e8d3", "#3a1410", "#2e2620", "#f6efe0"] },
   { id: "brigadeiro", name: "Brigadeiro", emoji: "🍫", desc: "Incline até as forminhas",      url: "brigadeiro/", icon: "brigadeiro/icon.png?v=1", iconDark: "brigadeiro/icon-escuro.png?v=1", iconFull: true, cor: ["#f6d3de", "#4a2030", "#3a2228", "#f7e6ec"] },
   { id: "cruzadinha", name: "Ponto Cruz", emoji: "🪡", desc: "Sudoku de dados bordados",      url: "cruzadinha/", icon: "cruzadinha/icon.png?v=24", iconDark: "cruzadinha/icon-escuro.png?v=24", iconFull: true, cor: ["#dfe9b8", "#2f3a12", "#2f3620", "#f1f4e6"] },
   { id: "pingado",    name: "Cortado",    emoji: "☕", desc: "Café e leite em equilíbrio",    url: "cortado/", icon: "cortado/icon.png?v=21", iconDark: "cortado/icon-escuro.png?v=21", iconFull: true, cor: ["#e9c3aa", "#3b2516", "#3c2b20", "#f4efeb"] },
@@ -102,7 +102,9 @@ const LOCAL_PROGRESS = {
     const today0 = new Date(); today0.setHours(0, 0, 0, 0);
     const p = readJSON(`almanaque:dia:${Math.round((today0 - new Date(2026, 11, 14)) / 86400000) + 1}`);
     if (!p || (!p.done && !p.started)) return null;
-    return { tries: p.tries || 0, max: p.max || 7, won: !!p.won, finished: !!p.done, dica: false };
+    // terminado: tries = a nota (chutes até acertar; sem acertar, chutes + distância), sem denominador
+    return p.done ? { tries: p.nota ?? p.tries, nota: p.nota ?? p.tries, max: 0, won: !!p.won, finished: true, dica: !!p.dica }
+      : { tries: p.tries || 0, max: p.max || 7, won: false, finished: false, dica: !!p.dica };
   },
   brigadeiro() {
     const r = progressoPorTempo("brigadeiro", [2026, 9, 17]);

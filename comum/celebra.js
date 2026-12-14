@@ -99,6 +99,9 @@
   /* Cordel: o barbante se estende e o folheto cai pendurado, balançando */
   .celebra .cordel-folheto { transform-box: fill-box; transform-origin: 50% 0; animation: cel-pendura .9s cubic-bezier(.3, 1.3, .5, 1) .35s both; }
   .celebra .cordel-sol { transform-box: fill-box; transform-origin: center; animation: cel-entra .37s cubic-bezier(.3, 1.4, .45, 1) 1.1s both; }
+  .celebra .alm-carimbo { transform-box: fill-box; transform-origin: center; animation: cel-carimbo .42s cubic-bezier(.55, 0, .3, 1.35) .25s both; }
+  .celebra .alm-tinta { animation: cel-surge .5s ease .62s both; }
+  @keyframes cel-carimbo { 0% { transform: rotate(-8deg) scale(2.3); opacity: 0; } 55% { opacity: 1; } 75% { transform: rotate(-8deg) scale(.94); } 100% { transform: rotate(-8deg) scale(1); opacity: 1; } }
   @keyframes cel-pendura { 0% { transform: translateY(-140px) rotate(-14deg); opacity: 0; } 35% { opacity: 1; } 60% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); } 100% { transform: none; opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
@@ -108,6 +111,15 @@
 
   // desenhos: viewBox -100 -100 200 200, centrados em 0,0
   const ARTE = {
+    // Almanaque: carimbo vermelho "ACERTOU" batendo no papel
+    almanaque: () => `
+        <defs><filter id="cel-alm-gr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.9 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+        <g class="alm-carimbo"><g filter="url(#cel-alm-gr)" fill="none" stroke="#b3261e">
+          <rect x="-88" y="-40" width="176" height="80" rx="10" stroke-width="7"/>
+          <rect x="-77" y="-30" width="154" height="60" rx="5" stroke-width="2.5"/>
+          <text x="0" y="13" text-anchor="middle" fill="#b3261e" stroke="none" font-family="'Noto Sans', sans-serif" font-weight="800" font-size="34" textLength="136" lengthAdjust="spacingAndGlyphs">ACERTOU</text>
+        </g></g>
+        <g class="alm-tinta" fill="#b3261e" opacity=".55"><circle cx="-92" cy="34" r="2.2"/><circle cx="95" cy="-30" r="1.6"/><circle cx="82" cy="44" r="2.6"/><circle cx="-70" cy="-48" r="1.4"/></g>`,
     pingado: () => `
         <defs><clipPath id="cel-xc"><circle r="39"/></clipPath>
           <radialGradient id="cel-pires" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fbf6ee"/><stop offset=".7" stop-color="#efe4d4"/><stop offset="1" stop-color="#d9c8b0"/></radialGradient>

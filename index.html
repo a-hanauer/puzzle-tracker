@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=23">
 <link rel="manifest" href="manifest.json">
 <script src="comum/tema.js?v=295"></script>
-<script src="comum/catalogo.js?v=178"></script>
-<script src="comum/celebra.js?v=177"></script>
-<script src="comum/recorde.js?v=179"></script>
+<script src="comum/catalogo.js?v=179"></script>
+<script src="comum/celebra.js?v=178"></script>
+<script src="comum/recorde.js?v=180"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1462,6 +1462,7 @@ function statusText(g, p, isDone) {
   if (p.pts != null) return `<span class="pl">${ST_ICON.ok}${p.pts}${extra}</span>`;   // Gerânio: só os pontos
   if (p.inc != null) return `<span class="pl">${ST_ICON.ok}${p.inc}<span class="dim">/${p.min}</span>${extra}</span>`;   // Brigadeiro
   if (p.time != null) return `<span class="pl">${ST_ICON.tempo}${fmtTime(p.time)}${extra}</span>`;
+  if (p.nota != null) return p.won ? `<span class="pl">${ST_ICON.ok}${p.nota}</span>` : `<span class="pl perdeu">${ST_ICON.erro}${p.nota}</span>`;   // Almanaque: só a nota
   return p.won
     ? `<span class="pl">${ST_ICON.ok}${p.tries}<span class="dim">/${p.max}</span>${extra}</span>`
     : `<span class="pl perdeu">${ST_ICON.erro}${p.tries}/${p.max}${extra}</span>`;
@@ -2294,8 +2295,9 @@ function renderNative(t0) {
   const days = [...Array(30)].map((_, i) => addDays(t0, i - 29));
   const specs = [
     { id: "sanduba", stats: () => { const s = readJSON("sanduba-stats") || {}; return { played: s.played || 0, wins: s.wins || 0, streak: s.streak || 0, best: s.best || 0 }; } },
-    { id: "almanaque", stats: () => {   // almanaque:stats = { tries: { dia: chutes | null (perdeu) } }
-      const t = (readJSON("almanaque:stats") || {}).tries || {}, ns = Object.keys(t).map(Number).sort((a, b) => a - b);
+    { id: "almanaque", stats: () => {   // almanaque:stats = { tries: { dia: nota }, won: { dia: acertou } } (antes de 14/12: null = perdeu)
+      const st = readJSON("almanaque:stats") || {}, w = st.won || {}, t0b = st.tries || {}, ns = Object.keys(t0b).map(Number).sort((a, b) => a - b);
+      const t = {}; ns.forEach(n => { t[n] = t0b[n] != null && w[n] !== false ? t0b[n] : null; });
       let run = 0, best = 0, prev = -9; const dist = Array(7).fill(0);
       for (const n of ns) { run = n === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = n; if (t[n] != null && t[n] <= 7) dist[t[n] - 1]++; }
       const hoje = Math.round((t0 - new Date(2026, 11, 14)) / 86400000) + 1;
@@ -2552,7 +2554,7 @@ function resultadosParaRanking(dias = 730) {
     const id = m[1], p = readJSON(k); if (!p || !p.done) continue;
     const ep = RK_EPOCAS[id], d = new Date(ep[0], ep[1], ep[2] + (+m[2] - 1)), dia = dayKey(d);
     if (id === "girassol") poe(dia, id, { tipo: "pts", valor: p.pts, won: true, max: 0, dica: !!p.dica });
-    else if (id === "almanaque") poe(dia, id, { tipo: "tries", valor: p.tries, max: p.max || 7, won: !!p.won, dica: false });
+    else if (id === "almanaque") poe(dia, id, { tipo: "tries", valor: p.nota ?? p.tries, max: 0, won: !!p.won, dica: !!p.dica });
     else if (id === "brigadeiro") poe(dia, id, { tipo: "inc", valor: p.inc, won: true, max: p.min || 0, dica: !!p.dica });
     else poe(dia, id, { tipo: "time", valor: p.time, won: true, max: 0, dica: !!p.dica });
   }
@@ -2568,7 +2570,7 @@ function resultadosParaRanking(dias = 730) {
       else if (LOCAL_PROGRESS[id]) { tipo = "time"; valor = r.time; }
       else { tipo = "fora"; valor = r.time; }
       if (tipo === "fora" && !valor) continue;
-      poe(dia, id, { tipo, valor, dica: !!(r.dica || p?.dica), won: r.won !== false, max: r.max || 0 });
+      poe(dia, id, { tipo, valor, dica: !!(r.dica || p?.dica), won: r.won !== false, max: id === "almanaque" ? 0 : r.max || 0 });
     }
   }
   return [...out.values()];
@@ -2779,7 +2781,7 @@ async function renderPessoa(el, n, e, uid) {
 
 // ---------- tela do Ranking ----------
 let rkModo = "hoje", rkDia = today(), rkCod = null;
-const rkFmt = (r) => r.tipo === "pts" ? `${r.valor} pts` : r.tipo === "tries" ? `${r.won ? "" : "✗ "}${r.valor}/${r.max || "?"}`
+const rkFmt = (r) => r.tipo === "pts" ? `${r.valor} pts` : r.tipo === "tries" ? `${r.won ? "" : "✗ "}${r.valor}${r.max ? "/" + r.max : ""}`
   : r.tipo === "inc" ? String(r.valor) : r.tipo === "fora" ? `~${fmtTime(r.valor)}` : fmtTime(r.valor);
 // ordem dentro de um jogo: pontos, do maior; o resto, do menor (quem não acertou vai para o fim)
 const rkOrdem = (a, b) => (a.tipo === "tries" && a.won !== b.won) ? (a.won ? -1 : 1) : a.tipo === "pts" ? b.valor - a.valor : a.valor - b.valor;
