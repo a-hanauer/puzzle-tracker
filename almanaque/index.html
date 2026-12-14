@@ -320,13 +320,36 @@
   // jogo livre: um ano sorteado do banco, com as pistas escolhidas como no gerador
   const NIVEIS = [1, 2, 3, 4, 5, 6, 7].map(l => ({ v: l, rotulo: `Nível ${l}`, curto: String(l) }));
   const DESDE = [1950, 1930, 1900, 1880, 1800, 1500, 1500];
+  // Escolhe n pistas de um ano (lista da mais difícil para a mais conhecida). A última é sempre a mais conhecida do ano.
+  // As outras saem de posições-alvo: nos níveis 1–3, as mais fáceis; no 4–5, espalhadas a partir da 2ª; no 6–7, a partir da 1ª.
+  // Variedade: no máximo 2 pistas da mesma categoria (perto do alvo, a mais próxima que não estoura) e, se der, sem duas seguidas iguais.
   function escolhe(lista, n, l) {
-    const k = lista.length;
-    let idx;
-    if (l <= 3) idx = Array.from({ length: n }, (_, i) => k - n + i);
-    else { const ini = l <= 5 ? 1 : 0; idx = Array.from({ length: n }, (_, i) => Math.round(ini + i * (k - 1 - ini) / (n - 1))); }
-    const usadas = new Set(idx);
-    return { pistas: idx.map(i => lista[i].slice(0, 2)), extras: lista.filter((_, i) => !usadas.has(i)).map(p => p.slice(0, 2)) };
+    const k = lista.length, cat = i => lista[i][0], fim = k - 1, m = n - 1;
+    const ini = l <= 3 ? Math.max(0, fim - m) : l <= 5 ? Math.min(1, fim - m) : 0;
+    const alvo = Array.from({ length: m }, (_, i) => m === 1 ? fim - 1 : Math.round(ini + i * (fim - 1 - ini) / (m - 1)));
+    const usado = new Set([fim]), conta = { [cat(fim)]: 1 };
+    for (const a of alvo) {
+      let melhor = -1;
+      for (const teto of [2, 3, 99]) {
+        for (let d = 0; d < fim && melhor < 0; d++)
+          for (const i of [a - d, a + d]) if (i >= 0 && i < fim && !usado.has(i) && (conta[cat(i)] || 0) < teto) { melhor = i; break; }
+        if (melhor >= 0) break;
+      }
+      usado.add(melhor); conta[cat(melhor)] = (conta[cat(melhor)] || 0) + 1;
+    }
+    const idx = [...usado].sort((a, b) => a - b);
+    // duas seguidas da mesma categoria: faz a troca mais curta (fora a última pista) que diminua os pares, até não dar mais
+    const ruim = v => v.reduce((s, x, i) => s + (i && cat(x) === cat(v[i - 1]) ? 1 : 0), 0);
+    for (let volta = 0; volta < 10 && ruim(idx); volta++) {
+      let melhor = null;
+      for (let a = 0; a < idx.length - 1; a++) for (let b = a + 1; b < idx.length - 1; b++) {
+        const v = idx.slice(); [v[a], v[b]] = [v[b], v[a]];
+        if (ruim(v) < ruim(idx) && (!melhor || b - a < melhor[1] - melhor[0])) melhor = [a, b];
+      }
+      if (!melhor) break;
+      [idx[melhor[0]], idx[melhor[1]]] = [idx[melhor[1]], idx[melhor[0]]];
+    }
+    return { pistas: idx.map(i => lista[i].slice(0, 2)), extras: lista.filter((_, i) => !usado.has(i)).map(p => p.slice(0, 2)) };
   }
   function desafioLivre(l, ano) {
     const anos = Object.keys(BANCO).filter(a => a !== "_" && +a >= DESDE[l - 1] && (l >= 6 || +a >= 1800));

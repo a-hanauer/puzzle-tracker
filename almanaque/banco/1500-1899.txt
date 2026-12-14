@@ -1,0 +1,333 @@
+# Almanaque — banco de pistas, 1500 a 1899.
+# Uma linha por pista: categoria | texto | chave (regex sem acento, para conferir na página do ano) | artigo na Wikipédia em português
+# Dentro de cada ano a ordem é da mais difícil para a mais conhecida (a última é a pista mais óbvia do ano).
+
+# 1500
+Mundo | Nasce em Gante o futuro imperador Carlos V. | charles v|carlos v | Carlos V do Sacro Império Romano-Germânico
+Mundo | Diogo Dias é o primeiro europeu a avistar Madagascar. | madagas | Diogo Dias
+Mundo | Bartolomeu Dias, o primeiro a dobrar o Cabo da Boa Esperança, morre num naufrágio ali perto. | bartolomeu|bartolomeu dias | Bartolomeu Dias
+Brasil | Vicente Yáñez Pinzón navega pela foz do Amazonas. | pinzon | Vicente Yáñez Pinzón
+Curiosidade | Pero Vaz de Caminha escreve ao rei a carta chamada de “certidão de nascimento” do Brasil. | caminha | Carta de Pero Vaz de Caminha
+Brasil | Celebrada a primeira missa no Brasil, em Porto Seguro. | missa|mass | Primeira missa no Brasil
+Brasil | A esquadra de Pedro Álvares Cabral chega à Bahia. | cabral | Pedro Álvares Cabral
+
+# 1565
+Mundo | A Batalha de Talikota destrói o Império Vijayanagara, na Índia. | talikota | Batalha de Talikota
+Curiosidade | Os espanhóis fundam Santo Agostinho, na Flórida, a cidade mais antiga dos EUA. | augustine|agostinho | Pedro Menéndez de Avilés
+Mundo | Andrés de Urdaneta acha a rota de volta pelo Pacífico, das Filipinas ao México. | urdaneta | Andrés de Urdaneta
+Mundo | Os espanhóis começam a colonizar as Filipinas, em Cebu. | cebu|legazpi | Miguel López de Legazpi
+Mundo | Os Cavaleiros de Malta resistem ao grande cerco dos otomanos. | malta | Cerco de Malta
+Cultura | Pieter Bruegel pinta “Caçadores na Neve”. | bruegel|hunters in the snow | Caçadores na Neve
+Brasil | Estácio de Sá funda a cidade de São Sebastião do Rio de Janeiro. | estacio|rio de janeiro | Estácio de Sá
+
+# 1616
+Mundo | O navegador holandês Dirk Hartog desembarca na costa oeste da Austrália. | hartog | Dirk Hartog
+Curiosidade | A indígena Pocahontas visita a Inglaterra e é recebida na corte. | pocahontas | Pocahontas
+Ciência | A Igreja proíbe defender que a Terra gira em torno do Sol, e Galileu é advertido. | galile|copernic|heliocentr | Processo de Galileu Galilei
+Brasil | Os portugueses fundam o Forte do Presépio, origem de Belém do Pará. | belem|presepio | Belém (Pará)
+Cultura | Morre Miguel de Cervantes, autor de “Dom Quixote”. | cervantes | Miguel de Cervantes
+Cultura | Morre William Shakespeare. | shakespeare | William Shakespeare
+
+# 1654
+Mundo | Pelo tratado de Pereiaslav, os cossacos da Ucrânia passam para o lado do czar russo. | pereya|pereia|pereiaslav | Tratado de Pereiaslav
+Curiosidade | Uma explosão de pólvora destrói parte de Delft e mata o pintor de “O Pintassilgo”. | delft|fabritius | Carel Fabritius
+Cultura | Padre Antônio Vieira prega em São Luís o “Sermão de Santo Antônio aos Peixes”. | vieira|peixes | Sermão de Santo António aos Peixes
+Mundo | A rainha Cristina da Suécia abdica do trono e se converte ao catolicismo. | christina|cristina | Cristina da Suécia
+Ciência | Pascal e Fermat trocam as cartas que criam a teoria das probabilidades. | pascal|fermat|probabil | Teoria das probabilidades
+Curiosidade | Judeus que deixam o Recife chegam a Nova Amsterdã, a futura Nova York. | new amsterdam|nova amsterda|jews|judeus | Sinagoga Kahal Zur Israel
+Brasil | Os holandeses se rendem e deixam Pernambuco. | dutch|holandes|recife|taborda|pernambuco | Insurreição Pernambucana
+
+# 1666
+Mundo | Sabbatai Zevi, que se dizia o Messias, se converte ao islã. | sabbatai|zevi|tzvi | Sabbatai Zevi
+Ciência | Luís XIV funda a Academia de Ciências da França. | academie des sciences|academy of sciences|academia de ciencias | Academia de Ciências da França
+Mundo | Ingleses e holandeses travam no Mar do Norte a Batalha dos Quatro Dias. | four days|quatro dias | Batalha dos Quatro Dias
+Cultura | Molière estreia “O Misantropo”. | misanthrop|misantropo | O Misantropo
+Ciência | Isaac Newton usa um prisma para separar a luz branca nas cores do arco-íris. | newton|prism | Isaac Newton
+Mundo | O Grande Incêndio destrói boa parte de Londres. | great fire|grande incendio | Grande Incêndio de Londres
+
+# 1695
+Mundo | Fundado o Banco da Escócia. | bank of scotland|banco da escocia | Bank of Scotland
+Cultura | Morre no México a poeta e freira Sor Juana Inés de la Cruz. | juana | Juana Inés de la Cruz
+Ciência | Morre Christiaan Huygens, que inventou o relógio de pêndulo. | huygens | Christiaan Huygens
+Música | Morre o compositor inglês Henry Purcell. | purcell | Henry Purcell
+Cultura | Morre Jean de La Fontaine, o autor das fábulas. | la fontaine | Jean de La Fontaine
+Brasil | Zumbi, líder do Quilombo dos Palmares, é morto. | zumbi|palmares | Zumbi dos Palmares
+
+# 1755
+Cultura | Samuel Johnson publica o seu dicionário da língua inglesa. | johnson|dictionary|dicionario | Samuel Johnson
+Brasil | O Marquês de Pombal cria a Companhia Geral do Grão-Pará e Maranhão. | grao-para|grao para|companhia geral | Companhia Geral do Grão-Pará e Maranhão
+Mundo | É fundada a Universidade de Moscou. | moscow university|universidade de moscou|lomonosov | Universidade Estatal de Moscou
+Mundo | Os britânicos começam a expulsar os acadianos do Canadá. | acadian|acadia | Expulsão dos acadianos
+Mundo | Nasce Maria Antonieta, futura rainha da França. | marie antoinette|maria antonieta | Maria Antonieta
+Mundo | Um terremoto seguido de tsunami destrói Lisboa. | lisbon|lisboa | Sismo de Lisboa de 1755
+
+# 1763
+Ciência | É publicado, depois da morte do autor, o teorema de Bayes. | bayes | Teorema de Bayes
+Mundo | Começa a rebelião do chefe indígena Pontiac contra os britânicos. | pontiac | Guerra de Pontiac
+Música | O menino Mozart, com 7 anos, sai em turnê pela Europa com a família. | mozart | Wolfgang Amadeus Mozart
+Mundo | O Tratado de Paris encerra a Guerra dos Sete Anos. | treaty of paris|tratado de paris|seven years|sete anos | Guerra dos Sete Anos
+Brasil | A capital do Brasil passa de Salvador para o Rio de Janeiro. | rio de janeiro|capital | Rio de Janeiro
+
+# 1776
+Mundo | Os espanhóis fundam a missão de São Francisco, na Califórnia. | san francisco|sao francisco | São Francisco (Califórnia)
+Ciência | James Watt instala as primeiras máquinas a vapor da sua invenção. | watt | James Watt
+Mundo | Criado o Vice-Reino do Rio da Prata, com capital em Buenos Aires. | rio de la plata|rio da prata | Vice-Reino do Rio da Prata
+Cultura | Edward Gibbon publica o 1º volume de “Declínio e Queda do Império Romano”. | gibbon|decline and fall | Declínio e Queda do Império Romano
+Cultura | Adam Smith publica “A Riqueza das Nações”. | wealth of nations|riqueza das nacoes|adam smith | A Riqueza das Nações
+Mundo | James Cook parte para a sua terceira e última viagem. | cook | James Cook
+Mundo | George Washington atravessa o rio Delaware numa noite de Natal. | delaware | Batalha de Trenton
+Mundo | As treze colônias declaram independência da Grã-Bretanha. | independence|independencia | Declaração de Independência dos Estados Unidos
+
+# 1789
+Ciência | Lavoisier publica o seu “Tratado Elementar de Química”. | lavoisier | Antoine Lavoisier
+Curiosidade | Motim no navio britânico HMS Bounty. | bounty | HMS Bounty
+Mundo | George Washington toma posse como primeiro presidente dos EUA. | washington | George Washington
+Brasil | A Inconfidência Mineira é denunciada e os conjurados são presos. | inconfid|minas conspiracy | Inconfidência Mineira
+Mundo | Os deputados franceses fazem o Juramento do Jogo da Pela. | tennis court|jogo da pela|jeu de paume | Juramento do Jogo da Péla
+Mundo | A França aprova a Declaração dos Direitos do Homem e do Cidadão. | rights of man|direitos do homem | Declaração dos Direitos do Homem e do Cidadão
+Mundo | O povo de Paris toma a Bastilha. | bastil | Queda da Bastilha
+
+# 1792
+Mundo | Os franceses vencem os prussianos na Batalha de Valmy. | valmy | Batalha de Valmy
+Curiosidade | Corretores assinam embaixo de uma árvore o acordo que dá origem à Bolsa de Nova York. | buttonwood | Acordo de Buttonwood
+Cultura | Mary Wollstonecraft publica “Reivindicação dos Direitos da Mulher”. | wollstonecraft | Mary Wollstonecraft
+Curiosidade | A guilhotina é usada pela primeira vez, em Paris. | guillotin|guilhotin | Guilhotina
+Música | Rouget de Lisle compõe a “Marselhesa”. | marseillaise|marselhesa | A Marselhesa
+Mundo | A França abole a monarquia e proclama a Primeira República. | first republic|primeira republica|monarchy|monarquia | Primeira República Francesa
+Brasil | Tiradentes é enforcado no Rio de Janeiro. | tiradentes | Tiradentes
+
+# 1799
+Ciência | Humboldt parte para a sua grande viagem científica pelas Américas. | humboldt | Alexander von Humboldt
+Música | Beethoven publica a sonata “Patética”. | pathetique|patetica | Sonata para piano n.º 8 (Beethoven)
+Ciência | A França adota como padrão do metro uma barra de platina. | metre|metro|metric|metrico | Sistema métrico
+Mundo | Morre George Washington. | washington | George Washington
+Curiosidade | Soldados franceses acham no Egito a Pedra de Roseta. | rosetta|roseta | Pedra de Roseta
+Mundo | Napoleão dá o golpe do 18 Brumário e chega ao poder. | brumaire|brumario | Golpe de 18 de Brumário
+
+# 1804
+Cultura | Morre o filósofo Immanuel Kant. | kant | Immanuel Kant
+Curiosidade | Alexander Hamilton morre num duelo com o vice-presidente americano. | hamilton|burr | Duelo Burr–Hamilton
+Ciência | Uma locomotiva a vapor de Richard Trevithick roda sobre trilhos pela primeira vez. | trevithick|locomotive|locomotiva | Richard Trevithick
+Mundo | Lewis e Clark partem para explorar o oeste americano. | lewis and clark|lewis e clark | Expedição de Lewis e Clark
+Mundo | A França adota o Código Civil de Napoleão. | civil code|codigo civil|napoleonic code|codigo napoleonico | Código Napoleônico
+Mundo | O Haiti fica independente: é a primeira república negra. | haiti | Revolução Haitiana
+Mundo | Napoleão se coroa imperador dos franceses. | napoleon|napoleao | Napoleão Bonaparte
+
+# 1808
+Música | Beethoven estreia a 5ª e a 6ª sinfonias num mesmo concerto. | beethoven|fifth symphony|quinta sinfonia | Sinfonia n.º 5 (Beethoven)
+Cultura | Goethe publica a primeira parte do “Fausto”. | faust|fausto|goethe | Fausto (Goethe)
+Mundo | Os EUA proíbem a importação de escravizados. | importation of slaves|act prohibiting|slave trade|trafico | Ato contra a Importação de Escravos
+Mundo | Madri se revolta contra as tropas de Napoleão no Dois de Maio. | dos de mayo|dois de maio|madrid|madri | Guerra Peninsular
+Brasil | Fundado o Banco do Brasil. | banco do brasil | Banco do Brasil
+Brasil | D. João abre os portos do Brasil às nações amigas. | portos|ports | Decreto de Abertura dos Portos às Nações Amigas
+Brasil | A família real portuguesa desembarca no Brasil. | royal family|familia real|court|corte | Transferência da corte portuguesa para o Brasil
+
+# 1815
+Ciência | O vulcão Tambora explode na Indonésia, na maior erupção da história registrada. | tambora | Monte Tambora
+Ciência | Nasce Ada Lovelace, pioneira da programação. | lovelace | Ada Lovelace
+Mundo | O Congresso de Viena redesenha o mapa da Europa. | congress of vienna|congresso de viena | Congresso de Viena
+Brasil | O Brasil é elevado a Reino Unido a Portugal e Algarves. | reino unido|united kingdom of portugal | Reino Unido de Portugal, Brasil e Algarves
+Mundo | Napoleão foge da ilha de Elba e volta ao poder: começam os Cem Dias. | elba|hundred days|cem dias | Governo dos Cem Dias
+Mundo | Napoleão é exilado na ilha de Santa Helena. | saint helena|santa helena | Santa Helena (território)
+Mundo | Napoleão é derrotado em Waterloo. | waterloo | Batalha de Waterloo
+
+# 1817
+Cultura | David Ricardo publica “Princípios de Economia Política e Tributação”. | ricardo | David Ricardo
+Curiosidade | O alemão Karl Drais apresenta a draisiana, a avó da bicicleta. | drais|dandy|velocipede|laufmaschine | Draisiana
+Cultura | Morre Jane Austen. | austen | Jane Austen
+Brasil | A arquiduquesa Leopoldina chega ao Rio para se casar com D. Pedro. | leopoldina | Maria Leopoldina da Áustria
+Brasil | A Revolução Pernambucana proclama uma república no Recife. | pernambuc | Revolução Pernambucana
+
+# 1822
+Ciência | Nasce Louis Pasteur. | pasteur | Louis Pasteur
+Mundo | A Grécia proclama a independência do Império Otomano. | greek|greece|grecia | Guerra de Independência da Grécia
+Ciência | Champollion anuncia que decifrou os hieróglifos egípcios. | champollion|hieroglyph|hieroglif | Jean-François Champollion
+Brasil | D. Pedro decide ficar no Brasil: é o Dia do Fico. | fico | Dia do Fico
+Brasil | D. Pedro I é coroado imperador do Brasil. | crowned|coroad|emperor|imperador | Pedro I do Brasil
+Brasil | O grito do Ipiranga: “Independência ou morte!”. | ipiranga|independen | Independência do Brasil
+
+# 1824
+Ciência | É patenteado o cimento Portland. | portland | Cimento Portland
+Mundo | A Batalha de Ayacucho sela a independência da América espanhola. | ayacucho | Batalha de Ayacucho
+Cultura | Morre Lord Byron, que lutava pela independência da Grécia. | byron | Lord Byron
+Brasil | Imigrantes alemães fundam São Leopoldo, no Rio Grande do Sul. | sao leopoldo|german|alema | São Leopoldo
+Brasil | A Confederação do Equador se rebela contra o imperador no Nordeste. | confedera | Confederação do Equador
+Música | Beethoven estreia a Nona Sinfonia. | ninth|nona|9 | Sinfonia n.º 9 (Beethoven)
+Brasil | D. Pedro I outorga a primeira Constituição do Brasil. | constitui | Constituição brasileira de 1824
+
+# 1831
+Mundo | Leopoldo I se torna o primeiro rei da Bélgica. | leopold|leopoldo | Leopoldo I da Bélgica
+Mundo | É criada a Legião Estrangeira francesa. | foreign legion|legiao estrangeira | Legião Estrangeira Francesa
+Ciência | Michael Faraday descobre a indução eletromagnética. | faraday|induction|inducao | Michael Faraday
+Cultura | Victor Hugo publica “O Corcunda de Notre-Dame”. | notre-dame|notre dame|hunchback|corcunda | O Corcunda de Notre-Dame
+Ciência | Charles Darwin parte a bordo do HMS Beagle. | beagle|darwin | Segunda viagem do HMS Beagle
+Brasil | Começa no Brasil o período regencial. | regenc|regency | Período regencial
+Brasil | D. Pedro I abdica do trono em favor do filho. | abdica | Abdicação de D. Pedro I
+
+# 1835
+Cultura | Hans Christian Andersen publica os seus primeiros contos de fadas. | andersen | Hans Christian Andersen
+Ciência | Darwin estuda as tartarugas e os tentilhões das ilhas Galápagos. | galapagos|darwin|beagle | Ilhas Galápagos
+Brasil | Escravizados muçulmanos se rebelam em Salvador na Revolta dos Malês. | males|male revolt|revolta dos males | Revolta dos Malês
+Brasil | Começa a Cabanagem, no Pará. | cabanagem|cabanos | Cabanagem
+Brasil | Começa a Revolução Farroupilha, no Rio Grande do Sul. | farroupilha|ragamuffin|farrapos | Revolução Farroupilha
+
+# 1840
+Mundo | Britânicos e maoris assinam o Tratado de Waitangi, na Nova Zelândia. | waitangi | Tratado de Waitangi
+Música | Morre o violinista Niccolò Paganini. | paganini | Niccolò Paganini
+Música | Nasce Tchaikovsky. | tchaikovsky|tchaikovski|chaikovski | Piotr Ilitch Tchaikovski
+Curiosidade | O Reino Unido lança o Penny Black, o primeiro selo postal do mundo. | penny black | Penny Black
+Cultura | Nasce Claude Monet. | monet | Claude Monet
+Brasil | Golpe da Maioridade: D. Pedro II é declarado maior de idade aos 14 anos. | maioridade|majority | Golpe da Maioridade
+
+# 1848
+Mundo | A Convenção de Seneca Falls é o marco inicial do feminismo nos EUA. | seneca falls | Convenção de Seneca Falls
+Ciência | Lord Kelvin propõe a escala absoluta de temperatura. | kelvin | William Thomson
+Mundo | O México cede a Califórnia aos EUA no Tratado de Guadalupe Hidalgo. | guadalupe hidalgo | Tratado de Guadalupe Hidalgo
+Mundo | Luís Napoleão Bonaparte é eleito presidente da França. | louis-napoleon|louis napoleon|luis napoleao | Napoleão III
+Brasil | Começa a Revolução Praieira, em Pernambuco. | praieira | Revolução Praieira
+Curiosidade | Ouro achado na Califórnia dá início à corrida do ouro. | gold|ouro | Corrida do ouro na Califórnia
+Mundo | Revoluções se espalham pela Europa: é a “Primavera dos Povos”. | revolutions|primavera dos povos|springtime | Revoluções de 1848
+Cultura | Marx e Engels publicam o “Manifesto Comunista”. | communist manifesto|manifesto comunista | Manifesto Comunista
+
+# 1850
+Cultura | Nathaniel Hawthorne publica “A Letra Escarlate”. | scarlet letter|letra escarlate | A Letra Escarlate
+Cultura | Morre Honoré de Balzac. | balzac | Honoré de Balzac
+Mundo | Começa na China a Rebelião Taiping. | taiping | Rebelião Taiping
+Mundo | A Califórnia se torna um estado dos EUA. | california | Califórnia
+Brasil | A Lei de Terras regula a posse da terra no Brasil. | lei de terras|land law | Lei de Terras
+Brasil | A Lei Eusébio de Queirós proíbe o tráfico de escravizados para o Brasil. | eusebio|queiros|queiroz | Lei Eusébio de Queirós
+
+# 1859
+Curiosidade | O equilibrista Blondin atravessa as Cataratas do Niágara na corda bamba. | blondin|niagara | Charles Blondin
+Mundo | A Batalha de Solferino, na Itália, inspira a criação da Cruz Vermelha. | solferino | Batalha de Solferino
+Mundo | Começam as obras do Canal de Suez. | suez | Canal de Suez
+Cultura | Dickens publica “Um Conto de Duas Cidades”. | two cities|duas cidades | Um Conto de Duas Cidades
+Ciência | Edwin Drake perfura na Pensilvânia o primeiro poço comercial de petróleo. | drake|oil|petroleo | Edwin Laurentine Drake
+Curiosidade | O Big Ben começa a bater as horas em Londres. | big ben | Big Ben
+Ciência | Darwin publica “A Origem das Espécies”. | origin of species|origem das especies | A Origem das Espécies
+
+# 1861
+Cultura | Nasce o poeta indiano Rabindranath Tagore. | tagore | Rabindranath Tagore
+Ciência | Acha-se na Alemanha o fóssil do Archaeopteryx, elo entre répteis e aves. | archaeopteryx | Archaeopteryx
+Cultura | Dickens publica “Grandes Esperanças” em livro. | great expectations|grandes esperancas | Grandes Esperanças
+Mundo | O czar Alexandre II abole a servidão na Rússia. | serf|servid|emancipation | Reforma Emancipadora de 1861 na Rússia
+Brasil | Fundada a Caixa Econômica, no Rio de Janeiro. | caixa economica | Caixa Econômica Federal
+Mundo | Proclamado o Reino da Itália, com Vítor Emanuel II. | kingdom of italy|reino da italia|victor emmanuel|vitor emanuel | Reino de Itália (1861–1946)
+Mundo | Abraham Lincoln toma posse como presidente dos EUA. | lincoln | Abraham Lincoln
+Mundo | Começa a Guerra Civil Americana. | civil war|guerra civil|secessao|secession | Guerra Civil Americana
+
+# 1865
+Ciência | Mendel apresenta as leis da hereditariedade com ervilhas. | mendel | Gregor Mendel
+Cultura | Lewis Carroll publica “Alice no País das Maravilhas”. | alice | Alice no País das Maravilhas
+Mundo | Os EUA abolem a escravidão com a 13ª Emenda. | thirteenth|13 | Décima Terceira Emenda à Constituição dos Estados Unidos
+Brasil | Brasil, Argentina e Uruguai assinam o Tratado da Tríplice Aliança. | triple alliance|triplice alianca | Tratado da Tríplice Aliança
+Brasil | A Marinha brasileira vence a Batalha Naval do Riachuelo. | riachuelo | Batalha Naval do Riachuelo
+Mundo | Termina a Guerra Civil Americana. | civil war|guerra civil|appomattox | Guerra Civil Americana
+Mundo | Abraham Lincoln é assassinado num teatro em Washington. | lincoln | Assassinato de Abraham Lincoln
+
+# 1869
+Ciência | Friedrich Miescher isola pela primeira vez o DNA, que chama de “nucleína”. | miescher|nuclein|dna | Friedrich Miescher
+Cultura | Tolstói termina de publicar “Guerra e Paz”. | war and peace|guerra e paz | Guerra e Paz
+Mundo | Nasce Mahatma Gandhi. | gandhi | Mahatma Gandhi
+Brasil | Tropas brasileiras ocupam Assunção, na Guerra do Paraguai. | asuncion|assuncao|paraguay|paraguai | Guerra do Paraguai
+Mundo | Os trilhos da primeira ferrovia transcontinental dos EUA se encontram em Utah. | transcontinental|golden spike|promontory | Primeira ferrovia transcontinental
+Ciência | Mendeleev apresenta a tabela periódica dos elementos. | mendele|periodic|periodica | Tabela periódica
+Mundo | Inaugurado o Canal de Suez. | suez | Canal de Suez
+
+# 1870
+Mundo | Nasce Lenin. | lenin | Vladimir Lenin
+Cultura | Júlio Verne publica “Vinte Mil Léguas Submarinas” em livro. | twenty thousand|vinte mil|verne | Vinte Mil Léguas Submarinas
+Cultura | Morre Charles Dickens. | dickens | Charles Dickens
+Mundo | Roma é tomada e se torna parte da Itália unificada. | rome|roma | Unificação italiana
+Mundo | Napoleão III é capturado em Sedan e cai o Segundo Império francês. | sedan | Batalha de Sedan
+Mundo | Começa a Guerra Franco-Prussiana. | franco-prussian|franco-prussiana | Guerra Franco-Prussiana
+Música | Carlos Gomes estreia a ópera “O Guarani” no Scala de Milão. | guarany|guarani|carlos gomes | Il Guarany
+Brasil | Termina a Guerra do Paraguai, com a morte de Solano López. | lopez|paraguay|paraguai | Guerra do Paraguai
+
+# 1871
+Música | Verdi estreia a ópera “Aida”, no Cairo. | aida | Aida
+Ciência | Darwin publica “A Descendência do Homem”. | descent of man|descendencia do homem | A Descendência do Homem e Seleção em Relação ao Sexo
+Curiosidade | Stanley encontra Livingstone na África: “Dr. Livingstone, eu presumo?”. | livingstone|stanley | Henry Morton Stanley
+Curiosidade | Um grande incêndio destrói Chicago. | chicago | Grande Incêndio de Chicago
+Mundo | A Comuna de Paris governa a cidade por dois meses. | commune|comuna | Comuna de Paris
+Mundo | Proclamado em Versalhes o Império Alemão. | german empire|imperio alemao|unification|unificacao | Unificação da Alemanha
+Brasil | A Lei do Ventre Livre liberta os filhos de escravizadas nascidos dali em diante. | ventre livre|free womb|rio branco law | Lei do Ventre Livre
+
+# 1876
+Esporte | É fundada a National League do beisebol americano. | national league | National League
+Brasil | Fundada a Escola de Minas de Ouro Preto. | escola de minas|ouro preto | Escola de Minas de Ouro Preto
+Música | Wagner inaugura o Festival de Bayreuth com o “Anel do Nibelungo”. | bayreuth|ring | Festival de Bayreuth
+Cultura | Mark Twain publica “As Aventuras de Tom Sawyer”. | tom sawyer | As Aventuras de Tom Sawyer
+Mundo | Os sioux derrotam Custer na Batalha de Little Bighorn. | little bighorn|custer | Batalha de Little Bighorn
+Curiosidade | D. Pedro II visita a Exposição do Centenário, na Filadélfia, e se encanta com o telefone. | centennial|centenario|philadelphia|filadelfia | Exposição Universal de 1876
+Ciência | Alexander Graham Bell patenteia o telefone. | telephone|telefone|bell | Telefone
+
+# 1879
+Mundo | Os zulus vencem os britânicos na Batalha de Isandlwana. | isandlwana | Batalha de Isandhlwana
+Mundo | Nasce Leon Trotsky, líder da Revolução Russa. | trotsky|trotski | Leon Trotski
+Mundo | Começa a Guerra do Pacífico: Chile contra Peru e Bolívia. | war of the pacific|guerra do pacifico | Guerra do Pacífico (1879–1884)
+Cultura | Ibsen estreia “Casa de Bonecas”. | doll's house|casa de bonecas | Casa de Bonecas
+Ciência | Nasce Albert Einstein. | einstein | Albert Einstein
+Ciência | Thomas Edison demonstra uma lâmpada elétrica durável. | edison|light bulb|lampada | Lâmpada incandescente
+
+# 1885
+Cultura | Émile Zola publica “Germinal”. | germinal | Germinal
+Mundo | A Conferência de Berlim divide a África entre as potências europeias. | berlin conference|conferencia de berlim | Conferência de Berlim
+Cultura | Morre Victor Hugo; dois milhões de pessoas acompanham o enterro. | hugo | Victor Hugo
+Brasil | A Lei dos Sexagenários liberta os escravizados com mais de 60 anos. | sexagenar|saraiva-cotegipe | Lei dos Sexagenários
+Ciência | Karl Benz constrói o primeiro automóvel movido a gasolina. | benz | Benz Patent-Motorwagen
+Ciência | Pasteur aplica a primeira vacina contra a raiva, num menino mordido por um cão. | pasteur|rabies|raiva | Vacina antirrábica
+
+# 1886
+Música | Morre o compositor e pianista Franz Liszt. | liszt | Franz Liszt
+Mundo | Ouro achado no Witwatersrand dá origem a Joanesburgo. | witwatersrand|johannesburg|joanesburgo | Joanesburgo
+Cultura | Robert Louis Stevenson publica “O Médico e o Monstro”. | jekyll | O Médico e o Monstro
+Mundo | A repressão a uma greve em Chicago dá origem ao 1º de Maio, o Dia do Trabalho. | haymarket | Revolta de Haymarket
+Mundo | Inaugurada a Estátua da Liberdade, em Nova York. | statue of liberty|estatua da liberdade | Estátua da Liberdade
+Curiosidade | Um farmacêutico de Atlanta cria a Coca-Cola. | coca-cola|coca cola | Coca-Cola
+
+# 1888
+Mundo | Guilherme II se torna imperador da Alemanha. | wilhelm ii|guilherme ii | Guilherme II da Alemanha
+Ciência | John Boyd Dunlop patenteia o pneu com câmara de ar. | dunlop|pneumatic|pneu | John Boyd Dunlop
+Curiosidade | É fundada a National Geographic Society, em Washington. | national geographic | National Geographic Society
+Curiosidade | George Eastman lança a câmera Kodak: “você aperta o botão, nós fazemos o resto”. | kodak|eastman | Kodak
+Cultura | Van Gogh se muda para Arles e pinta a série dos girassóis. | van gogh|arles|sunflowers|girassois | Os Girassóis
+Curiosidade | É fundada a cervejaria Brahma, no Rio de Janeiro. | brahma | Brahma (cerveja)
+Curiosidade | Jack, o Estripador, ataca em Whitechapel, Londres. | jack the ripper|estripador|whitechapel | Jack, o Estripador
+Brasil | A princesa Isabel assina a Lei Áurea. | aurea|golden law | Lei Áurea
+
+# 1889
+Curiosidade | Fundada a Nintendo, em Quioto, como fábrica de baralhos. | nintendo | Nintendo
+Cultura | Nasce Charles Chaplin. | chaplin | Charles Chaplin
+Mundo | Nasce Adolf Hitler. | hitler | Adolf Hitler
+Cultura | Van Gogh pinta “A Noite Estrelada”. | starry night|noite estrelada | A Noite Estrelada
+Brasil | O último baile do Império, na Ilha Fiscal. | ilha fiscal | Baile da Ilha Fiscal
+Curiosidade | Inaugurada a Torre Eiffel, para a Exposição Universal de Paris. | eiffel | Torre Eiffel
+Brasil | Proclamada a República no Brasil. | republic|republica | Proclamação da República do Brasil
+
+# 1893
+Música | Tchaikovsky estreia a “Patética” e morre nove dias depois. | tchaikovsky|tchaikovski|pathetique | Sinfonia n.º 6 (Tchaikovski)
+Curiosidade | A Exposição de Chicago apresenta a primeira roda-gigante. | ferris|columbian exposition|roda-gigante | Roda-gigante
+Mundo | Gandhi é expulso de um trem na África do Sul por ser indiano. | gandhi|pietermaritzburg | Mahatma Gandhi
+Cultura | Edvard Munch pinta “O Grito”. | scream|grito|munch | O Grito
+Mundo | A Nova Zelândia é o primeiro país a dar o voto às mulheres. | new zealand|nova zelandia|suffrage|sufragio|women|mulheres | Sufrágio feminino
+Brasil | Começa a Revolução Federalista, no Sul. | federalist|federalista | Revolução Federalista
+Brasil | A Marinha se revolta contra Floriano Peixoto na Revolta da Armada. | armada|naval revolt|revolta da armada | Revolta da Armada
+
+# 1896
+Cultura | Tchekhov estreia a peça “A Gaivota”. | seagull|gaivota | A Gaivota
+Mundo | Ouro achado no Canadá dá início à corrida do Klondike. | klondike | Corrida do Ouro de Klondike
+Música | Puccini estreia a ópera “La Bohème”. | boheme | La Bohème
+Ciência | Becquerel descobre a radioatividade. | becquerel|radioactiv|radioativ | Radioatividade
+Curiosidade | Morre Alfred Nobel e deixa a fortuna para criar um prêmio. | nobel | Alfred Nobel
+Brasil | Começa a Guerra de Canudos, no sertão da Bahia. | canudos | Guerra de Canudos
+Esporte | Atenas sedia os primeiros Jogos Olímpicos da era moderna. | olympic|olimpic | Jogos Olímpicos de Verão de 1896
+
+# 1897
+Música | Morre Johannes Brahms. | brahms | Johannes Brahms
+Ciência | J. J. Thomson descobre o elétron. | electron|eletron|thomson | Elétron
+Curiosidade | Felix Hoffmann, da Bayer, sintetiza a aspirina. | aspirin|aspirina | Ácido acetilsalicílico
+Brasil | Inaugurada Belo Horizonte, a nova capital de Minas Gerais. | belo horizonte | Belo Horizonte
+Cultura | Bram Stoker publica “Drácula”. | dracula | Drácula
+Brasil | Machado de Assis e outros fundam a Academia Brasileira de Letras. | academia brasileira|academy of letters | Academia Brasileira de Letras
+Brasil | O Exército arrasa o arraial de Canudos e mata Antônio Conselheiro. | canudos|conselheiro | Guerra de Canudos

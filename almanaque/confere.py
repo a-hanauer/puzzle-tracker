@@ -40,7 +40,7 @@ for ano in anos:
     texto = sem_acento(pagina("en", ano) + "\n" + pagina("pt", ano))
     if len(texto) < 500:
         print(f"{ano}: páginas vazias (rede?)"); falhas += 1; continue
-    for cat, frase, chave in banco[ano]:
+    for cat, frase, chave, *_ in banco[ano]:
         if not re.search(sem_acento(chave), texto):
             falhas += 1
             print(f"{ano} · não achei /{chave}/ · {frase}")

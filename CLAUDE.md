@@ -622,10 +622,21 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   Sem teclado, sem rodas e sem o mapa de visão geral (o dono achou as duas fitas redundantes). Pista nova em destaque (`#destaque`), antigas em lista curta.
 - Tema: almanaque de farmácia (papel creme, preto e vermelho; Playfair Display, Libre Caslon Text). Minimalista: destaque e fita em área de pontos (os anos descartados perdem os pontos; tracinhos e anos apagados nos dois modos),
   agulha vermelha (agora), verde quando acerta.
-- `pistas.json`: banco por ano (`[categoria, texto, chave]`, da mais difícil para a mais fácil, 7–8 por ano). Conferido com as páginas de ano da
-  Wikipédia em/pt (`confere.py`, cache em `.cache-wiki/`, ignorado) e com os artigos do assunto (`confere2.py`); a pt.wikipedia tem erros nas páginas de ano.
+- **Banco de pistas** (refeito em 14/12/2026, pedido do dono: popularidade e importância primeiro, com curiosidades e eventos populares):
+  edita-se em `banco/*.txt` (uma linha por pista: `Categoria | texto | chave | artigo na pt.wikipedia`; `# ANO` abre o ano; da mais difícil
+  para a mais conhecida — **a última é a mais óbvia do ano**, escolhida a dedo) e `python3 almanaque/banco.py` gera `pistas.json`
+  (`[cat, texto, chave, artigo]`), conferindo formato, categoria, texto repetido, ano escrito no texto e o mínimo de pistas (4 antes de 1800,
+  5 até 1879, 6 depois). Categorias: Brasil, Mundo, Ciência, Cultura, Música, Esporte, Curiosidade. 136 anos, ~1.020 pistas (antes 78 e 578).
+  `fama.py` mede cada artigo (visitas na pt em 60 dias + em quantas Wikipédias existe; cache em `.cache-wiki/`, a API limita muito: roda devagar
+  e não grava zero quando recusa). A fama mede o assunto, não o quanto a pista entrega o ano (Hitler é famosíssimo, "nasce Hitler" não é a
+  pista mais fácil de 1889): serve para achar pista obscura tarde demais na fila; a ordem final é julgamento. Conferência: `confere.py` (a chave
+  na página do ano, en/pt) e `confere2.py` (o ano no resumo do artigo do 4º campo); as que as páginas de ano não citam (filmes, discos, fatos do
+  Brasil) foram revistas à mão.
 - `gerador.mjs` → `desafios.json` (60 dias, #1 = 14/12/2026): seg–qui só anos recentes (desde 1950/1930/1900/1880), sexta desde 1800, sábado e domingo
-  podem ser antes de 1800 (só anos do banco); ano não volta antes de 60 dias, nem a mesma década dois dias seguidos. Dias publicados não mudam.
+  podem ser antes de 1800 (só anos do banco); ano não volta antes de 60 dias, nem a mesma década dois dias seguidos. `PUBLICADOS` = dias que já
+  foram ao ar e não mudam (1: o #1). `escolhe()` (igual na página, para o jogo livre): a última pista é sempre a última do ano; as outras saem de
+  posições-alvo pelo nível (1–3 as mais fáceis, 4–5 espalhadas a partir da 2ª, 6–7 a partir da 1ª), **no máximo 2 da mesma categoria** (a mais
+  perto do alvo que não estoura) e, se der, sem duas seguidas da mesma categoria.
 - **Nota** (14/12/2026, ideia do dono; menor = melhor): acertou = nº de chutes (de primeira = 1); não acertou = chutes (N) + distância
   do último chute ao ano — qualquer derrota fica atrás de qualquer vitória. Pílula do painel, faixa de fim e ranking mostram só o número
   ("✓ 3", "✗ 47"; `max: 0` = sem "/max" em `fmtR`/`rkFmt`).

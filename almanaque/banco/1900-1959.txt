@@ -1,0 +1,367 @@
+# Almanaque — banco de pistas, 1900 a 1959 (formato no arquivo 1500-1899.txt).
+
+# 1903
+Cultura | Nasce George Orwell. | orwell | George Orwell
+Mundo | O Panamá se separa da Colômbia, e os EUA garantem o direito de abrir o canal. | panama | Separação do Panamá da Colômbia
+Brasil | Pelo Tratado de Petrópolis, o Acre passa da Bolívia para o Brasil. | petropolis|acre | Tratado de Petrópolis
+Ciência | Marie Curie ganha o seu primeiro Nobel, o de Física. | curie | Marie Curie
+Curiosidade | Henry Ford funda a Ford Motor Company. | ford | Ford Motor Company
+Esporte | É disputado o primeiro Tour de France. | tour de france|volta a franca | Tour de France
+Ciência | Os irmãos Wright fazem o primeiro voo motorizado, em Kitty Hawk. | wright|kitty hawk | Irmãos Wright
+
+# 1904
+Cultura | Morre o dramaturgo Anton Tchekhov. | chekhov|tchekhov | Anton Tchekhov
+Mundo | Começa a Guerra Russo-Japonesa. | russo-japanese|russo-japonesa | Guerra Russo-Japonesa
+Cultura | Nasce Pablo Neruda. | neruda | Pablo Neruda
+Esporte | É fundada a FIFA, em Paris. | fifa | FIFA
+Curiosidade | Inaugurado o metrô de Nova York. | subway|metro | Metrô de Nova Iorque
+Música | Puccini estreia a ópera “Madama Butterfly”. | butterfly | Madama Butterfly
+Cultura | Nasce Salvador Dalí. | dali | Salvador Dalí
+Brasil | A vacinação obrigatória contra a varíola provoca a Revolta da Vacina, no Rio. | vacina|vaccine | Revolta da Vacina
+
+# 1905
+Cultura | Matisse e os “fauves” escandalizam o Salão de Outono de Paris. | fauv | Fauvismo
+Mundo | Marinheiros se amotinam no encouraçado Potemkin. | potemkin | Couraçado Potemkin
+Curiosidade | Las Vegas é fundada como parada de trem no deserto. | las vegas | Las Vegas
+Mundo | O Japão afunda a frota russa na Batalha de Tsushima. | tsushima | Batalha de Tsushima
+Mundo | Tropas do czar atiram em manifestantes no Domingo Sangrento, em São Petersburgo. | bloody sunday|domingo sangrento | Domingo Sangrento (1905)
+Ciência | Einstein publica a teoria da relatividade restrita e o E = mc². | einstein|relativ | Relatividade restrita
+
+# 1906
+Mundo | A Finlândia dá às mulheres o direito de votar e de ser votadas. | finland|finlandia | Sufrágio feminino
+Brasil | O Convênio de Taubaté tenta segurar o preço do café. | taubate | Convênio de Taubaté
+Mundo | Alfred Dreyfus é inocentado e volta ao Exército francês. | dreyfus | Caso Dreyfus
+Cultura | Morre o pintor Paul Cézanne. | cezanne | Paul Cézanne
+Ciência | Pierre Curie morre atropelado por uma carroça em Paris. | pierre curie | Pierre Curie
+Mundo | Um terremoto destrói São Francisco. | san francisco|sao francisco | Sismo de São Francisco de 1906
+Brasil | Santos Dumont voa com o 14-Bis em Paris. | santos dumont|14-bis|14 bis | 14-bis
+
+# 1908
+Mundo | A Áustria-Hungria anexa a Bósnia. | bosnia | Crise bósnia
+Curiosidade | É fundada a General Motors. | general motors | General Motors
+Esporte | Londres sedia os Jogos Olímpicos, com a maratona de 42 km pela primeira vez. | olympic|olimpic | Jogos Olímpicos de Verão de 1908
+Ciência | Uma explosão no céu derruba 80 milhões de árvores em Tunguska, na Sibéria. | tunguska | Evento de Tunguska
+Cultura | Morre Machado de Assis. | machado de assis | Machado de Assis
+Curiosidade | A Ford lança o Modelo T, o carro do povo. | model t|modelo t | Ford Modelo T
+Brasil | O navio Kasato Maru traz os primeiros imigrantes japoneses ao Brasil. | kasato|japanese|japones | Kasato Maru
+
+# 1910
+Cultura | Morre Liev Tolstói. | tolstoy|tolstoi | Liev Tolstói
+Cultura | Morre Mark Twain, que nascera na passagem anterior do cometa Halley. | twain | Mark Twain
+Mundo | Começa a Revolução Mexicana. | mexican revolution|revolucao mexicana | Revolução Mexicana
+Mundo | Portugal derruba a monarquia e proclama a República. | portug | Implantação da República Portuguesa
+Curiosidade | O cometa Halley passa tão perto que muita gente teme o fim do mundo. | halley | Cometa Halley
+Esporte | Operários do Bom Retiro fundam o Corinthians. | corinthians | Sport Club Corinthians Paulista
+Brasil | Marinheiros se revoltam contra os castigos físicos na Revolta da Chibata. | chibata|lash | Revolta da Chibata
+
+# 1912
+Mundo | Novo México e Arizona viram estados dos EUA. | new mexico|arizona | Arizona
+Curiosidade | Arqueólogos alemães acham o busto de Nefertiti no Egito. | nefertiti | Busto de Nefertiti
+Mundo | Cai o último imperador da China e nasce a República. | puyi|republic of china|republica da china | Puyi
+Mundo | A expedição de Scott chega ao Polo Sul e morre na volta. | scott|south pole|polo sul | Robert Falcon Scott
+Brasil | Começa a Guerra do Contestado, entre Paraná e Santa Catarina. | contestado | Guerra do Contestado
+Esporte | Fundado o Santos Futebol Clube. | santos | Santos Futebol Clube
+Curiosidade | Inaugurado o bondinho do Pão de Açúcar. | pao de acucar|sugarloaf|bondinho | Bondinho do Pão de Açúcar
+Mundo | O Titanic afunda na sua viagem inaugural. | titanic | RMS Titanic
+
+# 1914
+Brasil | Venceslau Brás toma posse como presidente do Brasil. | venceslau|wenceslau | Venceslau Brás
+Mundo | Franceses e britânicos param os alemães na Batalha do Marne. | marne | Primeira Batalha do Marne
+Mundo | É inaugurado o Canal do Panamá. | panama canal|canal do panama | Canal do Panamá
+Cultura | Chaplin estreia no cinema o personagem Carlitos. | tramp|carlitos|chaplin | Carlitos
+Esporte | Imigrantes italianos fundam o Palestra Itália, hoje Palmeiras. | palestra|palmeiras | Sociedade Esportiva Palmeiras
+Curiosidade | Soldados inimigos fazem a Trégua de Natal nas trincheiras. | christmas truce|tregua de natal | Trégua de Natal
+Mundo | O assassinato do arquiduque Francisco Ferdinando, em Sarajevo, leva à Primeira Guerra Mundial. | sarajevo|franz ferdinand|francisco ferdinando | Atentado de Sarajevo
+
+# 1917
+Mundo | O Reino Unido promete um lar judeu na Palestina, na Declaração Balfour. | balfour | Declaração Balfour
+Cultura | Marcel Duchamp expõe um mictório como obra de arte, a “Fonte”. | duchamp|fountain|fonte | A Fonte
+Brasil | Uma greve geral para São Paulo. | greve geral|general strike | Greve geral de 1917
+Curiosidade | Três crianças relatam aparições de Nossa Senhora em Fátima, Portugal. | fatima | Aparições de Fátima
+Brasil | O Brasil declara guerra à Alemanha. | declar|brasil|brazil | Brasil na Primeira Guerra Mundial
+Mundo | O czar Nicolau II abdica. | nicholas ii|nicolau ii|abdica | Nicolau II da Rússia
+Mundo | Revolução Russa: os bolcheviques tomam o poder. | bolshevik|bolchevique|october revolution|revolucao de outubro | Revolução de Outubro
+
+# 1918
+Cultura | Morre o poeta Olavo Bilac. | bilac | Olavo Bilac
+Curiosidade | Os EUA adotam pela primeira vez o horário de verão. | daylight saving|horario de verao | Horário de verão
+Mundo | As britânicas acima de 30 anos ganham o direito de votar. | representation of the people|women|mulheres|sufrag | Sufrágio feminino
+Mundo | A Polônia volta a ser um país independente. | poland|polonia | Segunda República Polonesa
+Cultura | Monteiro Lobato publica “Urupês” e cria o Jeca Tatu. | urupes|lobato | Urupês
+Mundo | O czar Nicolau II e a família são fuzilados pelos bolcheviques. | romanov|nicholas|nicolau | Execução da família Romanov
+Ciência | A gripe espanhola se espalha pelo mundo e mata dezenas de milhões. | spanish flu|gripe espanhola|influenza | Gripe espanhola
+Mundo | O armistício de Compiègne encerra a Primeira Guerra Mundial. | armistice|armisticio | Armistício de 11 de novembro de 1918
+
+# 1919
+Cultura | Walter Gropius funda a Bauhaus. | bauhaus | Bauhaus
+Mundo | Tropas britânicas massacram indianos em Amritsar. | amritsar|jallianwala | Massacre de Amritsar
+Ciência | Alcock e Brown fazem o primeiro voo sem escalas sobre o Atlântico. | alcock | Voo de Alcock e Brown
+Esporte | Com gol de Friedenreich, o Brasil ganha o seu primeiro Sul-Americano. | friedenreich|south american|sul-americano | Campeonato Sul-Americano de Futebol de 1919
+Ciência | Um eclipse observado em Sobral, no Ceará, confirma a relatividade de Einstein. | sobral|eclipse | Eclipse solar de 29 de maio de 1919
+Mundo | O Tratado de Versalhes impõe a paz à Alemanha. | versailles|versalhes | Tratado de Versalhes
+
+# 1922
+Cultura | James Joyce publica “Ulisses”. | ulysses|ulisses | Ulisses (livro)
+Brasil | Fundado o Partido Comunista do Brasil. | partido comunista|communist party | Partido Comunista Brasileiro
+Brasil | Tenentes se rebelam na Revolta dos 18 do Forte de Copacabana. | copacabana|18 do forte | Revolta dos 18 do Forte de Copacabana
+Curiosidade | O presidente Epitácio Pessoa faz o discurso da primeira transmissão oficial de rádio no Brasil. | radio | Rádio no Brasil
+Mundo | Criada a União Soviética. | soviet union|uniao sovietica|ussr|urss | União Soviética
+Mundo | Mussolini marcha sobre Roma e chega ao poder. | mussolini|march on rome|marcha sobre roma | Marcha sobre Roma
+Curiosidade | Howard Carter descobre a tumba de Tutancâmon. | tutankhamun|tutancamon|tutankamon|carter | Tutancâmon
+Cultura | A Semana de Arte Moderna agita São Paulo. | semana de arte|modern art week | Semana de Arte Moderna
+
+# 1924
+Cultura | André Breton lança o Manifesto do Surrealismo. | surreal | Surrealismo
+Esporte | Chamonix sedia os primeiros Jogos Olímpicos de Inverno. | chamonix|winter olympics|jogos olimpicos de inverno | Jogos Olímpicos de Inverno de 1924
+Curiosidade | George Mallory e Andrew Irvine somem perto do topo do Everest. | mallory|everest | George Mallory
+Música | George Gershwin estreia “Rhapsody in Blue”. | rhapsody in blue | Rhapsody in Blue
+Cultura | Morre Franz Kafka. | kafka | Franz Kafka
+Brasil | Rebeldes tenentistas tomam São Paulo, e a cidade é bombardeada. | revolta paulista|sao paulo|tenent | Revolta Paulista de 1924
+Mundo | Morre Lenin. | lenin | Vladimir Lenin
+
+# 1927
+Ciência | Georges Lemaître propõe a ideia que daria origem ao Big Bang. | lemaitre|big bang|expanding|expansao | Georges Lemaître
+Curiosidade | Começa a escultura dos presidentes no Monte Rushmore. | rushmore | Monte Rushmore
+Mundo | Os anarquistas Sacco e Vanzetti são executados nos EUA. | sacco|vanzetti | Sacco e Vanzetti
+Cultura | Fritz Lang lança “Metrópolis”. | metropolis | Metropolis (filme)
+Brasil | Celina Guimarães, em Mossoró, é a primeira mulher a votar no Brasil. | celina|mossoro | Celina Guimarães Viana
+Cultura | “O Cantor de Jazz” é o primeiro longa-metragem falado. | jazz singer|cantor de jazz | O Cantor de Jazz
+Ciência | Charles Lindbergh atravessa o Atlântico sozinho, sem escalas. | lindbergh | Charles Lindbergh
+
+# 1928
+Curiosidade | Fica pronto o dicionário Oxford, depois de 70 anos de trabalho. | oxford english dictionary | Oxford English Dictionary
+Mundo | Dezenas de países assinam o Pacto Briand-Kellogg contra a guerra. | kellogg | Pacto Briand-Kellogg
+Cultura | Oswald de Andrade lança o Manifesto Antropófago. | antropof|anthropophag | Manifesto Antropófago
+Cultura | Mário de Andrade publica “Macunaíma”. | macunaima | Macunaíma (livro)
+Esporte | A chama olímpica é acesa pela primeira vez, em Amsterdã. | amsterdam|olympic|olimpic | Chama olímpica
+Cultura | Mickey Mouse estreia no desenho “O Vapor Willie”. | mickey|steamboat | Steamboat Willie
+Ciência | Alexander Fleming descobre a penicilina. | penicillin|penicilina|fleming | Penicilina
+
+# 1929
+Mundo | O Tratado de Latrão cria o Estado do Vaticano. | lateran|latrao|vatican|vaticano | Tratado de Latrão
+Ciência | Edwin Hubble mostra que as galáxias se afastam: o universo está em expansão. | hubble | Lei de Hubble
+Curiosidade | Acontece a primeira cerimônia do Oscar. | academy awards|oscar | 1.ª cerimônia do Oscar
+Curiosidade | O Massacre do Dia de São Valentim choca Chicago. | valentine|valentim | Massacre do Dia de São Valentim
+Cultura | Tintim aparece pela primeira vez nos quadrinhos. | tintin|tintim | Tintim
+Mundo | Nasce Anne Frank. | anne frank | Anne Frank
+Cultura | Hollywood entrega o primeiro Oscar. | academy awards|oscar | Óscar
+Mundo | Nasce Martin Luther King Jr. | martin luther king | Martin Luther King Jr.
+Mundo | A Bolsa de Nova York quebra. | crash|quebra|wall street | Crise de 1929
+
+# 1930
+Mundo | Haile Selassie é coroado imperador da Etiópia. | selassie | Haile Selassie
+Ciência | Nasce Neil Armstrong. | armstrong | Neil Armstrong
+Ciência | É descoberto o planeta Plutão. | pluto|plutao | Plutão
+Mundo | Gandhi lidera a Marcha do Sal na Índia. | salt march|marcha do sal | Marcha do Sal
+Brasil | João Pessoa, governador da Paraíba, é assassinado no Recife. | joao pessoa | João Pessoa (político)
+Esporte | O Uruguai sedia e vence a primeira Copa do Mundo. | world cup|copa do mundo|uruguay|uruguai | Copa do Mundo FIFA de 1930
+Brasil | Um movimento armado derruba Washington Luís e leva Getúlio Vargas ao poder. | getulio|vargas|revolucao de 1930 | Revolução de 1930
+
+# 1931
+Ciência | Kurt Gödel publica os teoremas da incompletude. | godel|incomplete|incompletude | Teoremas da incompletude de Gödel
+Mundo | A Espanha proclama a Segunda República. | spanish republic|segunda republica | Segunda República Espanhola
+Mundo | O Japão invade a Manchúria. | manchuria|mukden | Invasão japonesa da Manchúria
+Cultura | Estreiam no cinema “Drácula” e “Frankenstein”. | frankenstein|dracula | Frankenstein (1931)
+Ciência | Morre Thomas Edison. | edison | Thomas Edison
+Curiosidade | Al Capone é condenado por sonegar impostos. | capone | Al Capone
+Curiosidade | É inaugurado o Empire State Building, o prédio mais alto do mundo. | empire state | Empire State Building
+Brasil | É inaugurado o Cristo Redentor, no Corcovado. | cristo|christ the redeemer|redentor | Cristo Redentor
+
+# 1932
+Ciência | James Chadwick descobre o nêutron. | chadwick|neutron|neutron | Nêutron
+Cultura | Aldous Huxley publica “Admirável Mundo Novo”. | brave new world|admiravel mundo novo | Admirável Mundo Novo
+Curiosidade | O filho do aviador Charles Lindbergh é sequestrado. | lindbergh | Rapto Lindbergh
+Curiosidade | Amelia Earhart cruza o Atlântico sozinha. | earhart | Amelia Earhart
+Mundo | Franklin Roosevelt é eleito presidente dos EUA. | roosevelt | Franklin D. Roosevelt
+Brasil | O novo Código Eleitoral dá às brasileiras o direito de votar. | codigo eleitoral|women|mulheres|sufragio | Sufrágio feminino no Brasil
+Brasil | São Paulo pega em armas na Revolução Constitucionalista. | constitucionalista|constitutionalist | Revolução Constitucionalista de 1932
+
+# 1933
+Brasil | Carlota Pereira de Queirós é eleita a primeira deputada federal do Brasil. | carlota | Carlota Pereira de Queirós
+Mundo | O Reichstag pega fogo, e Hitler usa o incêndio para perseguir os comunistas. | reichstag | Incêndio do Reichstag
+Cultura | Gilberto Freyre publica “Casa-Grande & Senzala”. | casa-grande|casa grande|freyre | Casa-Grande & Senzala
+Cultura | Estreia “King Kong”. | king kong | King Kong (1933)
+Mundo | Roosevelt lança o New Deal. | new deal | New Deal
+Curiosidade | Acaba a Lei Seca nos EUA. | prohibition|lei seca | Lei Seca nos Estados Unidos
+Mundo | Hitler se torna chanceler da Alemanha. | hitler|chancellor|chanceler | Adolf Hitler
+
+# 1936
+Cultura | Keynes publica a “Teoria Geral do Emprego, do Juro e da Moeda”. | keynes|general theory|teoria geral | Teoria Geral do Emprego, do Juro e da Moeda
+Cultura | O poeta Federico García Lorca é fuzilado na Espanha. | lorca | Federico García Lorca
+Cultura | Sérgio Buarque de Holanda publica “Raízes do Brasil”. | raizes do brasil|sergio buarque | Raízes do Brasil
+Brasil | Olga Benário, grávida, é entregue à Alemanha nazista. | olga | Olga Benário Prestes
+Mundo | Eduardo VIII abdica do trono britânico para se casar. | edward viii|eduardo viii|abdica | Eduardo VIII do Reino Unido
+Cultura | Chaplin lança “Tempos Modernos”. | modern times|tempos modernos | Tempos Modernos
+Mundo | Começa a Guerra Civil Espanhola. | spanish civil war|guerra civil espanhola | Guerra Civil Espanhola
+Esporte | Jesse Owens ganha quatro ouros nos Jogos Olímpicos de Berlim, diante de Hitler. | owens|berlin|berlim | Jesse Owens
+
+# 1937
+Mundo | Tropas japonesas cometem o massacre de Nanquim. | nanking|nanjing|nanquim | Massacre de Nanquim
+Música | Morre o sambista Noel Rosa. | noel rosa | Noel Rosa
+Curiosidade | É inaugurada a ponte Golden Gate, em São Francisco. | golden gate | Ponte Golden Gate
+Curiosidade | Amelia Earhart desaparece sobre o Pacífico. | earhart | Amelia Earhart
+Cultura | Picasso pinta “Guernica”. | guernica | Guernica (quadro)
+Curiosidade | O dirigível Hindenburg pega fogo ao pousar em Nova Jersey. | hindenburg | Desastre do Hindenburg
+Cultura | Disney lança “Branca de Neve e os Sete Anões”. | snow white|branca de neve | Branca de Neve e os Sete Anões (1937)
+Brasil | Getúlio Vargas dá o golpe do Estado Novo. | estado novo | Estado Novo (Brasil)
+
+# 1938
+Ciência | Otto Hahn e Fritz Strassmann descobrem a fissão do urânio. | fission|fissao|hahn | Fissão nuclear
+Curiosidade | Os irmãos Bíró patenteiam a caneta esferográfica. | biro|ballpoint|esferografica | Caneta esferográfica
+Mundo | A Alemanha anexa a Áustria. | anschluss|austria | Anschluss
+Mundo | Na Noite dos Cristais, nazistas atacam judeus por toda a Alemanha. | kristallnacht|cristais | Noite dos Cristais
+Cultura | Graciliano Ramos publica “Vidas Secas”. | vidas secas|graciliano | Vidas Secas
+Esporte | Leônidas, o “Diamante Negro”, é o artilheiro da Copa da França. | leonidas|world cup|copa | Leônidas da Silva
+Cultura | Superman aparece pela primeira vez nos quadrinhos. | superman|action comics | Superman
+Curiosidade | “A Guerra dos Mundos”, de Orson Welles, no rádio assusta os americanos. | war of the worlds|guerra dos mundos|welles | A Guerra dos Mundos (rádio)
+Brasil | Lampião e Maria Bonita são mortos em Angicos, Sergipe. | lampiao|angicos | Lampião
+
+# 1939
+Mundo | Alemanha e União Soviética assinam o Pacto Molotov–Ribbentrop. | molotov|ribbentrop | Pacto Molotov-Ribbentrop
+Ciência | Morre Sigmund Freud, em Londres. | freud | Sigmund Freud
+Mundo | Franco vence a Guerra Civil Espanhola. | franco | Guerra Civil Espanhola
+Cultura | Batman aparece pela primeira vez nos quadrinhos. | batman | Batman
+Música | Ary Barroso compõe “Aquarela do Brasil”. | aquarela|ary barroso | Aquarela do Brasil
+Cultura | Estreia “O Mágico de Oz”. | wizard of oz|magico de oz | The Wizard of Oz (1939)
+Cultura | Estreia “E o Vento Levou”. | gone with the wind|vento levou | Gone with the Wind
+Mundo | A Alemanha invade a Polônia e começa a Segunda Guerra Mundial. | poland|polonia|world war|guerra mundial | Invasão da Polônia
+
+# 1941
+Esporte | Joe DiMaggio rebate em 56 jogos seguidos. | dimaggio | Joe DiMaggio
+Brasil | Getúlio Vargas cria a Companhia Siderúrgica Nacional. | siderurgica|csn | Companhia Siderúrgica Nacional
+Cultura | Stefan Zweig publica “Brasil, País do Futuro”. | zweig|land of the future|pais do futuro | Stefan Zweig
+Cultura | Orson Welles lança “Cidadão Kane”. | citizen kane|cidadao kane | Citizen Kane
+Mundo | A Alemanha invade a União Soviética. | barbarossa | Operação Barbarossa
+Mundo | O Japão ataca Pearl Harbor e os EUA entram na guerra. | pearl harbor | Ataque a Pearl Harbor
+
+# 1942
+Mundo | Na Conferência de Wannsee, nazistas planejam o extermínio dos judeus. | wannsee | Conferência de Wannsee
+Ciência | Enrico Fermi liga, em Chicago, o primeiro reator nuclear. | fermi|chicago pile | Chicago Pile-1
+Cultura | O escritor Stefan Zweig se mata em Petrópolis. | zweig|petropolis | Stefan Zweig
+Mundo | Os EUA vencem o Japão na Batalha de Midway. | midway | Batalha de Midway
+Mundo | Anne Frank ganha um diário de aniversário e passa a viver escondida com a família. | anne frank|diary | Anne Frank
+Cultura | Estreia “Casablanca”. | casablanca | Casablanca (filme)
+Mundo | Começa a Batalha de Stalingrado. | stalingrad|estalinegrado|stalingrado | Batalha de Stalingrado
+Brasil | Com navios brasileiros afundados por submarinos, o Brasil declara guerra ao Eixo. | declar|axis|eixo | Brasil na Segunda Guerra Mundial
+
+# 1944
+Mundo | A conferência de Bretton Woods cria o FMI e o Banco Mundial. | bretton | Conferência de Bretton Woods
+Ciência | Entra em funcionamento o computador Harvard Mark I. | harvard mark|mark i | Harvard Mark I
+Cultura | Morrem os pintores Wassily Kandinsky e Piet Mondrian. | kandinsky|mondrian | Piet Mondrian
+Música | O músico Glenn Miller desaparece num voo sobre o Canal da Mancha. | glenn miller | Glenn Miller
+Mundo | Oficiais alemães tentam matar Hitler com uma bomba. | 20 july|stauffenberg|valkyrie|valquiria | Atentado de 20 de julho de 1944
+Mundo | Anne Frank e a família são descobertas e presas em Amsterdã. | anne frank|frank | Anne Frank
+Mundo | Paris é libertada dos nazistas. | liberation of paris|libertacao de paris | Libertação de Paris
+Brasil | Os pracinhas da FEB chegam à Itália. | feb|expeditionary|expedicionaria | Força Expedicionária Brasileira
+Mundo | Dia D: os aliados desembarcam na Normandia. | normand|d-day|dia d | Desembarque da Normandia
+
+# 1945
+Cultura | Gabriela Mistral é a primeira latino-americana a ganhar o Nobel de Literatura. | mistral | Gabriela Mistral
+Cultura | Morre Mário de Andrade. | mario de andrade | Mário de Andrade
+Cultura | George Orwell publica “A Revolução dos Bichos”. | animal farm|revolucao dos bichos | A Revolução dos Bichos
+Mundo | Roosevelt, Churchill e Stalin se reúnem em Yalta. | yalta|ialta | Conferência de Ialta
+Brasil | Getúlio Vargas é deposto pelos militares. | getulio|vargas|deposto|deposed | Getúlio Vargas
+Mundo | É fundada a ONU. | united nations|nacoes unidas|onu | Organização das Nações Unidas
+Mundo | Bombas atômicas caem sobre Hiroshima e Nagasaki. | hiroshima|nagasaki | Bombardeamentos de Hiroshima e Nagasaki
+
+# 1946
+Esporte | Nasce a liga de basquete que viria a ser a NBA. | basketball association|nba | National Basketball Association
+Cultura | Acontece o primeiro Festival de Cannes. | cannes | Festival de Cannes
+Mundo | Perón é eleito presidente da Argentina. | peron | Juan Perón
+Mundo | Churchill diz que uma “cortina de ferro” desceu sobre a Europa. | iron curtain|cortina de ferro | Cortina de Ferro
+Ciência | É apresentado o ENIAC, um dos primeiros computadores. | eniac | ENIAC
+Curiosidade | Louis Réard lança o biquíni numa piscina de Paris. | bikini|biquini | Biquíni
+Mundo | O tribunal de Nuremberg condena os líderes nazistas. | nuremberg | Julgamentos de Nuremberg
+Brasil | Uma nova Constituição devolve a democracia ao Brasil depois do Estado Novo. | constitui | Constituição brasileira de 1946
+
+# 1948
+Mundo | É fundada a Organização dos Estados Americanos, em Bogotá. | organization of american states|organizacao dos estados americanos|oea | Organização dos Estados Americanos
+Ciência | Os Laboratórios Bell apresentam o transistor. | transistor | Transístor
+Música | A Columbia lança o disco de vinil LP, de 33 rotações. | long-playing|long playing|33 | LP (formato)
+Mundo | A África do Sul começa o apartheid. | apartheid | Apartheid
+Cultura | Morre Monteiro Lobato. | lobato | Monteiro Lobato
+Esporte | Londres sedia os primeiros Jogos Olímpicos depois da guerra. | olympic|olimpic|london|londres | Jogos Olímpicos de Verão de 1948
+Mundo | Os soviéticos bloqueiam Berlim e os aliados montam uma ponte aérea. | berlin blockade|bloqueio de berlim|airlift|ponte aerea | Bloqueio de Berlim
+Mundo | A ONU aprova a Declaração Universal dos Direitos Humanos. | human rights|direitos humanos | Declaração Universal dos Direitos Humanos
+Mundo | É criado o Estado de Israel. | israel | Israel
+Mundo | Gandhi é assassinado. | gandhi | Mahatma Gandhi
+
+# 1949
+Esporte | Um avião com o time do Torino cai em Superga e mata todos a bordo. | superga|torino | Tragédia de Superga
+Cultura | É fundada em São Bernardo a Companhia Cinematográfica Vera Cruz. | vera cruz | Companhia Cinematográfica Vera Cruz
+Mundo | A Alemanha se divide em Ocidental e Oriental. | east germany|west germany|federal republic|democratic republic|alemanha oriental|alemanha ocidental | República Democrática Alemã
+Mundo | A União Soviética explode a sua primeira bomba atômica. | atomic|atomica|rds-1 | RDS-1
+Cultura | George Orwell publica “1984”. | nineteen eighty|1984 | Nineteen Eighty-Four
+Mundo | É criada a OTAN. | nato|otan | Organização do Tratado do Atlântico Norte
+Mundo | Mao Tsé-tung proclama a República Popular da China. | mao|people's republic|popular da china | República Popular da China
+
+# 1950
+Mundo | A China invade o Tibete. | tibet|tibete | Anexação do Tibete pela República Popular da China
+Esporte | Silverstone recebe a primeira corrida do Mundial de Fórmula 1. | silverstone|formula one|formula 1 | Campeonato Mundial de Fórmula 1 de 1950
+Curiosidade | Charles Schulz publica a primeira tira de “Peanuts”, com Charlie Brown e Snoopy. | peanuts|snoopy|schulz | Peanuts
+Mundo | Começa a Guerra da Coreia. | korean war|guerra da coreia | Guerra da Coreia
+Brasil | Getúlio Vargas volta à presidência, agora eleito pelo voto. | getulio|vargas | Getúlio Vargas
+Brasil | Vai ao ar a TV Tupi, a primeira emissora de TV do Brasil. | tupi | TV Tupi
+Esporte | Maracanazo: o Uruguai vence o Brasil na final da Copa, no Maracanã. | maracana|maracanazo|uruguay|uruguai | Maracanaço
+
+# 1953
+Curiosidade | Hugh Hefner lança a revista Playboy, com Marilyn Monroe na capa. | playboy | Playboy
+Mundo | O casal Rosenberg é executado nos EUA por espionagem. | rosenberg | Julius e Ethel Rosenberg
+Mundo | Um armistício encerra os combates na Guerra da Coreia. | armistice|armisticio|korean war|coreia | Acordo de Armistício Coreano
+Mundo | Elizabeth II é coroada. | coronation|coroac|elizabeth | Coroação de Isabel II do Reino Unido
+Mundo | Morre Stalin. | stalin|estaline | Josef Stalin
+Esporte | Edmund Hillary e Tenzing Norgay chegam ao topo do Everest. | everest|hillary|tenzing | Monte Everest
+Ciência | Watson e Crick descrevem a dupla hélice do DNA. | dna|watson|crick | DNA
+Brasil | Getúlio cria a Petrobras: “o petróleo é nosso”. | petrobras | Petrobras
+
+# 1954
+Mundo | Os franceses são derrotados em Dien Bien Phu. | dien bien phu | Batalha de Dien Bien Phu
+Esporte | Roger Bannister corre a milha em menos de quatro minutos. | bannister | Roger Bennister
+Mundo | A Suprema Corte dos EUA proíbe a segregação nas escolas. | brown v|segregation|segregacao | Brown v. Board of Education
+Cultura | Tolkien publica o primeiro volume de “O Senhor dos Anéis”. | lord of the rings|senhor dos aneis|tolkien | O Senhor dos Anéis
+Brasil | Inaugurado o Parque Ibirapuera, em São Paulo. | ibirapuera | Parque Ibirapuera
+Música | Elvis Presley grava “That’s All Right”. | elvis|that's all right | Elvis Presley
+Esporte | A Alemanha Ocidental vence a Copa na Suíça. | world cup|copa|switzerland|suica | Copa do Mundo FIFA de 1954
+Brasil | Getúlio Vargas se mata com um tiro no Palácio do Catete. | getulio|vargas|suic | Suicídio de Getúlio Vargas
+
+# 1955
+Esporte | Começa a Copa dos Campeões da Europa, hoje Liga dos Campeões. | european cup|champions|campeoes | Liga dos Campeões da UEFA
+Curiosidade | Sai a primeira edição do Guinness, o livro dos recordes. | guinness | Guinness World Records
+Mundo | É criado o Pacto de Varsóvia. | warsaw|varsovia | Pacto de Varsóvia
+Brasil | O marechal Lott garante a posse de JK com um “contragolpe preventivo”. | lott|11 de novembro | Movimento de 11 de Novembro
+Ciência | Morre Albert Einstein. | einstein | Albert Einstein
+Cultura | James Dean morre num acidente de carro. | james dean | James Dean
+Ciência | É anunciada a vacina de Salk contra a pólio. | salk|polio | Vacina contra a poliomielite
+Mundo | Rosa Parks se recusa a ceder o lugar no ônibus a um branco. | rosa parks|montgomery | Rosa Parks
+Curiosidade | Walt Disney inaugura a Disneylândia, na Califórnia. | disneyland|disneylandia | Disneyland
+Brasil | Juscelino Kubitschek é eleito presidente. | kubitschek|juscelino | Juscelino Kubitschek
+
+# 1957
+Cultura | Jack Kerouac publica “On the Road”. | on the road|kerouac | On the Road
+Mundo | Seis países assinam o Tratado de Roma, origem da União Europeia. | treaty of rome|tratado de roma | Tratado de Roma
+Mundo | Gana é a primeira colônia da África negra a ficar independente. | ghana|gana | Gana
+Mundo | Soldados escoltam nove estudantes negros numa escola de Little Rock. | little rock | Little Rock Nine
+Esporte | Pelé, aos 16 anos, estreia e marca o seu primeiro gol pela seleção. | pele | Pelé
+Ciência | A cadela Laika é o primeiro animal em órbita. | laika|sputnik 2 | Laika
+Ciência | A União Soviética lança o Sputnik, o primeiro satélite artificial. | sputnik | Sputnik 1
+
+# 1958
+Ciência | Jack Kilby, da Texas Instruments, monta o primeiro circuito integrado. | kilby|integrated circuit|circuito integrado | Circuito integrado
+Ciência | Os EUA põem em órbita o seu primeiro satélite, o Explorer 1. | explorer 1 | Explorer 1
+Mundo | De Gaulle volta ao poder e a França aprova a constituição da Quinta República. | de gaulle|fifth republic|quinta republica | Quinta República Francesa
+Mundo | Morre o papa Pio XII; o cardeal Roncalli é eleito e vira João XXIII. | john xxiii|joao xxiii|pius xii|pio xii | Papa João XXIII
+Curiosidade | O bambolê vira febre nos Estados Unidos. | hula hoop|bambole | Bambolê
+Música | Elvis Presley se apresenta para o serviço militar no Exército americano. | elvis|army|exercito | Elvis Presley
+Ciência | Os Estados Unidos criam a NASA. | nasa | NASA
+Música | João Gilberto grava “Chega de Saudade”, marco da bossa nova. | chega de saudade|bossa nova|joao gilberto | Chega de Saudade
+Esporte | Na Suécia, o Brasil ganha a sua primeira Copa do Mundo. | world cup|copa|sweden|suecia | Copa do Mundo FIFA de 1958
+
+# 1959
+Ciência | A sonda soviética Luna 2 é o primeiro objeto humano a tocar a Lua. | luna 2 | Luna 2
+Mundo | Doze países assinam o Tratado da Antártida. | antarctic|antartida | Tratado da Antártida
+Mundo | O Dalai Lama foge do Tibete para a Índia. | dalai | Dalai Lama
+Cultura | “Orfeu Negro”, filmado no Rio, ganha a Palma de Ouro. | orfeu|black orpheus | Orfeu Negro
+Música | Buddy Holly morre num acidente aéreo: “o dia em que a música morreu”. | buddy holly|music died | Buddy Holly
+Mundo | Alasca e Havaí viram estados dos EUA. | alaska|hawaii|alasca|havai | Havaí
+Curiosidade | A Mattel lança a boneca Barbie. | barbie | Barbie
+Mundo | Fidel Castro toma o poder em Cuba. | castro|cuban revolution|revolucao cubana | Revolução Cubana

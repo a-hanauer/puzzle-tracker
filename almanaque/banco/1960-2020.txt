@@ -1,0 +1,599 @@
+# Almanaque — banco de pistas, 1960 a 2020 (formato no arquivo 1500-1899.txt).
+
+# 1960
+Mundo | Dezessete países africanos ficam independentes: é o “Ano da África”. | year of africa|ano da africa|independen | Descolonização de África
+Ciência | O terremoto de Valdivia, no Chile, é o mais forte já medido. | valdivia | Sismo de Valdivia de 1960
+Esporte | O etíope Abebe Bikila vence descalço a maratona olímpica de Roma. | bikila | Abebe Bikila
+Ciência | Os EUA aprovam a primeira pílula anticoncepcional. | pill|pilula|contracept|anticoncep | Pílula anticoncepcional
+Cultura | Hitchcock lança “Psicose”. | psycho|psicose | Psycho (1960)
+Mundo | John F. Kennedy é eleito presidente dos EUA. | kennedy | John F. Kennedy
+Brasil | Jânio Quadros é eleito presidente do Brasil. | janio|quadros | Jânio Quadros
+Brasil | É inaugurada Brasília, a nova capital. | brasilia | Brasília
+
+# 1961
+Mundo | É fundada a Anistia Internacional. | amnesty|anistia|amnistia | Amnistia Internacional
+Cultura | Ernest Hemingway se mata. | hemingway | Ernest Hemingway
+Cultura | Audrey Hepburn estrela “Bonequinha de Luxo”. | breakfast at tiffany|bonequinha | Breakfast at Tiffany's
+Mundo | Exilados cubanos apoiados pelos EUA fracassam na Baía dos Porcos. | bay of pigs|baia dos porcos|playa giron | Invasão da Baía dos Porcos
+Brasil | O Brasil adota o parlamentarismo para que Jango possa assumir. | parliament|parlamentar | Parlamentarismo no Brasil
+Brasil | Jânio Quadros renuncia à presidência. | janio|quadros | Jânio Quadros
+Ciência | Iuri Gagarin é o primeiro homem no espaço. | gagarin | Iuri Gagarin
+Mundo | É erguido o Muro de Berlim. | berlin wall|muro de berlim | Muro de Berlim
+
+# 1962
+Mundo | Começa o Concílio Vaticano II. | vatican council|vaticano ii | Concílio Vaticano II
+Mundo | A Argélia conquista a independência da França. | algeria|argelia | Guerra da Argélia
+Cultura | “O Pagador de Promessas” ganha a Palma de Ouro em Cannes. | pagador de promessas|keeper of promises|palme d'or|palma de ouro | O Pagador de Promessas (filme)
+Cultura | Estreia o primeiro filme de James Bond, “007 contra o Satânico Dr. No”. | dr. no|james bond | Dr. No (filme)
+Música | Os Beatles lançam o primeiro compacto, “Love Me Do”. | love me do | Love Me Do
+Cultura | Morre Marilyn Monroe. | marilyn | Marilyn Monroe
+Mundo | A Crise dos Mísseis em Cuba deixa o mundo à beira da guerra nuclear. | cuban missile|crise dos misseis | Crise dos mísseis de Cuba
+Esporte | O Brasil é bicampeão mundial, no Chile. | world cup|copa|chile | Copa do Mundo FIFA de 1962
+
+# 1963
+Esporte | O Brasil é campeão mundial de basquete, no Rio. | basketball|basquete | Campeonato Mundial de Basquetebol Masculino de 1963
+Mundo | Morre o papa João XXIII; Paulo VI é eleito. | paul vi|paulo vi|john xxiii|joao xxiii | Papa Paulo VI
+Música | Os Beatles lançam o primeiro LP, “Please Please Me”. | please please me | Please Please Me
+Ciência | Valentina Tereshkova é a primeira mulher no espaço. | tereshkova | Valentina Tereshkova
+Brasil | Um plebiscito devolve o presidencialismo ao governo de Jango. | plebiscit|referendum|presidencialismo | Referendo no Brasil em 1963
+Mundo | Martin Luther King faz o discurso “Eu tenho um sonho”. | i have a dream|eu tenho um sonho|march on washington | Eu tenho um sonho
+Mundo | John F. Kennedy é assassinado em Dallas. | kennedy|dallas | Assassinato de John F. Kennedy
+
+# 1964
+Mundo | Kruschev é afastado do poder na União Soviética. | khrushchev|kruschev|khrushchov | Nikita Khrushchov
+Cultura | Glauber Rocha lança “Deus e o Diabo na Terra do Sol”. | deus e o diabo|black god|glauber | Deus e o Diabo na Terra do Sol
+Mundo | Nelson Mandela é condenado à prisão perpétua. | mandela|rivonia | Nelson Mandela
+Mundo | Os EUA aprovam a Lei dos Direitos Civis. | civil rights act|direitos civis | Lei dos Direitos Civis de 1964
+Esporte | Tóquio sedia as primeiras Olimpíadas da Ásia. | tokyo|toquio|olympic|olimpic | Jogos Olímpicos de Verão de 1964
+Música | Os Beatles chegam aos EUA e aparecem no programa de Ed Sullivan. | beatles|sullivan | The Beatles
+Brasil | Um golpe militar derruba João Goulart. | goulart|golpe|coup | Golpe de Estado no Brasil em 1964
+
+# 1965
+Mundo | Singapura se separa da Malásia e vira país. | singapore|singapura | Singapura
+Mundo | Morre Winston Churchill. | churchill | Winston Churchill
+Brasil | O AI-2 extingue os partidos e cria a Arena e o MDB. | ai-2|institutional act|ato institucional|arena | Ato Institucional n.º 2
+Esporte | É inaugurado o Mineirão, em Belo Horizonte. | mineirao | Mineirão
+Música | Os Rolling Stones lançam “Satisfaction”. | satisfaction | (I Can't Get No) Satisfaction
+Mundo | Malcolm X é assassinado. | malcolm x | Malcolm X
+Cultura | Estreia “A Noviça Rebelde”. | sound of music|novica rebelde | The Sound of Music
+Música | Roberto Carlos estreia o programa “Jovem Guarda”, na TV Record. | jovem guarda | Jovem Guarda
+Cultura | A TV Globo entra no ar, no Rio. | globo | TV Globo
+
+# 1966
+Mundo | Indira Gandhi se torna primeira-ministra da Índia. | indira | Indira Gandhi
+Ciência | A sonda soviética Luna 9 faz o primeiro pouso suave na Lua. | luna 9 | Luna 9
+Cultura | Estreia a série “Jornada nas Estrelas”. | star trek|jornada nas estrelas | Star Trek: The Original Series
+Cultura | Morre Walt Disney. | disney | Walt Disney
+Mundo | Mao lança a Revolução Cultural na China. | cultural revolution|revolucao cultural | Revolução Cultural
+Música | “A Banda”, de Chico Buarque, vence o festival da Record, empatada com “Disparada”. | a banda|chico|disparada | A Banda (canção)
+Esporte | A Inglaterra vence a Copa em casa; o Brasil cai na primeira fase. | world cup|copa|england|inglaterra | Copa do Mundo FIFA de 1966
+
+# 1967
+Curiosidade | É lançada a revista Rolling Stone. | rolling stone | Rolling Stone
+Brasil | O cruzeiro novo substitui o cruzeiro. | cruzeiro novo | Cruzeiro novo
+Cultura | García Márquez publica “Cem Anos de Solidão”. | hundred years|cem anos | Cem Anos de Solidão
+Música | Caetano Veloso canta “Alegria, Alegria” no festival da Record. | alegria|caetano | Alegria, Alegria
+Ciência | Christiaan Barnard faz o primeiro transplante de coração. | barnard|heart transplant|transplante | Christiaan Barnard
+Mundo | Israel vence a Guerra dos Seis Dias. | six-day|six day|seis dias | Guerra dos Seis Dias
+Música | Os Beatles lançam “Sgt. Pepper’s Lonely Hearts Club Band”. | sgt|pepper | Sgt. Pepper's Lonely Hearts Club Band
+Mundo | Che Guevara é morto na Bolívia. | guevara | Che Guevara
+
+# 1968
+Mundo | O Massacre de Tlatelolco mata estudantes dias antes das Olimpíadas do México. | tlatelolco | Massacre de Tlatelolco
+Ciência | A Apollo 8 é a primeira missão tripulada a dar a volta na Lua. | apollo 8 | Apollo 8
+Música | Sai o disco “Tropicália ou Panis et Circencis”. | tropicalia|panis | Tropicália ou Panis et Circencis
+Mundo | Tanques soviéticos esmagam a Primavera de Praga. | prague spring|primavera de praga | Primavera de Praga
+Brasil | A Passeata dos Cem Mil toma o centro do Rio. | cem mil|hundred thousand | Passeata dos Cem Mil
+Mundo | Estudantes e operários param a França em maio. | may 68|maio de 1968|mai 68|protests in france | Maio de 1968
+Mundo | Martin Luther King é assassinado. | martin luther king | Assassinato de Martin Luther King Jr.
+Brasil | A ditadura decreta o AI-5. | ai-5|institutional act number five|ato institucional | Ato Institucional n.º 5
+
+# 1969
+Mundo | Muammar Kadafi toma o poder na Líbia. | gaddafi|kadafi|qaddafi | Muammar al-Gaddafi
+Ciência | A ARPANET, avó da internet, troca a primeira mensagem entre computadores. | arpanet | ARPANET
+Ciência | O Concorde faz o seu primeiro voo. | concorde | Concorde
+Brasil | Guerrilheiros sequestram no Rio o embaixador americano Charles Elbrick. | elbrick|ambassador|embaixador | Charles Burke Elbrick
+Música | Os Beatles fazem o último show, no telhado da Apple, em Londres. | rooftop|telhado | Rooftop Concert
+Música | O festival de Woodstock reúne meio milhão de pessoas. | woodstock | Festival de Woodstock
+Esporte | Pelé marca o milésimo gol, de pênalti, no Maracanã. | pele|1000th|milesimo | Pelé
+Ciência | Neil Armstrong pisa na Lua. | armstrong|apollo 11|moon|lua | Apollo 11
+
+# 1970
+Mundo | Os EUA celebram o primeiro Dia da Terra. | earth day|dia da terra | Dia da Terra
+Brasil | O governo Médici começa a abrir a Transamazônica. | transamazon | Rodovia Transamazônica
+Mundo | Salvador Allende é eleito presidente do Chile. | allende | Salvador Allende
+Música | Morrem Jimi Hendrix e Janis Joplin. | hendrix|joplin | Jimi Hendrix
+Ciência | Apollo 13: “Houston, temos um problema”. | apollo 13 | Apollo 13
+Música | Os Beatles se separam. | beatles | The Beatles
+Esporte | O Brasil é tricampeão mundial, no México. | world cup|copa|mexico | Copa do Mundo FIFA de 1970
+
+# 1972
+Ciência | A Apollo 17 é a última missão tripulada à Lua. | apollo 17 | Apollo 17
+Esporte | Bobby Fischer vence Spassky no “match do século” de xadrez. | fischer|spassky | Bobby Fischer
+Mundo | Nixon visita a China. | nixon|china | Visita de Richard Nixon à China em 1972
+Mundo | A invasão do comitê democrata dá início ao caso Watergate. | watergate | Caso Watergate
+Cultura | Estreia “O Poderoso Chefão”. | godfather|poderoso chefao | The Godfather
+Mundo | Um atentado mata atletas israelenses nas Olimpíadas de Munique. | munich|munique | Massacre de Munique
+Brasil | A TV brasileira faz a primeira transmissão em cores. | color|cores|colour | Televisão no Brasil
+Esporte | Emerson Fittipaldi é o primeiro brasileiro campeão da Fórmula 1. | fittipaldi | Emerson Fittipaldi
+
+# 1973
+Mundo | A Suprema Corte dos EUA garante o direito ao aborto, no caso Roe contra Wade. | roe|wade | Roe v. Wade
+Brasil | Brasil e Paraguai assinam o tratado para construir Itaipu. | itaipu | Usina Hidrelétrica de Itaipu
+Curiosidade | É inaugurada a Ópera de Sydney. | sydney opera | Sydney Opera House
+Música | O grupo Secos & Molhados lança o primeiro disco. | secos | Secos & Molhados
+Música | Pink Floyd lança “The Dark Side of the Moon”. | dark side | The Dark Side of the Moon
+Cultura | Morrem Pablo Picasso e Bruce Lee. | picasso|bruce lee | Pablo Picasso
+Mundo | Os países árabes cortam o petróleo e o preço dispara. | oil crisis|crise do petroleo|embargo | Crise do petróleo de 1973
+Mundo | Pinochet derruba Salvador Allende num golpe no Chile. | pinochet|allende | Golpe de Estado no Chile em 1973
+
+# 1974
+Ciência | Pesquisadores acham na Etiópia o fóssil “Lucy”. | lucy | Lucy (fóssil)
+Brasil | Ernesto Geisel toma posse como presidente. | geisel | Ernesto Geisel
+Curiosidade | O húngaro Ernő Rubik inventa o cubo mágico. | rubik | Cubo de Rubik
+Esporte | Muhammad Ali vence George Foreman no Zaire. | ali|foreman|rumble | The Rumble in the Jungle
+Mundo | A Revolução dos Cravos derruba a ditadura em Portugal. | carnation|cravos | Revolução dos Cravos
+Brasil | Começa a funcionar o metrô de São Paulo. | metro|subway | Metrô de São Paulo
+Brasil | Um incêndio no Edifício Joelma choca São Paulo. | joelma | Incêndio no Edifício Joelma
+Brasil | É inaugurada a ponte Rio–Niterói. | rio-niteroi|rio–niteroi|niteroi | Ponte Rio–Niterói
+Mundo | Nixon renuncia por causa do caso Watergate. | nixon|resign|renuncia | Caso Watergate
+
+# 1975
+Ciência | Naves americana e soviética se acoplam em órbita na missão Apollo–Soyuz. | apollo-soyuz|apollo–soyuz|soyuz | Apollo–Soyuz
+Brasil | O governo lança o Proálcool. | proalcool|pro-alcool|ethanol|etanol | Programa Nacional do Álcool
+Mundo | Angola e Moçambique ficam independentes de Portugal. | angola|mozambique|mocambique | Angola
+Mundo | Morre o ditador Francisco Franco. | franco | Francisco Franco
+Música | Queen lança “Bohemian Rhapsody”. | bohemian | Bohemian Rhapsody
+Brasil | O jornalista Vladimir Herzog é morto no DOI-Codi, em São Paulo. | herzog | Vladimir Herzog
+Ciência | Bill Gates e Paul Allen fundam a Microsoft. | microsoft | Microsoft
+Cultura | Spielberg lança “Tubarão”. | jaws|tubarao | Tubarão (filme)
+Mundo | Saigon cai e termina a Guerra do Vietnã. | saigon|vietnam|vietna | Queda de Saigon
+
+# 1976
+Mundo | Estudantes negros são massacrados em Soweto, na África do Sul. | soweto | Levante de Soweto
+Ciência | A sonda Viking 1 pousa em Marte. | viking | Viking 1
+Curiosidade | O Concorde começa a voar com passageiros. | concorde | Concorde
+Cultura | “Dona Flor e Seus Dois Maridos” bate recordes de público no cinema. | dona flor | Dona Flor e Seus Dois Maridos (filme)
+Cultura | Estreia “Rocky, um Lutador”. | rocky | Rocky
+Mundo | Morre Mao Tsé-tung. | mao | Mao Tsé-Tung
+Esporte | Nadia Comaneci tira o primeiro 10 da ginástica olímpica. | comaneci | Nadia Comăneci
+Ciência | Steve Jobs e Steve Wozniak fundam a Apple. | apple | Apple Inc.
+Brasil | Morrem Juscelino Kubitschek e João Goulart. | kubitschek|goulart|juscelino | Juscelino Kubitschek
+
+# 1977
+Brasil | Com o Pacote de Abril, Geisel fecha o Congresso. | pacote de abril|april package | Pacote de Abril
+Ciência | São lançadas as sondas Voyager. | voyager | Programa Voyager
+Ciência | A Apple lança o computador Apple II. | apple ii | Apple II
+Cultura | Morre Clarice Lispector. | lispector | Clarice Lispector
+Cultura | Morre Charlie Chaplin. | chaplin | Charles Chaplin
+Brasil | O Brasil aprova a Lei do Divórcio. | divorc | Divórcio
+Música | Morre Elvis Presley. | elvis|presley | Elvis Presley
+Cultura | Estreia “Guerra nas Estrelas”. | star wars|guerra nas estrelas | Star Wars (filme)
+
+# 1978
+Curiosidade | O gato Garfield estreia nas tiras de jornal. | garfield | Garfield
+Mundo | Mais de 900 seguidores de Jim Jones morrem em Jonestown, na Guiana. | jonestown|jim jones | Massacre de Jonestown
+Mundo | Egito e Israel assinam os acordos de Camp David. | camp david | Acordos de Camp David
+Cultura | Estreia “Grease – Nos Tempos da Brilhantina”. | grease | Grease (filme)
+Brasil | As greves do ABC paulista revelam o líder sindical Lula. | abc|metalurg|lula | Greves de 1978-1980 no ABC Paulista
+Esporte | A Argentina ganha a Copa em casa. | world cup|copa|argentina | Copa do Mundo FIFA de 1978
+Ciência | Nasce Louise Brown, o primeiro bebê de proveta. | louise brown|in vitro|proveta | Louise Brown
+Mundo | O polonês Karol Wojtyła é eleito papa: João Paulo II. | john paul ii|joao paulo ii|wojtyla | Papa João Paulo II
+
+# 1979
+Mundo | Os sandinistas tomam o poder na Nicarágua. | sandinista | Revolução Sandinista
+Ciência | Um reator nuclear derrete em parte em Three Mile Island, nos EUA. | three mile | Acidente nuclear de Three Mile Island
+Música | Pink Floyd lança “The Wall”. | the wall | The Wall
+Mundo | Madre Teresa ganha o Nobel da Paz. | mother teresa|madre teresa | Madre Teresa de Calcutá
+Mundo | A União Soviética invade o Afeganistão. | afghanistan|afeganistao | Guerra do Afeganistão (1979–1989)
+Curiosidade | A Sony lança o Walkman. | walkman | Walkman
+Brasil | João Figueiredo toma posse, o último general presidente. | figueiredo | João Figueiredo
+Mundo | Margaret Thatcher se torna primeira-ministra britânica. | thatcher | Margaret Thatcher
+Mundo | O aiatolá Khomeini volta ao Irã e lidera a Revolução Islâmica. | khomeini|iranian revolution|revolucao iraniana | Revolução Iraniana
+Brasil | A Lei da Anistia traz os exilados de volta ao Brasil. | anistia|amnesty | Lei da Anistia
+
+# 1980
+Ciência | O vulcão Santa Helena entra em erupção nos EUA. | st. helens|santa helena|saint helens | Monte Santa Helena
+Mundo | Nasce o sindicato Solidariedade, nos estaleiros de Gdansk. | solidarity|solidariedade|gdansk | Solidarność
+Mundo | Começa a Guerra Irã–Iraque. | iran-iraq|ira-iraque|iran–iraq | Guerra Irã-Iraque
+Curiosidade | O Pac-Man chega aos fliperamas. | pac-man | Pac-Man
+Brasil | É fundado o Partido dos Trabalhadores. | partido dos trabalhadores|workers' party | Partido dos Trabalhadores
+Mundo | Ronald Reagan é eleito presidente dos EUA. | reagan | Ronald Reagan
+Brasil | O papa João Paulo II visita o Brasil pela primeira vez. | john paul|joao paulo|pope|papa | Papa João Paulo II
+Música | Morre Vinicius de Moraes. | vinicius | Vinicius de Moraes
+Música | John Lennon é assassinado em Nova York. | lennon | Assassinato de John Lennon
+
+# 1981
+Ciência | A IBM lança o seu computador pessoal, o IBM PC. | ibm pc|personal computer | IBM PC
+Música | Morre Bob Marley. | marley | Bob Marley
+Música | A MTV entra no ar com o clipe “Video Killed the Radio Star”. | mtv | MTV
+Brasil | Uma bomba explode no estacionamento do Riocentro, no Rio. | riocentro | Atentado do Riocentro
+Ciência | Os EUA descrevem os primeiros casos do que seria chamado de aids. | aids|hiv | Síndrome da imunodeficiência adquirida
+Mundo | O papa João Paulo II é baleado na Praça de São Pedro. | john paul|joao paulo|pope|papa | Mehmet Ali Ağca
+Curiosidade | O príncipe Charles se casa com Diana. | charles|diana | Casamento de Carlos, Príncipe de Gales e Diana Spencer
+Esporte | O Flamengo de Zico vence o Liverpool e é campeão mundial. | flamengo|zico | Clube de Regatas do Flamengo
+
+# 1982
+Curiosidade | O CD chega às lojas, no Japão. | compact disc|cd | Compact disc
+Cultura | Gabriel García Márquez ganha o Nobel de Literatura. | garcia marquez|marquez | Gabriel García Márquez
+Mundo | Argentina e Reino Unido entram em guerra pelas Malvinas. | falklands|malvinas | Guerra das Malvinas
+Brasil | Os brasileiros voltam a eleger governadores pelo voto direto. | governor|governador|eleic | Eleições gerais no Brasil em 1982
+Cultura | Estreia “E.T. – O Extraterrestre”. | e.t.|extra-terrestrial|extraterrestre | E.T. the Extra-Terrestrial
+Música | Morre Elis Regina. | elis regina | Elis Regina
+Música | Michael Jackson lança “Thriller”. | thriller | Thriller (álbum)
+Esporte | O Brasil de Telê perde para a Itália no Sarriá e cai da Copa. | sarria|world cup|copa|italy|italia | Tragédia do Sarriá
+
+# 1983
+Ciência | A rede ARPANET adota o protocolo TCP/IP, base da internet. | tcp|arpanet | TCP/IP
+Mundo | A União Soviética derruba um avião da Korean Air com 269 pessoas. | korean air|007 | Voo Korean Air Lines 007
+Ciência | Sally Ride é a primeira americana no espaço. | sally ride | Sally Ride
+Ciência | O governo americano aprova o primeiro celular comercial, o DynaTAC, da Motorola. | dynatac|mobile phone|cellular|celular | Motorola DynaTAC
+Cultura | Estreia “O Retorno de Jedi”. | return of the jedi|retorno de jedi | Star Wars: Episode VI – Return of the Jedi
+Esporte | Morre Garrincha. | garrincha | Garrincha
+Curiosidade | A taça Jules Rimet é roubada da sede da CBF, no Rio. | jules rimet | Taça Jules Rimet
+
+# 1984
+Mundo | Um vazamento químico em Bhopal, na Índia, mata milhares de pessoas. | bhopal | Desastre de Bhopal
+Mundo | Indira Gandhi é assassinada. | indira | Indira Gandhi
+Brasil | A usina de Itaipu começa a gerar energia. | itaipu | Usina Hidrelétrica de Itaipu
+Ciência | A Apple lança o Macintosh. | macintosh | Macintosh
+Esporte | Los Angeles sedia as Olimpíadas, boicotadas pela União Soviética. | los angeles|olympic|olimpic | Jogos Olímpicos de Verão de 1984
+Brasil | É inaugurado o Sambódromo do Rio de Janeiro. | sambodromo|sambadrome | Sambódromo da Marquês de Sapucaí
+Brasil | Diretas Já: comícios gigantes pedem eleição direta para presidente. | diretas | Diretas Já
+
+# 1985
+Mundo | Mikhail Gorbachev assume o comando da União Soviética. | gorbachev | Mikhail Gorbachev
+Ciência | A Microsoft lança o Windows 1.0. | windows | Windows 1.0
+Curiosidade | Uma expedição acha os destroços do Titanic. | titanic | RMS Titanic
+Música | Live Aid: shows em Londres e na Filadélfia contra a fome na África. | live aid | Live Aid
+Cultura | “De Volta para o Futuro” estreia nos cinemas. | back to the future|de volta para o futuro | Back to the Future
+Cultura | A novela “Roque Santeiro” estreia na Globo. | roque santeiro | Roque Santeiro
+Música | Queen e Iron Maiden tocam no primeiro Rock in Rio. | rock in rio | Rock in Rio
+Brasil | Tancredo Neves é eleito pelo Colégio Eleitoral, mas morre antes da posse. | tancredo | Tancredo Neves
+
+# 1986
+Cultura | Morre Jorge Luis Borges. | borges | Jorge Luis Borges
+Cultura | Estreia “Top Gun”. | top gun | Top Gun
+Ciência | O cometa Halley passa perto da Terra. | halley | Cometa Halley
+Cultura | Estreia o “Xou da Xuxa”. | xuxa | Xou da Xuxa
+Ciência | O ônibus espacial Challenger explode logo depois de decolar. | challenger | Acidente do ônibus espacial Challenger
+Brasil | O Plano Cruzado congela os preços. | cruzado | Plano Cruzado
+Esporte | Maradona faz o gol de mão, “la mano de Dios”, na Copa do México. | maradona|hand of god|mano de dios | La Mano de Dios
+Mundo | Explode um reator em Chernobyl. | chernobyl | Acidente nuclear de Chernobil
+
+# 1987
+Curiosidade | Um jovem alemão pousa um pequeno avião na Praça Vermelha, em Moscou. | rust|red square|praca vermelha | Mathias Rust
+Curiosidade | “Os Lírios”, de Van Gogh, é vendido pelo maior preço já pago por um quadro. | irises|lirios | Vincent van Gogh
+Mundo | EUA e União Soviética assinam um tratado que elimina os mísseis de médio alcance. | inf treaty|intermediate-range|intermediate range | Tratado de Forças Nucleares de Alcance Intermediário
+Brasil | É instalada a Assembleia Constituinte. | constituinte|constituent | Assembleia Nacional Constituinte de 1987
+Mundo | As bolsas despencam na “Segunda-Feira Negra”. | black monday|segunda-feira negra | Segunda-feira negra de 1987
+Brasil | Um aparelho de radioterapia abandonado espalha césio-137 em Goiânia. | goiania|cesio|caesium|cesium | Acidente radiológico de Goiânia
+
+# 1988
+Mundo | Termina a guerra entre Irã e Iraque. | iran-iraq|ira-iraque|iran–iraq | Guerra Irã-Iraque
+Ciência | Stephen Hawking publica “Uma Breve História do Tempo”. | brief history of time|breve historia do tempo | Uma Breve História do Tempo
+Mundo | Um plebiscito tira Pinochet do poder no Chile. | pinochet|plebiscit | Plebiscito nacional do Chile de 1988
+Esporte | Seul sedia as Olimpíadas. | seoul|seul | Jogos Olímpicos de Verão de 1988
+Cultura | Paulo Coelho publica “O Alquimista”. | alchemist|alquimista | O Alquimista
+Brasil | Chico Mendes é assassinado no Acre. | chico mendes | Chico Mendes
+Esporte | Ayrton Senna conquista o primeiro título mundial. | senna | Ayrton Senna
+Brasil | É promulgada a “Constituição Cidadã”. | constitui | Constituição brasileira de 1988
+
+# 1989
+Mundo | O aiatolá Khomeini decreta a morte de Salman Rushdie. | rushdie|fatwa | Salman Rushdie
+Ciência | Tim Berners-Lee propõe a World Wide Web. | berners-lee|world wide web | World Wide Web
+Mundo | A Revolução de Veludo derruba o comunismo na Tchecoslováquia. | velvet|veludo | Revolução de Veludo
+Música | Morre Raul Seixas. | raul seixas | Raul Seixas
+Cultura | “Os Simpsons” estreiam como série. | simpsons | The Simpsons
+Mundo | O exército chinês reprime os protestos da Praça da Paz Celestial. | tiananmen|paz celestial | Protestos na Praça da Paz Celestial em 1989
+Brasil | Collor vence a primeira eleição direta para presidente depois da ditadura. | collor | Fernando Collor de Mello
+Mundo | Cai o Muro de Berlim. | berlin wall|muro de berlim | Queda do Muro de Berlim
+
+# 1990
+Ciência | É lançado o telescópio espacial Hubble. | hubble | Telescópio espacial Hubble
+Mundo | O Iraque invade o Kuwait. | kuwait|kuwait | Invasão do Kuwait
+Música | Morre Cazuza. | cazuza | Cazuza
+Cultura | A novela “Pantanal” estreia na TV Manchete. | pantanal | Pantanal (telenovela de 1990)
+Esporte | A Alemanha vence a Copa da Itália. | world cup|copa|italy|italia | Copa do Mundo FIFA de 1990
+Mundo | As duas Alemanhas se reunificam. | reunification|reunifica | Reunificação da Alemanha
+Mundo | Nelson Mandela sai da prisão. | mandela | Nelson Mandela
+Brasil | O Plano Collor bloqueia a poupança. | collor | Plano Collor
+
+# 1991
+Mundo | Eslovênia e Croácia declaram independência e começam as guerras na Iugoslávia. | slovenia|croatia|eslovenia|croacia | Guerras iugoslavas
+Ciência | O primeiro site da web vai ao ar. | website|web site|world wide web | World Wide Web
+Mundo | O Tratado de Assunção cria o Mercosul. | mercosur|mercosul | Mercosul
+Música | O Nirvana lança “Nevermind”. | nevermind|nirvana | Nevermind
+Mundo | Guerra do Golfo: a operação Tempestade no Deserto. | desert storm|gulf war|guerra do golfo | Guerra do Golfo
+Música | Morre Freddie Mercury. | mercury | Freddie Mercury
+Esporte | Ayrton Senna é tricampeão mundial. | senna | Ayrton Senna
+Mundo | Acaba a União Soviética. | soviet union|uniao sovietica|dissolution|dissolucao | Dissolução da União Soviética
+
+# 1992
+Mundo | O Tratado de Maastricht cria a União Europeia. | maastricht | Tratado de Maastricht
+Mundo | Começa o cerco de Sarajevo, na Guerra da Bósnia. | sarajevo | Cerco de Sarajevo
+Mundo | Bill Clinton é eleito presidente dos EUA. | clinton | Bill Clinton
+Esporte | Barcelona sedia as Olimpíadas. | barcelona | Jogos Olímpicos de Verão de 1992
+Brasil | A polícia mata 111 presos no Massacre do Carandiru, em São Paulo. | carandiru | Massacre do Carandiru
+Brasil | O Rio recebe a Cúpula da Terra, conferência da ONU sobre o meio ambiente. | earth summit|eco-92|rio-92|cupula da terra | Rio-92
+Brasil | Caras-pintadas vão às ruas e Collor sofre impeachment. | collor|impeach | Impeachment de Fernando Collor
+
+# 1993
+Ciência | O navegador Mosaic populariza a web. | mosaic | Mosaic
+Esporte | Michael Jordan anuncia a primeira aposentadoria. | jordan | Michael Jordan
+Mundo | Israel e a OLP apertam as mãos nos Acordos de Oslo. | oslo | Acordos de Oslo
+Mundo | A Tchecoslováquia se divide em República Tcheca e Eslováquia. | czech|slovakia|tcheca|eslovaquia | Dissolução da Checoslováquia
+Brasil | Num plebiscito, os brasileiros mantêm a república e o presidencialismo. | plebiscit|referendum | Plebiscito no Brasil em 1993
+Brasil | Policiais matam oito jovens que dormiam perto da Igreja da Candelária, no Rio. | candelaria | Chacina da Candelária
+Cultura | Spielberg lança “Jurassic Park”. | jurassic | Jurassic Park (filme)
+
+# 1994
+Curiosidade | É inaugurado o Eurotúnel, sob o Canal da Mancha. | channel tunnel|eurotunel|eurotunnel | Eurotúnel
+Mundo | Genocídio em Ruanda. | rwanda|ruanda | Genocídio em Ruanda
+Música | Morre Kurt Cobain. | cobain | Kurt Cobain
+Mundo | Nelson Mandela é eleito presidente da África do Sul. | mandela | Nelson Mandela
+Cultura | Estreia “O Rei Leão”. | lion king|rei leao | O Rei Leão
+Brasil | Fernando Henrique Cardoso é eleito presidente. | cardoso|fernando henrique | Fernando Henrique Cardoso
+Brasil | O real entra em circulação. | real | Plano Real
+Esporte | Ayrton Senna morre em Ímola. | senna|imola | Ayrton Senna
+Esporte | O Brasil é tetracampeão, nos EUA. | world cup|copa|united states|estados unidos | Copa do Mundo FIFA de 1994
+
+# 1995
+Mundo | Morrem 168 pessoas num atentado em Oklahoma City. | oklahoma | Atentado de Oklahoma City
+Esporte | A África do Sul de Mandela vence em casa a Copa do Mundo de rúgbi. | rugby|rugbi | Copa do Mundo de Rugby de 1995
+Mundo | Tropas sérvias massacram 8 mil muçulmanos em Srebrenica. | srebrenica | Massacre de Srebrenica
+Mundo | O primeiro-ministro israelense Yitzhak Rabin é assassinado. | rabin | Yitzhak Rabin
+Ciência | A Amazon começa a vender livros pela internet. | amazon | Amazon (empresa)
+Brasil | Fernando Henrique Cardoso toma posse como presidente. | cardoso|fernando henrique | Fernando Henrique Cardoso
+Cultura | Estreia “Toy Story”, o primeiro longa todo feito em computador. | toy story | Toy Story
+
+# 1996
+Mundo | O Talibã toma Cabul. | taliban|kabul|cabul | Talibã
+Música | O rapper Tupac Shakur é morto a tiros. | tupac | Tupac Shakur
+Curiosidade | A Nintendo lança os primeiros jogos de Pokémon, no Japão. | pokemon | Pokémon Red & Blue
+Esporte | Jacqueline e Sandra ganham, no vôlei de praia, o primeiro ouro olímpico de mulheres brasileiras. | atlanta|jacqueline|sandra pires | Jacqueline Silva
+Brasil | A urna eletrônica estreia nas eleições municipais. | urna|electronic voting | Urna eletrônica
+Brasil | A polícia mata 19 sem-terra em Eldorado dos Carajás. | carajas | Massacre de Eldorado dos Carajás
+Esporte | Ronaldo é eleito o melhor jogador do mundo pela primeira vez. | ronaldo | Ronaldo Nazário
+Música | Os Mamonas Assassinas morrem num acidente aéreo. | mamonas | Mamonas Assassinas
+
+# 1997
+Brasil | O Congresso aprova a reeleição para presidente. | reelei|re-election|reelection | Emenda Constitucional n.º 16 à Constituição brasileira de 1988
+Ciência | O computador Deep Blue vence Kasparov no xadrez. | deep blue|kasparov | Deep Blue
+Ciência | Cientistas anunciam a clonagem da ovelha Dolly. | dolly | Dolly (ovelha)
+Mundo | Hong Kong volta para a China. | hong kong | Transferência da soberania de Hong Kong
+Cultura | J. K. Rowling publica o primeiro Harry Potter. | harry potter|rowling | Harry Potter e a Pedra Filosofal
+Mundo | Morre Madre Teresa. | mother teresa|madre teresa | Madre Teresa de Calcutá
+Esporte | Guga vence Roland Garros pela primeira vez. | kuerten|guga|roland garros|french open | Gustavo Kuerten
+Cultura | Estreia o filme “Titanic”, de James Cameron. | titanic | Titanic (filme de 1997)
+Mundo | A princesa Diana morre num acidente em Paris. | diana | Diana, Princesa de Gales
+
+# 1998
+Mundo | O Acordo da Sexta-Feira Santa traz paz à Irlanda do Norte. | good friday|sexta-feira santa | Acordo de Belfast
+Música | Morre Frank Sinatra. | sinatra | Frank Sinatra
+Mundo | Estoura o caso Clinton–Lewinsky. | lewinsky | Escândalo Lewinsky
+Brasil | O sistema Telebrás é privatizado. | telebras | Telebrás
+Cultura | “Central do Brasil” ganha o Urso de Ouro em Berlim. | central do brasil|central station | Central do Brasil (filme)
+Ciência | É fundado o Google. | google | Google
+Cultura | José Saramago ganha o Nobel de Literatura. | saramago | José Saramago
+Brasil | Fernando Henrique é reeleito. | cardoso|fernando henrique|reelei|re-elect | Fernando Henrique Cardoso
+Esporte | A França vence a Copa em casa, e o Brasil perde a final com Ronaldo passando mal. | world cup|copa|france|franca | Copa do Mundo FIFA de 1998
+
+# 1999
+Mundo | Macau volta para a China. | macau|macao | Transferência da soberania de Macau
+Curiosidade | A população mundial chega a seis bilhões. | six billion|seis bilh|6 billion | População mundial
+Ciência | O Napster passa a permitir a troca de músicas pela internet. | napster | Napster
+Mundo | Hugo Chávez toma posse na Venezuela. | chavez | Hugo Chávez
+Brasil | O real se desvaloriza de uma vez e o câmbio passa a flutuar. | devaluat|desvaloriz|real | Plano Real
+Mundo | Dois alunos matam 13 pessoas na escola de Columbine. | columbine | Massacre de Columbine
+Mundo | O euro nasce como moeda das transações entre bancos. | euro | Euro
+Cultura | Estreia “Matrix”. | matrix | The Matrix
+
+# 2000
+Mundo | Vladimir Putin é eleito presidente da Rússia pela primeira vez. | putin | Vladimir Putin
+Curiosidade | Um Concorde cai perto de Paris. | concorde | Voo Air France 4590
+Curiosidade | A Sony lança o PlayStation 2. | playstation 2 | PlayStation 2
+Brasil | O sequestro do ônibus 174 para o Rio de Janeiro. | 174 | Sequestro do ônibus 174
+Cultura | “O Auto da Compadecida” estreia no cinema. | compadecida | O Auto da Compadecida (filme)
+Esporte | Sydney sedia as Olimpíadas. | sydney | Jogos Olímpicos de Verão de 2000
+Mundo | A recontagem na Flórida decide a eleição entre Bush e Gore. | florida|recount|recontagem|bush | Eleição presidencial nos Estados Unidos em 2000
+Curiosidade | O mundo teme o “bug do milênio” nos computadores. | y2k|bug do milenio|millennium bug | Problema do ano 2000
+
+# 2001
+Ciência | É criada a Wikipédia. | wikipedia | Wikipédia
+Mundo | A Argentina afunda em crise, com o “corralito”. | corralito|argentina | Corralito
+Ciência | A Apple lança o iPod. | ipod | iPod
+Brasil | O apagão força o racionamento de energia no Brasil. | apagao|blackout|racionamento|rationing | Crise do apagão
+Cultura | “Harry Potter e a Pedra Filosofal” chega aos cinemas. | harry potter | Harry Potter e a Pedra Filosofal (filme)
+Mundo | Os EUA invadem o Afeganistão. | afghanistan|afeganistao | Guerra do Afeganistão (2001–2021)
+Mundo | Atentados de 11 de Setembro em Nova York e Washington. | september 11|11 de setembro|world trade center | Ataques de 11 de setembro de 2001
+
+# 2002
+Mundo | O Timor-Leste se torna independente. | timor | Timor-Leste
+Brasil | O jornalista Tim Lopes é assassinado no Rio. | tim lopes | Tim Lopes
+Mundo | Notas e moedas de euro começam a circular. | euro | Euro
+Cultura | Estreia “Cidade de Deus”. | cidade de deus|city of god | Cidade de Deus (filme)
+Cultura | Estreia o “Big Brother Brasil”. | big brother | Big Brother Brasil
+Brasil | Lula é eleito presidente. | lula | Luiz Inácio Lula da Silva
+Esporte | O Brasil é pentacampeão, na Coreia e no Japão. | world cup|copa|korea|coreia|japan|japao | Copa do Mundo FIFA de 2002
+
+# 2003
+Ciência | O Projeto Genoma Humano é concluído. | genome|genoma | Projeto Genoma Humano
+Curiosidade | O Concorde faz o último voo. | concorde | Concorde
+Ciência | O ônibus espacial Columbia se desintegra na volta à Terra. | columbia | Acidente do ônibus espacial Columbia
+Esporte | O Cruzeiro ganha a tríplice coroa. | cruzeiro | Cruzeiro Esporte Clube
+Brasil | O governo cria o Bolsa Família. | bolsa familia | Bolsa Família
+Mundo | Saddam Hussein é capturado escondido num buraco. | saddam | Saddam Hussein
+Cultura | “O Senhor dos Anéis: O Retorno do Rei” chega aos cinemas. | return of the king|retorno do rei | The Lord of the Rings: The Return of the King
+Mundo | Os EUA invadem o Iraque. | iraq|iraque | Guerra do Iraque
+Brasil | Lula toma posse como presidente. | lula | Luiz Inácio Lula da Silva
+
+# 2004
+Brasil | Morre Leonel Brizola. | brizola | Leonel Brizola
+Mundo | Bombas explodem em trens de Madri. | madrid|madri | Atentados de 11 de março de 2004 em Madrid
+Ciência | O Google lança o Gmail. | gmail | Gmail
+Mundo | George W. Bush é reeleito. | bush | George W. Bush
+Esporte | Atenas sedia as Olimpíadas. | athens|atenas | Jogos Olímpicos de Verão de 2004
+Ciência | Mark Zuckerberg lança o Facebook. | facebook | Facebook
+Mundo | Um tsunami no Oceano Índico mata mais de 200 mil pessoas. | tsunami|indian ocean|oceano indico | Sismo e tsunâmi do Oceano Índico de 2004
+
+# 2005
+Brasil | A missionária Dorothy Stang é assassinada no Pará. | stang | Dorothy Stang
+Mundo | Angela Merkel se torna chanceler da Alemanha. | merkel | Angela Merkel
+Mundo | Bombas explodem no metrô de Londres. | london|londres | Atentados de 7 de julho de 2005 em Londres
+Brasil | O “não” vence o referendo sobre a venda de armas. | referend|armas|firearms | Referendo sobre a proibição da comercialização de armas de fogo e munições
+Mundo | O furacão Katrina devasta Nova Orleans. | katrina | Furacão Katrina
+Ciência | Vai ao ar o YouTube. | youtube | YouTube
+Brasil | Estoura o escândalo do Mensalão. | mensal | Escândalo do Mensalão
+Mundo | Morre o papa João Paulo II; Bento XVI é eleito. | benedict|bento|john paul|joao paulo | Papa Bento XVI
+
+# 2006
+Curiosidade | O Google compra o YouTube. | youtube | YouTube
+Ciência | É fundado o Twitter. | twitter | Twitter
+Brasil | Ataques do PCC param São Paulo. | pcc|primeiro comando | Atos de violência organizada no Brasil em 2006
+Brasil | Um avião da Gol cai em Mato Grosso depois de bater num jato. | gol|1907 | Voo Gol 1907
+Mundo | Saddam Hussein é enforcado. | saddam | Saddam Hussein
+Brasil | É sancionada a Lei Maria da Penha. | maria da penha | Lei Maria da Penha
+Ciência | Marcos Pontes é o primeiro brasileiro no espaço. | pontes | Marcos Pontes
+Esporte | A Itália ganha a Copa, na final da cabeçada de Zidane. | zidane|world cup|copa | Copa do Mundo FIFA de 2006
+Ciência | Plutão deixa de ser considerado planeta. | pluto|plutao | Plutão
+
+# 2007
+Cultura | Sai o último livro de Harry Potter. | deathly hallows|reliquias da morte|harry potter | Harry Potter e as Relíquias da Morte
+Esporte | A FIFA confirma o Brasil como sede da Copa do Mundo. | fifa|world cup|copa | Copa do Mundo FIFA de 2014
+Cultura | Estreia “Tropa de Elite”. | tropa de elite|elite squad | Tropa de Elite (filme)
+Curiosidade | O Cristo Redentor é eleito uma das Novas Sete Maravilhas do Mundo. | seven wonders|sete maravilhas | Novas Sete Maravilhas do Mundo
+Esporte | O Rio sedia os Jogos Pan-Americanos. | pan american|pan-americanos|pan-american | Jogos Pan-Americanos de 2007
+Brasil | O voo 3054 da TAM se acidenta em Congonhas. | 3054|congonhas|tam | Voo TAM 3054
+Ciência | A Apple lança o primeiro iPhone. | iphone | iPhone
+
+# 2008
+Mundo | O Kosovo declara independência da Sérvia. | kosovo | Kosovo
+Cultura | Morre Dercy Gonçalves. | dercy | Dercy Gonçalves
+Mundo | Fidel Castro deixa a presidência de Cuba. | castro | Fidel Castro
+Ciência | É lançado o Spotify. | spotify | Spotify
+Mundo | A quebra do Lehman Brothers espalha a crise financeira pelo mundo. | lehman | Lehman Brothers
+Esporte | Michael Phelps ganha oito ouros numa só Olimpíada. | phelps | Michael Phelps
+Esporte | Pequim sedia as Olimpíadas. | beijing|pequim | Jogos Olímpicos de Verão de 2008
+Mundo | Barack Obama é eleito presidente dos EUA. | obama | Barack Obama
+
+# 2009
+Ciência | Surge o bitcoin. | bitcoin | Bitcoin
+Ciência | É fundado o WhatsApp. | whatsapp | WhatsApp
+Brasil | Um apagão deixa 18 estados no escuro. | blackout|apagao | Apagão no Brasil e Paraguai em 2009
+Cultura | Estreia “Avatar”. | avatar | Avatar (filme)
+Mundo | O voo 447 da Air France, do Rio a Paris, cai no Atlântico. | air france|447 | Voo Air France 447
+Ciência | A gripe suína (H1N1) vira pandemia. | h1n1|swine|suina | Pandemia de gripe A de 2009
+Esporte | O Rio de Janeiro é escolhido sede das Olimpíadas. | olympic|olimpi|rio | Jogos Olímpicos de Verão de 2016
+Mundo | Barack Obama toma posse como presidente dos EUA. | obama | Barack Obama
+Música | Morre Michael Jackson. | michael jackson|jackson | Michael Jackson
+
+# 2010
+Mundo | O WikiLeaks divulga telegramas diplomáticos dos EUA. | wikileaks | WikiLeaks
+Brasil | Polícia e Forças Armadas ocupam o Complexo do Alemão, no Rio. | alemao | Complexo do Alemão
+Ciência | É lançado o Instagram. | instagram | Instagram
+Ciência | A Apple lança o iPad. | ipad | iPad
+Curiosidade | Os 33 mineiros presos numa mina do Chile são resgatados. | miners|mineiros|copiapo|san jose | Acidente na mina San José em 2010
+Mundo | Um terremoto devasta o Haiti. | haiti | Sismo do Haiti de 2010
+Brasil | Dilma Rousseff é eleita a primeira presidenta do Brasil. | rousseff|dilma | Dilma Rousseff
+Esporte | A Espanha vence a Copa da África do Sul. | world cup|copa|south africa|africa do sul | Copa do Mundo FIFA de 2010
+
+# 2011
+Mundo | O Sudão do Sul se torna independente. | south sudan|sudao do sul | Sudão do Sul
+Brasil | Chuvas devastam a Região Serrana do Rio. | serrana|regiao serrana|floods|enchentes | Enchentes e deslizamentos de terra no Rio de Janeiro em 2011
+Esporte | O Santos de Neymar ganha a Libertadores. | santos|libertadores | Copa Libertadores da América de 2011
+Música | Morre Amy Winehouse. | winehouse | Amy Winehouse
+Mundo | A Primavera Árabe derruba Mubarak no Egito. | arab spring|primavera arabe|mubarak | Primavera Árabe
+Ciência | Morre Steve Jobs. | jobs | Steve Jobs
+Mundo | Um terremoto e um tsunami causam o acidente nuclear de Fukushima. | fukushima | Acidente nuclear de Fukushima I
+Mundo | Os EUA matam Osama bin Laden. | bin laden | Morte de Osama bin Laden
+
+# 2012
+Curiosidade | O navio Costa Concordia naufraga na costa da Itália. | concordia | Naufrágio do Costa Concordia
+Ciência | Cientistas do CERN anunciam a descoberta do bóson de Higgs. | higgs | Bóson de Higgs
+Brasil | O STF julga o mensalão e condena políticos. | mensal | Escândalo do Mensalão
+Ciência | O jipe-robô Curiosity pousa em Marte. | curiosity | Curiosity
+Curiosidade | Felix Baumgartner salta da estratosfera e passa a velocidade do som em queda livre. | baumgartner|stratos | Felix Baumgartner
+Curiosidade | Muita gente espera o “fim do mundo” do calendário maia. | maya|maia|mayan | Fenômeno 2012
+Esporte | O Corinthians vence o Chelsea e é campeão mundial. | corinthians | Sport Club Corinthians Paulista
+Música | “Gangnam Style” é o primeiro vídeo a passar de um bilhão de visualizações. | gangnam | Gangnam Style
+Esporte | Londres sedia as Olimpíadas. | london|londres|olympic|olimpic | Jogos Olímpicos de Verão de 2012
+
+# 2013
+Mundo | Edward Snowden revela a espionagem da NSA. | snowden|nsa | Edward Snowden
+Esporte | O Brasil vence a Copa das Confederações no Maracanã. | confederations|confederacoes | Copa das Confederações FIFA de 2013
+Brasil | Um incêndio na boate Kiss, em Santa Maria, mata 242 pessoas. | kiss|santa maria | Incêndio na boate Kiss
+Mundo | Morre Nelson Mandela. | mandela | Nelson Mandela
+Brasil | O papa vem ao Rio para a Jornada Mundial da Juventude. | world youth day|jornada mundial | Jornada Mundial da Juventude de 2013
+Brasil | Protestos de junho tomam as ruas do Brasil. | protest|manifestac|protestos | Jornadas de Junho
+Mundo | Jorge Bergoglio é eleito o papa Francisco. | francis|francisco|bergoglio | Papa Francisco
+
+# 2014
+Curiosidade | Desaparece o voo MH370 da Malaysia Airlines. | mh370|malaysia | Voo Malaysia Airlines 370
+Cultura | Morre Gabriel García Márquez. | garcia marquez|marquez | Gabriel García Márquez
+Mundo | Uma epidemia de ebola se espalha pela África Ocidental. | ebola | Epidemia de ébola na África Ocidental
+Mundo | A Rússia anexa a Crimeia. | crimea|crimeia | Anexação da Crimeia pela Federação Russa
+Cultura | Morre Robin Williams. | robin williams | Robin Williams
+Brasil | Começa a Operação Lava Jato. | lava jato|car wash | Operação Lava Jato
+Brasil | Dilma Rousseff é reeleita. | rousseff|dilma | Dilma Rousseff
+Esporte | 7 a 1: a Alemanha atropela o Brasil na Copa em casa. | 7–1|7-1|7 a 1|mineirazo|germany|alemanha | Brasil 1–7 Alemanha
+
+# 2015
+Ciência | A sonda New Horizons passa por Plutão e manda as primeiras fotos de perto. | new horizons|pluto|plutao | New Horizons
+Mundo | Quase 200 países assinam o Acordo de Paris sobre o clima. | paris agreement|acordo de paris | Acordo de Paris (2015)
+Ciência | O vírus zika é ligado a casos de microcefalia no Brasil. | zika|microcefal|microceph | Febre zika
+Mundo | A Suprema Corte dos EUA libera o casamento gay em todo o país. | obergefell|same-sex|mesmo sexo | Obergefell v. Hodges
+Cultura | Estreia “Star Wars: O Despertar da Força”. | force awakens|despertar da forca | Star Wars: Episódio VII – O Despertar da Força
+Mundo | Atentados matam 130 pessoas em Paris, inclusive na casa de shows Bataclan. | bataclan|paris | Ataques de novembro de 2015 em Paris
+Mundo | Terroristas atacam a redação do jornal satírico Charlie Hebdo. | charlie hebdo | Massacre do Charlie Hebdo
+Brasil | Uma barragem da Samarco se rompe em Mariana, Minas Gerais. | mariana|samarco|bento rodrigues | Rompimento de barragem em Mariana
+
+# 2016
+Música | Bob Dylan ganha o Nobel de Literatura. | dylan | Bob Dylan
+Música | Morrem David Bowie e Prince. | bowie|prince | David Bowie
+Curiosidade | Pokémon Go vira febre. | pokemon go | Pokémon GO
+Mundo | O Reino Unido vota pelo Brexit. | brexit | Brexit
+Mundo | Donald Trump é eleito presidente dos EUA. | trump | Donald Trump
+Esporte | O avião da Chapecoense cai na Colômbia. | chapecoense | Voo LaMia 2933
+Brasil | Dilma Rousseff sofre impeachment. | impeach|rousseff|dilma | Impeachment de Dilma Rousseff
+Esporte | O Rio de Janeiro sedia as Olimpíadas. | olympic|olimpi|rio | Jogos Olímpicos de Verão de 2016
+
+# 2017
+Curiosidade | Um eclipse total do Sol atravessa os Estados Unidos de costa a costa. | eclipse | Eclipse solar de 21 de agosto de 2017
+Mundo | Denúncias contra Harvey Weinstein dão força ao movimento #MeToo. | me too|metoo|weinstein | Movimento Me Too
+Mundo | Um atirador mata 58 pessoas num show em Las Vegas. | las vegas | Tiroteio de Las Vegas Strip em 2017
+Brasil | É aprovada a reforma trabalhista. | labor reform|reforma trabalhista|labour | Reforma trabalhista no Brasil em 2017
+Brasil | Vem a público a gravação de Joesley Batista com o presidente Michel Temer. | joesley|jbs|temer | Joesley Batista
+Música | “Despacito” vira o vídeo mais visto do YouTube. | despacito | Despacito
+Brasil | Sergio Moro condena Lula no caso do triplex. | triplex|lula|moro | Operação Lava Jato
+Mundo | Donald Trump toma posse como presidente dos EUA. | trump | Donald Trump
+
+# 2018
+Mundo | Doze meninos presos numa caverna na Tailândia são resgatados. | thai cave|tham luang|caverna | Resgate da caverna de Tham Luang
+Ciência | Morre Stephen Hawking. | hawking | Stephen Hawking
+Mundo | Donald Trump e Kim Jong-un se encontram em Singapura. | singapore|singapura|kim jong | Kim Jong-un
+Brasil | A greve dos caminhoneiros para o Brasil. | caminhoneiros|truckers|truck drivers | Greve dos caminhoneiros no Brasil em 2018
+Brasil | A vereadora Marielle Franco é assassinada no Rio. | marielle | Assassinato de Marielle Franco
+Brasil | Um incêndio destrói o Museu Nacional, no Rio. | museu nacional|national museum | Incêndio no Museu Nacional do Brasil
+Esporte | A França vence a Copa da Rússia. | world cup|copa|russia | Copa do Mundo FIFA de 2018
+Brasil | Jair Bolsonaro é eleito presidente. | bolsonaro | Jair Bolsonaro
+
+# 2019
+Ciência | Cientistas mostram a primeira foto de um buraco negro. | black hole|buraco negro | Buraco negro
+Cultura | “Parasita” ganha a Palma de Ouro em Cannes. | parasite|parasita | Parasite (filme)
+Música | Morre João Gilberto. | joao gilberto | João Gilberto
+Curiosidade | Greta Thunberg atravessa o Atlântico num veleiro para falar na ONU. | thunberg|greta | Greta Thunberg
+Brasil | Manchas de óleo aparecem nas praias do Nordeste. | oil spill|manchas de oleo|derramamento | Vazamento de óleo no Brasil em 2019
+Mundo | Um incêndio atinge a catedral de Notre-Dame, em Paris. | notre-dame|notre dame | Incêndio da Catedral de Notre-Dame de Paris
+Esporte | O Flamengo vence a Libertadores e o Brasileirão no mesmo fim de semana. | flamengo|libertadores | Clube de Regatas do Flamengo
+Brasil | Uma barragem da Vale se rompe em Brumadinho. | brumadinho | Rompimento de barragem em Brumadinho
+
+# 2020
+Mundo | Uma explosão destrói o porto de Beirute. | beirut|beirute | Explosões no porto de Beirute em 2020
+Esporte | Kobe Bryant morre num acidente de helicóptero. | kobe | Kobe Bryant
+Brasil | O Banco Central lança o Pix. | pix | Pix
+Mundo | George Floyd é morto pela polícia em Minneapolis. | floyd | Assassinato de George Floyd
+Esporte | Morre Diego Maradona. | maradona | Diego Maradona
+Mundo | Joe Biden é eleito presidente dos EUA. | biden | Joe Biden
+Esporte | As Olimpíadas de Tóquio são adiadas. | olympic|olimpi|tokyo|toquio|postpone|adiad | Jogos Olímpicos de Verão de 2020
+Mundo | A covid-19 vira pandemia. | covid|coronavirus|pandemi | Pandemia de COVID-19
