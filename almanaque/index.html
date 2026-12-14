@@ -51,7 +51,7 @@
   .serif { font-family: "Libre Caslon Text", Georgia, serif; }
 
   /* ---------- pistas: as abertas, a nova em destaque e as que faltam (apagadas) ---------- */
-  .pistas { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: none;
+  .pistas { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(transparent 0, #000 14px); mask-image: linear-gradient(transparent 0, #000 14px); }
   .pistas::-webkit-scrollbar { display: none; }
   .lista { margin-top: auto; display: flex; flex-direction: column; padding: 10px 0 12px; }
@@ -354,8 +354,16 @@
     h += `<div class="falta"><b>+1</b><span>último chute, sem pista nova</span></div>`;
     $("lista").innerHTML = h;
     const d = $("destaque");
-    d.scrollIntoView({ block: "nearest" });
-    if (nova) { d.classList.add("entra"); }
+    if (nova) d.classList.add("entra");
+    mostraDestaque();
+  }
+  // a lista rola por dentro: a pista de agora precisa ficar inteira à vista (sem scrollIntoView, que no iPhone
+  // instalado não rolava a lista e deixava a pista nova escondida embaixo, com a anterior no fim da parte visível)
+  function mostraDestaque() {
+    const box = $("pistas"), d = $("destaque"); if (!d) return;
+    const fim = d.offsetTop + d.offsetHeight + 8, ini = d.offsetTop - 8;
+    if (fim > box.scrollTop + box.clientHeight) box.scrollTop = fim - box.clientHeight;
+    if (ini < box.scrollTop) box.scrollTop = Math.max(0, ini);
   }
 
   // ---------- fita ----------
@@ -552,7 +560,8 @@
   });
   $("helpBtn").addEventListener("click", () => openModal($("helpOverlay")));
 
-  addEventListener("resize", () => { if (S) desenhaFita(); });
+  addEventListener("resize", () => { if (S) { desenhaFita(); mostraDestaque(); } });
+  if (document.fonts) document.fonts.ready.then(() => { if (S) mostraDestaque(); });   // a letra do jornal muda a altura das pistas
   // virou o dia com a página aberta: carrega o desafio novo
   document.addEventListener("visibilitychange", () => { if (!document.hidden && kind === "dia" && DIAS && dayNumber() !== dayNum) loadDaily(); });
 
