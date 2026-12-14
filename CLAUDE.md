@@ -648,7 +648,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (`ghDica`, opção "B"): estreita a fita para ~30 anos que contêm o ano (posição fixa por desafio), não muda a nota, marca 💡.
   As pistas que faltam aparecem apagadas e numeradas ("abre no próximo chute", "+1 último chute"), presas embaixo junto do destaque. A lista rola por dentro e `mostraDestaque()` põe a pista de agora inteira à vista (scrollTop calculado; o scrollIntoView não rolava no iPhone e a pista nova ficava escondida).
   Instrução `#tip` embaixo do botão Carimbar (some com `jogoVeterano`). Bandeja de fim: ano em Noto (Doto no minimalista), "Suas pistas" e
-  "Você sabia? Também em ANO". Celebração `ARTE.almanaque` = carimbo vermelho "ACERTOU" batendo. Ícone sem texto: bloco de almanaque com
+  "Você sabia? Também em ANO" (opção "C", 14/12/2026: fileira com os chutes — "1940 ▸ · 1975 ◂ · 1964 ✓", acerto em verde, duas fileiras iguais com mais de 4 —, as pistas com número e categoria num bloco com divisórias, e o resto do ano agrupado por categoria). Celebração `ARTE.almanaque` = carimbo vermelho "ACERTOU" batendo. Ícone sem texto: bloco de almanaque com
   argolas, cabeçalho vermelho, fita do tempo com a agulha e a marca de um carimbo.
 
 ## Brigadeiro (no lugar da Panelinha desde 17/10/2026)

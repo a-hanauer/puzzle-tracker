@@ -123,14 +123,19 @@
 
   /* fim: as pistas que você viu e as que sobraram, no mesmo estilo de bloco do "Últimos 7 dias" */
   .modal.fim [hidden] { display: none !important; }   /* os blocos comuns da bandeja têm display próprio */
-  .fim-lista { text-align: left; margin: 0 0 18px; padding: 14px 14px 12px; border-radius: 16px; background: color-mix(in srgb, var(--gh-ink) 5%, transparent); }
-  .fim-lista + .fim-lista { margin-top: -8px; }
+  .fim-chips { display: grid; grid-template-columns: repeat(var(--col, 3), auto); gap: 6px; justify-content: center; margin: 4px 0 16px; }
+  .fim-chips span { text-align: center; }
+  .fim-chips span { font-family: "Noto Sans", sans-serif; font-size: 12px; padding: 4px 10px; border-radius: 99px; white-space: nowrap; background: color-mix(in srgb, var(--gh-ink) 7%, transparent); }
+  .fim-chips span.ok { background: var(--ok, #1f7a43); color: #fff; }
+  .fim-lista { text-align: left; margin: 0 0 18px; }
   .fim-lista h3 { margin: 0 0 10px; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gh-muted); text-align: center; }
-  .fim-lista ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .fim-lista li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; margin: 0; font-family: "Libre Caslon Text", Georgia, serif; font-size: 14px; line-height: 1.4; }
-  .fim-lista li b { font-family: "Playfair Display", serif; font-weight: 900; color: var(--verm); }
-  .fim-lista li.nao { display: block; color: var(--sub); }
-  .fim-lista li .c { display: block; font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fraco); }
+  .fim-lista .bx { padding: 4px 14px; border-radius: 16px; background: color-mix(in srgb, var(--gh-ink) 5%, transparent); }
+  .fim-lista .grp { padding: 10px 0; }
+  .fim-lista .grp + .grp { border-top: 1px solid color-mix(in srgb, var(--gh-ink) 12%, transparent); }
+  .fim-lista .c { display: block; margin-bottom: 4px; font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fraco); }
+  .fim-lista .c b { color: var(--verm); }
+  .fim-lista .tx { font-family: "Libre Caslon Text", Georgia, serif; font-size: 14px; line-height: 1.4; }
+  .fim-lista .tx + .tx { margin-top: 6px; }
 
   /* ================= minimalista ================= */
   [data-minimal] body { font-family: var(--m-txt); }
@@ -170,11 +175,14 @@
   [data-minimal] .carimbar { border-radius: 0; box-shadow: none; background: var(--m-ink); color: var(--m-bg); font-family: var(--m-num); font-weight: 800; font-size: 19px; }
   [data-minimal] .aj-demo { border-radius: 0; background: var(--m-tx) !important; color: var(--m-sub); }
   [data-minimal] .aj-demo b, [data-minimal] .aj-demo .v { color: var(--m-ink); font-weight: 400; }
-  [data-minimal] .fim-lista { border-radius: 0; background: var(--m-tx) !important; }
+  [data-minimal] .fim-chips span { border-radius: 0; background: var(--m-tom); font-family: var(--m-txt); }
+  [data-minimal] .fim-chips span.ok { background: var(--m-ok); color: var(--m-bg); }
+  [data-minimal] .fim-lista .bx { border-radius: 0; background: var(--m-tx) !important; }
+  [data-minimal] .fim-lista .grp + .grp { border: 0; background: var(--m-pt) top / 100% 1.5px no-repeat; }
   [data-minimal] .fim-lista h3 { font-weight: 400; color: var(--m-sub); }
-  [data-minimal] .fim-lista li { font-family: var(--m-txt); font-size: 13px; }
-  [data-minimal] .fim-lista li b { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); }
-  [data-minimal] .fim-lista li .c { font-family: var(--m-txt); font-weight: 400; color: var(--m-sub); }
+  [data-minimal] .fim-lista .tx { font-family: var(--m-txt); font-size: 13px; }
+  [data-minimal] .fim-lista .c { font-family: var(--m-txt); font-weight: 400; color: var(--m-sub); }
+  [data-minimal] .fim-lista .c b { color: var(--m-ink); font-weight: 400; }
 </style>
 <link rel="stylesheet" href="../comum/cabecalho.css?v=184">
 <style>
@@ -557,14 +565,18 @@
     $("endSub").textContent = ganhou
       ? `${pre} · nota ${n} · ${S.chutes.length === 1 ? "de primeira" : `${ord(S.chutes.length)} chute`}${dc}`
       : `${pre} · nota ${n} · último chute a ${dist} ${dist === 1 ? "ano" : "anos"}${dc}`;
-    let h = `<div class="fim-lista"><h3>Suas pistas</h3><ol>`;
-    for (let i = 0; i < usadas; i++) h += `<li><b>${i + 1}</b><span>${esc(D.pistas[i][1])}</span></li>`;
-    h += "</ol></div>";
+    const nc = S.chutes.length, col = nc > 4 ? Math.ceil(nc / 2) : nc;   // mais de 4: duas fileiras iguais
+    let h = `<div class="fim-chips" style="--col:${col}">`;   // os chutes em ordem: ano + antes/depois, o certo em verde
+    S.chutes.forEach(c => { h += `<span class="${c.dir === 0 ? "ok" : ""}">${c.a} ${c.dir > 0 ? "▸" : c.dir < 0 ? "◂" : "✓"}</span>`; });
+    h += `</div><div class="fim-lista"><h3>Suas pistas</h3><div class="bx">`;
+    for (let i = 0; i < usadas; i++) h += `<div class="grp"><span class="c"><b>${i + 1}</b> · ${esc(D.pistas[i][0])}</span><div class="tx">${esc(D.pistas[i][1])}</div></div>`;
+    h += "</div></div>";
     const resto = D.pistas.slice(usadas).concat(D.extras || []);
-    if (resto.length) {
-      h += `<div class="fim-lista"><h3>Você sabia? Também em ${D.ano}</h3><ol>`;
-      resto.forEach(p => { h += `<li class="nao"><span><span class="c">${esc(p[0])}</span>${esc(p[1])}</span></li>`; });
-      h += "</ol></div>";
+    if (resto.length) {   // o resto do ano, agrupado por categoria
+      const g = {}; resto.forEach(p => (g[p[0]] ??= []).push(p[1]));
+      h += `<div class="fim-lista"><h3>Você sabia? Também em ${D.ano}</h3><div class="bx">`;
+      for (const [c, l] of Object.entries(g)) h += `<div class="grp"><span class="c">${esc(c)}</span>${l.map(t => `<div class="tx">${esc(t)}</div>`).join("")}</div>`;
+      h += "</div></div>";
     }
     $("endLista").innerHTML = h;
     const rec = recordeHoje();
