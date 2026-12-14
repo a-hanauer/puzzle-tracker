@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-fixa>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Almanaque — protótipo</title>
+<script>
+  // protótipo: as escolhas da barra de cima ficam em alm.* e são aplicadas antes do tema.js
+  (function () {
+    var L = localStorage;
+    try {
+      L.setItem("jogosDoDia.tema", L.getItem("alm.tema") || "light");
+      if (L.getItem("alm.min") === "1") L.setItem("jogosDoDia.minimal", "1"); else L.removeItem("jogosDoDia.minimal");
+    } catch (e) {}
+  })();
+</script>
+<script src="../comum/tema.js"></script>
+<script>document.documentElement.setAttribute("data-jogo", "almanaque");</script>
+<link rel="stylesheet" href="../comum/cabecalho.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Playfair+Display:wght@700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Almanaque: página de almanaque de farmácia — papel creme, impressão a duas cores (preto e vermelho).
+     O ano é escolhido no carimbo datador (rodas) ou arrastando na régua; os dois são o mesmo controle. */
+  :root {
+    --papel: #f1e8d3; --papel-2: #e6dbc0; --tinta: #221b14; --sub: #6f6352; --fraco: #a99b7f; --verm: #a8261d; --linha: #cbbd9c;
+    --borracha: #2a2420; --borracha-2: #3a322c; --on-verm: #fff8ea;
+    --gh-ink: var(--tinta); --gh-muted: var(--sub); --gh-surface: #f8f2e3; --gh-line: var(--linha);
+  }
+  :root[data-theme="dark"] {
+    --papel: #17130f; --papel-2: #241e18; --tinta: #efe4cc; --sub: #a39579; --fraco: #6a5f4e; --verm: #e0574a; --linha: #3b3228;
+    --borracha: #0c0a08; --borracha-2: #1d1915; --on-verm: #1a0f0c;
+    --gh-surface: #241e18;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { height: 100%; background: var(--papel); }
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  body {
+    margin: 0 auto; max-width: 520px; height: 100%; background: var(--papel); color: var(--tinta);
+    font-family: "Libre Caslon Text", Georgia, serif;
+    padding: calc(58px + env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
+  }
+  .gh .gh-brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; letter-spacing: .06em; font-size: 1.3rem; }
+  .gh .gh-brand img { display: none; }
+  .gh-meta { font-family: "Noto Sans", sans-serif; }
+
+  /* ---------- pistas: as antigas em lista curta, a nova em destaque ---------- */
+  .pistas { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .antigas { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0 12px;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 14px); mask-image: linear-gradient(transparent 0, #000 14px); }
+  .antigas:empty { display: none; }
+  .ant { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; font-size: 14px; line-height: 1.35; color: var(--sub); }
+  .ant b { font-family: "Playfair Display", serif; font-weight: 900; color: var(--verm); opacity: .75; font-size: 15px; line-height: 1.25; }
+  .destaque { position: relative; padding: 14px 0 16px; border-top: 1px solid var(--linha); }
+  .antigas:empty + .destaque { border-top: 0; }
+  .d-topo { display: flex; align-items: baseline; gap: 10px; font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--verm); }
+  .d-topo .de { color: var(--sub); font-weight: 600; letter-spacing: .06em; margin-left: auto; }
+  .d-txt { margin: 6px 0 0; font-size: 21px; line-height: 1.3; font-weight: 700; text-wrap: pretty; }
+  .d-num { font-family: "Playfair Display", serif; font-weight: 900; font-size: 15px; letter-spacing: 0; }
+  .entra { animation: entra .45s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- régua (linha do tempo) ---------- */
+  .regua { position: relative; margin: 0 -16px; padding: 10px 16px 0; touch-action: none; cursor: ew-resize; border-top: 1px solid var(--linha); }
+  .r-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 20px;
+    font-family: "Noto Sans", sans-serif; font-size: 12.5px; color: var(--sub); }
+  .r-topo b { color: var(--tinta); }
+  .r-topo .ult { color: var(--verm); font-weight: 700; }
+  .regua svg { display: block; width: 100%; height: 74px; overflow: visible; }
+  .rg-eixo { stroke: var(--tinta); stroke-width: 1.2; }
+  .rg-t { stroke: var(--sub); stroke-width: 1; }
+  .rg-t.g { stroke: var(--tinta); }
+  .rg-rot { font-family: "Noto Sans", sans-serif; font-size: 11px; fill: var(--sub); text-anchor: middle; }
+  .rg-fora { fill: var(--tinta); opacity: .07; }
+  .rg-jan { fill: var(--verm); opacity: .16; }
+  .rg-janb { stroke: var(--verm); stroke-width: 2; }
+  .rg-m { stroke: var(--tinta); stroke-width: 1.5; }
+  .rg-mr { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
+  .rg-mt { font-family: "Noto Sans", sans-serif; font-size: 10.5px; fill: var(--sub); text-anchor: middle; }
+  .rg-borda { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 11px; fill: var(--sub); }
+  .rg-cur { stroke: var(--verm); stroke-width: 2.5; }
+  .rg-curp { fill: var(--verm); }
+
+  /* ---------- carimbo datador ---------- */
+  .datador { display: flex; align-items: stretch; gap: 12px; margin-top: 10px; }
+  .rodas { display: flex; gap: 4px; padding: 6px; border-radius: 12px; background: linear-gradient(#ddd6c8, #a9a193); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.18); }
+  :root[data-theme="dark"] .rodas { background: linear-gradient(#5b554b, #2e2a25); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.5); }
+  .roda { width: 52px; height: 108px; border-radius: 7px; overflow: hidden; position: relative; touch-action: none; cursor: ns-resize;
+    background: linear-gradient(var(--borracha) 0, var(--borracha-2) 32%, var(--borracha-2) 68%, var(--borracha) 100%); }
+  .faixa { position: absolute; left: 0; right: 0; top: -36px; will-change: transform; }
+  .faixa span { display: flex; align-items: center; justify-content: center; height: 36px; font-family: "Courier Prime", monospace; font-weight: 700; color: #f1e8d3; font-size: 22px; opacity: .32; }
+  .faixa span.c { font-size: 36px; opacity: 1; }
+  .faixa span.x { opacity: .08; }
+  .roda::after { content: ""; position: absolute; left: 0; right: 0; top: 36px; height: 36px; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); pointer-events: none; }
+  .carimbar { flex: 1; border: none; border-radius: 12px; background: var(--verm); color: var(--on-verm); cursor: pointer;
+    font-family: "Playfair Display", serif; font-weight: 900; font-size: 18px; letter-spacing: .06em;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .carimbar:active { transform: translateY(2px); }
+  .carimbar small { font-family: "Noto Sans", sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: .04em; opacity: .85; }
+  .contas { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-family: "Noto Sans", sans-serif; font-size: 12px; color: var(--sub); }
+  .contas i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--fraco); }
+  .contas i.on { background: var(--tinta); border-color: var(--tinta); }
+  .contas i.ex { border-style: dashed; }
+  .contas span { margin-left: auto; }
+  .treme { animation: treme .35s; }
+  @keyframes treme { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+  /* ---------- fim ---------- */
+  .fim-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+  .fim-bg.on { display: flex; }
+  .fim { width: 100%; max-width: 520px; max-height: 88%; overflow-y: auto; background: var(--papel); border-radius: 18px 18px 0 0; padding: 22px 20px max(20px, env(safe-area-inset-bottom)); animation: sobe .35s ease both; }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .fim .ano { font-family: "Playfair Display", serif; font-weight: 900; font-size: 64px; line-height: 1; text-align: center; color: var(--verm); }
+  .fim .res { text-align: center; font-family: "Noto Sans", sans-serif; font-size: 14px; color: var(--sub); margin: 8px 0 18px; }
+  .fim .res b { color: var(--tinta); }
+  .fim h3 { font-family: "Noto Sans", sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--verm); margin: 14px 0 8px; }
+  .fim ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .fim li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
+  .fim li b { font-family: "Playfair Display", serif; font-weight: 900; color: var(--verm); }
+  .fim li.nao { color: var(--sub); }
+  .fim .acoes { display: flex; gap: 10px; margin-top: 20px; }
+  .fim .acoes button { flex: 1; height: 48px; border: none; border-radius: 12px; font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 15px; background: var(--papel-2); color: var(--tinta); }
+  .fim .acoes button.pri { background: var(--tinta); color: var(--papel); }
+
+  /* ---------- barra do protótipo ---------- */
+  #pv { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); z-index: 99; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 6px 6px;
+    background: rgba(30,30,30,.9); font: 600 11.5px -apple-system, system-ui, sans-serif; }
+  #pv .g { display: flex; gap: 2px; }
+  #pv button { border: 0; border-radius: 6px; padding: 4px 7px; font: inherit; background: transparent; color: #ccc; }
+  #pv button.on { background: #fff; color: #111; }
+
+  /* ================= minimalista ================= */
+  [data-minimal] body { font-family: var(--m-txt); }
+  [data-minimal] .gh .gh-brand h1 { font-family: var(--m-num); font-weight: 800; font-size: 19px; }
+  [data-minimal] .ant { font-size: 12px; color: var(--m-sub); }
+  [data-minimal] .ant b { font-family: var(--m-num); font-weight: 800; color: var(--m-sub); opacity: 1; font-size: 13px; }
+  [data-minimal] .destaque { border: 0; background: var(--m-tx) !important; padding: 12px 12px 14px; }
+  [data-minimal] .d-topo { font-family: var(--m-txt); font-weight: 400; letter-spacing: .06em; color: var(--m-sub); }
+  [data-minimal] .d-topo .de { color: var(--m-sub); font-weight: 400; }
+  [data-minimal] .d-topo .d-num { font-family: var(--m-num); font-weight: 800; color: var(--m-red); font-size: 15px; }
+  [data-minimal] .d-txt { font-size: 16px; line-height: 1.45; }
+  [data-minimal] .entra { animation: none; }
+  [data-minimal] .regua { border-top: 0; }
+  [data-minimal] .r-topo { font-family: var(--m-txt); color: var(--m-sub); font-size: 12px; }
+  [data-minimal] .r-topo b { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .r-topo .ult { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .rg-eixo { stroke: var(--m-ink); }
+  [data-minimal] .rg-t { stroke: var(--m-fraco); }
+  [data-minimal] .rg-t.g { stroke: var(--m-sub); }
+  [data-minimal] .rg-rot, [data-minimal] .rg-mt { font-family: var(--m-txt); fill: var(--m-sub); }
+  [data-minimal] .rg-fora { fill: none; }
+  [data-minimal] .rg-jan { fill: var(--m-ink); opacity: .1; }
+  [data-minimal] .rg-janb { stroke: var(--m-ink); stroke-width: 2; }
+  [data-minimal] .rg-m { stroke: var(--m-ink); stroke-width: 1.2; }
+  [data-minimal] .rg-mr { font-family: var(--m-num); font-weight: 800; fill: var(--m-ink); font-size: 13px; }
+  [data-minimal] .rg-borda { font-family: var(--m-num); font-weight: 800; fill: var(--m-sub); }
+  [data-minimal] .rg-cur { stroke: var(--m-red); stroke-width: 2; }
+  [data-minimal] .rg-curp { fill: var(--m-red); }
+  [data-minimal] .rodas { background: none !important; box-shadow: none; padding: 0; }
+  [data-minimal] .roda { background: var(--m-tx) !important; border-radius: 0; width: 56px; }
+  [data-minimal] .roda::after { border: 0; }
+  [data-minimal] .faixa span { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); opacity: 1; color: var(--m-fraco); }
+  [data-minimal] .faixa span.c { color: var(--m-ink); }
+  [data-minimal] .faixa span.x { opacity: .25; }
+  [data-minimal] .carimbar { border-radius: 0; background: var(--m-ink); color: var(--m-bg); font-family: var(--m-num); font-weight: 800; font-size: 19px; }
+  [data-minimal] .carimbar small { font-family: var(--m-txt); font-weight: 400; }
+  [data-minimal] .contas { font-family: var(--m-txt); color: var(--m-sub); }
+  [data-minimal] .contas i { border-radius: 0; border: 1.2px solid var(--m-fraco); }
+  [data-minimal] .contas i.on { background: var(--m-ink); border-color: var(--m-ink); }
+  [data-minimal] .fim { border-radius: 0; background: var(--m-bg); border-top: 1px solid var(--m-fraco); animation: none; }
+  [data-minimal] .fim .ano { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); }
+  [data-minimal] .fim .ano.ok { color: var(--m-ok); }
+  [data-minimal] .fim .res, [data-minimal] .fim h3 { font-family: var(--m-txt); color: var(--m-sub); font-weight: 400; }
+  [data-minimal] .fim li { font-size: 13px; }
+  [data-minimal] .fim li b { font-family: var(--m-num); font-weight: 800; color: var(--m-ink); }
+  [data-minimal] .fim .acoes button { border-radius: 0; font-family: var(--m-txt); background: var(--m-tom); color: var(--m-ink); }
+  [data-minimal] .fim .acoes button.pri { background: var(--m-ink); color: var(--m-bg); }
+</style>
+</head>
+<body>
+<div id="pv"></div>
+
+<header class="gh">
+  <a class="gh-back" href="#" aria-label="Voltar aos Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="gh-brand" href="#"><h1>ALMANAQUE</h1></a>
+  <div class="gh-pill" id="timer">0:00</div>
+  <button class="gh-btn" aria-label="Como jogar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+</header>
+<div class="gh-meta"><span class="gh-info" id="dia"></span></div>
+
+<div class="pistas">
+  <div class="antigas" id="antigas"></div>
+  <div class="destaque" id="destaque"></div>
+</div>
+
+<div class="regua" id="regua">
+  <div class="r-topo"><span id="rEsq"></span><span id="rDir"></span></div>
+  <svg id="rg" viewBox="0 0 358 74"></svg>
+</div>
+
+<div class="datador" id="datador">
+  <div class="rodas" id="rodas" aria-label="Ano"></div>
+  <button class="carimbar" id="carimbar">CARIMBAR<small id="cAno"></small></button>
+</div>
+<div class="contas" id="contas"></div>
+
+<div class="fim-bg" id="fimBg"><div class="fim" id="fim"></div></div>
+
+<script>
+/* ---------- dados da amostra (de memória; conferir antes de publicar) ---------- */
+var BANCO = {
+  1888: [["Mundo","Guilherme II se torna imperador da Alemanha."],["Ciência","John Boyd Dunlop patenteia o pneu com câmara de ar."],["Mundo","É fundada a National Geographic Society, em Washington."],["Ciência","George Eastman lança a câmera Kodak: “você aperta o botão, nós fazemos o resto”."],["Cultura","Van Gogh se muda para Arles e pinta a série dos girassóis."],["Brasil","É fundada a cervejaria Brahma, no Rio de Janeiro."],["Mundo","Jack, o Estripador, ataca em Whitechapel, Londres."],["Brasil","A princesa Isabel assina a Lei Áurea."]],
+  1958: [["Ciência","Jack Kilby, da Texas Instruments, monta o primeiro circuito integrado."],["Ciência","Os EUA põem em órbita o seu primeiro satélite, o Explorer 1."],["Mundo","De Gaulle volta ao poder e a França aprova a constituição da Quinta República."],["Mundo","Morre o papa Pio XII; o cardeal Roncalli é eleito e vira João XXIII."],["Cultura","Elvis Presley se apresenta para o serviço militar no Exército americano."],["Ciência","Os Estados Unidos criam a NASA."],["Cultura","João Gilberto grava “Chega de Saudade”, marco da bossa nova."],["Esporte","Na Suécia, o Brasil ganha a sua primeira Copa do Mundo."]],
+  1969: [["Mundo","Muammar Kadafi toma o poder na Líbia."],["Ciência","A ARPANET, avó da internet, troca a primeira mensagem entre Los Angeles e Stanford."],["Ciência","O Concorde faz o seu primeiro voo."],["Brasil","Guerrilheiros sequestram no Rio o embaixador americano Charles Elbrick."],["Cultura","Os Beatles fazem o último show, no telhado da Apple, em Londres."],["Cultura","O festival de Woodstock reúne meio milhão de pessoas."],["Esporte","Pelé marca o milésimo gol, de pênalti, no Maracanã."],["Ciência","Neil Armstrong pisa na Lua."]],
+  1985: [["Mundo","Mikhail Gorbachev assume o comando da União Soviética."],["Ciência","A Microsoft lança o Windows 1.0."],["Ciência","Uma expedição acha os destroços do Titanic."],["Cultura","Live Aid: shows em Londres e na Filadélfia contra a fome na Etiópia."],["Cultura","“De Volta para o Futuro” estreia nos cinemas."],["Cultura","“Roque Santeiro” estreia na Globo."],["Cultura","Queen e Iron Maiden tocam no primeiro Rock in Rio."],["Brasil","Tancredo Neves é eleito pelo Colégio Eleitoral, mas morre antes da posse."]]
+};
+var MIN = 1800, MAX = 2020;
+var FAIXAS = [[1, 2, "quentíssimo"], [3, 5, "quente"], [6, 15, "morno"], [16, 40, "frio"], [41, 999, "gelado"]];
+var L = localStorage, minimal = document.documentElement.hasAttribute("data-minimal");
+var cfg = { ano: +(L.getItem("alm.ano") || 1958), n: +(L.getItem("alm.n") || 6) };
+
+/* ---------- barra do protótipo ---------- */
+(function () {
+  var pv = document.getElementById("pv");
+  var grupos = [["ano", ["1888", "1958", "1969", "1985"]], ["n", ["8", "6", "4"], " pistas"], ["min", [["0", "Normal"], ["1", "Mínimo"]]], ["tema", [["light", "Claro"], ["dark", "Escuro"]]]];
+  var atual = { ano: String(cfg.ano), n: String(cfg.n), min: L.getItem("alm.min") || "0", tema: L.getItem("alm.tema") || "light" };
+  grupos.forEach(function (g) {
+    var d = document.createElement("div"); d.className = "g";
+    g[1].forEach(function (o) {
+      var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o + (g[2] && o === g[1][0] ? g[2] : "");
+      var b = document.createElement("button"); b.textContent = t; if (atual[g[0]] === v) b.className = "on";
+      b.onclick = function () { L.setItem("alm." + g[0], v); location.reload(); };
+      d.appendChild(b);
+    });
+    pv.appendChild(d);
+  });
+  var r = document.createElement("button"); r.textContent = "↺ recomeçar"; r.onclick = function () { location.reload(); }; pv.appendChild(r);
+})();
+
+/* ---------- estado ---------- */
+var todas = BANCO[cfg.ano], N = cfg.n;
+var idx = []; for (var i = 0; i < N; i++) idx.push(Math.round(i * (todas.length - 1) / (N - 1)));
+var PISTAS = idx.map(function (k) { return todas[k]; });
+var S = { chutes: [], cur: 1900, fim: null, t0: Date.now() };
+var $ = function (id) { return document.getElementById(id); };
+document.getElementById("dia").textContent = "Protótipo · " + N + " pistas · " + (N + 1) + " chutes";
+
+function faixa(d) { for (var i = 0; i < FAIXAS.length; i++) if (d >= FAIXAS[i][0] && d <= FAIXAS[i][1]) return FAIXAS[i]; }
+function janela() {
+  var lo = MIN, hi = MAX;
+  S.chutes.forEach(function (c) {
+    if (c.dir > 0) { lo = Math.max(lo, c.a + c.f[0]); hi = Math.min(hi, c.a + c.f[1]); }
+    else { lo = Math.max(lo, c.a - c.f[1]); hi = Math.min(hi, c.a - c.f[0]); }
+  });
+  return [lo, hi];
+}
+function abertas() { return Math.min(S.chutes.length + 1, N); }
+
+/* ---------- pistas ---------- */
+function desenhaPistas(nova) {
+  var k = abertas(), h = "";
+  for (var i = 0; i < k - 1; i++) h += '<div class="ant"><b>' + (i + 1) + '</b><span>' + PISTAS[i][1] + '</span></div>';
+  $("antigas").innerHTML = h; $("antigas").scrollTop = 1e6;
+  var p = PISTAS[k - 1];
+  $("destaque").innerHTML = '<div class="d-topo"><span class="d-num">' + k + '</span><span>' + p[0] + '</span><span class="de">pista ' + k + ' de ' + N + '</span></div><p class="d-txt">' + p[1] + '</p>';
+  if (nova) { var d = $("destaque"); d.classList.remove("entra"); void d.offsetWidth; d.classList.add("entra"); }
+}
+
+/* ---------- régua ---------- */
+var W = 358, vis = { a: MIN, b: MAX }, alvoVis = { a: MIN, b: MAX }, anim = null;
+function vistaAlvo() {
+  if (!S.chutes.length) return { a: MIN, b: MAX };
+  var j = janela(), span = j[1] - j[0], pad = Math.max(6, Math.round(span * .35));
+  var a = j[0] - pad, b = j[1] + pad;
+  if (b - a < 30) { var m = (a + b) / 2; a = m - 15; b = m + 15; }
+  if (a < MIN) { b += MIN - a; a = MIN; } if (b > MAX) { a -= b - MAX; b = MAX; }
+  return { a: Math.max(MIN, a), b: Math.min(MAX, b) };
+}
+function X(ano) { return 8 + (ano - vis.a) / (vis.b - vis.a) * (W - 16); }
+function passo(span) { return span <= 36 ? [1, 5] : span <= 90 ? [5, 10] : span <= 160 ? [10, 20] : [10, 50]; }
+function desenhaRegua() {
+  W = $("rg").clientWidth || 358; $("rg").setAttribute("viewBox", "0 0 " + W + " 74");
+  var j = janela(), h = "", span = vis.b - vis.a, ps = passo(span), Y = 46;
+  var x0 = X(Math.max(vis.a, j[0])), x1 = X(Math.min(vis.b, j[1] + 1));
+  if (S.chutes.length) {
+    h += '<rect class="rg-fora" x="8" y="' + (Y - 18) + '" width="' + Math.max(0, x0 - 8) + '" height="18"/>';
+    h += '<rect class="rg-fora" x="' + x1 + '" y="' + (Y - 18) + '" width="' + Math.max(0, W - 8 - x1) + '" height="18"/>';
+    h += '<rect class="rg-jan" x="' + x0 + '" y="' + (Y - 18) + '" width="' + Math.max(3, x1 - x0) + '" height="18"/>';
+    h += '<line class="rg-janb" x1="' + x0 + '" x2="' + Math.max(x0 + 3, x1) + '" y1="' + Y + '" y2="' + Y + '"/>';
+  }
+  h += '<line class="rg-eixo" x1="8" x2="' + (W - 8) + '" y1="' + Y + '" y2="' + Y + '"/>';
+  for (var a = Math.ceil(vis.a / ps[0]) * ps[0]; a <= vis.b; a += ps[0]) {
+    var g = a % ps[1] === 0;
+    h += '<line class="rg-t' + (g ? ' g' : '') + '" x1="' + X(a) + '" x2="' + X(a) + '" y1="' + Y + '" y2="' + (Y + (g ? 7 : 4)) + '"/>';
+    if (g) h += '<text class="rg-rot" x="' + X(a) + '" y="' + (Y + 20) + '">' + a + '</text>';
+  }
+  // chutes: dentro da vista, marca com o ano e a temperatura; fora, seta na borda
+  var esq = [], dir = [];
+  S.chutes.forEach(function (c, i) {
+    if (c.a < vis.a) { esq.push(c.a); return; } if (c.a > vis.b) { dir.push(c.a); return; }
+    var x = X(c.a), alto = i % 2 ? 14 : 2;
+    h += '<line class="rg-m" x1="' + x + '" x2="' + x + '" y1="' + (alto + 13) + '" y2="' + Y + '"/>';
+    h += '<text class="rg-mr" x="' + x + '" y="' + (alto + 10) + '">' + c.a + '</text>';
+  });
+  if (esq.length) h += '<text class="rg-borda" x="8" y="12">◂ ' + esq.join(" ") + '</text>';
+  if (dir.length) h += '<text class="rg-borda" x="' + (W - 8) + '" y="12" text-anchor="end">' + dir.join(" ") + ' ▸</text>';
+  // cursor = o ano das rodas
+  var xc = X(Math.max(vis.a, Math.min(vis.b, S.cur)));
+  h += '<line class="rg-cur" x1="' + xc + '" x2="' + xc + '" y1="' + (Y - 24) + '" y2="' + (Y + 8) + '"/>';
+  h += '<path class="rg-curp" d="M' + (xc - 5) + ' ' + (Y - 30) + 'h10l-5 6z"/>';
+  $("rg").innerHTML = h;
+  var ult = S.chutes[S.chutes.length - 1];
+  $("rEsq").innerHTML = ult ? '<span class="ult">' + ult.a + '</span> · ' + (ult.dir > 0 ? "depois ▸" : "◂ antes") + ' · <b>' + ult.f[2] + '</b>' : "arraste na régua ou gire as rodas";
+  $("rDir").innerHTML = S.chutes.length ? 'entre <b>' + j[0] + '</b> e <b>' + j[1] + '</b>' : "";
+}
+function animaVista() {
+  alvoVis = vistaAlvo();
+  if (minimal) { vis = { a: alvoVis.a, b: alvoVis.b }; desenhaRegua(); return; }
+  var de = { a: vis.a, b: vis.b }, t0 = performance.now(), dur = 550;
+  cancelAnimationFrame(anim);
+  (function f(t) {
+    var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    vis = { a: de.a + (alvoVis.a - de.a) * e, b: de.b + (alvoVis.b - de.b) * e };
+    desenhaRegua(); if (p < 1) anim = requestAnimationFrame(f);
+  })(t0);
+}
+// arrastar na régua = escolher o ano
+(function () {
+  var r = $("regua"), ativo = false;
+  function anoEm(ev) { var b = $("rg").getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * W; return Math.round(vis.a + (x - 8) / (W - 16) * (vis.b - vis.a)); }
+  r.addEventListener("pointerdown", function (ev) { if (S.fim) return; ativo = true; r.setPointerCapture(ev.pointerId); define(anoEm(ev)); });
+  r.addEventListener("pointermove", function (ev) { if (ativo) define(anoEm(ev)); });
+  r.addEventListener("pointerup", function () { ativo = false; });
+  r.addEventListener("pointercancel", function () { ativo = false; });
+})();
+
+/* ---------- rodas ---------- */
+var STEP = 36, POT = [1000, 100, 10, 1], rodas = [];
+function cabe(a) { return a >= MIN && a <= MAX; }
+function define(a) { a = Math.max(MIN, Math.min(MAX, a)); if (a === S.cur) return; S.cur = a; desenhaRodas(); desenhaRegua(); }
+function desenhaRodas(off) {
+  rodas.forEach(function (r, i) {
+    var p = POT[i], d = Math.floor(S.cur / p) % 10, h = "";
+    for (var k = -2; k <= 2; k++) {
+      var ok = cabe(S.cur + k * p);
+      h += '<span class="' + (k === 0 ? "c" : ok ? "" : "x") + '">' + ((d + k + 10) % 10) + '</span>';
+    }
+    r.f.innerHTML = h;
+    r.f.style.transform = "translateY(" + ((off && off.i === i) ? off.y : 0) + "px)";
+  });
+  $("cAno").textContent = S.cur;
+}
+(function () {
+  for (var i = 0; i < 4; i++) {
+    var el = document.createElement("div"); el.className = "roda";
+    var f = document.createElement("div"); f.className = "faixa"; el.appendChild(f);
+    $("rodas").appendChild(el); rodas.push({ el: el, f: f });
+    (function (i, el) {
+      var y0 = 0, base = 0, mov = 0, ativo = false;
+      el.addEventListener("pointerdown", function (ev) { if (S.fim) return; ativo = true; el.setPointerCapture(ev.pointerId); y0 = ev.clientY; base = 0; mov = 0; f.style.transition = "none"; });
+      el.addEventListener("pointermove", function (ev) {
+        if (!ativo) return;
+        var dy = ev.clientY - y0; mov = Math.max(mov, Math.abs(dy));
+        var off = dy - base;
+        // arrastar para cima = o número de baixo sobe = aumenta
+        while (off <= -STEP / 2) { if (!cabe(S.cur + POT[i])) break; S.cur += POT[i]; base -= STEP; off += STEP; }
+        while (off >= STEP / 2) { if (!cabe(S.cur - POT[i])) break; S.cur -= POT[i]; base += STEP; off -= STEP; }
+        if ((off < 0 && !cabe(S.cur + POT[i])) || (off > 0 && !cabe(S.cur - POT[i]))) off *= .25;
+        desenhaRodas({ i: i, y: off }); desenhaRegua();
+      });
+      function solta(ev) {
+        if (!ativo) return; ativo = false;
+        if (mov < 6) {   // toque: metade de cima volta um, de baixo avança um
+          var b = el.getBoundingClientRect(), y = ev.clientY - b.top;
+          if (y < b.height / 3) define(S.cur - POT[i]); else if (y > b.height * 2 / 3) define(S.cur + POT[i]);
+        }
+        f.style.transition = minimal ? "none" : "transform .18s ease-out"; desenhaRodas();
+      }
+      el.addEventListener("pointerup", solta); el.addEventListener("pointercancel", solta);
+    })(i, el);
+  }
+})();
+
+/* ---------- chutes ---------- */
+function desenhaContas() {
+  var h = "", usados = S.chutes.length;
+  for (var i = 0; i < N + 1; i++) h += '<i class="' + (i < usados ? "on" : "") + (i === N ? " ex" : "") + '"></i>';
+  var resta = N + 1 - usados;
+  h += '<span>' + (resta === 1 ? "último chute" : resta + " chutes") + '</span>';
+  $("contas").innerHTML = h;
+}
+$("carimbar").addEventListener("click", function () {
+  if (S.fim) return;
+  var a = S.cur;
+  if (S.chutes.some(function (c) { return c.a === a; })) { var d = $("datador"); d.classList.remove("treme"); void d.offsetWidth; d.classList.add("treme"); $("rEsq").innerHTML = '<span class="ult">' + a + '</span> já foi'; return; }
+  if (a === cfg.ano) { S.chutes.push({ a: a, dir: 0, f: [0, 0, "na mosca"] }); return fim(true); }
+  var dist = Math.abs(cfg.ano - a);
+  S.chutes.push({ a: a, dir: cfg.ano > a ? 1 : -1, f: faixa(dist) });
+  desenhaContas();
+  if (S.chutes.length > N) return fim(false);
+  var novaPista = S.chutes.length < N;
+  if (novaPista) desenhaPistas(true);
+  animaVista();
+});
+
+function fim(ganhou) {
+  S.fim = ganhou ? "ganhou" : "perdeu"; desenhaContas(); desenhaRegua();
+  var usadas = abertas(), h = '<div class="ano' + (ganhou ? " ok" : "") + '">' + cfg.ano + '</div>';
+  h += '<div class="res">' + (ganhou ? 'Acertou com <b>' + usadas + ' de ' + N + '</b> pistas · ' + S.chutes.length + (S.chutes.length > 1 ? ' chutes' : ' chute') : 'Não foi dessa vez · ' + N + ' pistas, ' + (N + 1) + ' chutes') + '</div>';
+  h += '<h3>Suas pistas</h3><ol>';
+  for (var i = 0; i < usadas; i++) h += '<li><b>' + (i + 1) + '</b><span>' + PISTAS[i][1] + '</span></li>';
+  h += '</ol>';
+  var resto = todas.filter(function (p) { return PISTAS.slice(0, usadas).indexOf(p) < 0; });
+  if (resto.length) { h += '<h3>Você sabia? Também em ' + cfg.ano + '</h3><ol>'; resto.forEach(function (p) { h += '<li class="nao"><b>·</b><span>' + p[1] + '</span></li>'; }); h += '</ol>'; }
+  h += '<div class="acoes"><button id="fFecha">Ver o jogo</button><button class="pri" id="fOutro">Jogar outro ano</button></div>';
+  $("fim").innerHTML = h; $("fimBg").classList.add("on");
+  $("fFecha").onclick = function () { $("fimBg").classList.remove("on"); };
+  $("fOutro").onclick = function () { var anos = Object.keys(BANCO), k = (anos.indexOf(String(cfg.ano)) + 1) % anos.length; L.setItem("alm.ano", anos[k]); location.reload(); };
+}
+
+setInterval(function () { if (S.fim) return; var s = Math.floor((Date.now() - S.t0) / 1000); $("timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 1000);
+desenhaPistas(false); desenhaRodas(); desenhaRegua(); desenhaContas();
+</script>
+</body>
+</html>
