@@ -1,7 +1,7 @@
 // Almanaque — gera desafios.json a partir de pistas.json.  Uso: node almanaque/gerador.mjs [dias]
 // O ano do dia segue o nível (segunda = 1 … domingo = 7): de segunda a quinta só anos com bastante coisa conhecida
 // (de 1950 a 1880 em diante, descendo na semana); sexta de 1800 em diante; sábado e domingo podem cair antes de 1800
-// (só os anos do banco, que são escolhidos a dedo). Um ano não volta antes de 60 dias.
+// (só os anos do banco, que são escolhidos a dedo). Um ano não volta (com o banco de 136 anos, dá até o #130, 22/04/2027).
 // Pistas por nível: 6 6 6 5 5 4 4, um chute por pista (a última pista abre o último chute). Ver escolhe(), igual na página (jogo livre).
 // Dias já publicados (PUBLICADOS) não mudam; os seguintes são refeitos a cada execução.
 import fs from "node:fs";
@@ -12,7 +12,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const EPOCA = [2026, 11, 14];                       // desafio #1 = segunda, 14/12/2026
 const PISTAS = [6, 6, 6, 5, 5, 4, 4];
 const DESDE = [1950, 1930, 1900, 1880, 1800, 1500, 1500];
-const SEM_VOLTA = 60;
+const SEM_VOLTA = Infinity;                       // um ano não volta (o banco dá ~130 dias assim; ver o fim de abril de 2027)
 const PUBLICADOS = 1;                                // dias que já foram ao ar e não mudam (o banco foi refeito em 14/12/2026)
 
 const banco = JSON.parse(fs.readFileSync(path.join(AQUI, "pistas.json"), "utf8"));

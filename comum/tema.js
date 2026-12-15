@@ -281,7 +281,7 @@ window.jogoVeterano = function (prefixo) {
    usados também no painel, na doca e na celebração. <html data-jogo="pasta"> diz em que jogo está (ou "painel"). */
 (function () {
   var KEY = "jogosDoDia.minimal", root = document.documentElement;
-  var JOGOS = ["sando", "5pila", "eclipse", "novelo", "azulejo", "cordel", "geranio", "brigadeiro", "cruzadinha", "cortado", "cofre", "almanaque"];
+  var JOGOS = ["sanduba", "5pila", "eclipse", "novelo", "azulejo", "cordel", "geranio", "brigadeiro", "cruzadinha", "cortado", "cofre", "almanaque"];
   var on = function () { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
   var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/tema\.js.*$/, "") : "comum/";
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/), pasta = m && JOGOS.indexOf(m[1]) >= 0 ? m[1] : "painel";
@@ -302,7 +302,7 @@ window.jogoVeterano = function (prefixo) {
   }
   // glifos de traço (viewBox 0 0 34 34), por pasta (28/11/2026: Novelo com a ponta do fio, Gerânio com pétalas soltas, doce do Brigadeiro mais baixo, entrando na forminha)
   var G = {
-    sando: '<rect x="5" y="8" width="24" height="5" rx="2.5"/><path d="M5 17h24"/><rect x="5" y="21" width="24" height="5" rx="2.5"/>',
+    sanduba: '<rect x="5" y="8" width="24" height="5" rx="2.5"/><path d="M5 17h24"/><rect x="5" y="21" width="24" height="5" rx="2.5"/>',
     "5pila": '<rect x="5" y="9" width="24" height="16" rx="3"/><path d="M13 13h7M13 13v4h5a2.5 2.5 0 0 1 0 5h-5"/>',
     eclipse: '<circle cx="17" cy="17" r="10"/><path d="M17 7a10 10 0 0 1 0 20z" fill="currentColor"/>',
     novelo: '<circle cx="15" cy="15" r="10"/><path d="M6.5 11c4 2.2 12.5 2.2 17 0M5.4 16.5c5 2.2 14.2 2.2 19.2 0M8 21.6c4 1.6 10 1.6 14 0"/><path d="M15 25c3.5 0 4 2.6 7 2.6s3.5-1.6 6-1.6"/>',
@@ -318,7 +318,7 @@ window.jogoVeterano = function (prefixo) {
   };
   // glifos em pontos (29/11/2026, opção "A" do dono): cada jogo numa grade de 11 × 11, um ponto redondo por casa (como a Doto)
   var PX = {
-    "sando": ".........../.#########./#.........#/.#########./.........../###########/.........../.#########./#.........#/.#########./...........",
+    "sanduba": ".........../.#########./#.........#/.#########./.........../###########/.........../.#########./#.........#/.#########./...........",
     "5pila": ".........../###########/#.........#/#...###...#/#...#.....#/#...###...#/#.....#...#/#...###...#/#.........#/###########/...........",
     "eclipse": "...#####.../.##..#####./.#...#####./#....######/#....######/#....######/#....######/#....######/.#...#####./.##..#####./...#####...",
     "novelo": "..#####..../.#.....#.../#.#####.#../#.......#../#.#####.#../#.......#../#.#####.#../.#.....#.../..#####..#./........#.#/...........",

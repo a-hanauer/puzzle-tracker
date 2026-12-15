@@ -52,7 +52,7 @@
     var st = ler(prefixo + "stats"), t = (st && st.times) || {};
     return seteDias().map(function (d, i) { var v = t[dayNum - 6 + i]; return { d: d, v: v == null ? null : v }; });
   };
-  // jogos de palavras: o painel guarda os resultados por dia; o Sando também guarda cada partida do dia
+  // jogos de palavras: o painel guarda os resultados por dia; o Sanduba também guarda cada partida do dia
   window.semanaPalavras = function (id, hoje) {
     var st = ler("jogosDoDia.v1"), res = (st && st.results) || {};
     return seteDias().map(function (d, i) {
@@ -74,7 +74,7 @@
      partida, junta o resultado de quem joga (lido do próprio jogo) com os dos amigos e mostra a posição no grupo.
      Sem grupo (ou sem conta), não aparece nada. */
   var PASTA = { engrenagem: "engrenagem", eclipse: "eclipse", novelo: "novelo", azulejo: "retalhos", cortado: "pingado", cordel: "cordel", cruzadinha: "cruzadinha",
-    geranio: "girassol", brigadeiro: "brigadeiro", sando: "sanduba", "5pila": "quinhentos", almanaque: "almanaque" };
+    geranio: "girassol", brigadeiro: "brigadeiro", sanduba: "sanduba", "5pila": "quinhentos", almanaque: "almanaque" };
   var EPOCA = { engrenagem: [2026, 10, 27], eclipse: [2026, 8, 27], novelo: [2026, 8, 28], retalhos: [2026, 8, 28], pingado: [2026, 8, 28], cordel: [2026, 9, 4],
     cruzadinha: [2026, 9, 10], brigadeiro: [2026, 9, 17], girassol: [2026, 10, 4], almanaque: [2026, 11, 14] };
   var MED = ["🥇", "🥈", "🥉"];

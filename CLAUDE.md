@@ -47,7 +47,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - Ranking (página `#ranking`, botão de troféu no topo; opção "A": um cartão por jogo, Hoje | Semana, dias anteriores):
   grupos por código de 6 letras (`grupos/{cod}`, membros e apelidos); cada resultado vai para `grupos/{cod}/res/{dia_jogo_uid}`
   (`resultadosParaRanking`, retroativo até 2 anos: lê os dias que cada jogo da casa guardou — `eclipse:dia:N`, `sanduba-daily-…` — e
-  completa com `state.results`; ao entrar ou entrar em outro grupo, manda o histórico todo). Critério: Gerânio pontos; Sando e 5PILA
+  completa com `state.results`; ao entrar ou entrar em outro grupo, manda o histórico todo). Critério: Gerânio pontos; Sanduba e 5PILA
   tentativas (quem não acertou vai para o fim); Brigadeiro inclinações; os da casa, tempo; os de fora, o tempo fora do app
   (aproximado, "~"). Sempre mostra quem usou dica (💡). Semana: mais 1º lugares, depois mais jogos.
 - Ranking = uma aba só (opção "B", 10/11/2026; a aba Amigos acabou, `#amigos` abre Ranking → Pessoas): no topo, o nome do grupo
@@ -102,21 +102,21 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Revisão geral de 11/11/2026** (o dono pediu para aplicar tudo, sem prévia): manter estes padrões ao mexer.
   - **Alvos de toque**: 44 px ou mais. Botão pequeno ganha área invisível (`::after` com `inset` negativo), como `.gh-back`, `.gh-btn`, setas da semana.
   - **Texto**: nada abaixo de 11 px (`.69rem`), fora as iniciais dentro das bolinhas.
-  - **Nível**: sempre "nível N de 7" (painel, jogos, Sando e 5PILA; nada de "3/7" nem "Normal" na linha do dia).
+  - **Nível**: sempre "nível N de 7" (painel, jogos, Sanduba e 5PILA; nada de "3/7" nem "Normal" na linha do dia).
   - **Desfazer e recomeçar**: os mesmos ícones em todos (desfazer = seta curva para trás; recomeçar = círculo anti-horário; nada de lixeira). Recomeçar sempre
     dá para desfazer. Ponto Cruz tem Recomeçar ao lado de Anotar. No Brigadeiro (opção "A", 28/11/2026) os dois ficam nos cantos ao lado do ↑
     (`.tec .acao`, sem fundo de tecla, ícone + nome), como o teclado físico.
-  - **Cabeçalho dos jogos**: mesmo topo (12 px + área segura) e laterais (16 px) em todos, inclusive Sando e 5PILA, para não pular ao trocar pela doca.
+  - **Cabeçalho dos jogos**: mesmo topo (12 px + área segura) e laterais (16 px) em todos, inclusive Sanduba e 5PILA, para não pular ao trocar pela doca.
   - **Ajustes**: listas agrupadas do iOS (`.set-grupo`: um cartão por assunto, linhas `.set-btn` com ícone, texto `.tx` e seta; `.set-info` para linha só de leitura). Nada de link sublinhado solto.
   - **Adicionar jogo** (02/12/2026): o botão do pé da lista **saiu** — adicionar e gerenciar ficam só em Ajustes → Jogos → “Gerenciar jogos” (a bandeja tem o formulário no topo e a lista abaixo). No minimalista os primários dessa bandeja e do backup são **tinta** (`.add-btn`; o secundário `.bk-sec` fica em `--m-tom`), e o “Pronto” dos sheets (`.x-ok`) também — o `--green` do painel vira `--m-ok-bg` (feito), e sem a regra os botões ficariam verdes.
   - **Seletor com muitos itens** (jogo das Estatísticas): fileira de ícones que rola (`.jg-rola`), não seletor segmentado.
   - **Faixa de resultado**: com grupo, mostra a pílula da posição ("🥇 1º de 3", `.fim-pos`, `grupoPos` em comum/recorde.js).
   - **Instrução fixa embaixo do tabuleiro**: some para quem já terminou o jogo 5 vezes (`jogoVeterano(prefixo)` em comum/tema.js); avisos e contagens continuam.
-  - Sando abre o "Como jogar" na primeira visita, como os outros.
+  - Sanduba abre o "Como jogar" na primeira visita, como os outros.
 
 - Reaproveitar sempre os componentes comuns em vez de desenhar de novo em cada jogo:
   cabeçalho (`comum/cabecalho.css/js`), dica (`comum/dica.js`), fim de jogo, e o **teclado**
-  (`comum/teclado.js` → `ghTeclado`, estilo `.gh-kb` em `cabecalho.css`, o mesmo do 5PILA e do Sando).
+  (`comum/teclado.js` → `ghTeclado`, estilo `.gh-kb` em `cabecalho.css`, o mesmo do 5PILA e do Sanduba).
   Cada jogo só troca as cores (`--kb-bg`, `--kb-ink`, `--kb-dim`).
 
 - **Seletores** (segmented control, opção "A", 10/11/2026): padrão do iOS 26, em `comum/tema.js` (vale para todas as páginas):
@@ -151,10 +151,10 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 - **Pureza (27/11/2026, 19h)**: nada de volume — `minimal.css` tira todo `background-image` (degradês, texturas) dentro da página; só voltam os que
   são informação (5PILA ausente/talvez, erro do Eclipse). Regras do jogo com `#id … !important` pedem seletor com `:is(#id)` para ganhar.
   Cartão do painel = glifo, nome e círculo (sem descrição nem faixa de amigos). Brigadeiro sem giro das formas nem inclinação da assadeira;
-  Sando com a fatia de cima igual à de baixo; gráfico da semana no fim com barras finas (hoje em vermelho).
+  Sanduba com a fatia de cima igual à de baixo; gráfico da semana no fim com barras finas (hoje em vermelho).
   Eclipse: sem estrelas nem brilho no fim (`ceu()` não roda no modo); marcas só em ponto — a sua = ponto cheio, a do jogo = ponto em contorno.
   Cordel: palavra achada = traço reto casa a casa, largura constante (`pintaBloco`; a curva e a borda irregular só no modo normal).
-  Sem enfeites (19h40): sem o ícone ao lado do nome no cabeçalho dos jogos, sem a ponta (losango) dos balões da régua do Sando,
+  Sem enfeites (19h40): sem o ícone ao lado do nome no cabeçalho dos jogos, sem a ponta (losango) dos balões da régua do Sanduba,
   Cofre sem a graduação dos discos nem o pontinho do centro.
   Cinzas de apoio (19h50, estavam quase invisíveis): claro `--m-hair` #c2c2bc, `--m-fraco` #a9a9a3, `--m-sub` #66665f; escuro #3d3d3a, #5a5a56, #9c9c96.
   Jogos de fora na doca em tons de cinza.
@@ -175,21 +175,21 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
     inicial num círculo de traço (`.min-ini`).
   - Traço: apoio 1 px, objeto ~1,5 px, seleção/estado ~2,5 px. Ponto Cruz: dado do jogo = contorno + pontos, o seu = só pontos.
     Eclipse sem véu. Cofre sem o aro de fora e com instrução curta. Brigadeiro sem a grade de pontos e Desfazer/Recomeçar só ícone.
-    5PILA: linhas que não chegaram = só a linha de baixo da casa. Sando: balões da régua só texto. Novelo: só o anel do próximo.
+    5PILA: linhas que não chegaram = só a linha de baixo da casa. Sanduba: balões da régua só texto. Novelo: só o anel do próximo.
     Cortado: casa fixa em contorno de pontinhos. Gerânio: topo em duas linhas que cabem; começos em texto corrido.
   - Selo dos protetores no painel em traço (verde é "feito"); instrução embaixo do tabuleiro com largura fixa e quebra equilibrada.
 - **Cordel** (27/11/2026, 23h50, opção "B"): palavra achada = cápsula em traço fino (60 de largura, casa = 100; letra 42), com folga em volta
   da letra e vão entre palavras vizinhas; sem vermelho (a palavra-chave fica igual às outras). Etiquetas achadas também em traço.
 - **Padrão dos tabuleiros** (28/11/2026, pedido do dono, "como no Cortado"): nenhum tabuleiro com contorno por fora; casa = peça com linha
   fina de 1 px (`--m-hair`, `vector-effect: non-scaling-stroke`), canto ~7 px na tela e vão ~4 px (no SVG: `U - 8` e rx ≈ 7 ÷ escala:
-  Cortado 16, Azulejo/Novelo/Brigadeiro 14–15, Ponto Cruz 12; Sando e 5PILA `border-radius: 7px`). Ponto Cruz: blocos 2×3 com vão maior,
+  Cortado 16, Azulejo/Novelo/Brigadeiro 14–15, Ponto Cruz 12; Sanduba e 5PILA `border-radius: 7px`). Ponto Cruz: blocos 2×3 com vão maior,
   destaque = fundo em tom, dado do jogo = contorno em tinta (`tabMin`). Brigadeiro: chocolate = casa cheia em tom (`desenhaMin`).
   Novelo: casas `.m-casa`, paredes em traço de tinta. Números do Novelo em Doto (28/11/2026).
 - **Eclipse** (28/11/2026): cada região é uma peça própria (`regionPath` com `GAP` 7 e `R_OUT` 20 no modo), contorno em tinta e linhas de
   apoio entre as casas; sem contorno do tabuleiro. A visão geral ("E") saiu em 28/11/2026 nos dois modos (não se mostrou útil): a chave tem só sol e lua, metade cada; pontinhos da
   contagem menores; dica mais curta ("Marca · sua · ∘ do jogo").
 - **Espessuras** (28/11/2026, pedido do dono a partir dos círculos do Gerânio): três traços só, em `minimal.css` — `--m-t1` 1 px (apoio:
-  casas, divisórias), `--m-t2` 1,2 px (objetos e ícones: círculos do Gerânio, regiões do Eclipse, peças, casas do Sando/5PILA, bolinhas,
+  casas, divisórias), `--m-t2` 1,2 px (objetos e ícones: círculos do Gerânio, regiões do Eclipse, peças, casas do Sanduba/5PILA, bolinhas,
   marcas), `--m-t3` 2 px (estado e seleção: cursor, casa escolhida, paredes do Novelo, anel de feitos). No SVG sempre em px de tela
   (`vector-effect: non-scaling-stroke`). Ícones de 24 = traço 1,3 (≈ 1,2 px); glifos dos jogos (`GLIFOS`) com traço 1,1. Cordel calcula
   o traço da cápsula para dar 1,2 px na tela.
@@ -202,7 +202,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   chama + sequência à direita (sem ícone e título, data, anel de feitos nem tempo para os novos desafios; a data fica em `.data` no
   `#diaNivel` para o modo esconder). Só na aba Jogos (`body.pagina` esconde o topo nas outras abas; a regra do modo não pode passar por cima). Nomes dos jogos na lista em Doto e em caixa alta. Jogo de fora sem imagem: a inicial num círculo de 30 px dentro da mesma caixa de 46 px dos outros ícones.
 - **Bandeja de fim** (28/11/2026): sem a frase do tema no topo (`.fim-title`: "Brigadeiros nas forminhas!", "Cofre aberto!"…); só fica o
-  "Não foi dessa vez" do Sando e do 5PILA (`.fim-title.perdeu`). A bandeja começa no resultado.
+  "Não foi dessa vez" do Sanduba e do 5PILA (`.fim-title.perdeu`). A bandeja começa no resultado.
 - **Cortado** (28/11/2026): 1º toque = círculo só em contorno (café), 2º = cheio (leite), do vazio para o cheio. Barra de progresso sem a
   bolinha do histórico (aparece só enquanto arrasta, `.prog.scrub`; vale para todos os jogos com a barra).
 - **Dois-pontos da Doto** (28/11/2026): o ":" da fonte parece dois "+"; `comum/fontes/doto-dois-pontos.ttf` (feita com fontTools, só o ":",
@@ -216,14 +216,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   foco ao tocar (linha, coluna e região da casa em tom até ~0,9 s depois de soltar; `ajudasMin`). Ponto Cruz (opção "B") — números em Doto no
   lugar dos pontos do dado (casas, anotações, teclas e o "Como jogar") e, no canto de cada tecla, quantos faltam daquele número (✓ quando fecha).
 - **Contraste** (28/11/2026): no modo, `--accent`/`--bad` viram tinta (branca no escuro); botão com `color:#fff` fixo some. Regra em
-  minimal.css troca o texto para `--m-bg` (inline `background:var(--bad|--accent)` e, no Sando, Enter, bolha "closer", botão do fim).
+  minimal.css troca o texto para `--m-bg` (inline `background:var(--bad|--accent)` e, no Sanduba, Enter, bolha "closer", botão do fim).
   Conferir com `proto/contraste.py` (abre cada página e cada bandeja nos dois temas e lista texto com contraste < 1,6).
 - **Seletor de dificuldade do extra, classe própria** (01/12/2026): as opções em número usavam a classe `num`, que o Cofre também usa nos números dos discos (`.num { pointer-events: none }`), e o toque não pegava; agora `.gh-lv-num`. Classe nova em componente comum: sempre com prefixo `gh-`.
 - **Seletor de dificuldade do extra** (`.gh-lv-pop`, 28/11/2026): no modo `--gh-surface` é transparente; a bandeja flutuante usa `--m-bg`
   opaco com linha fina. Bandeja/menu que flutua sobre o tabuleiro nunca pode herdar fundo transparente.
-- **Cores que escapavam** (28/11/2026): variáveis de tinta/apoio dos jogos que o modo não trocava (Sando `--miolo`, `--tile-text`,
+- **Cores que escapavam** (28/11/2026): variáveis de tinta/apoio dos jogos que o modo não trocava (Sanduba `--miolo`, `--tile-text`,
   `--key-text`, `--tag`; 5PILA `--tecla-*`; Novelo `--wall`, `--btn`; Eclipse `--dot`, `--ring`; Azulejo `--tag-*`; Ponto Cruz `--num`, `--fio`…;
-  Cortado `--sign`) viram neutros no fim de minimal.css. Sando: fileira-limite (`.bound`) = casa cheia em tinta (era creme com letra marrom).
+  Cortado `--sign`) viram neutros no fim de minimal.css. Sanduba: fileira-limite (`.bound`) = casa cheia em tinta (era creme com letra marrom).
   Conferir com uma varredura das cores pintadas (croma > 9, fora o vermelho) jogando uma partida, nos dois temas.
 - **Botões** (28/11/2026, fim de minimal.css): primário (confirma: Enviar, Enter) = cheio em tinta; secundário e teclas = `--m-tom`, sem
   borda (teclas de letra com canto de 8 px); ferramentas (desfazer, recomeçar, dica, ajuda) = só ícone; escolhido num seletor = pílula em tinta;
@@ -268,7 +268,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   (`html.gh-livre`, posto por comum/proximo.js); o toque longo (~1 s) no nome do jogo (`.gh-brand`) liga/desliga o jogo livre, sem recarregar a página — no iPhone o toque cai no
   label da vibração dentro do link (`label[data-haptic-trigger]`), que o gatilho em comum/proximo.js aceita (23h10: antes recusava todo label);
   (2) ferramentas só com ícone também no Ponto Cruz (Apagar, Desfazer, Anotar) e no Brigadeiro; (3) contadores "N/M": Cordel "0/7", Brigadeiro "0/9";
-  (4) Gerânio numa linha só (0/78, barra, pts e seta; o toque abre e fecha as achadas, `.rk2` e `.achadas` escondidos); (5) Sando sem os rótulos "Tentativas" e
+  (4) Gerânio numa linha só (0/78, barra, pts e seta; o toque abre e fecha as achadas, `.rk2` e `.achadas` escondidos); (5) Sanduba sem os rótulos "Tentativas" e
   "Letras possíveis" (a fileira das letras ficou, 21h55; a classe `.kb-key.fora` existe, sem estilo); (6) 5PILA: "Limpar cores" só com alguma cor pintada (`:has`, o espaço
   fica); (7) Brigadeiro sem as forminhas (`#cups`) embaixo do tabuleiro.
 
@@ -276,7 +276,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   discos que giram vão de `RE` a `R1` 182 (sem aro; risquinhos dos raios até 197) — `faixa()` e `anelEm()` tratam o modo (`MINI`); anéis bem mais largos
   (3 discos: 63 em vez de 47; 5 discos: 31,5 em vez de 28).
 
-- **Sando, régua** (28/11/2026): no minimalista o número do lado mais perto (`.bubble.closer`) sumia (texto na cor do fundo sobre fundo transparente);
+- **Sanduba, régua** (28/11/2026): no minimalista o número do lado mais perto (`.bubble.closer`) sumia (texto na cor do fundo sobre fundo transparente);
   agora os dois em texto simples, na cor da tinta (22h: o dono não quis o número em caixa). Fatias do sanduíche (`.bound`) só em contorno, sem
   preenchimento (substitui a "casa cheia em tinta" de "Cores que escapavam").
 
@@ -320,12 +320,12 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   claro, claro no escuro) para texto, traço, contador e cheio; o cheio leva o conteúdo na cor do fundo (`--m-bg`) e `--m-ok-bg`
   ficou só como apelido antigo. **Erro nunca é vermelho**: vira forma em tinta — Eclipse: casa com hachura e contorno tracejado,
   região com peça demais tracejada (`--m-t3`), tracinho da linha/coluna listrado; Azulejo: painel que não bate com pesponto tracejado grosso;
-  Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado (`.sg-bg:has(+ .sg.bad)`); Sando: palpite errado em tinta.
+  Cortado: sinal violado mais grosso e o quadradinho com contorno pontilhado (`.sg-bg:has(+ .sg.bad)`); Sanduba: palpite errado em tinta.
   Cofre: raio fechado (normal) e linha fechada (minimal) em verde, sem véu vermelho. Novelo: contorno do próximo número em vermelho,
   pulsando (22h58, pedido do dono; `m-pulsa`), e o ponto arrastado também vermelho. A regra da chave "Jogo livre" (`.gh-free`, escondida
   desde o toque longo) saiu do minimal.css.
 - **Auditoria do verde** (10/12/2026): Azulejo — prévia válida (`.prev.ok`, traço) e selo (`.prev-badge.ok`, fundo) em verde;
-  Sando — `--good` (vitória, linha e sanduíche) em verde e `--bad` em tinta; Gerânio — palavra achada/rara/pangrama em verde, a
+  Sanduba — `--good` (vitória, linha e sanduíche) em verde e `--bad` em tinta; Gerânio — palavra achada/rara/pangrama em verde, a
   letra/palavra de agora continua em `--acc` vermelho; 5PILA — contador e legenda de "certas" e barra vencedora em verde, cursor e
   seleção vermelhos; raiz `--good`/`--ok` = `--m-ok` e `--bad` = tinta (rede de segurança). Painel: o anel do líder do ranking era
   vermelho e virou tinta — vermelho só para agora/ativo/seleção.
@@ -334,11 +334,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   verde por tema** — `#0d6b38` no claro e `#48e08a` no escuro — para texto, traço, contador e cheio. O cheio (casa certa, linha
   vencida, tecla, selo do painel e da doca) pinta o conteúdo com `--m-bg` (preto no escuro, branco no claro), inclusive o glifo
   do ✓; `--m-ok-bg` virou apelido de `--m-ok`. No claro o verde ficou mais escuro (5,9:1 no texto; antes `#138a49` dava 3,9:1).
-- **Sando e 5PILA, mesmo jeito de digitar** (10/12/2026, pedido do dono: os dois "seguem UI e lógicas similares"): a ficha de agora
+- **Sanduba e 5PILA, mesmo jeito de digitar** (10/12/2026, pedido do dono: os dois "seguem UI e lógicas similares"): a ficha de agora
   é a mesma nos dois — contorno vermelho de 2,2 px (no normal, o acento do jogo) e um **cursor piscando** de 2 × 46% dentro dela
-  (Sando ganhou o cursor; a animação `sandoCaret`/`caret` é das poucas que o minimalista deixa passar, junto com `.tile.cursor`).
+  (Sanduba ganhou o cursor; a animação `sandoCaret`/`caret` é das poucas que o minimalista deixa passar, junto com `.tile.cursor`).
   O teclado fica sempre vivo: letra, apagar e ENTER não desabilitam com a linha cheia ou vazia — confirmar cedo mostra o aviso
-  ("Escolha uma letra para cada espaço." no Sando, "Faltam letras" no 5PILA) e treme a linha, como já era no 5PILA. Corrigido também
+  ("Escolha uma letra para cada espaço." no Sanduba, "Faltam letras" no 5PILA) e treme a linha, como já era no 5PILA. Corrigido também
   o `.tile.correct` do 5PILA que ficava em tinta (o `--accent` do minimalista é tinta) e o `.tile.cursor` que perdia para a regra
   da casa vazia (especificidade): agora só "certo" é verde e só "agora" é vermelho nos dois.
 
@@ -359,14 +359,14 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
 
 - **Doca só na bandeja de fim** (30/11/2026, pedido do dono, nos dois modos e em todos os jogos): a tela do tabuleiro terminado fica só com a faixa de resultado; a doca (início + outros jogos) mora no pé da bandeja (`.fim-foot`, `comum/proximo.js`). Substitui a doca "embaixo da faixa de resultado" do Fim de partida (opção "C"). Jogo livre segue com Início/Jogar outro.
 - **Bandeja de fim, espaçamentos** (30/11/2026, pedido do dono): no minimalista a linha pequena some e as margens negativas do recorde e da semana colavam no tempo; agora 16 px do tempo ao próximo bloco (recorde ou semana/grupo), recorde em texto simples numa linha (sem linha em cima, troféu à esquerda), 16 px do recorde ao bloco (fim de minimal.css).
-- **Bandeja de fim, linha de baixo** (29/11/2026, pedido do dono): `subMin()` também tira o tamanho do tabuleiro (Azulejo, Novelo, Cortado "7×7"; Cofre "N discos"), a data do Sando ("29 nov") e "sem dica" (o normal; "com dica" fica). Ficam o que é resultado: giros do Cofre, "mínimo 9" do Brigadeiro, tentativas do Sando/5PILA (a bandeja deles mostra a palavra, não o número), "Jogo livre". Linha vazia some (`.fim-sub[data-min=""]`).
+- **Bandeja de fim, linha de baixo** (29/11/2026, pedido do dono): `subMin()` também tira o tamanho do tabuleiro (Azulejo, Novelo, Cortado "7×7"; Cofre "N discos"), a data do Sanduba ("29 nov") e "sem dica" (o normal; "com dica" fica). Ficam o que é resultado: giros do Cofre, "mínimo 9" do Brigadeiro, tentativas do Sanduba/5PILA (a bandeja deles mostra a palavra, não o número), "Jogo livre". Linha vazia some (`.fim-sub[data-min=""]`).
 
 - **Pílulas do painel** (30/11/2026, pedido do dono: cronômetro grande perto do ✓): no minimalista os ícones dentro de `.pl` e do tempo dos jogos de fora (`.row .tx`) usam grades próprias de 7 × 7 (`pl-checar`, `pl-cronometro`, `pl-fechar` em `ICO`; `iconesMin()` troca quando o ícone está numa `.pl` ou `.row .tx`), com 14 px, mesma altura e base; cronômetro = círculo de 5 com ponteiro e botão em cima.
 - **Balão da dica** (`.dica-balao`, comum/dica.js, 30/11/2026, pedido do dono: ficava sem fundo e com o botão amarelo): no minimalista bandeja opaca em `--m-bg` com linha de 1 px em `--m-fraco`, canto reto, sem sombra nem animação, texto em IBM Plex Mono; "Agora não" em `--m-tom`, "Usar dica" cheio em tinta (44 px de altura, dividem a largura); lâmpada pronta sem o amarelo.
 - **Bandeja de fim no jogo livre** (30/11/2026, pedido do dono, nos dois modos e em todos os jogos): só o resultado e o pé (início · Jogar outro). `html.gh-livre .modal.fim` esconde figura, recorde (`.fim-rec`), semana, grupo, posição e compartilhar (fim de cabecalho.css). Brigadeiro, Cordel e Ponto Cruz mostravam "#N" e a semana do desafio do dia no jogo livre; agora "Jogo livre · nível N de 7" e sem semana (`teste`).
 - **Doca na bandeja de fim sem linha** (01/12/2026, pedido do dono): no minimalista a doca dentro de `.modal.fim` não tem a linha em cima (o bloco da semana/grupo já separa); a linha cheia de navegação fica só na barra de abas.
 - **Ícones em pontos** (29/11/2026, opção "A" do dono): no minimalista os glifos dos jogos são grades de 11 × 11 (`PX` em tema.js) e os ícones de controle
-  (voltar, desfazer, recomeçar, dica, ajuda, fechar, compartilhar, abas, Ajustes, setas, botões do Gerânio, teclas do Sando…) grades de 9 × 9 (`ICO`),
+  (voltar, desfazer, recomeçar, dica, ajuda, fechar, compartilhar, abas, Ajustes, setas, botões do Gerânio, teclas do Sanduba…) grades de 9 × 9 (`ICO`),
   um ponto redondo por casa (raio 44% do passo), como a Doto. `iconesMin()` reconhece cada ícone por um pedaço do próprio desenho (`ICO_M`) e troca no
   lugar (`svg[data-px]`; ícone novo: pôr a grade em `ICO` e a assinatura em `ICO_M`). Escala única: ícones de controle sempre com 20 px (barra de abas 22),
   passo ≈ 2,2 px, o mesmo dos glifos na lista. Ficam como estavam: peças e figuras de jogo, demos do "Como jogar", o ✓ dentro do círculo de feito.
@@ -378,7 +378,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   com o mesmo passo da tela (2,25 px; mede a escala com `getScreenCTM` e amostra a forma com `isPointInFill`/`isPointInStroke`). A figura fica
   escondida (`[data-pxf]`) e um `<g class="pxf …">` com as mesmas classes recebe os pontos. Lista `PXF`: Brigadeiro doce (contorno; cheio e vermelho
   quando chega) e forminha (pontos sobre o próprio contorno a cada dois passos, por `getPointAtLength` — a amostra pela grade fazia escadinha e o losango sumia), Cortado café (cheio), leite (contorno) e sinais = × (traço), Azulejo etiquetas
-  (contorno) e as formas do contador (cheias). Eclipse: sol e lua viram grades de 9 × 9 nos próprios `<symbol>` (`jogosMinimal.pontos`/`grade`); as marcas também (a sua = cruz cheia de 3 × 3, a do jogo = anel de 3 × 3). Cadeado da régua do Sando em `ICO` (`iconesMin()` não pula mais o que está dentro de `[data-tabuleiro]`: a régua do Sando fica lá; a assinatura já basta).
+  (contorno) e as formas do contador (cheias). Eclipse: sol e lua viram grades de 9 × 9 nos próprios `<symbol>` (`jogosMinimal.pontos`/`grade`); as marcas também (a sua = cruz cheia de 3 × 3, a do jogo = anel de 3 × 3). Cadeado da régua do Sanduba em `ICO` (`iconesMin()` não pula mais o que está dentro de `[data-tabuleiro]`: a régua do Sanduba fica lá; a assinatura já basta).
   Os "✕" das bandejas e o "⌫" do 5PILA viram o ícone em pontos. Peça nova num tabuleiro: pôr o seletor em `PXF`. Sinais do Cortado (modo `traco`, 30/11/2026): pontos ao longo de cada risco (um por passo, pontas incluídas, sem repetir no cruzamento do ×), não pela grade — o modo fixa o traço em 1,2 px com `!important` e a grade não achava o "="; sinal violado = pontos maiores.
   Linhas de ligação em pontos (29/11/2026): Cordel — palavra achada (`pintaBloco`, canvas) e asterisco das casas bloqueadas (`pintaEstrela`) em
   pontos no passo de 2,25 px (calculado com `g.getTransform()` e o devicePixelRatio), e o arrasto (`#selLk`) com `stroke-dasharray: 0 passo`
@@ -392,18 +392,18 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   `data-nome`, posto em `rkIcone` e `iconHTML` — antes pegava "tempo aprox." e saía "T"); imagens dos jogos de fora em cinza; nomes dos jogos
   (`.gc .h b`, `.hrow .nm`) e números do topo das Estatísticas (`.tile .v`) em Doto; menu do grupo (`.ia-acao`) = área de pontos sem caixa e
   "Sair do grupo" em tinta (vermelho não marca perigo).
-- **Teclados em Doto** (29/11/2026, pedido do dono): `.kb-key` (Sando), `.key` (5PILA) e `.gh-kb button`.
+- **Teclados em Doto** (29/11/2026, pedido do dono): `.kb-key` (Sanduba), `.key` (5PILA) e `.gh-kb button`.
 - **Gerânio, pétalas** (29/11/2026, pedido do dono): no minimalista as letras de fora são área de pontos (`pattern#mTxFlor`, passo acertado em `fit()` para 4 px na tela), sem contorno e com um vão de 3 unidades entre as peças; o miolo segue cheio.
 
 - **Pontos = área** (29/11/2026, opção "B" do dono; substitui o "fundo pontilhado" da página): o fundo da página é liso (`--m-bg`); a textura de pontos (`--m-tx`: ponto .8 px a cada 4 px, claro #d6d6d2 / escuro #2c2c2a) só marca áreas — cada item das listas do painel (vão de 6 px no lugar das divisórias pontilhadas, texto 12 px para dentro), grupos de Ajustes (um bloco por grupo), cartões das Estatísticas, blocos do Ranking (`.gc`, `.ldB`, `.ml`, `.inv`, `.nj`), blocos da bandeja de fim (`.fim-semana`, `.fim-grupo`) e o fundo dos tabuleiros (`[data-tabuleiro]`, menos a `.rodape` do Gerânio; Cofre e Eclipse num retângulo em volta). Regra: pontos = área, `--m-tom` = botão/tecla, linha cheia = navegação. O pontilhado `--m-pt` ficou só onde não há área.
 
 - **Aba atual** (29/11/2026, pedido do dono): o traço vermelho ficava sob a linha de cima da barra e o `overflow: hidden` cortava; agora 3 px × 28 px colado embaixo da linha (`top: 0`).
 
-- **Sem animação nem espera** (29/11/2026, pedido do dono): no minimalista uma regra no fim de minimal.css tira toda `animation` dentro do `<body>` (pulos, entradas, brilhos, giros), menos as que dizem algo: cursor piscando (5PILA `.tile.cursor::after`, Gerânio `.cur`), tremida de erro (`.shake`, `.treme`), o toque do Novelo (`#piscada`), o próximo número do Novelo (`.next-ring`) e a contagem do aviso de fora (`button.auto`). Bandejas sem transição. A espera antes da bandeja de fim usa `fimEspera(ms)` (tema.js: 0 no modo) em todos os jogos; Sando sem o voo da fatia (`semAnim`, o palpite entra na hora) e 5PILA sem `pop`/`bounce` e sem os 500 ms. Bandeja abre em ~50 ms depois do Enter. O Brigadeiro mantém os 300 ms antes do fim (é o doce terminando de rolar). Animação nova num jogo: conferir se ela informa algo; se não, a regra já a tira.
+- **Sem animação nem espera** (29/11/2026, pedido do dono): no minimalista uma regra no fim de minimal.css tira toda `animation` dentro do `<body>` (pulos, entradas, brilhos, giros), menos as que dizem algo: cursor piscando (5PILA `.tile.cursor::after`, Gerânio `.cur`), tremida de erro (`.shake`, `.treme`), o toque do Novelo (`#piscada`), o próximo número do Novelo (`.next-ring`) e a contagem do aviso de fora (`button.auto`). Bandejas sem transição. A espera antes da bandeja de fim usa `fimEspera(ms)` (tema.js: 0 no modo) em todos os jogos; Sanduba sem o voo da fatia (`semAnim`, o palpite entra na hora) e 5PILA sem `pop`/`bounce` e sem os 500 ms. Bandeja abre em ~50 ms depois do Enter. O Brigadeiro mantém os 300 ms antes do fim (é o doce terminando de rolar). Animação nova num jogo: conferir se ela informa algo; se não, a regra já a tira.
 
 - **Doca: jogo de fora sem imagem** (29/11/2026): a inicial ficava vazia (`semEmoji()` pegava o próprio `.px-ic` como nome; agora procura `.nm/.name`, depois `small`) e o ícone encolhia para 28 px, subindo o nome. No minimalista a caixa fica com 44 px como as outras e a inicial vai num quadro de 28 px por dentro (`::before`; quadrado pela estética, como na lista do painel). Gerânio: no minimalista a 2ª linha da bandeja (#N · nível) sai; fica só "Extra"/"com dica" quando houver.
 
-- **Sando, teclado contextual** (29/11/2026, pedido do dono): no minimalista a fileira de letras possíveis (`.letters-panel`) some; a tecla da letra fora do intervalo do próximo espaço fica apagada (`.kb-key.fora`: sem fundo, texto em `--m-fraco`, como a ausente do 5PILA) e continua digitável.
+- **Sanduba, teclado contextual** (29/11/2026, pedido do dono): no minimalista a fileira de letras possíveis (`.letters-panel`) some; a tecla da letra fora do intervalo do próximo espaço fica apagada (`.kb-key.fora`: sem fundo, texto em `--m-fraco`, como a ausente do 5PILA) e continua digitável.
 
 - **Ícone da tela de início no modo** (30/11/2026, opção "A1" do dono): `apple-touch-icon-minimal.png` = o glifo do painel em pontos (quadros
   de 4 pontos, vão de 1, o de cima à direita cheio em vermelho) sobre preto; `tema.js` troca o `apple-touch-icon` do painel quando o modo está
@@ -424,15 +424,15 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   só aparece no modo; o texto completo (`.ajuda-full`) fica para o normal. O curto mantém só a regra básica, sem as
   referências lúdicas do tema, sem dificuldade/níveis e sem jogo livre; a ilustração (demo) e os créditos continuam.
   O `.ajuda-min` é escondido no normal pelo `comum/cabecalho.css`; o `minimal.css` mostra ele e esconde o `.ajuda-full`.
-  O normal fica igual (o texto completo e a ordem de antes). 5PILA e Sando ganharam apoio visual no curto: as três
+  O normal fica igual (o texto completo e a ordem de antes). 5PILA e Sanduba ganharam apoio visual no curto: as três
   legendas do 5PILA (contagens e marcação, com as cores do modo; a frase "5 pilas" fica no normal via `.sem-min`)
-  e um diagrama do intervalo do Sando (`.ajuda-demo`, as mesmas bolhas/linha/ponto do tabuleiro). O botão "Jogar"
+  e um diagrama do intervalo do Sanduba (`.ajuda-demo`, as mesmas bolhas/linha/ponto do tabuleiro). O botão "Jogar"
   saiu das bandejas de ajuda — o ✕ e o fundo fecham. As células da legenda do 5PILA têm `flex:none; width:32px`
   (a base `.count-cell` é `flex:1`; o rótulo longo da "posição errada" encolhia a célula a 0 e ela ficava sem o quadrado).
 
 - **`:not(#_)` no minimalista — o que pode e o que não pode sair** (02/12/2026): cada `:not(#_)` vale
   **1 id** de especificidade, e vários são load-bearing. Saiu tudo o que estava escopado **por jogo**
-  (140 ocorrências, 465 → 325): no claro sempre deu 0 px, mas no escuro Sando e Eclipse quebraram
+  (140 ocorrências, 465 → 325): no claro sempre deu 0 px, mas no escuro Sanduba e Eclipse quebraram
   porque `:root[data-theme="dark"]` do jogo empata em (0,2,0) com `[data-minimal][data-jogo=…]` e
   alguns `<style>` do jogo vêm depois do `minimal.css` — o empate fica com o jogo. Nas 13 regras de
   **variáveis** (`--tile`, `--veil`, `--petala`…), o prefixo `html` resolve: (0,2,1) > (0,2,0). Ficam
@@ -440,11 +440,11 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Regra prática: nunca remover em bloco; medir no **escuro** também, com service worker limpo
   (`unregister()` + `caches.delete`), senão o cache devolve a versão antiga e o diff mente.
 
-- **Regressões que a remoção de `:not(#_)` revelou** (02/12/2026, achadas pelo dono no Sando e no Gerânio):
+- **Regressões que a remoção de `:not(#_)` revelou** (02/12/2026, achadas pelo dono no Sanduba e no Gerânio):
   a captura do **estado inicial** não pega o que só aparece depois de jogar. Três casos e o conserto:
   - `:is()` com seletor de **tipo** conta o tipo na especificidade. `:is(.kb-key.kb-enter, .bubble.closer,
     .end-actions button.primary)` = (0,4,2) passou a vencer `.bubble.closer` (0,4,1): a bolha do número mais
-    perto do Sando ficava com a cor do fundo (`--m-bg`) e **sumia** no claro e no escuro. `.bubble.closer` saiu
+    perto do Sanduba ficava com a cor do fundo (`--m-bg`) e **sumia** no claro e no escuro. `.bubble.closer` saiu
     do `:is` (o bubble já é transparente com tinta desde 28/11).
   - `.cnt:not(.empty)` (0,4,0) vencia a regra "sem caixa" das pilas do 5PILA (0,3,1) e a caixa voltava depois
     do 1º palpite. A regra "sem caixa" agora inclui `.cnt:not(.empty)`.
@@ -477,7 +477,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   também; `varredura` sem IDs duplicados. Ao criar template condicional, id novo por galho (ou classe).
 
 - **Revisão do minimalista** (13/12/2026; o dono aprovou os 4 blocos com prévia):
-  - Vazamentos: demo do "Como jogar" do Eclipse sem o azul do normal (`.rules-demo .mini` em tinta e linhas finas); Sando com o ✕ dentro
+  - Vazamentos: demo do "Como jogar" do Eclipse sem o azul do normal (`.rules-demo .mini` em tinta e linhas finas); Sanduba com o ✕ dentro
     do `<h2>` das bandejas (`.modal h2 .close`), como os outros; Cordel com demo no curto (`.cd-demo`: CASA ligada em pontos + etiquetas);
     sem nuvem, Ranking e Conta têm "Tentar de novo" (`tentaNuvem`, reimporta nuvem.js).
   - Molde comum (fim de minimal.css): escala `--m-f1..f6` (11/13/15/19/24/32) e espaços `--m-s1..s4` (8/16/24/32); título do jogo 19 px em
@@ -528,7 +528,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (verde conhecido: a cópia na coluna dele, senão a da esquerda; só amarelo: quando nenhuma cópia pode ser verde ali); na dúvida, deixa neutro.
   Toque (`paintTile`): numa cópia repetida de letra que já tem verde/amarelo, o passo do vermelho vira 5; pintar uma cópia de verde/amarelo
   tira a cor das outras da mesma linha (troca qual conta). Dica e revelação do fim usam `certoDe` (ausente de letra que existe = 5).
-- Sando e 5PILA: o desafio do dia segue a semana pelas tentativas: seg–ter Fácil (20 / 10), qua–sex Normal (14 / 8),
+- Sanduba e 5PILA: o desafio do dia segue a semana pelas tentativas: seg–ter Fácil (20 / 10), qua–sex Normal (14 / 8),
   sáb–dom Difícil (10 / 6). Partida já começada guarda o seu `max`.
 - Cordel: desde #20 (23/10/2026) é no estilo do Wend (LinkedIn): tabuleiro em pé, com forma sorteada (retângulo, cruz, losango,
   ampulheta, vaso, escada, ferradura, anel, halteres, zigue-zague, degraus; não repete de um dia para o outro; desde #21
@@ -641,7 +641,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   do último chute ao ano — qualquer derrota fica atrás de qualquer vitória. Pílula do painel, faixa de fim e ranking mostram só o número
   ("✓ 3", "✗ 47"; `max: 0` = sem "/max" em `fmtR`/`rkFmt`).
 - Salva `almanaque:dia:N` (`chutes`, `done`, `won`, `nota`, `dica`, `faixa`; `tries` = chutes durante a partida e a nota depois, `max` = N);
-  `almanaque:stats` = `{ tries: {N: nota}, won: {N: bool} }`. Ranking como o Sando (`tipo: "tries"`, quem não acertou vai para o fim).
+  `almanaque:stats` = `{ tries: {N: nota}, won: {N: bool} }`. Ranking como o Sanduba (`tipo: "tries"`, quem não acertou vai para o fim).
   Jogo livre (toque longo no nome): ano sorteado do banco, pistas escolhidas como no gerador.
 - **Padrões do app** (14/12/2026, revisão pedida pelo dono): cabeçalho, bandejas, botão e textos de apoio em Noto Sans como os outros jogos;
   a letra de jornal (Libre Caslon, Playfair) só no conteúdo — pistas, o ano grande e a fita (Playfair só no ano selecionado; anos da régua e dos chutes em Noto Sans, sem encavalar). Cabeçalho voltar · nome · 💡 · ?. **Dica**
@@ -650,6 +650,12 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   Instrução `#tip` embaixo do botão Carimbar (some com `jogoVeterano`). Bandeja de fim: ano em Noto (Doto no minimalista), "Suas pistas" e
   "Você sabia? Também em ANO" (opção "C", 14/12/2026: fileira com os chutes — "1940 ▸ · 1975 ◂ · 1964 ✓", acerto em verde, duas fileiras iguais com mais de 4 —, as pistas com número e categoria num bloco com divisórias, e o resto do ano agrupado por categoria). Celebração `ARTE.almanaque` = carimbo vermelho "ACERTOU" batendo. Ícone sem texto: bloco de almanaque com
   argolas, cabeçalho vermelho, fita do tempo com a agulha e a marca de um carimbo.
+
+## Sanduba (pasta `sanduba/`, id `sanduba`; chamou-se Misto e depois Sando, voltou a ser Sanduba em 15/12/2026, pedido do dono)
+
+- `sando/` e `misto/` só redirecionam para `sanduba/`. As chaves salvas (`sanduba-daily-…`) e o id nunca mudaram.
+- `data-jogo="sanduba"` (pasta) nos seletores do minimal.css e nas chaves de `GLIFOS`/`PX` em tema.js. As classes internas da
+  celebração (`.sando-cam` etc. em comum/celebra.js) ficaram com o nome antigo (não aparecem para ninguém).
 
 ## Brigadeiro (no lugar da Panelinha desde 17/10/2026)
 

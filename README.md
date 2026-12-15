@@ -12,7 +12,7 @@ https://a-hanauer.github.io/puzzle-tracker/
 
 | Jogo | Pasta | O que é |
 |---|---|---|
-| 🥪 Sando | `sando/` | A palavra está entre duas outras (estilo Betweenle) |
+| 🥪 Sanduba | `sanduba/` | A palavra está entre duas outras (estilo Betweenle) |
 | 💵 5PILA | `5pila/` | Dedução por contagem de letras (estilo Word500) |
 | 🌗 Eclipse | `eclipse/` | Um sol e uma lua em cada linha, coluna e região (estilo Queens) |
 | 🧶 Novelo | `novelo/` | Um fio por todas as casas, passando pelos números em ordem (estilo Zip) |
@@ -28,8 +28,8 @@ https://a-hanauer.github.io/puzzle-tracker/
 Todos têm um desafio do dia igual para todo mundo, com dificuldade que sobe na semana (**segunda = nível 1, domingo = nível 7**),
 e um **jogo livre** (toque longo no nome do jogo) com desafios extras que não contam nas estatísticas.
 
-Alguns ids e chaves salvas guardam o nome antigo do jogo, para não perder progresso: Sando = `sanduba`, 5PILA = `quinhentos`,
-Azulejo = `retalhos`, Cortado = `pingado`, Gerânio = `girassol`, Cofre = `engrenagem`. As pastas `sanduba/`, `misto/`,
+Alguns ids e chaves salvas guardam o nome antigo do jogo, para não perder progresso: 5PILA = `quinhentos`,
+Azulejo = `retalhos`, Cortado = `pingado`, Gerânio = `girassol`, Cofre = `engrenagem`. As pastas `sando/`, `misto/`,
 `quinhentos/`, `retalhos/`, `pingado/`, `girassol/` e `engrenagem/` só redirecionam. **Não mude um id**: o progresso é salvo por ele.
 
 ## Jogos de fora
@@ -103,7 +103,7 @@ python3 almanaque/banco.py && node almanaque/gerador.mjs [dias]   # padrão: 60 
 - **Gerânio**: a lista de palavras vem de `verbetes.py` → `grafia.py` → `gerador.mjs` (fontes e argumentos no cabeçalho de cada script).
 - **Almanaque**: as pistas são editadas em `almanaque/banco/*.txt` (uma por linha, da mais difícil para a mais conhecida);
   `banco.py` confere e gera `pistas.json`.
-- **Sando e 5PILA** não têm gerador: a palavra do dia sai das listas dentro do próprio `index.html`.
+- **Sanduba e 5PILA** não têm gerador: a palavra do dia sai das listas dentro do próprio `index.html`.
 
 ## Ferramentas (`proto/`)
 

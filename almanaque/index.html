@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Almanaque">
 <title>ALMANAQUE — em que ano foi?</title>
 <link rel="icon" type="image/png" href="icon.png?v=2">
-<script src="../comum/tema.js?v=295"></script>
+<script src="../comum/tema.js?v=296"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <link rel="apple-touch-icon" href="icon.png?v=2">
@@ -187,7 +187,7 @@
   [data-minimal] .fim-lista .c { font-family: var(--m-txt); font-weight: 400; color: var(--m-sub); }
   [data-minimal] .fim-lista .c b { color: var(--m-ink); font-weight: 400; }
 </style>
-<link rel="stylesheet" href="../comum/cabecalho.css?v=184">
+<link rel="stylesheet" href="../comum/cabecalho.css?v=185">
 <style>
   :root { --fim-btn-bg: var(--verm); --fim-btn-ink: var(--on-verm); --gh-fim-ink: var(--on-verm); --mpad: 22px; --gh-ink: var(--tinta); --gh-muted: var(--sub); --gh-surface: var(--sup); --gh-track: var(--papel-2); --gh-accent: var(--verm); --gh-line: var(--linha); }
 </style>
@@ -565,7 +565,7 @@
   }
   function openEnd() {
     const ganhou = S.fim === "ganhou", usadas = abertas(), n = nota();
-    $("endTitle").textContent = "Não foi dessa vez";   // a bandeja começa no resultado; só a derrota tem título (como Sando e 5PILA)
+    $("endTitle").textContent = "Não foi dessa vez";   // a bandeja começa no resultado; só a derrota tem título (como Sanduba e 5PILA)
     $("endTitle").classList.toggle("perdeu", !ganhou); $("endTitle").hidden = ganhou;
     $("endAno").textContent = D.ano;
     const pre = kind === "dia" ? `#${dayNum}` : "Jogo livre", dc = S.dica ? " · com dica" : "";
@@ -621,9 +621,9 @@
   });
 })();
 </script>
-<script src="../comum/catalogo.js?v=179"></script>
-<script src="../comum/celebra.js?v=178"></script>
-<script src="../comum/recorde.js?v=180"></script>
+<script src="../comum/catalogo.js?v=180"></script>
+<script src="../comum/celebra.js?v=179"></script>
+<script src="../comum/recorde.js?v=181"></script>
 <script src="../comum/proximo.js?v=187" data-jogo="almanaque"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 // target=_blank sem rel, botão só-ícone sem aria-label). As demais são informativas.
 import { readFileSync } from "node:fs";
 
-const GAMES = ["sando", "5pila", "eclipse", "novelo", "azulejo", "cordel", "brigadeiro", "cruzadinha", "cortado", "geranio", "cofre", "almanaque"];
+const GAMES = ["sanduba", "5pila", "eclipse", "novelo", "azulejo", "cordel", "brigadeiro", "cruzadinha", "cortado", "geranio", "cofre", "almanaque"];
 const HTMLS = ["index.html", ...GAMES.map((g) => `${g}/index.html`)];
 const CSS = ["index.html", "comum/cabecalho.css", "comum/minimal.css"];
 const TEXTO = (f) => readFileSync(f, "utf8");
