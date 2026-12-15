@@ -13,10 +13,10 @@
 <link rel="icon" id="favicon" type="image/png" href="icon-192.png?v=23">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=23">
 <link rel="manifest" href="manifest.json">
-<script src="comum/tema.js?v=295"></script>
-<script src="comum/catalogo.js?v=179"></script>
-<script src="comum/celebra.js?v=178"></script>
-<script src="comum/recorde.js?v=180"></script>
+<script src="comum/tema.js?v=296"></script>
+<script src="comum/catalogo.js?v=180"></script>
+<script src="comum/celebra.js?v=179"></script>
+<script src="comum/recorde.js?v=181"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -2323,7 +2323,7 @@ function renderNative(t0) {
     const mS = media(naSemana(seg0, addDays(seg0, 7))), mA = media(naSemana(segAnt, seg0));
     const rs = days.map(d => state.results[dayKey(d)]?.[g.id]);
     const withData = rs.filter(Boolean);
-    // escala = o maior limite de tentativas dos 30 dias (o limite muda com o dia da semana: 20 / 14 / 10 no Sando); antes era o do 1º dia,
+    // escala = o maior limite de tentativas dos 30 dias (o limite muda com o dia da semana: 20 / 14 / 10 no Sanduba); antes era o do 1º dia,
     // e um dia de limite maior passava de 100% e subia por cima do título (30/11/2026)
     const max = Math.max(...withData.map(r => Math.max(r.max || 0, r.tries || 0)), g.id === "sanduba" ? 14 : 8);
     const bars = days.map((d, i) => {
@@ -2837,7 +2837,7 @@ async function rkSemanaDados(n, cod, dia, fresco) {
   const res = d.res.filter(r => membros.includes(r.uid));   // quem saiu (ou foi removido) não conta mais
   return (rkCache[k] = { t: Date.now(), grupo, membros, nomes, res, seg, dom });
 }
-// ordem de um jogo com empates: devolve [{r, pos}] (pos 0 = 1º); quem errou no Sando/5PILA fica sem posição
+// ordem de um jogo com empates: devolve [{r, pos}] (pos 0 = 1º); quem errou no Sanduba/5PILA fica sem posição
 function rkPosicoes(rs) {
   rs = [...rs].sort(rkOrdem); let pos = 0;
   return rs.map((r, i) => { if (i === 0 || rkOrdem(rs[i - 1], r) !== 0) pos = i; return { r, pos: r.tipo === "tries" && !r.won ? -1 : pos }; });
@@ -2987,7 +2987,7 @@ function rkPessoas(e, d) {
 
 // as regras do ranking, numa bandeja (antes era um parágrafo no pé de cada modo)
 function rkComoFunciona() {
-  const L = [["🥇", "Quem ganha cada jogo", "Gerânio: mais pontos. Sando e 5PILA: menos tentativas (quem não acertou vai para o fim). Brigadeiro: menos inclinações. Os outros jogos da casa: menor tempo."],
+  const L = [["🥇", "Quem ganha cada jogo", "Gerânio: mais pontos. Sanduba e 5PILA: menos tentativas (quem não acertou vai para o fim). Brigadeiro: menos inclinações. Os outros jogos da casa: menor tempo."],
     ["~", "Jogos de fora", "Vale o tempo fora do app, do toque no jogo até a volta. É aproximado, por isso o “~”."],
     ["💡", "Dica", "Aparece ao lado de quem usou dica naquele jogo."],
     ["📅", "Semana", "Ganha quem tem mais 1º lugares nos jogos de cada dia; no empate, quem fez mais jogos."],

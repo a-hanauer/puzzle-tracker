@@ -1,4 +1,4 @@
-// Teclado padrão dos jogos de palavras (o mesmo desenho do 5PILA e do Sando): QWERTY, ⌫ no fim da
+// Teclado padrão dos jogos de palavras (o mesmo desenho do 5PILA e do Sanduba): QWERTY, ⌫ no fim da
 // 2ª fileira, ENTER (opcional) no fim da 3ª. Estilo em comum/cabecalho.css (.gh-kb…); cada jogo só
 // troca as cores (--kb-bg, --kb-ink, --kb-dim).
 //   ghTeclado(el, { enter: false, aoTocar: tecla => … })   tecla = "A"…"Z", "⌫" ou "ENTER"

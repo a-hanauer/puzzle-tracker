@@ -9,7 +9,7 @@ const CATALOGO_RAIZ = new URL("../", document.currentScript.src).href;
 
 /* ============================================================
    LISTA DE JOGOS — para adicionar um jogo, copie uma linha.
-   url:   endereço completo, ou o nome da pasta para jogos dentro deste repositório (ex.: "sando/")
+   url:   endereço completo, ou o nome da pasta para jogos dentro deste repositório (ex.: "sanduba/")
    id:    identificador único (não mude depois, é usado no progresso)
    emoji: usado enquanto o ícone carrega ou se o site não tiver ícone
    icon:  (opcional) URL de um ícone específico, ignora a busca automática
@@ -22,7 +22,7 @@ const BASE_GAMES = [
   { id: "termo",      name: "Termo",      emoji: "🟩", desc: "Wordle em português",           url: "https://term.ooo/" },
   { id: "spotle",     name: "Spotle",     emoji: "🎵", desc: "Adivinhe o artista",            url: "https://spotle.io/" },
   { id: "betweenle",  name: "Betweenle",  emoji: "↕️", desc: "A palavra está entre…",         url: "https://betweenle.com/" },
-  { id: "sanduba",    name: "Sando",      emoji: "🥪", desc: "Betweenle em português",        url: "sando/", icon: "sando/icon-claro.png?v=21", iconDark: "sando/icon-escuro.png?v=21", iconFull: true, cor: ["#f1e7c6", "#3b3316", "#3c3520", "#f4f2eb"] },
+  { id: "sanduba",    name: "Sanduba",      emoji: "🥪", desc: "Betweenle em português",        url: "sanduba/", icon: "sanduba/icon-claro.png?v=21", iconDark: "sanduba/icon-escuro.png?v=21", iconFull: true, cor: ["#f1e7c6", "#3b3316", "#3c3520", "#f4f2eb"] },
   { id: "word500",    name: "Word500",    emoji: "🔢", desc: "Dedução por contagem",          url: "https://word500.com/game?mode=daily" },
   { id: "quinhentos", name: "5PILA",      emoji: "💵", desc: "Word500 em português",          url: "5pila/", icon: "5pila/icon-claro.png?v=21", iconDark: "5pila/icon-escuro.png?v=21", iconFull: true, cor: ["#c6f1da", "#163b28", "#203c2d", "#ebf4ef"] },
   { id: "foximax",    name: "Foximax",    emoji: "🦊", desc: "foximax.com",                   url: "https://foximax.com/" },
@@ -42,7 +42,7 @@ const BASE_GAMES = [
 /* ============================================================ */
 
 /* ---------- Progresso dos jogos deste repositório ----------
-   Azulejo (id "retalhos", o nome antigo), Sando (id "sanduba", o nome antigo) e 5PILA (id "quinhentos", o nome antigo) rodam no mesmo endereço do painel, então o painel
+   Azulejo (id "retalhos", o nome antigo), Sanduba (id "sanduba") e 5PILA (id "quinhentos", o nome antigo) rodam no mesmo endereço do painel, então o painel
    consegue ler a partida do dia que eles salvam no navegador.
    Cada função devolve null (não começou) ou { tries, max, finished, won }. */
 function readJSON(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
@@ -97,7 +97,7 @@ const LOCAL_PROGRESS = {
   },
   // Brigadeiro (entrou no lugar da Panelinha): desafio #1 = 17/10/2026; prog = [doces nas forminhas, total]
   // o resultado é o número de inclinações (sem tempo): inc e min aparecem na pílula do painel
-  // Almanaque: desafio #1 = 14/12/2026; o resultado são os chutes (como o Sando: pode perder)
+  // Almanaque: desafio #1 = 14/12/2026; o resultado são os chutes (como o Sanduba: pode perder)
   almanaque() {
     const today0 = new Date(); today0.setHours(0, 0, 0, 0);
     const p = readJSON(`almanaque:dia:${Math.round((today0 - new Date(2026, 11, 14)) / 86400000) + 1}`);

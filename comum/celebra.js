@@ -79,7 +79,7 @@
   .celebra .pila-nota { animation: cel-nota .47s cubic-bezier(.3, 1.2, .5, 1) var(--d) both; }
   @keyframes cel-nota { from { transform: translateY(-160px) rotate(var(--r0, -40deg)); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
 
-  /* Sando: as camadas caem uma a uma e o sanduíche é cortado ao meio */
+  /* Sanduba: as camadas caem uma a uma e o sanduíche é cortado ao meio */
   .celebra .sando-cam { animation: cel-cam .3s cubic-bezier(.3, 1.3, .5, 1) var(--d) both; }
   .celebra .sando-esq { animation: cel-esq .33s ease 1.37s both; }
   .celebra .sando-dir { animation: cel-dir .33s ease 1.37s both; }

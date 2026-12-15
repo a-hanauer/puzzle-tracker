@@ -263,7 +263,7 @@ html.bandeja-aberta, html.bandeja-aberta body { overflow: hidden !important; ove
   --kb-enter-fs: 15px;
 }
 
-/* Teclado pronto (comum/teclado.js, ghTeclado): o mesmo do 5PILA e do Sando — QWERTY, ⌫ no fim da
+/* Teclado pronto (comum/teclado.js, ghTeclado): o mesmo do 5PILA e do Sanduba — QWERTY, ⌫ no fim da
    2ª fileira, ENTER (se houver) no fim da 3ª. Jogo novo com teclado usa este; cada jogo só troca as cores. */
 :where(:root) { --kb-bg: #e6e2d8; --kb-ink: #1a1a17; --kb-dim: #77736a; }   /* :where: o jogo sobrescreve sem brigar */
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) { --kb-bg: #2b2e38; --kb-ink: #f2f0ea; --kb-dim: #9a9890; } }
