@@ -74,6 +74,27 @@
   .entra { animation: entra .45s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
+  /* fim e exploração (17/12/2026): no fim, o resto do ano aparece na própria tela (a bandeja fica com os dados da
+     partida) e a fita fica livre: arrastar mostra o que o almanaque tem de cada ano. Op "A" = fita contínua (ano sem
+     nada = aviso com os vizinhos); "B" = a fita para só nos anos que têm fatos. */
+  .sec { margin: 18px 0 2px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verm); }
+  .af { padding: 10px 0; }
+  .af + .af { border-top: 1px solid var(--linha); }
+  .af .c { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fraco); }
+  .af p { margin: 0; font-size: 15px; line-height: 1.35; text-wrap: pretty; }
+  .vazio { padding: 10px 0 6px; font-size: 14px; line-height: 1.45; color: var(--sub); }
+  .vazio .viz { display: flex; gap: 8px; margin-top: 10px; }
+  .chip { position: relative; border: 0; border-radius: 99px; padding: 6px 12px; background: var(--papel-2); color: var(--tinta); font: inherit; font-size: 13px; font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums; cursor: pointer; }
+  .chip::after { content: ""; position: absolute; inset: -10px -2px; }
+  .f-topo .chip { padding: 2px 10px; font-size: 12px; margin: -3px 0; }
+  .f-topo .n { color: var(--sub); }
+  .ft-tem { fill: var(--sub); }
+  .ft-hoje { stroke: var(--ok, #1f7a43); stroke-width: 2; }
+  .ft-hr { font-weight: 700; font-size: 12px; fill: var(--ok, #1f7a43); text-anchor: middle; }
+  body.acabou .fita { cursor: grab; }
+  body.explora .ano-grande.certo { color: var(--tinta); }
+
   /* ---------- fita (a linha do tempo é o controle do ano): a fita corre sob a agulha fixa ---------- */
   .fita-box { margin: 0 -16px; padding: 10px 0 0; border-top: 1px solid var(--linha); }
   .f-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 18px; padding: 0 16px; font-size: 12.5px; color: var(--sub); }
@@ -98,7 +119,6 @@
   .ft-m { stroke: var(--tinta); stroke-width: 2; }
   .ft-mr { font-weight: 700; font-size: 12px; fill: var(--tinta); text-anchor: middle; }
   .ft-fim { stroke: var(--tinta); stroke-width: 2; }
-  body.acabou .fita { cursor: default; }
 
   /* Carimbar: o botão primário (mesma altura e canto dos controles dos outros jogos) */
   .carimbar { display: block; width: 100%; height: 56px; margin-top: 10px; border: none; border-radius: 16px; background: var(--verm); color: var(--on-verm);
@@ -165,8 +185,8 @@
   [data-minimal] .fita { background: var(--m-tx) !important; }
   [data-minimal] .agulha { background: var(--m-red); border-radius: 0; width: 2px; margin-left: -1px; }
   [data-minimal] .agulha::before { border-top-color: var(--m-red); }
-  [data-minimal] body.acabou .agulha { background: var(--m-ok); }
-  [data-minimal] body.acabou .agulha::before { border-top-color: var(--m-ok); }
+  [data-minimal] body.acabou:not(.explora) .agulha { background: var(--m-ok); }
+  [data-minimal] body.acabou:not(.explora) .agulha::before { border-top-color: var(--m-ok); }
   [data-minimal] .ft-base { stroke: var(--m-ink); }
   [data-minimal] .ft-t { stroke: var(--m-fraco); }
   [data-minimal] .ft-t.m, [data-minimal] .ft-t.g { stroke: var(--m-ink); stroke-width: 1.2; }
@@ -186,6 +206,19 @@
   [data-minimal] .fim-lista .tx { font-family: var(--m-txt); font-size: 13px; }
   [data-minimal] .fim-lista .c { font-family: var(--m-txt); font-weight: 400; color: var(--m-sub); }
   [data-minimal] .fim-lista .c b { color: var(--m-ink); font-weight: 400; }
+  [data-minimal] .sec { font-weight: 400; letter-spacing: .06em; color: var(--m-sub); }
+  [data-minimal] .af + .af { border: 0; background: var(--m-pt) top / 100% 1.5px no-repeat; }
+  [data-minimal] .af .c { font-weight: 400; letter-spacing: .06em; color: var(--m-sub); }
+  [data-minimal] .af p { font-family: var(--m-txt); font-size: 13px; line-height: 1.45; color: var(--m-ink); }
+  [data-minimal] .vazio { font-size: 12px; color: var(--m-sub); }
+  [data-minimal] .chip { border-radius: 0; background: var(--m-tom); color: var(--m-ink); font-family: var(--m-txt); font-weight: 400; }
+  [data-minimal] .f-topo.explora { visibility: visible; }
+  [data-minimal] .f-topo.explora #fDir { visibility: visible; }
+  [data-minimal] .f-topo .n { color: var(--m-sub); }
+  [data-minimal] .ft-tem { fill: var(--m-sub); }
+  [data-minimal] .ft-hoje { stroke: var(--m-ok); stroke-width: 1.2; }
+  [data-minimal] .ft-hr { font-family: var(--m-num); font-weight: 800; font-size: 13px; fill: var(--m-ok); }
+  [data-minimal] body.explora .ano-grande.certo { color: var(--m-ink); }
 </style>
 <link rel="stylesheet" href="../comum/cabecalho.css?v=185">
 <style>
@@ -276,6 +309,34 @@
   // D = desafio { n, l, ano, pistas: [[cat, txt]], extras }
   // S = partida { chutes: [{ a, dir }], fim: null | "ganhou" | "perdeu", dica: null | [de, até] }
   let D = null, N = 0, S = null, kind = "dia", dayNum = 0, DIAS = null, BANCO = null;
+  const OP = window.ALM_OP || "B";   // prévia: "A" = fita contínua, "B" = a fita para nos anos com fatos
+
+  // ---------- exploração (depois do fim): o que o almanaque tem de cada ano ----------
+  let mostrado = null;   // ano que a lista está mostrando (só redesenha quando muda)
+  function carregaBanco() {
+    if (BANCO) return Promise.resolve(BANCO);
+    return fetch("pistas.json").then(r => r.json()).then(b => { BANCO = b; mostrado = null; if (S && S.fim) desenhaFita(); return b; });
+  }
+  function noArquivo(a) {   // "arquivo": só anos que já saíram (dias até hoje) e o ano jogado agora
+    if (window.ALM_FONTE !== "arquivo" || a === D.ano) return true;
+    return !!DIAS && DIAS.dias.slice(0, dayNum).some(d => d.ano === a);
+  }
+  function fatos(a) {   // do mais conhecido para o mais difícil; no ano do desafio, só o que não apareceu como pista
+    const b = BANCO && BANCO[a];
+    if (a === D.ano) {
+      const vistas = new Set(D.pistas.slice(0, abertas()).map(p => p[1]));
+      return (b ? b.map(p => p.slice(0, 2)) : D.pistas.concat(D.extras || [])).filter(p => !vistas.has(p[1])).reverse();
+    }
+    return b && noArquivo(a) ? b.map(p => p.slice(0, 2)).reverse() : [];
+  }
+  const temFatos = a => a === D.ano || (!!BANCO && !!BANCO[a] && noArquivo(a));
+  function vizinho(a, dir) { for (let x = a + dir; x >= MIN && x <= MAX; x += dir) if (temFatos(x)) return x; return null; }
+  function assenta(a) {   // op B: o ano com fatos mais perto
+    if (OP !== "B" || temFatos(a)) return a;
+    const e = vizinho(a, -1), d = vizinho(a, 1);
+    return e == null ? d : d == null ? e : a - e <= d - a ? e : d;
+  }
+  const fxHTML = l => l.map(p => `<div class="af"><span class="c">${esc(p[0])}</span><p class="serif">${esc(p[1])}</p></div>`).join("");
 
   function abertas() { return S.fim ? Math.min(S.chutes.length, N) : Math.min(S.chutes.length + 1, N); }
   function excl() {   // o que os chutes (e a dica) já tiraram: só antes/depois
@@ -317,7 +378,8 @@
     if (kind === "dia") { $("dayInfo").classList.remove("gh-nivel"); $("dayInfo").textContent = `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${D.l} de 7`; }
     else ghNivel($("dayInfo"), { niveis: NIVEIS, atual: D.l, aoMudar: l => newFree(l), aoSortear: () => newFree() });
     pos = S.fim ? D.ano : (saved && saved.pos >= MIN && saved.pos <= MAX ? saved.pos : 1900);
-    cancelAnimationFrame(raf);
+    cancelAnimationFrame(raf); mostrado = null; document.body.classList.remove("explora");
+    if (S.fim) carregaBanco();
     $("tip").textContent = window.jogoVeterano && jogoVeterano(LS) ? "" : "Arraste a fita até o ano e carimbe.";
     desenhaPistas(false); desenhaFita(); desenhaTopo(); renderFim();
     if (dica) dica.atualiza();
@@ -384,6 +446,7 @@
 
   // ---------- pistas: abertas, a de agora em destaque e as que faltam ----------
   function desenhaPistas(nova) {
+    if (S.fim) return desenhaFimLista();
     const k = abertas(); let h = "";
     const chute = i => { const c = S.chutes[i]; return c ? `<span class="q${c.dir === 0 ? " ok" : ""}">${c.a} ${c.dir > 0 ? "▸" : c.dir < 0 ? "◂" : "✓"}</span>` : ""; };
     const passou = S.fim ? k : k - 1;   // no fim, todas viram trilha (com o último chute); durante, a de agora fica em destaque
@@ -399,6 +462,32 @@
     if (nova) d.classList.add("entra");
     mostraDestaque();
   }
+  function desenhaFimLista() {
+    const a = Math.round(pos), box = $("pistas");
+    if (mostrado === a) return; mostrado = a;
+    document.body.classList.toggle("explora", a !== D.ano);
+    let h = "";
+    if (a === D.ano) {   // a trilha da partida e, embaixo, o resto do ano
+      const k = abertas();
+      for (let i = 0; i < k; i++) { const c = S.chutes[i]; h += `<div class="tr"><span class="serif">${esc(D.pistas[i][1])}</span>${c ? `<span class="q${c.dir === 0 ? " ok" : ""}">${c.a} ${c.dir > 0 ? "▸" : c.dir < 0 ? "◂" : "✓"}</span>` : ""}</div>`; }
+      const r = fatos(a);
+      if (r.length) h += `<div class="sec" id="sec">Também em ${a}</div>` + fxHTML(r);
+      $("lista").innerHTML = h;
+      const sec = $("sec");
+      box.scrollTop = sec ? Math.max(0, sec.offsetTop - box.clientHeight * .42) : 1e5;
+      return;
+    }
+    const l = fatos(a);
+    if (l.length) h = fxHTML(l);
+    else {
+      const e = vizinho(a, -1), d = vizinho(a, 1);
+      h = `<div class="vazio">O almanaque não tem nada de ${a}.<div class="viz">${e != null ? `<button class="chip" data-ano="${e}">◂ ${e}</button>` : ""}${d != null ? `<button class="chip" data-ano="${d}">${d} ▸</button>` : ""}</div></div>`;
+    }
+    $("lista").innerHTML = h;
+    box.scrollTop = 0;
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-ano]"); if (b && S && S.fim) { vaiPara(+b.dataset.ano, minimal() ? 0 : 450); if (window.jogosHaptico) jogosHaptico(); } });
+
   // a lista rola por dentro: a pista de agora precisa ficar inteira à vista (sem scrollIntoView, que no iPhone
   // instalado não rolava a lista e deixava a pista nova escondida embaixo, com a anterior no fim da parte visível)
   function mostraDestaque() {
@@ -431,15 +520,20 @@
     if (x(MIN) > 0) h += `<line class="ft-fim" x1="${x(MIN)}" x2="${x(MIN)}" y1="${Y - 30}" y2="${Y}"/>`;
     if (x(MAX) < W) h += `<line class="ft-fim" x1="${x(MAX)}" x2="${x(MAX)}" y1="${Y - 30}" y2="${Y}"/>`;
     const rots = [];   // x dos rótulos já postos: dois chutes perto não se encavalam
-    S.chutes.slice().reverse().forEach(ch => {   // o chute mais recente ganha o rótulo
+    if (!S.fim || Math.round(pos) === D.ano) S.chutes.slice().reverse().forEach(ch => {   // explorando outro ano, os chutes saem da fita   // o chute mais recente ganha o rótulo
       if (ch.dir === 0 || ch.a < a0 - 3 || ch.a > a1 + 3) return;
       h += `<line class="ft-m" x1="${x(ch.a)}" x2="${x(ch.a)}" y1="16" y2="${Y}"/>`;
       if (Math.abs(x(ch.a) - c) > 18 && rots.every(r => Math.abs(r - x(ch.a)) > 34) && rots.push(x(ch.a))) h += `<text class="ft-mr" x="${x(ch.a)}" y="11">${ch.a}</text>`;   // sob a agulha o rótulo some (o topo já diz o ano)
     });
+    if (S.fim && BANCO) {   // exploração: um ponto em cima de cada ano com fatos; o ano de hoje marcado em verde
+      if (OP === "B") for (let a = a0; a <= a1; a++) if (a !== D.ano && temFatos(a)) h += `<circle class="ft-tem" cx="${x(a)}" cy="19" r="1.6"/>`;
+      if (Math.round(pos) !== D.ano && D.ano >= a0 - 3 && D.ano <= a1 + 3) h += `<line class="ft-hoje" x1="${x(D.ano)}" x2="${x(D.ano)}" y1="16" y2="${Y}"/><text class="ft-hr" x="${x(D.ano)}" y="11">${D.ano}</text>`;
+    }
     svg.innerHTML = h;
     const ano = Math.round(pos), e = $("ano");
     e.textContent = ano;
-    e.classList.toggle("fora", !S.fim && (S.chutes.length > 0 || !!S.dica) && (ano < j[0] || ano > j[1]));
+    e.classList.toggle("fora", S.fim ? !!BANCO && !temFatos(ano) : (S.chutes.length > 0 || !!S.dica) && (ano < j[0] || ano > j[1]));
+    if (S.fim && mostrado !== ano) { desenhaFimLista(); desenhaTopo(); }
     e.classList.toggle("certo", S.fim === "ganhou");
     $("fita").setAttribute("aria-valuenow", ano);
   }
@@ -449,7 +543,7 @@
     const f = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); pos = de + (alvo - de) * e; desenhaFita(); if (p < 1) raf = requestAnimationFrame(f); else guardaPos(); };
     f(t0);
   }
-  let tPos = 0;
+  let tPos = 0, explorou = load("explorou", false);
   function guardaPos() { clearTimeout(tPos); tPos = setTimeout(() => { if (!S.fim) persist(); }, 400); }
   window.almanaqueDefine = a => { cancelAnimationFrame(raf); pos = Math.max(MIN, Math.min(MAX, a)); desenhaFita(); };   // testes
   // arrastar a fita: corre com o dedo e segue com a inércia; toque à esquerda/direita da agulha = um ano
@@ -458,7 +552,7 @@
     let ativo = false, x0 = 0, p0 = 0, mov = 0, amostras = [];
     const mole = p => p < MIN ? MIN - (MIN - p) * .3 : p > MAX ? MAX + (p - MAX) * .3 : p;
     el.addEventListener("pointerdown", ev => {
-      if (S.fim) return; cancelAnimationFrame(raf); ativo = true;
+      if (S.fim && !BANCO) return; cancelAnimationFrame(raf); ativo = true;
       try { el.setPointerCapture(ev.pointerId); } catch {}
       x0 = ev.clientX; p0 = pos; mov = 0; amostras = [{ t: ev.timeStamp, x: ev.clientX }];
     });
@@ -468,9 +562,11 @@
     });
     function solta(ev) {
       if (!ativo) return; ativo = false;
+      if (S.fim && !explorou) { explorou = true; save("explorou", true); }
       if (mov < 6) {
         const b = el.getBoundingClientRect(), d = ev.clientX - (b.left + b.width / 2);
-        if (Math.abs(d) > 14) { vaiPara(Math.round(pos) + (d > 0 ? 1 : -1), 160); if (window.jogosHaptico) jogosHaptico(); } else vaiPara(Math.round(pos), 120);
+        const dir = d > 0 ? 1 : -1, um = S.fim && OP === "B" ? vizinho(Math.round(pos), dir) : Math.round(pos) + dir;
+        if (Math.abs(d) > 14 && um != null) { vaiPara(um, 160); if (window.jogosHaptico) jogosHaptico(); } else vaiPara(Math.round(pos), 120);
         return;
       }
       const a = amostras[0], z = amostras[amostras.length - 1], dt = Math.max(1, z.t - a.t);
@@ -479,23 +575,35 @@
       const f = t => {
         const d = t - ult; ult = t; pos += v * d; v *= Math.pow(.9965, d);
         if (pos < MIN || pos > MAX) v = 0;
-        if (Math.abs(v) < .004) { vaiPara(Math.round(pos), 160); return; }
+        if (Math.abs(v) < .004) { vaiPara(S.fim ? assenta(Math.round(pos)) : Math.round(pos), 160); return; }
         desenhaFita(); raf = requestAnimationFrame(f);
       };
       raf = requestAnimationFrame(f);
     }
     el.addEventListener("pointerup", solta); el.addEventListener("pointercancel", solta);
     el.addEventListener("keydown", ev => {
-      if (S.fim) return;
+      if (S.fim && !BANCO) return;
       const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -10, ArrowUp: 10, PageDown: -10, PageUp: 10 }[ev.key];
-      if (passo) { ev.preventDefault(); vaiPara(Math.round(pos) + passo, 120); }
-      else if (ev.key === "Enter") { ev.preventDefault(); carimba(); }
+      if (passo) { ev.preventDefault(); const a = Math.round(pos) + passo; vaiPara(S.fim && OP === "B" ? (Math.abs(passo) === 1 ? vizinho(Math.round(pos), passo) ?? Math.round(pos) : assenta(a)) : a, 120); }
+      else if (ev.key === "Enter" && !S.fim) { ev.preventDefault(); carimba(); }
     });
   })();
   function desenhaTopo() {
     const ult = S.chutes[S.chutes.length - 1], j = excl();
-    document.querySelector(".f-topo").classList.remove("aviso");
-    if (S.fim) { $("fEsq").innerHTML = S.fim === "ganhou" ? "<b>acertou</b>" : "era este o ano"; $("fDir").innerHTML = ""; return; }
+    const topo = document.querySelector(".f-topo"); topo.classList.remove("aviso", "explora");
+    if (S.fim) {
+      const a = Math.round(pos);
+      if (a === D.ano) {
+        $("fEsq").innerHTML = S.fim === "ganhou" ? "<b>acertou</b>" : "era este o ano";
+        $("fDir").innerHTML = BANCO && !explorou ? `<span class="n">arraste para ver outros anos</span>` : "";
+        return;
+      }
+      topo.classList.add("explora");
+      const n = fatos(a).length;
+      $("fEsq").innerHTML = `<button class="chip" data-ano="${D.ano}">voltar a ${D.ano}</button>`;
+      $("fDir").innerHTML = n ? `<span class="n">${n} ${n === 1 ? "fato" : "fatos"}</span>` : "";
+      return;
+    }
     $("fEsq").innerHTML = ult ? `<span class="ult">${ult.a}</span> · o ano é <b>${ult.dir > 0 ? "depois ▸" : "◂ antes"}</b>` : S.dica ? "dica" : "";
     $("fDir").innerHTML = S.chutes.length || S.dica ? `entre <b>${j[0]}</b> e <b>${j[1]}</b>` : "";
   }
@@ -537,8 +645,8 @@
   $("carimbar").addEventListener("click", carimba);
 
   function acaba(ganhou) {
-    S.fim = ganhou ? "ganhou" : "perdeu";
-    persist();
+    S.fim = ganhou ? "ganhou" : "perdeu"; mostrado = null;
+    persist(); carregaBanco();
     vaiPara(D.ano, ganhou ? 0 : 500);
     desenhaPistas(false); desenhaTopo(); renderFim();
     if (dica) dica.atualiza();
@@ -564,7 +672,7 @@
     return `Almanaque #${dayNum} · nota ${nota()}${S.dica ? " 💡" : ""}\n📜 ${marcas}${S.fim === "ganhou" ? "" : " ✗"}`;
   }
   function openEnd() {
-    const ganhou = S.fim === "ganhou", usadas = abertas(), n = nota();
+    const ganhou = S.fim === "ganhou", n = nota();
     $("endTitle").textContent = "Não foi dessa vez";   // a bandeja começa no resultado; só a derrota tem título (como Sanduba e 5PILA)
     $("endTitle").classList.toggle("perdeu", !ganhou); $("endTitle").hidden = ganhou;
     $("endAno").textContent = D.ano;
@@ -576,16 +684,7 @@
     const nc = S.chutes.length, col = nc > 4 ? Math.ceil(nc / 2) : nc;   // mais de 4: duas fileiras iguais
     let h = `<div class="fim-chips" style="--col:${col}">`;   // os chutes em ordem: ano + antes/depois, o certo em verde
     S.chutes.forEach(c => { h += `<span class="${c.dir === 0 ? "ok" : ""}">${c.a} ${c.dir > 0 ? "▸" : c.dir < 0 ? "◂" : "✓"}</span>`; });
-    h += `</div><div class="fim-lista"><h3>Suas pistas</h3><div class="bx">`;
-    for (let i = 0; i < usadas; i++) h += `<div class="grp"><span class="c"><b>${i + 1}</b> · ${esc(D.pistas[i][0])}</span><div class="tx">${esc(D.pistas[i][1])}</div></div>`;
-    h += "</div></div>";
-    const resto = D.pistas.slice(usadas).concat(D.extras || []);
-    if (resto.length) {   // o resto do ano, agrupado por categoria
-      const g = {}; resto.forEach(p => (g[p[0]] ??= []).push(p[1]));
-      h += `<div class="fim-lista"><h3>Você sabia? Também em ${D.ano}</h3><div class="bx">`;
-      for (const [c, l] of Object.entries(g)) h += `<div class="grp"><span class="c">${esc(c)}</span>${l.map(t => `<div class="tx">${esc(t)}</div>`).join("")}</div>`;
-      h += "</div></div>";
-    }
+    h += "</div>";   // as pistas e o resto do ano ficam na tela do jogo (17/12/2026); a bandeja fica com os dados da partida
     $("endLista").innerHTML = h;
     const rec = recordeHoje();
     if (window.seloRecorde) seloRecorde($("endSub"), rec && `Sua melhor nota · antes ${rec.antes}`);
