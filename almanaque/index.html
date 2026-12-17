@@ -174,7 +174,10 @@
   [data-minimal] .d-topo .ult { display: none; }   /* os marcadores vazios já dizem que é a última */
   [data-minimal] .d-txt { font-size: 16px; line-height: 1.45; }
   [data-minimal] .entra { animation: none; }
-  [data-minimal] .fita-box { border-top: 0; }
+  /* lista (rola na vertical) x fita (rola na horizontal), 17/12/2026, opção "B": linha cheia em cima da fita (controle, como a barra de
+     abas e a doca) e o texto da lista esmaece ao chegar nela, como já esmaece no topo */
+  [data-minimal] .fita-box { border-top: 1px solid var(--m-fraco); }
+  [data-minimal] .pistas { -webkit-mask-image: linear-gradient(transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
   [data-minimal] .f-topo { color: var(--m-sub); font-size: 12px; }
   /* minimalista: a fita já mostra o último chute e o que foi descartado; a linha só aparece para aviso ("já foi"), sem mexer no layout */
   [data-minimal] .f-topo:not(.aviso), [data-minimal] #fDir { visibility: hidden; }
