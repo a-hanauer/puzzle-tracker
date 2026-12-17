@@ -650,6 +650,14 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   Instrução `#tip` embaixo do botão Carimbar (some com `jogoVeterano`). Bandeja de fim: ano em Noto (Doto no minimalista), "Suas pistas" e
   "Você sabia? Também em ANO" (opção "C", 14/12/2026: fileira com os chutes — "1940 ▸ · 1975 ◂ · 1964 ✓", acerto em verde, duas fileiras iguais com mais de 4 —, as pistas com número e categoria num bloco com divisórias, e o resto do ano agrupado por categoria). Celebração `ARTE.almanaque` = carimbo vermelho "ACERTOU" batendo. Ícone sem texto: bloco de almanaque com
   argolas, cabeçalho vermelho, fita do tempo com a agulha e a marca de um carimbo.
+- **Fim e exploração** (17/12/2026, opção "A" com o banco inteiro): no fim, as pistas que faltaram e o resto do ano aparecem **na tela do
+  jogo**, embaixo da trilha ("Também em ANO", do mais conhecido para o mais difícil, `desenhaFimLista`); a bandeja de fim ficou só com os
+  dados da partida (ano, nota, chutes, semana, grupo, doca). Depois do fim a **fita fica livre**, ano a ano: o ano sob a agulha mostra
+  os fatos dele do `pistas.json` inteiro (136 anos; o dono aceitou que isso revela pistas de desafios futuros), o ano do desafio fica
+  marcado em verde na fita, em cima "voltar a ANO" + "N fatos"; ano sem fatos = aviso com os vizinhos (`vizinho`). Os chutes saem da
+  fita enquanto explora. No minimalista a agulha volta a vermelho explorando (agora) e a linha de cima aparece só explorando; o "arraste
+  para ver outros anos" só no normal, até a 1ª vez (`almanaque:explorou`). Separação no minimalista (opção "B"): linha cheia de 1 px em
+  `--m-fraco` em cima da fita e a lista esmaece embaixo, como no topo (a lista rola na vertical, a fita na horizontal).
 
 ## Sanduba (pasta `sanduba/`, id `sanduba`; chamou-se Misto e depois Sando, voltou a ser Sanduba em 15/12/2026, pedido do dono)
 
