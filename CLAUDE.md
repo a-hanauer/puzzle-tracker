@@ -657,7 +657,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   marcado em verde na fita, em cima "voltar a ANO" + "N fatos"; ano sem fatos = aviso com os vizinhos (`vizinho`). Os chutes saem da
   fita enquanto explora. No minimalista a agulha volta a vermelho explorando (agora) e a linha de cima aparece só explorando; o "arraste
   para ver outros anos" só no normal, até a 1ª vez (`almanaque:explorou`). Separação no minimalista (opção "B"): linha cheia de 1 px em
-  `--m-fraco` em cima da fita e a lista esmaece embaixo, como no topo (a lista rola na vertical, a fita na horizontal).
+  `--m-fraco` em cima da fita e a lista esmaece embaixo (80 px depois do fim, 14 px durante a partida; a lista rola na vertical, a fita na horizontal).
 
 ## Sanduba (pasta `sanduba/`, id `sanduba`; chamou-se Misto e depois Sando, voltou a ser Sanduba em 15/12/2026, pedido do dono)
 

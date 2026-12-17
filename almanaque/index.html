@@ -177,7 +177,11 @@
   /* lista (rola na vertical) x fita (rola na horizontal), 17/12/2026, opção "B": linha cheia em cima da fita (controle, como a barra de
      abas e a doca) e o texto da lista esmaece ao chegar nela, como já esmaece no topo */
   [data-minimal] .fita-box { border-top: 1px solid var(--m-fraco); }
-  [data-minimal] .pistas { -webkit-mask-image: linear-gradient(transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  [data-minimal] .pistas { --esm: 14px; -webkit-mask-image: linear-gradient(transparent 0, #000 14px, #000 calc(100% - var(--esm)), transparent 100%); mask-image: linear-gradient(transparent 0, #000 14px, #000 calc(100% - var(--esm)), transparent 100%); }
+  /* depois do fim (lista de fatos), o esmaecido de baixo tem 80 px (17/12/2026, escolha do dono); durante a partida fica 14 px para não
+     apagar a pista de agora. No fim da rolagem, o último fato sai inteiro de dentro dele. */
+  [data-minimal] body.acabou .pistas { --esm: 80px; }
+  [data-minimal] body.acabou .lista { padding-bottom: var(--esm); }
   [data-minimal] .f-topo { color: var(--m-sub); font-size: 12px; }
   /* minimalista: a fita já mostra o último chute e o que foi descartado; a linha só aparece para aviso ("já foi"), sem mexer no layout */
   [data-minimal] .f-topo:not(.aviso), [data-minimal] #fDir { visibility: hidden; }
