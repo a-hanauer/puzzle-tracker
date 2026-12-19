@@ -784,7 +784,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   não aparece a faixa de fim embaixo (a flor não encolhe): a régua ganha uma setinha e reabre a bandeja de fim.
 - Dicas na barra das achadas, com chave Resumo | Grade (a escolha fica guardada): Resumo = quadradinhos por tamanho
   (achadas/total, em vermelho; as raras entram como quadradinhos a mais, em amarelo (--rara), com "+N" — toda palavra achada aparece) e quantas faltam por letra inicial; Grade = tabela letra inicial × tamanho (faltam) e começos de duas letras; a lâmpada
-  (uma por dia) dá começo (2 letras) e tamanho da mais curta que falta. Também mostra as palavras de ontem.
+  (uma por dia) dá as 3 primeiras letras e o tamanho da mais curta que falta com 5+ letras (19/12/2026, pedido do dono: o começo de 2 letras repetia as pílulas; se só faltam de 4, a mais curta). Também mostra as palavras de ontem.
 - No tabuleiro (opção "C", 07/11/2026): junto de cada letra, um número pequeno = palavras do dia que faltam começando por ela
   (✓ quando fecha; segue a letra ao embaralhar); embaixo da flor, pílulas com os começos de duas letras que faltam (só os que
   faltam; até 3 linhas, 2 em tela baixa, com rolagem).
