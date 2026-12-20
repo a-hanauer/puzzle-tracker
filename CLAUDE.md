@@ -626,13 +626,21 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   edita-se em `banco/*.txt` (uma linha por pista: `Categoria | texto | chave | artigo na pt.wikipedia`; `# ANO` abre o ano; da mais difícil
   para a mais conhecida — **a última é a mais óbvia do ano**, escolhida a dedo) e `python3 almanaque/banco.py` gera `pistas.json`
   (`[cat, texto, chave, artigo]`), conferindo formato, categoria, texto repetido, ano escrito no texto e o mínimo de pistas (4 antes de 1800,
-  5 até 1879, 6 depois). Categorias: Brasil, Mundo, Ciência, Cultura, Música, Esporte, Curiosidade. 136 anos, ~1.020 pistas (antes 78 e 578).
+  5 até 1879, 6 depois). Categorias: Brasil, Mundo, Ciência, Cultura, Música, Esporte, Curiosidade. 136 anos, ~1.020 pistas (antes 78 e 578);
+  em 20/12/2026, 234 anos e 2.120 pistas (todos os anos de 1880 a 2020, mais anos antigos para o fim de semana; anos de 1950 em diante com 12+ pistas).
   `fama.py` mede cada artigo (visitas na pt em 60 dias + em quantas Wikipédias existe; cache em `.cache-wiki/`, a API limita muito: roda devagar
   e não grava zero quando recusa). A fama mede o assunto, não o quanto a pista entrega o ano (Hitler é famosíssimo, "nasce Hitler" não é a
   pista mais fácil de 1889): serve para achar pista obscura tarde demais na fila; a ordem final é julgamento. Conferência: `confere.py` (a chave
   na página do ano, en/pt) e `confere2.py` (o ano no resumo do artigo do 4º campo); as que as páginas de ano não citam (filmes, discos, fatos do
   Brasil) foram revistas à mão.
-- `gerador.mjs` → `desafios.json` (60 dias, #1 = 14/12/2026): seg–qui só anos recentes (desde 1950/1930/1900/1880), sexta desde 1800, sábado e domingo
+- **Ano pode voltar** (20/12/2026, escolha do dono): com seg–qui gastando ~208 anos por ano e só 141 entre 1880 e 2020, nunca repetir
+  é impossível. O gerador usa anos novos primeiro e, quando a faixa do dia acaba, deixa voltar um ano que saiu há `VOLTA` dias ou mais
+  (210, ~7 meses; com 240 o calendário trava em julho de 2027 por falta de anos “descansados”), só com pistas que ainda não saíram nele —
+  a última da volta é a mais conhecida das que sobraram. Cada nível prefere os anos que os mais fáceis não podem usar (guarda os recentes
+  para segunda e terça). Quando o banco acaba, o gerador grava até ali e avisa (`AVISO: o banco acaba no #N`). Conta de manutenção:
+  cada dia gasta ~5 pistas; para estender, pôr pistas novas (de preferência nos anos de 1880–2020 e nos antigos) e rodar o gerador.
+  Os dias novos não guardam mais `extras` (a página usa o pistas.json). `PUBLICADOS` = 7 em 20/12/2026.
+- `gerador.mjs` → `desafios.json` (#1 = 14/12/2026; até o #261, 01/09/2027, em 20/12/2026): seg–qui só anos recentes (desde 1950/1930/1900/1880), sexta desde 1800, sábado e domingo
   podem ser antes de 1800 (só anos do banco); ano não volta antes de 60 dias, nem a mesma década dois dias seguidos. `PUBLICADOS` = dias que já
   foram ao ar e não mudam (1: o #1). `escolhe()` (igual na página, para o jogo livre): a última pista é sempre a última do ano; as outras saem de
   posições-alvo pelo nível (1–3 as mais fáceis, 4–5 espalhadas a partir da 2ª, 6–7 a partir da 1ª), **no máximo 2 da mesma categoria** (a mais

@@ -9,6 +9,95 @@
     ["Brasil", "Celebrada a primeira missa no Brasil, em Porto Seguro.", "missa|mass", "Primeira missa no Brasil"],
     ["Brasil", "A esquadra de Pedro Álvares Cabral chega à Bahia.", "cabral", "Pedro Álvares Cabral"]
   ],
+  "1513": [
+    ["Mundo", "Ponce de León chega à Flórida e dá nome a ela.", "ponce de leon|florida", "Juan Ponce de León"],
+    ["Cultura", "Maquiavel escreve “O Príncipe” no exílio, perto de Florença.", "prince|principe|machiavelli|maquiavel", "O Príncipe"],
+    ["Mundo", "O papa Leão X, um Médici, é eleito.", "leo x|leao x", "Papa Leão X"],
+    ["Curiosidade", "Jorge Álvares é o primeiro europeu a chegar à China pelo mar.", "jorge alvares", "Jorge Álvares"],
+    ["Mundo", "Vasco Núñez de Balboa é o primeiro europeu a ver o Pacífico pelo lado da América.", "balboa|pacific|pacifico", "Vasco Núñez de Balboa"]
+  ],
+  "1517": [
+    ["Mundo", "O espanhol Francisco Hernández de Córdoba chega à costa do Iucatã e encontra os maias.", "yucatan|iucata|hernandez de cordoba", "Francisco Hernández de Córdoba"],
+    ["Curiosidade", "Uma frota portuguesa chega a Cantão: o primeiro contato oficial da Europa com a China pelo mar.", "canton|cantao|guangzhou|peres de andrade", "Fernão Peres de Andrade"],
+    ["Mundo", "Os otomanos tomam o Cairo e acabam com o sultanato mameluco.", "mamluk|mameluco|cairo", "Guerra Otomano-Mameluca (1516–1517)"],
+    ["Mundo", "O jovem Carlos de Habsburgo chega à Espanha para assumir o trono.", "charles|carlos", "Carlos V do Sacro Império Romano-Germânico"],
+    ["Mundo", "Lutero divulga as 95 teses em Wittenberg: começa a Reforma Protestante.", "luther|lutero|95 theses|95 teses", "Noventa e cinco teses"]
+  ],
+  "1519": [
+    ["Curiosidade", "Os espanhóis fundam a Cidade do Panamá, no Pacífico.", "panama", "Cidade do Panamá"],
+    ["Mundo", "Carlos I da Espanha é eleito imperador do Sacro Império, como Carlos V.", "charles v|carlos v|holy roman|sacro imperio", "Carlos V do Sacro Império Romano-Germânico"],
+    ["Brasil", "A frota de Fernão de Magalhães para na baía de Guanabara a caminho do Pacífico.", "magellan|magalhaes|guanabara", "Fernão de Magalhães"],
+    ["Mundo", "Hernán Cortés chega a Tenochtitlán e é recebido por Montezuma.", "cortes|tenochtitlan|montezuma|moctezuma", "Hernán Cortés"],
+    ["Mundo", "Fernão de Magalhães parte da Espanha na expedição que dará a volta ao mundo.", "magellan|magalhaes", "Fernão de Magalhães"],
+    ["Cultura", "Morre Leonardo da Vinci, na França.", "leonardo|da vinci", "Leonardo da Vinci"]
+  ],
+  "1521": [
+    ["Curiosidade", "Magalhães morre nas Filipinas, numa luta com os nativos de Mactan.", "mactan|magellan|magalhaes|lapu", "Batalha de Mactan"],
+    ["Mundo", "Lutero se recusa a desmentir suas ideias na Dieta de Worms e é excomungado.", "worms|luther|lutero", "Dieta de Worms"],
+    ["Mundo", "Morre o rei D. Manuel I de Portugal.", "manuel i", "Manuel I de Portugal"],
+    ["Mundo", "Hernán Cortés toma Tenochtitlán, a capital asteca.", "tenochtitlan|aztec|asteca|cortes", "Queda de Tenochtitlán"]
+  ],
+  "1522": [
+    ["Mundo", "Suleiman, o Magnífico, toma Rodes dos Cavaleiros Hospitalários.", "rhodes|rodes", "Cerco de Rodes (1522)"],
+    ["Cultura", "Lutero publica o Novo Testamento em alemão.", "new testament|novo testamento|luther|lutero", "Bíblia de Lutero"],
+    ["Mundo", "Cortés é nomeado governador da Nova Espanha.", "new spain|nova espanha|cortes", "Nova Espanha"],
+    ["Mundo", "Juan Sebastián Elcano volta à Espanha com 18 homens: é a primeira volta ao mundo.", "elcano|circumnavigation|volta ao mundo", "Juan Sebastián Elcano"]
+  ],
+  "1532": [
+    ["Cultura", "Rabelais publica “Pantagruel”.", "rabelais|pantagruel", "Gargântua e Pantagruel"],
+    ["Cultura", "Sai, depois da morte do autor, “O Príncipe”, de Maquiavel.", "prince|principe|machiavelli|maquiavel", "O Príncipe"],
+    ["Mundo", "Pizarro captura o imperador inca Atahualpa em Cajamarca.", "pizarro|atahualpa|cajamarca", "Francisco Pizarro"],
+    ["Brasil", "Martim Afonso de Sousa funda São Vicente, a primeira vila do Brasil.", "sao vicente|martim afonso", "São Vicente (São Paulo)"]
+  ],
+  "1534": [
+    ["Mundo", "Inácio de Loyola e companheiros fazem os votos que dão origem aos jesuítas.", "loyola|jesuit|jesuita", "Companhia de Jesus"],
+    ["Mundo", "Jacques Cartier chega ao Canadá.", "cartier|canada", "Jacques Cartier"],
+    ["Mundo", "Henrique VIII rompe com Roma e se torna chefe da Igreja da Inglaterra.", "act of supremacy|supremacia|henry viii|henrique viii", "Ato de Supremacia"],
+    ["Brasil", "Dom João III divide o Brasil em capitanias hereditárias.", "capitanias|captaincies", "Capitanias do Brasil"]
+  ],
+  "1543": [
+    ["Mundo", "Henrique VIII se casa com Catarina Parr, sua sexta e última mulher.", "catherine parr|catarina parr", "Catarina Parr"],
+    ["Curiosidade", "Portugueses chegam ao Japão, em Tanegashima, e levam o arcabuz.", "tanegashima|japan|japao", "Nanban"],
+    ["Ciência", "Vesálio publica o atlas de anatomia “De humani corporis fabrica”.", "vesalius|vesalio|fabrica", "Andreas Vesalius"],
+    ["Ciência", "Copérnico publica, no ano em que morre, o livro que põe o Sol no centro.", "copernic|revolutionibus", "Nicolau Copérnico"]
+  ],
+  "1545": [
+    ["Curiosidade", "Os espanhóis acham a montanha de prata de Potosí, na Bolívia.", "potosi", "Potosí"],
+    ["Ciência", "Cardano publica a “Ars Magna”, com a solução das equações cúbicas.", "cardano|ars magna", "Gerolamo Cardano"],
+    ["Mundo", "Começa o Concílio de Trento, a resposta católica à Reforma.", "trent|trento", "Concílio de Trento"],
+    ["Mundo", "Afunda o Mary Rose, navio de Henrique VIII, diante do rei.", "mary rose", "Mary Rose"]
+  ],
+  "1549": [
+    ["Cultura", "Joachim du Bellay publica a “Defesa e Ilustração da Língua Francesa”.", "du bellay", "Joachim du Bellay"],
+    ["Mundo", "A Inglaterra adota o “Livro de Oração Comum”, em inglês.", "common prayer|oracao comum", "Livro de Oração Comum"],
+    ["Curiosidade", "O jesuíta Francisco Xavier chega ao Japão.", "xavier|francis xavier|japan|japao", "Francisco Xavier"],
+    ["Brasil", "Chegam ao Brasil os primeiros jesuítas, com Manuel da Nóbrega.", "nobrega|jesuit|jesuita", "Manuel da Nóbrega"],
+    ["Brasil", "Tomé de Sousa funda Salvador, a primeira capital do Brasil.", "salvador|tome de sousa", "Salvador (Bahia)"]
+  ],
+  "1554": [
+    ["Cultura", "Sai sem autor “Lazarilho de Tormes”, o primeiro romance picaresco.", "lazarillo|lazarilho", "Lazarilho de Tormes"],
+    ["Mundo", "Lady Jane Grey, rainha por nove dias, é decapitada.", "jane grey", "Joana Grey"],
+    ["Mundo", "Maria I da Inglaterra se casa com o futuro Filipe II da Espanha.", "mary i|maria i|philip|filipe", "Maria I de Inglaterra"],
+    ["Brasil", "Os jesuítas Nóbrega e Anchieta fundam o colégio de onde nasce São Paulo.", "sao paulo|anchieta|nobrega", "Fundação de São Paulo"]
+  ],
+  "1555": [
+    ["Mundo", "A Paz de Augsburgo deixa cada príncipe alemão escolher a religião das suas terras.", "augsburg|augsburgo", "Paz de Augsburgo"],
+    ["Curiosidade", "Nostradamus publica as primeiras “Profecias”.", "nostradamus", "Nostradamus"],
+    ["Mundo", "Carlos V começa a abdicar e divide o império.", "abdicat|charles v|carlos v", "Carlos V do Sacro Império Romano-Germânico"],
+    ["Brasil", "Villegaignon funda a França Antártica, na baía de Guanabara.", "villegaignon|franca antartica|france antarctique", "França Antártica"]
+  ],
+  "1558": [
+    ["Mundo", "A Inglaterra perde Calais, seu último pedaço da França.", "calais", "Cerco de Calais (1558)"],
+    ["Brasil", "Mem de Sá assume o governo-geral do Brasil.", "mem de sa", "Mem de Sá"],
+    ["Mundo", "Morre Maria I, a “Bloody Mary”.", "mary i|maria i|bloody mary", "Maria I de Inglaterra"],
+    ["Mundo", "Elizabeth I se torna rainha da Inglaterra.", "elizabeth|isabel", "Isabel I de Inglaterra"]
+  ],
+  "1564": [
+    ["Mundo", "Morre João Calvino, em Genebra.", "calvin|calvino", "João Calvino"],
+    ["Cultura", "Morre Michelangelo, em Roma.", "michelangelo", "Michelangelo"],
+    ["Ciência", "Nasce Galileu Galilei, em Pisa.", "galileo|galileu", "Galileu Galilei"],
+    ["Cultura", "Nasce William Shakespeare, em Stratford-upon-Avon.", "shakespeare", "William Shakespeare"]
+  ],
   "1565": [
     ["Mundo", "A Batalha de Talikota destrói o Império Vijayanagara, na Índia.", "talikota", "Batalha de Talikota"],
     ["Curiosidade", "Os espanhóis fundam Santo Agostinho, na Flórida, a cidade mais antiga dos EUA.", "augustine|agostinho", "Pedro Menéndez de Avilés"],
@@ -18,6 +107,73 @@
     ["Cultura", "Pieter Bruegel pinta “Caçadores na Neve”.", "bruegel|hunters in the snow", "Caçadores na Neve"],
     ["Brasil", "Estácio de Sá funda a cidade de São Sebastião do Rio de Janeiro.", "estacio|rio de janeiro", "Estácio de Sá"]
   ],
+  "1567": [
+    ["Mundo", "Maria Stuart é obrigada a abdicar do trono da Escócia.", "mary queen of scots|maria stuart", "Maria I da Escócia"],
+    ["Brasil", "Estácio de Sá morre de uma flechada na luta contra franceses e tamoios.", "estacio", "Estácio de Sá"],
+    ["Brasil", "Mem de Sá expulsa os franceses e muda o Rio para o Morro do Castelo.", "mem de sa|morro do castelo|castelo", "Morro do Castelo"],
+    ["Mundo", "O duque de Alba chega a Flandres para esmagar a revolta protestante.", "alba|alva", "Fernando Álvarez de Toledo, 3.º Duque de Alba"]
+  ],
+  "1572": [
+    ["Mundo", "Os rebeldes holandeses tomam Brielle e a revolta contra a Espanha se espalha.", "brielle|den briel", "Captura de Brielle"],
+    ["Ciência", "Tycho Brahe vê uma “estrela nova” em Cassiopeia.", "tycho|supernova|cassiopeia", "SN 1572"],
+    ["Mundo", "O massacre da Noite de São Bartolomeu mata milhares de protestantes em Paris.", "bartholomew|bartolomeu", "Massacre da noite de São Bartolomeu"],
+    ["Cultura", "Camões publica “Os Lusíadas”.", "lusiadas|lusiads|camoes", "Os Lusíadas"]
+  ],
+  "1578": [
+    ["Curiosidade", "São descobertas as catacumbas de Roma, esquecidas por séculos.", "catacomb|catacumba", "Catacumbas de Roma"],
+    ["Cultura", "Nasce William Harvey, que descobrirá a circulação do sangue.", "harvey", "William Harvey"],
+    ["Brasil", "Com o rei morto, o velho cardeal D. Henrique assume Portugal.", "cardinal henry|cardeal|henrique", "Henrique I de Portugal"],
+    ["Mundo", "O rei D. Sebastião desaparece na Batalha de Alcácer-Quibir, no Marrocos.", "alcacer|ksar|sebastiao|sebastian", "Batalha de Alcácer-Quibir"]
+  ],
+  "1580": [
+    ["Cultura", "Montaigne publica a primeira edição dos “Ensaios”.", "montaigne|essais|ensaios", "Ensaios (Montaigne)"],
+    ["Mundo", "Francis Drake volta à Inglaterra depois de dar a volta ao mundo.", "drake", "Francis Drake"],
+    ["Cultura", "Morre Luís de Camões, em Lisboa.", "camoes|camoens", "Luís de Camões"],
+    ["Brasil", "Filipe II da Espanha se torna rei de Portugal: começa a União Ibérica.", "iberian union|uniao iberica|philip ii|filipe ii", "União Ibérica"]
+  ],
+  "1582": [
+    ["Curiosidade", "Santa Teresa d’Ávila morre na noite em que o calendário pula dez dias.", "gregorian|gregoriano", "Calendário gregoriano"],
+    ["Mundo", "Matteo Ricci chega à China.", "matteo ricci", "Matteo Ricci"],
+    ["Mundo", "O senhor da guerra Oda Nobunaga morre no Japão, traído por um general.", "nobunaga", "Oda Nobunaga"],
+    ["Ciência", "O papa Gregório XIII cria o calendário que usamos até hoje.", "gregorian|gregoriano", "Calendário gregoriano"]
+  ],
+  "1588": [
+    ["Mundo", "O rei Henrique III da França manda matar o duque de Guise.", "guise", "Henrique I, Duque de Guise"],
+    ["Cultura", "Montaigne publica a edição dos “Ensaios” com o terceiro livro.", "montaigne|essais|ensaios", "Ensaios (Montaigne)"],
+    ["Cultura", "Nasce Thomas Hobbes, prematuro, dizem, pelo medo da invasão espanhola.", "hobbes", "Thomas Hobbes"],
+    ["Mundo", "A “Armada Invencível” espanhola fracassa na tentativa de invadir a Inglaterra.", "armada", "Armada Espanhola"]
+  ],
+  "1600": [
+    ["Ciência", "Giordano Bruno é queimado em Roma por heresia.", "bruno", "Giordano Bruno"],
+    ["Mundo", "Na Batalha de Sekigahara, Tokugawa Ieyasu fica com o Japão.", "sekigahara|tokugawa", "Batalha de Sekigahara"],
+    ["Música", "Estreia em Florença “Eurídice”, a ópera mais antiga que sobreviveu.", "euridice|peri", "Euridice (Peri)"],
+    ["Ciência", "William Gilbert publica “De Magnete”: a Terra é um grande ímã.", "gilbert|de magnete", "William Gilbert"],
+    ["Mundo", "É fundada a Companhia Britânica das Índias Orientais.", "east india company|indias orientais", "Companhia Britânica das Índias Orientais"]
+  ],
+  "1605": [
+    ["Mundo", "Morre Akbar, o grande imperador mogol da Índia.", "akbar|mughal|mogol", "Akbar"],
+    ["Curiosidade", "Sai em Estrasburgo o “Relation”, considerado o primeiro jornal impresso.", "relation|strasbourg|estrasburgo|newspaper|jornal", "Relation aller Fürnemmen und gedenckwürdigen Historien"],
+    ["Curiosidade", "Guy Fawkes é preso nos porões do Parlamento: a Conspiração da Pólvora.", "gunpowder plot|polvora|fawkes", "Conspiração da Pólvora"],
+    ["Cultura", "Cervantes publica a primeira parte de “Dom Quixote”.", "quixote|cervantes", "Dom Quixote"]
+  ],
+  "1607": [
+    ["Música", "Monteverdi estreia “Orfeu”, em Mântua.", "orfeo|orfeu|monteverdi", "L'Orfeo"],
+    ["Mundo", "Os ingleses fundam Jamestown, a primeira colônia permanente na América do Norte.", "jamestown", "Jamestown (Virgínia)"],
+    ["Curiosidade", "A indígena Pocahontas salva John Smith, diz a lenda.", "pocahontas|john smith", "Pocahontas"],
+    ["Mundo", "Na “Fuga dos Condes”, os chefes gaélicos deixam a Irlanda.", "flight of the earls|fuga dos condes", "Fuga dos Condes"]
+  ],
+  "1610": [
+    ["Mundo", "O rei Henrique IV da França é assassinado em Paris.", "henry iv|henrique iv|ravaillac", "Henrique IV de França"],
+    ["Cultura", "Morre Caravaggio.", "caravaggio", "Caravaggio"],
+    ["Curiosidade", "Henry Hudson parte na viagem em que achará a baía que leva seu nome.", "hudson", "Henry Hudson"],
+    ["Ciência", "Galileu descobre quatro luas de Júpiter e publica o “Mensageiro das Estrelas”.", "galile|jupiter|sidereus", "Sidereus Nuncius"]
+  ],
+  "1611": [
+    ["Cultura", "“A Tempestade”, de Shakespeare, é encenada na corte.", "tempest|tempestade", "A Tempestade"],
+    ["Ciência", "Kepler descreve o floco de neve de seis pontas.", "kepler|snowflake|floco", "Johannes Kepler"],
+    ["Mundo", "Gustavo Adolfo se torna rei da Suécia.", "gustavus adolphus|gustavo adolfo", "Gustavo II Adolfo da Suécia"],
+    ["Cultura", "Sai a Bíblia do Rei Jaime, em inglês.", "king james|rei jaime", "Bíblia King James"]
+  ],
   "1616": [
     ["Mundo", "O navegador holandês Dirk Hartog desembarca na costa oeste da Austrália.", "hartog", "Dirk Hartog"],
     ["Curiosidade", "A indígena Pocahontas visita a Inglaterra e é recebida na corte.", "pocahontas", "Pocahontas"],
@@ -25,6 +181,54 @@
     ["Brasil", "Os portugueses fundam o Forte do Presépio, origem de Belém do Pará.", "belem|presepio", "Belém (Pará)"],
     ["Cultura", "Morre Miguel de Cervantes, autor de “Dom Quixote”.", "cervantes", "Miguel de Cervantes"],
     ["Cultura", "Morre William Shakespeare.", "shakespeare", "William Shakespeare"]
+  ],
+  "1618": [
+    ["Ciência", "Kepler publica a terceira lei do movimento dos planetas.", "kepler|third law|terceira lei", "Leis de Kepler"],
+    ["Mundo", "Sir Walter Raleigh é decapitado em Londres.", "raleigh", "Walter Raleigh"],
+    ["Brasil", "Ambrósio Fernandes Brandão escreve os “Diálogos das Grandezas do Brasil”.", "dialogos das grandezas", "Diálogos das Grandezas do Brasil"],
+    ["Mundo", "Protestantes jogam representantes do imperador pela janela em Praga: começa a Guerra dos Trinta Anos.", "defenestration|defenestracao|thirty years|trinta anos", "Defenestração de Praga"]
+  ],
+  "1620": [
+    ["Ciência", "Cornelis Drebbel testa um barco que navega submerso no Tâmisa.", "drebbel|submarine|submarino", "Cornelis Drebbel"],
+    ["Mundo", "A Batalha da Montanha Branca esmaga a revolta da Boêmia.", "white mountain|montanha branca", "Batalha da Montanha Branca"],
+    ["Ciência", "Francis Bacon publica o “Novum Organum”.", "novum organum|bacon", "Novum Organum"],
+    ["Mundo", "O Mayflower leva os “peregrinos” à América do Norte.", "mayflower|pilgrim|peregrinos", "Mayflower"]
+  ],
+  "1630": [
+    ["Ciência", "Morre Johannes Kepler.", "kepler", "Johannes Kepler"],
+    ["Mundo", "Gustavo Adolfo da Suécia entra na Guerra dos Trinta Anos.", "gustavus adolphus|gustavo adolfo", "Gustavo II Adolfo da Suécia"],
+    ["Mundo", "Puritanos ingleses fundam Boston.", "boston", "Boston"],
+    ["Brasil", "Os holandeses tomam Olinda e Recife.", "olinda|recife|dutch|holandes", "Brasil holandês"]
+  ],
+  "1637": [
+    ["Curiosidade", "Estoura na Holanda a bolha das tulipas.", "tulip|tulipa", "Mania das tulipas"],
+    ["Ciência", "Descartes publica o “Discurso do Método”: “penso, logo existo”.", "descartes|discourse on|discurso do metodo", "Discurso sobre o Método"],
+    ["Mundo", "Cristãos japoneses se rebelam em Shimabara.", "shimabara", "Rebelião de Shimabara"],
+    ["Brasil", "Maurício de Nassau chega a Pernambuco para governar o Brasil holandês.", "nassau|maurice|mauricio", "Maurício de Nassau"]
+  ],
+  "1640": [
+    ["Mundo", "A Catalunha se revolta contra a Espanha, na Guerra dos Segadores.", "reapers|segadores|catalonia|catalunha", "Guerra dos Segadores"],
+    ["Brasil", "Na Bahia, o padre Antônio Vieira prega o sermão pelo sucesso das armas de Portugal contra as de Holanda.", "vieira", "Padre António Vieira"],
+    ["Cultura", "Morre Rubens.", "rubens", "Peter Paul Rubens"],
+    ["Mundo", "A Restauração: D. João IV é aclamado e Portugal se separa da Espanha.", "restauracao|restoration|joao iv|braganca", "Restauração da Independência"]
+  ],
+  "1642": [
+    ["Cultura", "Rembrandt pinta “A Ronda Noturna”.", "night watch|ronda noturna|rembrandt", "A Ronda Noturna"],
+    ["Mundo", "Abel Tasman chega à Tasmânia e à Nova Zelândia.", "tasman", "Abel Tasman"],
+    ["Mundo", "Começa a guerra civil inglesa.", "english civil war|guerra civil inglesa", "Guerra Civil Inglesa"],
+    ["Ciência", "Morre Galileu e nasce Isaac Newton.", "galile|newton", "Isaac Newton"]
+  ],
+  "1648": [
+    ["Mundo", "Começa na França a revolta da Fronda.", "fronde|fronda", "Fronda"],
+    ["Mundo", "A Paz de Vestfália termina a Guerra dos Trinta Anos.", "westphalia|vestfalia", "Paz de Vestfália"],
+    ["Mundo", "A Espanha reconhece a independência dos Países Baixos.", "munster|dutch|netherlands|paises baixos", "Paz de Münster"],
+    ["Brasil", "Na primeira Batalha dos Guararapes, os luso-brasileiros vencem os holandeses.", "guararapes", "Batalhas dos Guararapes"]
+  ],
+  "1649": [
+    ["Brasil", "É criada a Companhia Geral do Comércio do Brasil, para os comboios do açúcar.", "companhia geral|commerce", "Companhia Geral do Comércio do Brasil"],
+    ["Brasil", "Na segunda Batalha dos Guararapes, os holandeses são vencidos de novo.", "guararapes", "Batalhas dos Guararapes"],
+    ["Mundo", "Cromwell massacra a guarnição de Drogheda, na Irlanda.", "drogheda|cromwell", "Cerco de Drogheda"],
+    ["Mundo", "O rei Carlos I da Inglaterra é decapitado.", "charles i|carlos i", "Carlos I de Inglaterra"]
   ],
   "1654": [
     ["Mundo", "Pelo tratado de Pereiaslav, os cossacos da Ucrânia passam para o lado do czar russo.", "pereya|pereia|pereiaslav", "Tratado de Pereiaslav"],
@@ -43,6 +247,30 @@
     ["Ciência", "Isaac Newton usa um prisma para separar a luz branca nas cores do arco-íris.", "newton|prism", "Isaac Newton"],
     ["Mundo", "O Grande Incêndio destrói boa parte de Londres.", "great fire|grande incendio", "Grande Incêndio de Londres"]
   ],
+  "1683": [
+    ["Música", "Nasce o compositor Jean-Philippe Rameau.", "rameau", "Jean-Philippe Rameau"],
+    ["Mundo", "A dinastia Qing toma Taiwan.", "taiwan|qing|formosa", "Taiwan sob domínio Qing"],
+    ["Curiosidade", "Diz a lenda que o croissant nasce em Viena para celebrar a vitória sobre os turcos.", "croissant", "Croissant"],
+    ["Mundo", "O rei polonês Jan Sobieski salva Viena do cerco otomano.", "vienna|viena|sobieski", "Batalha de Viena"]
+  ],
+  "1687": [
+    ["Música", "Lully morre depois de ferir o pé com o bastão de reger.", "lully", "Jean-Baptiste Lully"],
+    ["Curiosidade", "O explorador La Salle é assassinado pelos próprios homens no Texas.", "la salle", "René-Robert Cavelier de La Salle"],
+    ["Mundo", "Um tiro de canhão veneziano explode o Partenon, usado como paiol pelos turcos.", "parthenon|partenon", "Partenon"],
+    ["Ciência", "Newton publica os “Principia”, com a lei da gravitação universal.", "newton|principia", "Philosophiæ Naturalis Principia Mathematica"]
+  ],
+  "1688": [
+    ["Cultura", "Morre John Bunyan, autor de “O Peregrino”.", "bunyan", "John Bunyan"],
+    ["Mundo", "Começa a Guerra dos Nove Anos, contra Luís XIV.", "nine years|nove anos", "Guerra dos Nove Anos"],
+    ["Mundo", "A “Revolução Gloriosa” tira Jaime II do trono inglês.", "glorious revolution|revolucao gloriosa", "Revolução Gloriosa"],
+    ["Curiosidade", "Edward Lloyd abre o café que dará origem à seguradora Lloyd’s de Londres.", "lloyd", "Lloyd's of London"]
+  ],
+  "1694": [
+    ["Cultura", "Nasce Voltaire, em Paris.", "voltaire", "Voltaire"],
+    ["Mundo", "Morre a rainha Maria II da Inglaterra.", "mary ii|maria ii", "Maria II de Inglaterra"],
+    ["Mundo", "É fundado o Banco da Inglaterra.", "bank of england|banco da inglaterra", "Banco da Inglaterra"],
+    ["Brasil", "Cai a Serra da Barriga: o quilombo dos Palmares é destruído.", "palmares", "Quilombo dos Palmares"]
+  ],
   "1695": [
     ["Mundo", "Fundado o Banco da Escócia.", "bank of scotland|banco da escocia", "Bank of Scotland"],
     ["Cultura", "Morre no México a poeta e freira Sor Juana Inés de la Cruz.", "juana", "Juana Inés de la Cruz"],
@@ -50,6 +278,19 @@
     ["Música", "Morre o compositor inglês Henry Purcell.", "purcell", "Henry Purcell"],
     ["Cultura", "Morre Jean de La Fontaine, o autor das fábulas.", "la fontaine", "Jean de La Fontaine"],
     ["Brasil", "Zumbi, líder do Quilombo dos Palmares, é morto.", "zumbi|palmares", "Zumbi dos Palmares"]
+  ],
+  "1711": [
+    ["Cultura", "Nasce o filósofo David Hume, em Edimburgo.", "hume", "David Hume"],
+    ["Brasil", "Antonil publica “Cultura e Opulência do Brasil”, logo recolhido pela Coroa.", "antonil", "André João Antonil"],
+    ["Brasil", "Vila Rica, a futura Ouro Preto, ganha o título de vila.", "vila rica|ouro preto", "Ouro Preto"],
+    ["Brasil", "São Paulo é elevada à categoria de cidade.", "sao paulo", "São Paulo"],
+    ["Brasil", "O corsário francês Duguay-Trouin toma o Rio de Janeiro e exige resgate.", "duguay|trouin", "René Duguay-Trouin"]
+  ],
+  "1750": [
+    ["Curiosidade", "É aberta a ponte de Westminster, em Londres.", "westminster bridge|ponte de westminster", "Ponte de Westminster"],
+    ["Brasil", "Morre D. João V; com D. José I, o Marquês de Pombal entra no governo.", "joao v|jose i|pombal", "José I de Portugal"],
+    ["Brasil", "O Tratado de Madri redesenha as fronteiras entre as terras de Portugal e Espanha na América.", "madrid|madri", "Tratado de Madrid (1750)"],
+    ["Música", "Morre Johann Sebastian Bach, em Leipzig.", "bach", "Johann Sebastian Bach"]
   ],
   "1755": [
     ["Cultura", "Samuel Johnson publica o seu dicionário da língua inglesa.", "johnson|dictionary|dicionario", "Samuel Johnson"],
@@ -59,12 +300,31 @@
     ["Mundo", "Nasce Maria Antonieta, futura rainha da França.", "marie antoinette|maria antonieta", "Maria Antonieta"],
     ["Mundo", "Um terremoto seguido de tsunami destrói Lisboa.", "lisbon|lisboa", "Sismo de Lisboa de 1755"]
   ],
+  "1756": [
+    ["Brasil", "O guarani Sepé Tiaraju morre lutando contra espanhóis e portugueses nas Missões.", "sepe|tiaraju|guarani", "Sepé Tiaraju"],
+    ["Curiosidade", "Prisioneiros britânicos morrem sufocados no “Buraco Negro de Calcutá”.", "black hole of calcutta|calcuta|calcutta", "Buraco Negro de Calcutá"],
+    ["Mundo", "Começa a Guerra dos Sete Anos.", "seven years|sete anos", "Guerra dos Sete Anos"],
+    ["Música", "Nasce Wolfgang Amadeus Mozart, em Salzburgo.", "mozart", "Wolfgang Amadeus Mozart"]
+  ],
   "1763": [
     ["Ciência", "É publicado, depois da morte do autor, o teorema de Bayes.", "bayes", "Teorema de Bayes"],
     ["Mundo", "Começa a rebelião do chefe indígena Pontiac contra os britânicos.", "pontiac", "Guerra de Pontiac"],
     ["Música", "O menino Mozart, com 7 anos, sai em turnê pela Europa com a família.", "mozart", "Wolfgang Amadeus Mozart"],
     ["Mundo", "O Tratado de Paris encerra a Guerra dos Sete Anos.", "treaty of paris|tratado de paris|seven years|sete anos", "Guerra dos Sete Anos"],
     ["Brasil", "A capital do Brasil passa de Salvador para o Rio de Janeiro.", "rio de janeiro|capital", "Rio de Janeiro"]
+  ],
+  "1769": [
+    ["Ciência", "Richard Arkwright patenteia a máquina de fiar movida a água.", "arkwright|water frame", "Richard Arkwright"],
+    ["Ciência", "James Cook observa do Taiti a passagem de Vênus diante do Sol.", "transit of venus|transito de venus|cook|tahiti|taiti", "Trânsito de Vênus"],
+    ["Ciência", "James Watt patenteia sua máquina a vapor melhorada.", "watt|steam|vapor", "James Watt"],
+    ["Mundo", "Nascem Napoleão Bonaparte, na Córsega, e o duque de Wellington, que o derrotaria.", "napoleon|napoleao|wellington", "Napoleão Bonaparte"]
+  ],
+  "1770": [
+    ["Cultura", "Nascem o filósofo Hegel e o poeta Wordsworth.", "hegel|wordsworth", "Georg Wilhelm Friedrich Hegel"],
+    ["Mundo", "Maria Antonieta se casa com o futuro Luís XVI.", "marie antoinette|maria antonieta", "Maria Antonieta"],
+    ["Mundo", "Soldados britânicos matam cinco colonos no Massacre de Boston.", "boston massacre|massacre de boston", "Massacre de Boston"],
+    ["Mundo", "James Cook chega à costa leste da Austrália.", "cook|botany bay|australia", "James Cook"],
+    ["Música", "Nasce Ludwig van Beethoven, em Bonn.", "beethoven", "Ludwig van Beethoven"]
   ],
   "1776": [
     ["Mundo", "Os espanhóis fundam a missão de São Francisco, na Califórnia.", "san francisco|sao francisco", "São Francisco (Califórnia)"],
@@ -76,6 +336,12 @@
     ["Mundo", "George Washington atravessa o rio Delaware numa noite de Natal.", "delaware", "Batalha de Trenton"],
     ["Mundo", "As treze colônias declaram independência da Grã-Bretanha.", "independence|independencia", "Declaração de Independência dos Estados Unidos"]
   ],
+  "1783": [
+    ["Curiosidade", "A erupção do Laki, na Islândia, espalha uma névoa venenosa pela Europa.", "laki", "Laki"],
+    ["Mundo", "Nasce Simón Bolívar, em Caracas.", "bolivar", "Simón Bolívar"],
+    ["Mundo", "No Tratado de Paris, o Reino Unido reconhece a independência dos EUA.", "treaty of paris|tratado de paris", "Tratado de Paris (1783)"],
+    ["Ciência", "Os irmãos Montgolfier levam os primeiros passageiros humanos num balão de ar quente.", "montgolfier|balloon|balao", "Irmãos Montgolfier"]
+  ],
   "1789": [
     ["Ciência", "Lavoisier publica o seu “Tratado Elementar de Química”.", "lavoisier", "Antoine Lavoisier"],
     ["Curiosidade", "Motim no navio britânico HMS Bounty.", "bounty", "HMS Bounty"],
@@ -84,6 +350,13 @@
     ["Mundo", "Os deputados franceses fazem o Juramento do Jogo da Pela.", "tennis court|jogo da pela|jeu de paume", "Juramento do Jogo da Péla"],
     ["Mundo", "A França aprova a Declaração dos Direitos do Homem e do Cidadão.", "rights of man|direitos do homem", "Declaração dos Direitos do Homem e do Cidadão"],
     ["Mundo", "O povo de Paris toma a Bastilha.", "bastil", "Queda da Bastilha"]
+  ],
+  "1791": [
+    ["Cultura", "Olympe de Gouges publica a “Declaração dos Direitos da Mulher e da Cidadã”.", "gouges", "Olympe de Gouges"],
+    ["Mundo", "Os EUA ratificam as dez primeiras emendas, a Declaração de Direitos.", "bill of rights", "Declaração de Direitos dos Estados Unidos"],
+    ["Mundo", "Luís XVI tenta fugir da França e é preso em Varennes.", "varennes", "Fuga de Varennes"],
+    ["Mundo", "Começa a revolta dos escravizados no Haiti.", "haiti|saint-domingue|haitian", "Revolução Haitiana"],
+    ["Música", "Mozart estreia “A Flauta Mágica” e morre em Viena semanas depois.", "mozart|magic flute|flauta magica", "Wolfgang Amadeus Mozart"]
   ],
   "1792": [
     ["Mundo", "Os franceses vencem os prussianos na Batalha de Valmy.", "valmy", "Batalha de Valmy"],
@@ -102,6 +375,13 @@
     ["Curiosidade", "Soldados franceses acham no Egito a Pedra de Roseta.", "rosetta|roseta", "Pedra de Roseta"],
     ["Mundo", "Napoleão dá o golpe do 18 Brumário e chega ao poder.", "brumaire|brumario", "Golpe de 18 de Brumário"]
   ],
+  "1803": [
+    ["Mundo", "O irlandês Robert Emmet lidera um levante em Dublin e é enforcado.", "emmet", "Robert Emmet"],
+    ["Ciência", "John Dalton apresenta a teoria atômica.", "dalton|atomic|atomica", "John Dalton"],
+    ["Música", "Nasce Hector Berlioz.", "berlioz", "Hector Berlioz"],
+    ["Mundo", "A paz de Amiens acaba e o Reino Unido volta à guerra contra Napoleão.", "amiens", "Tratado de Amiens"],
+    ["Mundo", "Os EUA compram a Louisiana da França e dobram de tamanho.", "louisiana", "Compra da Luisiana"]
+  ],
   "1804": [
     ["Cultura", "Morre o filósofo Immanuel Kant.", "kant", "Immanuel Kant"],
     ["Curiosidade", "Alexander Hamilton morre num duelo com o vice-presidente americano.", "hamilton|burr", "Duelo Burr–Hamilton"],
@@ -110,6 +390,22 @@
     ["Mundo", "A França adota o Código Civil de Napoleão.", "civil code|codigo civil|napoleonic code|codigo napoleonico", "Código Napoleônico"],
     ["Mundo", "O Haiti fica independente: é a primeira república negra.", "haiti", "Revolução Haitiana"],
     ["Mundo", "Napoleão se coroa imperador dos franceses.", "napoleon|napoleao", "Napoleão Bonaparte"]
+  ],
+  "1805": [
+    ["Curiosidade", "A expedição de Lewis e Clark chega ao Pacífico.", "lewis and clark|lewis e clark", "Expedição de Lewis e Clark"],
+    ["Cultura", "Nasce Hans Christian Andersen, em Odense.", "andersen", "Hans Christian Andersen"],
+    ["Música", "Beethoven estreia “Fidelio”, sua única ópera, em Viena ocupada pelos franceses.", "fidelio", "Fidelio"],
+    ["Mundo", "Napoleão é coroado rei da Itália, em Milão.", "king of italy|rei da italia", "Reino da Itália (1805–1814)"],
+    ["Mundo", "Napoleão vence russos e austríacos em Austerlitz.", "austerlitz", "Batalha de Austerlitz"],
+    ["Mundo", "Nelson vence em Trafalgar e morre na batalha.", "trafalgar|nelson", "Batalha de Trafalgar"]
+  ],
+  "1807": [
+    ["Ciência", "Humphry Davy isola o sódio e o potássio.", "davy|sodium|sodio|potassium|potassio", "Humphry Davy"],
+    ["Cultura", "Hegel publica a “Fenomenologia do Espírito”.", "phenomenology|fenomenologia|hegel", "Fenomenologia do Espírito"],
+    ["Mundo", "Napoleão e o czar Alexandre I assinam a paz de Tilsit, numa balsa.", "tilsit", "Tratados de Tilsit"],
+    ["Ciência", "O barco a vapor de Robert Fulton sobe o rio Hudson.", "fulton|clermont|steamboat", "Robert Fulton"],
+    ["Mundo", "O Reino Unido proíbe o tráfico de escravizados.", "slave trade|trafico", "Lei do Comércio de Escravos de 1807"],
+    ["Brasil", "A família real portuguesa embarca para o Brasil, fugindo de Napoleão.", "familia real|royal family|joao|transfer", "Transferência da corte portuguesa para o Brasil"]
   ],
   "1808": [
     ["Música", "Beethoven estreia a 5ª e a 6ª sinfonias num mesmo concerto.", "beethoven|fifth symphony|quinta sinfonia", "Sinfonia n.º 5 (Beethoven)"],
@@ -120,6 +416,13 @@
     ["Brasil", "D. João abre os portos do Brasil às nações amigas.", "portos|ports", "Decreto de Abertura dos Portos às Nações Amigas"],
     ["Brasil", "A família real portuguesa desembarca no Brasil.", "royal family|familia real|court|corte", "Transferência da corte portuguesa para o Brasil"]
   ],
+  "1812": [
+    ["Mundo", "A Espanha ganha sua primeira Constituição, em Cádis.", "cadiz|cadis", "Constituição espanhola de 1812"],
+    ["Mundo", "Os EUA declaram guerra ao Reino Unido.", "war of 1812|guerra anglo-americana", "Guerra Anglo-Americana de 1812"],
+    ["Cultura", "Os irmãos Grimm publicam o primeiro volume dos seus contos.", "grimm", "Irmãos Grimm"],
+    ["Cultura", "Nasce Charles Dickens.", "dickens", "Charles Dickens"],
+    ["Mundo", "Napoleão invade a Rússia, entra em Moscou em chamas e recua no inverno.", "russia|moscow|moscou|napoleon|napoleao", "Invasão francesa da Rússia"]
+  ],
   "1815": [
     ["Ciência", "O vulcão Tambora explode na Indonésia, na maior erupção da história registrada.", "tambora", "Monte Tambora"],
     ["Ciência", "Nasce Ada Lovelace, pioneira da programação.", "lovelace", "Ada Lovelace"],
@@ -129,12 +432,29 @@
     ["Mundo", "Napoleão é exilado na ilha de Santa Helena.", "saint helena|santa helena", "Santa Helena (território)"],
     ["Mundo", "Napoleão é derrotado em Waterloo.", "waterloo", "Batalha de Waterloo"]
   ],
+  "1816": [
+    ["Ciência", "René Laennec inventa o estetoscópio.", "laennec|stethoscope|estetoscopio", "Estetoscópio"],
+    ["Brasil", "Chega ao Rio a Missão Artística Francesa, com Debret e Taunay.", "missao artistica|debret", "Missão Artística Francesa"],
+    ["Brasil", "Morre D. Maria I e D. João VI se torna rei.", "maria i|joao vi", "João VI de Portugal"],
+    ["Mundo", "A Argentina declara a independência, em Tucumán.", "argentin|tucuman", "Independência da Argentina"],
+    ["Cultura", "Numa noite de tempestade na Suíça, Mary Shelley começa a escrever “Frankenstein”.", "frankenstein|shelley|diodati", "Frankenstein"],
+    ["Música", "Rossini estreia “O Barbeiro de Sevilha”, em Roma.", "barber of seville|barbeiro de sevilha|rossini", "O Barbeiro de Sevilha"],
+    ["Curiosidade", "É o “ano sem verão”: neva em junho nos EUA, depois da erupção do Tambora.", "year without a summer|ano sem verao|tambora", "Ano sem verão"]
+  ],
   "1817": [
     ["Cultura", "David Ricardo publica “Princípios de Economia Política e Tributação”.", "ricardo", "David Ricardo"],
     ["Curiosidade", "O alemão Karl Drais apresenta a draisiana, a avó da bicicleta.", "drais|dandy|velocipede|laufmaschine", "Draisiana"],
     ["Cultura", "Morre Jane Austen.", "austen", "Jane Austen"],
     ["Brasil", "A arquiduquesa Leopoldina chega ao Rio para se casar com D. Pedro.", "leopoldina", "Maria Leopoldina da Áustria"],
     ["Brasil", "A Revolução Pernambucana proclama uma república no Recife.", "pernambuc", "Revolução Pernambucana"]
+  ],
+  "1821": [
+    ["Ciência", "Faraday faz um fio girar com eletricidade e ímã, o avô do motor elétrico.", "faraday|motor", "Michael Faraday"],
+    ["Cultura", "Nascem Dostoiévski, Flaubert e Baudelaire.", "dostoevsk|flaubert|baudelaire", "Fiódor Dostoiévski"],
+    ["Mundo", "Começa a guerra de independência da Grécia.", "greek|grega|grecia", "Guerra de Independência da Grécia"],
+    ["Mundo", "México e Peru se tornam independentes da Espanha.", "mexico|peru", "Independência do México"],
+    ["Brasil", "D. João VI volta a Portugal e deixa D. Pedro como príncipe regente.", "joao vi|pedro|regente", "João VI de Portugal"],
+    ["Mundo", "Napoleão morre exilado na ilha de Santa Helena.", "napoleon|napoleao|santa helena|saint helena", "Napoleão Bonaparte"]
   ],
   "1822": [
     ["Ciência", "Nasce Louis Pasteur.", "pasteur", "Louis Pasteur"],
@@ -153,6 +473,22 @@
     ["Música", "Beethoven estreia a Nona Sinfonia.", "ninth|nona|9", "Sinfonia n.º 9 (Beethoven)"],
     ["Brasil", "D. Pedro I outorga a primeira Constituição do Brasil.", "constitui", "Constituição brasileira de 1824"]
   ],
+  "1827": [
+    ["Ciência", "Georg Ohm publica a lei que relaciona tensão, corrente e resistência.", "ohm", "Lei de Ohm"],
+    ["Brasil", "Na Batalha do Passo do Rosário, Brasil e Argentina saem sem vencedor claro.", "ituzaingo|passo do rosario", "Batalha do Passo do Rosário"],
+    ["Mundo", "Na Batalha de Navarino, britânicos, franceses e russos afundam a frota otomana.", "navarino", "Batalha de Navarino"],
+    ["Brasil", "Criados os cursos de Direito de São Paulo e de Olinda: o 11 de agosto vira o Dia do Advogado.", "direito|law|largo de sao francisco", "Faculdade de Direito da Universidade de São Paulo"],
+    ["Música", "Morre Ludwig van Beethoven, em Viena.", "beethoven", "Ludwig van Beethoven"]
+  ],
+  "1830": [
+    ["Brasil", "O jornalista Líbero Badaró é assassinado em São Paulo.", "badaro", "Líbero Badaró"],
+    ["Música", "Berlioz estreia a “Sinfonia Fantástica”.", "symphonie fantastique|sinfonia fantastica", "Sinfonia Fantástica"],
+    ["Mundo", "Morre Simón Bolívar.", "bolivar", "Simón Bolívar"],
+    ["Mundo", "A Bélgica se separa dos Países Baixos.", "belgi", "Revolução Belga"],
+    ["Ciência", "Abre a ferrovia Liverpool–Manchester, a primeira de passageiros a vapor.", "liverpool and manchester|liverpool|manchester", "Liverpool and Manchester Railway"],
+    ["Mundo", "A Revolução de Julho, em Paris, derruba Carlos X.", "july revolution|revolucao de julho|charles x|carlos x", "Revolução de Julho"],
+    ["Cultura", "Delacroix pinta “A Liberdade Guiando o Povo”.", "delacroix|liberty leading|liberdade guiando", "A Liberdade Guiando o Povo"]
+  ],
   "1831": [
     ["Mundo", "Leopoldo I se torna o primeiro rei da Bélgica.", "leopold|leopoldo", "Leopoldo I da Bélgica"],
     ["Mundo", "É criada a Legião Estrangeira francesa.", "foreign legion|legiao estrangeira", "Legião Estrangeira Francesa"],
@@ -169,6 +505,14 @@
     ["Brasil", "Começa a Cabanagem, no Pará.", "cabanagem|cabanos", "Cabanagem"],
     ["Brasil", "Começa a Revolução Farroupilha, no Rio Grande do Sul.", "farroupilha|ragamuffin|farrapos", "Revolução Farroupilha"]
   ],
+  "1839": [
+    ["Curiosidade", "Africanos escravizados tomam o navio “Amistad”.", "amistad", "La Amistad"],
+    ["Ciência", "Charles Goodyear descobre a vulcanização da borracha.", "goodyear|vulcaniz", "Charles Goodyear"],
+    ["Brasil", "Garibaldi e os farrapos proclamam a República Juliana, em Laguna.", "juliana|laguna|garibaldi", "República Juliana"],
+    ["Mundo", "Começa a Primeira Guerra do Ópio, entre Reino Unido e China.", "opium|opio", "Primeira Guerra do Ópio"],
+    ["Brasil", "Nasce Machado de Assis, no Morro do Livramento.", "machado", "Machado de Assis"],
+    ["Ciência", "Daguerre apresenta o daguerreótipo e a França dá a fotografia ao mundo.", "daguerre|photograph|fotografia", "Daguerreótipo"]
+  ],
   "1840": [
     ["Mundo", "Britânicos e maoris assinam o Tratado de Waitangi, na Nova Zelândia.", "waitangi", "Tratado de Waitangi"],
     ["Música", "Morre o violinista Niccolò Paganini.", "paganini", "Niccolò Paganini"],
@@ -176,6 +520,14 @@
     ["Curiosidade", "O Reino Unido lança o Penny Black, o primeiro selo postal do mundo.", "penny black", "Penny Black"],
     ["Cultura", "Nasce Claude Monet.", "monet", "Claude Monet"],
     ["Brasil", "Golpe da Maioridade: D. Pedro II é declarado maior de idade aos 14 anos.", "maioridade|majority", "Golpe da Maioridade"]
+  ],
+  "1844": [
+    ["Brasil", "A Tarifa Alves Branco aumenta os impostos sobre importados.", "alves branco", "Tarifa Alves Branco"],
+    ["Curiosidade", "É fundada em Londres a ACM, Associação Cristã de Moços.", "ymca|acm", "Associação Cristã de Moços"],
+    ["Mundo", "A República Dominicana se torna independente do Haiti.", "dominican|dominicana", "Independência da República Dominicana"],
+    ["Cultura", "Nasce Friedrich Nietzsche.", "nietzsche", "Friedrich Nietzsche"],
+    ["Cultura", "Alexandre Dumas publica “Os Três Mosqueteiros”.", "musketeers|mosqueteiros|dumas", "Os Três Mosqueteiros"],
+    ["Ciência", "Samuel Morse manda o primeiro telegrama, de Washington a Baltimore.", "morse|telegra", "Samuel Morse"]
   ],
   "1848": [
     ["Mundo", "A Convenção de Seneca Falls é o marco inicial do feminismo nos EUA.", "seneca falls", "Convenção de Seneca Falls"],
@@ -194,6 +546,31 @@
     ["Mundo", "A Califórnia se torna um estado dos EUA.", "california", "Califórnia"],
     ["Brasil", "A Lei de Terras regula a posse da terra no Brasil.", "lei de terras|land law", "Lei de Terras"],
     ["Brasil", "A Lei Eusébio de Queirós proíbe o tráfico de escravizados para o Brasil.", "eusebio|queiros|queiroz", "Lei Eusébio de Queirós"]
+  ],
+  "1851": [
+    ["Esporte", "A escuna “America” vence a regata que dá nome à America’s Cup.", "america's cup|america", "America's Cup"],
+    ["Curiosidade", "Isaac Singer patenteia sua máquina de costura.", "singer|sewing|costura", "Isaac Singer"],
+    ["Mundo", "Luís Napoleão dá um golpe na França.", "louis napoleon|luis napoleao|coup|golpe", "Golpe de Estado de 2 de dezembro de 1851"],
+    ["Curiosidade", "Sai o primeiro número do “New York Times”.", "new york times", "The New York Times"],
+    ["Música", "Verdi estreia “Rigoletto”, em Veneza.", "rigoletto", "Rigoletto"],
+    ["Curiosidade", "Londres abre a Grande Exposição, no Palácio de Cristal.", "great exhibition|crystal palace|palacio de cristal", "Grande Exposição"],
+    ["Cultura", "Herman Melville publica “Moby Dick”.", "moby|melville", "Moby Dick"]
+  ],
+  "1854": [
+    ["Cultura", "Henry David Thoreau publica “Walden”.", "walden|thoreau", "Walden"],
+    ["Ciência", "John Snow liga o cólera a uma bomba d’água de Londres.", "john snow|cholera|colera", "John Snow"],
+    ["Mundo", "O comodoro Perry obriga o Japão a abrir os portos.", "perry|kanagawa", "Tratado de Kanagawa"],
+    ["Curiosidade", "Florence Nightingale chega aos hospitais da Crimeia.", "nightingale", "Florence Nightingale"],
+    ["Mundo", "A Carga da Brigada Ligeira, na Crimeia, é um desastre para os britânicos.", "light brigade|brigada ligeira|balaclava", "Carga da Brigada Ligeira"],
+    ["Brasil", "Mauá inaugura a primeira ferrovia do Brasil, no Rio.", "maua|railway|ferrovia", "Estrada de Ferro Mauá"]
+  ],
+  "1857": [
+    ["Música", "Nasce Edward Elgar.", "elgar", "Edward Elgar"],
+    ["Mundo", "A Suprema Corte dos EUA nega cidadania aos negros no caso Dred Scott.", "dred scott", "Dred Scott v. Sandford"],
+    ["Curiosidade", "Otis instala o primeiro elevador de passageiros seguro, em Nova York.", "otis|elevator|elevador", "Elisha Otis"],
+    ["Mundo", "Soldados indianos se revoltam contra os britânicos: a Revolta dos Sipaios.", "sepoy|sipaios|indian rebellion", "Rebelião Indiana de 1857"],
+    ["Brasil", "José de Alencar publica “O Guarani”.", "guarani|alencar", "O Guarani"],
+    ["Cultura", "Saem “Madame Bovary”, de Flaubert, e “As Flores do Mal”, de Baudelaire.", "bovary|flowers of evil|flores do mal", "Madame Bovary"]
   ],
   "1859": [
     ["Curiosidade", "O equilibrista Blondin atravessa as Cataratas do Niágara na corda bamba.", "blondin|niagara", "Charles Blondin"],
@@ -214,6 +591,22 @@
     ["Mundo", "Abraham Lincoln toma posse como presidente dos EUA.", "lincoln", "Abraham Lincoln"],
     ["Mundo", "Começa a Guerra Civil Americana.", "civil war|guerra civil|secessao|secession", "Guerra Civil Americana"]
   ],
+  "1863": [
+    ["Brasil", "Na Questão Christie, o Brasil rompe relações com o Reino Unido.", "christie", "Questão Christie"],
+    ["Ciência", "É criado em Genebra o comitê que dará origem à Cruz Vermelha.", "red cross|cruz vermelha", "Comitê Internacional da Cruz Vermelha"],
+    ["Cultura", "O “Almoço na Relva”, de Manet, escandaliza o Salão dos Recusados.", "manet|salon des refuses|recusados", "O Almoço na Relva"],
+    ["Esporte", "Nasce em Londres a Football Association, que escreve as regras do futebol.", "football association", "The Football Association"],
+    ["Curiosidade", "Abre o metrô de Londres, o primeiro do mundo.", "underground|metropolitan railway|metro", "Metropolitan Railway"],
+    ["Mundo", "Lincoln faz o discurso de Gettysburg.", "gettysburg", "Discurso de Gettysburg"]
+  ],
+  "1864": [
+    ["Cultura", "Nasce Toulouse-Lautrec.", "toulouse", "Henri de Toulouse-Lautrec"],
+    ["Ciência", "Maxwell apresenta as equações do eletromagnetismo.", "maxwell", "James Clerk Maxwell"],
+    ["Mundo", "O general Sherman marcha de Atlanta até o mar, queimando tudo.", "sherman", "Marcha para o Mar"],
+    ["Cultura", "Júlio Verne publica “Viagem ao Centro da Terra”.", "center of the earth|centro da terra|verne", "Viagem ao Centro da Terra"],
+    ["Mundo", "É assinada a primeira Convenção de Genebra.", "geneva convention|convencao de genebra", "Convenções de Genebra"],
+    ["Brasil", "O Paraguai aprisiona um navio brasileiro: começa a Guerra do Paraguai.", "paraguay|paraguai", "Guerra do Paraguai"]
+  ],
   "1865": [
     ["Ciência", "Mendel apresenta as leis da hereditariedade com ervilhas.", "mendel", "Gregor Mendel"],
     ["Cultura", "Lewis Carroll publica “Alice no País das Maravilhas”.", "alice", "Alice no País das Maravilhas"],
@@ -222,6 +615,15 @@
     ["Brasil", "A Marinha brasileira vence a Batalha Naval do Riachuelo.", "riachuelo", "Batalha Naval do Riachuelo"],
     ["Mundo", "Termina a Guerra Civil Americana.", "civil war|guerra civil|appomattox", "Guerra Civil Americana"],
     ["Mundo", "Abraham Lincoln é assassinado num teatro em Washington.", "lincoln", "Assassinato de Abraham Lincoln"]
+  ],
+  "1867": [
+    ["Ciência", "Joseph Lister publica o método antisséptico.", "lister|antisept", "Joseph Lister"],
+    ["Mundo", "O imperador Maximiliano é fuzilado no México.", "maximilian|maximiliano", "Maximiliano I do México"],
+    ["Música", "Johann Strauss filho estreia a valsa “O Danúbio Azul”.", "blue danube|danubio azul", "O Danúbio Azul"],
+    ["Ciência", "Alfred Nobel patenteia a dinamite.", "dynamite|dinamite|nobel", "Dinamite"],
+    ["Mundo", "O Canadá vira uma federação.", "canada|confederation|confederacao", "Confederação Canadense"],
+    ["Mundo", "Marx publica o primeiro volume de “O Capital”.", "das kapital|o capital|capital", "O Capital"],
+    ["Mundo", "Os EUA compram o Alasca da Rússia.", "alaska|alasca", "Compra do Alasca"]
   ],
   "1869": [
     ["Ciência", "Friedrich Miescher isola pela primeira vez o DNA, que chama de “nucleína”.", "miescher|nuclein|dna", "Friedrich Miescher"],
@@ -251,6 +653,14 @@
     ["Mundo", "Proclamado em Versalhes o Império Alemão.", "german empire|imperio alemao|unification|unificacao", "Unificação da Alemanha"],
     ["Brasil", "A Lei do Ventre Livre liberta os filhos de escravizadas nascidos dali em diante.", "ventre livre|free womb|rio branco law", "Lei do Ventre Livre"]
   ],
+  "1872": [
+    ["Brasil", "O Brasil faz o primeiro recenseamento geral.", "census|recenseamento|censo", "Recenseamento do Brasil de 1872"],
+    ["Curiosidade", "O navio “Mary Celeste” é achado à deriva, sem ninguém a bordo.", "mary celeste", "Mary Celeste"],
+    ["Esporte", "Escócia e Inglaterra fazem o primeiro jogo internacional de futebol, 0 a 0.", "scotland|escocia|international", "Escócia 0–0 Inglaterra (1872)"],
+    ["Cultura", "Monet pinta “Impressão, Sol Nascente”, que dará nome ao impressionismo.", "impression|impressao|monet", "Impressão, Sol Nascente"],
+    ["Curiosidade", "Yellowstone vira o primeiro parque nacional do mundo.", "yellowstone", "Parque Nacional de Yellowstone"],
+    ["Cultura", "Júlio Verne publica “A Volta ao Mundo em 80 Dias”.", "around the world|volta ao mundo|verne", "A Volta ao Mundo em Oitenta Dias"]
+  ],
   "1876": [
     ["Esporte", "É fundada a National League do beisebol americano.", "national league", "National League"],
     ["Brasil", "Fundada a Escola de Minas de Ouro Preto.", "escola de minas|ouro preto", "Escola de Minas de Ouro Preto"],
@@ -260,6 +670,14 @@
     ["Curiosidade", "D. Pedro II visita a Exposição do Centenário, na Filadélfia, e se encanta com o telefone.", "centennial|centenario|philadelphia|filadelfia", "Exposição Universal de 1876"],
     ["Ciência", "Alexander Graham Bell patenteia o telefone.", "telephone|telefone|bell", "Telefone"]
   ],
+  "1877": [
+    ["Ciência", "Asaph Hall descobre as duas luas de Marte.", "phobos|deimos|fobos|asaph hall", "Fobos (satélite)"],
+    ["Brasil", "Começa a Grande Seca no Nordeste, que matará centenas de milhares.", "grande seca|drought|seca", "Grande Seca de 1877–1879"],
+    ["Mundo", "A rainha Vitória é proclamada imperatriz da Índia.", "empress of india|imperatriz da india", "Rainha Vitória"],
+    ["Música", "Estreia em Moscou “O Lago dos Cisnes”, de Tchaikóvski.", "swan lake|lago dos cisnes", "O Lago dos Cisnes"],
+    ["Esporte", "Disputa-se o primeiro torneio de Wimbledon.", "wimbledon", "Torneio de Wimbledon"],
+    ["Ciência", "Edison inventa o fonógrafo e grava “Mary Had a Little Lamb”.", "phonograph|fonografo|edison", "Fonógrafo"]
+  ],
   "1879": [
     ["Mundo", "Os zulus vencem os britânicos na Batalha de Isandlwana.", "isandlwana", "Batalha de Isandhlwana"],
     ["Mundo", "Nasce Leon Trotsky, líder da Revolução Russa.", "trotsky|trotski", "Leon Trotski"],
@@ -268,7 +686,83 @@
     ["Ciência", "Nasce Albert Einstein.", "einstein", "Albert Einstein"],
     ["Ciência", "Thomas Edison demonstra uma lâmpada elétrica durável.", "edison|light bulb|lampada", "Lâmpada incandescente"]
   ],
+  "1880": [
+    ["Brasil", "Um imposto de um vintém na passagem do bonde provoca a Revolta do Vintém, no Rio.", "vintem", "Revolta do Vintém"],
+    ["Mundo", "Começa a primeira guerra entre britânicos e bôeres.", "boer|boeres", "Primeira Guerra dos Bôeres"],
+    ["Curiosidade", "Nasce Helen Keller, que ficaria cega e surda ainda bebê.", "helen keller", "Helen Keller"],
+    ["Ciência", "O médico francês Charles Laveran descobre o parasita que causa a malária.", "laveran|malaria", "Alphonse Laveran"],
+    ["Cultura", "Rodin recebe a encomenda da “Porta do Inferno”, de onde sairá “O Pensador”.", "rodin|gates of hell|porta do inferno", "A Porta do Inferno"],
+    ["Curiosidade", "O fora da lei Ned Kelly, famoso pela armadura caseira, é enforcado na Austrália.", "ned kelly", "Ned Kelly"],
+    ["Música", "Tchaikóvski compõe a “Abertura 1812”, a dos tiros de canhão.", "1812 overture|abertura 1812", "Abertura 1812"],
+    ["Cultura", "Morre Gustave Flaubert, autor de “Madame Bovary”.", "flaubert", "Gustave Flaubert"],
+    ["Brasil", "Joaquim Nabuco funda a Sociedade Brasileira contra a Escravidão.", "nabuco|escravidao|slavery", "Joaquim Nabuco"],
+    ["Cultura", "Dostoiévski termina de publicar “Os Irmãos Karamázov”.", "karamazov|dostoevsk|dostoievski", "Os Irmãos Karamázov"],
+    ["Curiosidade", "Depois de mais de seis séculos de obras, a Catedral de Colônia fica pronta.", "cologne|colonia", "Catedral de Colônia"],
+    ["Ciência", "Thomas Edison recebe a patente da lâmpada incandescente.", "edison|lamp|lampada|incandescent", "Lâmpada incandescente"]
+  ],
+  "1881": [
+    ["Música", "Morre o compositor russo Modest Mussorgsky.", "mussorgsk", "Modest Mussorgsky"],
+    ["Curiosidade", "Clara Barton funda a Cruz Vermelha americana.", "clara barton|red cross|cruz vermelha", "Clara Barton"],
+    ["Cultura", "Morre Fiódor Dostoiévski.", "dostoevsk|dostoievski", "Fiódor Dostoiévski"],
+    ["Esporte", "Disputa-se o primeiro campeonato de tênis dos EUA, o futuro US Open.", "u.s. national championships|us open|tennis|tenis", "US Open de Tênis"],
+    ["Música", "Estreia em Paris “Os Contos de Hoffmann”, ópera póstuma de Offenbach.", "hoffmann|offenbach", "Os Contos de Hoffmann"],
+    ["Brasil", "A Lei Saraiva institui a eleição direta no Império.", "saraiva", "Lei Saraiva"],
+    ["Ciência", "Pasteur demonstra em público a vacina contra o carbúnculo, em ovelhas.", "pasteur|anthrax|carbunculo|antraz", "Louis Pasteur"],
+    ["Mundo", "O czar Alexandre II é morto por uma bomba em São Petersburgo.", "alexander ii|alexandre ii", "Alexandre II da Rússia"],
+    ["Curiosidade", "Tiroteio no O.K. Corral, em Tombstone, com Wyatt Earp e Doc Holliday.", "o.k. corral|ok corral|tombstone", "Tiroteio no O.K. Corral"],
+    ["Curiosidade", "Billy the Kid é morto pelo xerife Pat Garrett.", "billy the kid", "Billy the Kid"],
+    ["Cultura", "Nasce Pablo Picasso, em Málaga.", "picasso", "Pablo Picasso"],
+    ["Brasil", "Machado de Assis publica em livro “Memórias Póstumas de Brás Cubas”.", "bras cubas|memorias postumas|machado", "Memórias Póstumas de Brás Cubas"]
+  ],
+  "1882": [
+    ["Mundo", "Os EUA proíbem a entrada de trabalhadores chineses.", "chinese exclusion|exclusao", "Lei de Exclusão de Chineses"],
+    ["Ciência", "Edison liga em Nova York a primeira central elétrica comercial, na Pearl Street.", "pearl street", "Pearl Street Station"],
+    ["Música", "Nasce Igor Stravinsky.", "stravinsk", "Igor Stravinsky"],
+    ["Esporte", "A Inglaterra perde para a Austrália no críquete e um jornal publica o “obituário” que dá origem às Ashes.", "ashes|cricket|criquete", "The Ashes"],
+    ["Ciência", "Robert Koch identifica o bacilo da tuberculose.", "koch|tuberculos", "Robert Koch"],
+    ["Música", "Wagner estreia “Parsifal”, sua última ópera, em Bayreuth.", "parsifal", "Parsifal"],
+    ["Mundo", "Alemanha, Áustria-Hungria e Itália formam a Tríplice Aliança.", "triple alliance|triplice alianca", "Tríplice Aliança (1882)"],
+    ["Mundo", "O Reino Unido ocupa o Egito.", "egypt|egito", "Guerra Anglo-Egípcia"],
+    ["Curiosidade", "O assaltante Jesse James é morto com um tiro pelas costas.", "jesse james", "Jesse James"],
+    ["Cultura", "Nascem James Joyce e Virginia Woolf.", "joyce|woolf", "James Joyce"],
+    ["Ciência", "Morre Charles Darwin.", "darwin", "Charles Darwin"],
+    ["Cultura", "Começa em Barcelona a construção da Sagrada Família.", "sagrada famil", "Sagrada Família"]
+  ],
+  "1883": [
+    ["Curiosidade", "Buffalo Bill estreia o espetáculo “Wild West”.", "buffalo bill|wild west", "Buffalo Bill"],
+    ["Cultura", "Collodi publica em livro “As Aventuras de Pinóquio”.", "pinocchio|pinoquio|collodi", "As Aventuras de Pinóquio"],
+    ["Cultura", "Nietzsche publica a primeira parte de “Assim Falou Zaratustra”.", "zarathustra|zaratustra", "Assim Falou Zaratustra"],
+    ["Cultura", "Nasce Coco Chanel.", "chanel", "Coco Chanel"],
+    ["Brasil", "Joaquim Nabuco publica “O Abolicionismo”, em Londres.", "abolicionismo|nabuco", "Joaquim Nabuco"],
+    ["Curiosidade", "As ferrovias dos EUA e do Canadá adotam os fusos horários.", "time zone|fuso|standard time", "Fuso horário"],
+    ["Música", "É inaugurada a Metropolitan Opera, em Nova York.", "metropolitan opera", "Metropolitan Opera"],
+    ["Cultura", "Robert Louis Stevenson publica em livro “A Ilha do Tesouro”.", "treasure island|ilha do tesouro", "A Ilha do Tesouro"],
+    ["Cultura", "Nascem Franz Kafka e Benito Mussolini; morrem Wagner e Manet.", "kafka|mussolini|wagner|manet", "Franz Kafka"],
+    ["Mundo", "Morre Karl Marx, em Londres.", "marx", "Karl Marx"],
+    ["Curiosidade", "É inaugurada a Ponte do Brooklyn, em Nova York.", "brooklyn", "Ponte do Brooklyn"],
+    ["Ciência", "A erupção do Krakatoa, na Indonésia, é ouvida a quase 5 mil quilômetros.", "krakatoa|krakatau", "Erupção do Krakatoa em 1883"]
+  ],
+  "1884": [
+    ["Cultura", "Nasce o pintor Amedeo Modigliani.", "modigliani", "Amedeo Modigliani"],
+    ["Curiosidade", "Sai o primeiro fascículo do dicionário Oxford.", "oxford english dictionary|oxford", "Oxford English Dictionary"],
+    ["Mundo", "A Alemanha toma o Sudoeste Africano, a futura Namíbia.", "south west africa|sudoeste africano|namibia", "Sudoeste Africano Alemão"],
+    ["Brasil", "Depois do Ceará, o Amazonas também liberta os escravizados.", "amazonas", "Abolição da escravatura no Brasil"],
+    ["Ciência", "O dinamarquês Hans Christian Gram cria a coloração que separa as bactérias em dois grupos.", "gram", "Coloração de Gram"],
+    ["Esporte", "Wimbledon disputa o primeiro torneio feminino.", "wimbledon", "Torneio de Wimbledon"],
+    ["Curiosidade", "Abre em Coney Island a primeira montanha-russa dos EUA.", "roller coaster|montanha-russa|coney island|switchback", "Montanha-russa"],
+    ["Brasil", "É inaugurado o trem do Corcovado, no Rio.", "corcovado", "Estrada de Ferro do Corcovado"],
+    ["Mundo", "Fica pronto o obelisco do Monumento a Washington.", "washington monument|monumento a washington", "Monumento a Washington"],
+    ["Brasil", "O Ceará é a primeira província a abolir a escravidão.", "ceara|abolicao|slavery", "Abolição da escravatura no Ceará"],
+    ["Curiosidade", "Uma conferência em Washington escolhe Greenwich como o meridiano zero.", "greenwich|meridian|meridiano", "Meridiano de Greenwich"],
+    ["Mundo", "Começa a Conferência de Berlim, que divide a África entre as potências europeias.", "berlin conference|conferencia de berlim", "Conferência de Berlim"]
+  ],
   "1885": [
+    ["Cultura", "Maupassant publica “Bel-Ami”.", "bel-ami|maupassant", "Bel-Ami"],
+    ["Mundo", "O general Gordon morre no cerco de Cartum.", "gordon|khartoum|cartum", "Cerco de Cartum"],
+    ["Mundo", "Cravam o último prego da ferrovia transcanadense.", "canadian pacific|last spike", "Canadian Pacific Railway"],
+    ["Curiosidade", "Fica pronto em Chicago o Home Insurance Building, tido como o primeiro arranha-céu.", "home insurance|skyscraper|arranha-ceu", "Home Insurance Building"],
+    ["Música", "Brahms estreia a Quarta Sinfonia.", "brahms|fourth symphony|quarta sinfonia", "Sinfonia n.º 4 (Brahms)"],
+    ["Mundo", "Leopoldo II, rei da Bélgica, fica com o Congo como propriedade pessoal.", "congo free state|estado livre do congo|leopold|leopoldo", "Estado Livre do Congo"],
     ["Cultura", "Émile Zola publica “Germinal”.", "germinal", "Germinal"],
     ["Mundo", "A Conferência de Berlim divide a África entre as potências europeias.", "berlin conference|conferencia de berlim", "Conferência de Berlim"],
     ["Cultura", "Morre Victor Hugo; dois milhões de pessoas acompanham o enterro.", "hugo", "Victor Hugo"],
@@ -277,6 +771,12 @@
     ["Ciência", "Pasteur aplica a primeira vacina contra a raiva, num menino mordido por um cão.", "pasteur|rabies|raiva", "Vacina antirrábica"]
   ],
   "1886": [
+    ["Cultura", "Acontece em Paris a última exposição dos impressionistas.", "impressionist exhibition|exposicao impressionista", "Impressionismo"],
+    ["Ciência", "Hall e Héroult descobrem, cada um no seu país, como fazer alumínio barato.", "hall|heroult|aluminium|aluminio", "Processo Hall-Héroult"],
+    ["Cultura", "Nietzsche publica “Além do Bem e do Mal”.", "beyond good and evil|alem do bem e do mal", "Para Além do Bem e do Mal"],
+    ["Música", "Saint-Saëns compõe “O Carnaval dos Animais”.", "carnival of the animals|carnaval dos animais", "O Carnaval dos Animais"],
+    ["Cultura", "Morre Emily Dickinson, quase inédita.", "dickinson", "Emily Dickinson"],
+    ["Cultura", "Tolstói publica “A Morte de Ivan Ilitch”.", "ivan ilyich|ivan ilitch", "A Morte de Ivan Ilitch"],
     ["Música", "Morre o compositor e pianista Franz Liszt.", "liszt", "Franz Liszt"],
     ["Mundo", "Ouro achado no Witwatersrand dá origem a Joanesburgo.", "witwatersrand|johannesburg|joanesburgo", "Joanesburgo"],
     ["Cultura", "Robert Louis Stevenson publica “O Médico e o Monstro”.", "jekyll", "O Médico e o Monstro"],
@@ -284,7 +784,24 @@
     ["Mundo", "Inaugurada a Estátua da Liberdade, em Nova York.", "statue of liberty|estatua da liberdade", "Estátua da Liberdade"],
     ["Curiosidade", "Um farmacêutico de Atlanta cria a Coca-Cola.", "coca-cola|coca cola", "Coca-Cola"]
   ],
+  "1887": [
+    ["Ciência", "Heinrich Hertz produz e detecta ondas de rádio no laboratório.", "hertz", "Heinrich Hertz"],
+    ["Brasil", "É criado o Instituto Agronômico de Campinas.", "agronomico|campinas", "Instituto Agronômico de Campinas"],
+    ["Cultura", "Nascem Marc Chagall e Le Corbusier.", "chagall|le corbusier", "Marc Chagall"],
+    ["Ciência", "O experimento de Michelson e Morley não acha o “éter” por onde a luz viajaria.", "michelson|morley|aether|eter", "Experiência de Michelson-Morley"],
+    ["Música", "Verdi estreia a ópera “Otello”, no Scala.", "otello|verdi", "Otello (Verdi)"],
+    ["Mundo", "O Reino Unido festeja o Jubileu de Ouro da rainha Vitória.", "golden jubilee|jubileu|victoria|vitoria", "Rainha Vitória"],
+    ["Ciência", "Emile Berliner patenteia o gramofone, que toca discos planos.", "berliner|gramophone|gramofone", "Gramofone"],
+    ["Curiosidade", "Zamenhof publica o primeiro livro do esperanto.", "esperanto|zamenhof", "Esperanto"],
+    ["Música", "Nasce Heitor Villa-Lobos, no Rio.", "villa-lobos|villa lobos", "Heitor Villa-Lobos"],
+    ["Curiosidade", "Começa a construção da Torre Eiffel.", "eiffel", "Torre Eiffel"],
+    ["Cultura", "Sherlock Holmes aparece pela primeira vez, em “Um Estudo em Vermelho”.", "sherlock|study in scarlet|estudo em vermelho", "Um Estudo em Vermelho"]
+  ],
   "1888": [
+    ["Ciência", "Nikola Tesla patenteia o motor de corrente alternada.", "tesla|alternating current|corrente alternada", "Nikola Tesla"],
+    ["Cultura", "Nasce Fernando Pessoa, em Lisboa.", "pessoa", "Fernando Pessoa"],
+    ["Esporte", "Nasce na Inglaterra a Football League, o primeiro campeonato de clubes.", "football league", "The Football League"],
+    ["Curiosidade", "Louis Le Prince filma “Roundhay Garden Scene”, o filme mais antigo que sobreviveu.", "roundhay|le prince", "Roundhay Garden Scene"],
     ["Mundo", "Guilherme II se torna imperador da Alemanha.", "wilhelm ii|guilherme ii", "Guilherme II da Alemanha"],
     ["Ciência", "John Boyd Dunlop patenteia o pneu com câmara de ar.", "dunlop|pneumatic|pneu", "John Boyd Dunlop"],
     ["Curiosidade", "É fundada a National Geographic Society, em Washington.", "national geographic", "National Geographic Society"],
@@ -295,6 +812,11 @@
     ["Brasil", "A princesa Isabel assina a Lei Áurea.", "aurea|golden law", "Lei Áurea"]
   ],
   "1889": [
+    ["Mundo", "O Japão adota a Constituição Meiji.", "meiji constitution|constituicao meiji", "Constituição Meiji"],
+    ["Mundo", "O príncipe herdeiro da Áustria, Rodolfo, morre com a amante em Mayerling.", "mayerling|rudolf|rodolfo", "Incidente de Mayerling"],
+    ["Curiosidade", "Abre em Paris o cabaré Moulin Rouge.", "moulin rouge", "Moulin Rouge"],
+    ["Brasil", "O governo provisório adota a bandeira com “Ordem e Progresso”.", "bandeira|flag|ordem e progresso", "Bandeira do Brasil"],
+    ["Curiosidade", "Sai o primeiro número do “Wall Street Journal”.", "wall street journal", "The Wall Street Journal"],
     ["Curiosidade", "Fundada a Nintendo, em Quioto, como fábrica de baralhos.", "nintendo", "Nintendo"],
     ["Cultura", "Nasce Charles Chaplin.", "chaplin", "Charles Chaplin"],
     ["Mundo", "Nasce Adolf Hitler.", "hitler", "Adolf Hitler"],
@@ -303,7 +825,51 @@
     ["Curiosidade", "Inaugurada a Torre Eiffel, para a Exposição Universal de Paris.", "eiffel", "Torre Eiffel"],
     ["Brasil", "Proclamada a República no Brasil.", "republic|republica", "Proclamação da República do Brasil"]
   ],
+  "1890": [
+    ["Música", "Mascagni estreia “Cavalleria Rusticana”.", "cavalleria|mascagni", "Cavalleria Rusticana"],
+    ["Curiosidade", "Yosemite vira parque nacional.", "yosemite", "Parque Nacional de Yosemite"],
+    ["Ciência", "Behring e Kitasato criam o soro contra a difteria e o tétano.", "behring|kitasato|antitoxin|soro", "Emil von Behring"],
+    ["Música", "Estreia o balé “A Bela Adormecida”, de Tchaikóvski.", "sleeping beauty|bela adormecida", "A Bela Adormecida (balé)"],
+    ["Brasil", "Um decreto separa a Igreja do Estado no Brasil.", "igreja|church|estado laico|separacao", "Laicidade no Brasil"],
+    ["Curiosidade", "A jornalista Nellie Bly dá a volta ao mundo em 72 dias.", "nellie bly", "Nellie Bly"],
+    ["Mundo", "O kaiser Guilherme II demite Bismarck.", "bismarck", "Otto von Bismarck"],
+    ["Curiosidade", "Primeira execução na cadeira elétrica, em Nova York.", "electric chair|cadeira eletrica|kemmler", "Cadeira elétrica"],
+    ["Mundo", "O Exército dos EUA massacra os lakotas em Wounded Knee.", "wounded knee", "Massacre de Wounded Knee"],
+    ["Brasil", "Aluísio Azevedo publica “O Cortiço”.", "cortico|aluisio azevedo", "O Cortiço"],
+    ["Cultura", "Oscar Wilde publica “O Retrato de Dorian Gray”.", "dorian gray", "O Retrato de Dorian Gray"],
+    ["Cultura", "Van Gogh morre em Auvers-sur-Oise, dois dias depois de se ferir com um tiro.", "van gogh", "Vincent van Gogh"]
+  ],
+  "1891": [
+    ["Cultura", "Morre o pintor Georges Seurat.", "seurat", "Georges Seurat"],
+    ["Cultura", "Thomas Hardy publica “Tess”.", "tess|hardy", "Tess of the d'Urbervilles"],
+    ["Mundo", "O papa Leão XIII publica a encíclica “Rerum Novarum”, sobre os operários.", "rerum novarum", "Rerum Novarum"],
+    ["Ciência", "Eugène Dubois acha em Java os fósseis do “Homem de Java”.", "java man|homem de java|dubois", "Homem de Java"],
+    ["Curiosidade", "Começa a construção da Ferrovia Transiberiana.", "trans-siberian|transiberiana", "Ferrovia Transiberiana"],
+    ["Cultura", "Morrem Arthur Rimbaud e Herman Melville.", "rimbaud|melville", "Arthur Rimbaud"],
+    ["Música", "Tchaikóvski rege o concerto de abertura do Carnegie Hall, em Nova York.", "carnegie hall", "Carnegie Hall"],
+    ["Brasil", "Deodoro da Fonseca renuncia e Floriano Peixoto assume.", "deodoro|floriano", "Deodoro da Fonseca"],
+    ["Esporte", "James Naismith inventa o basquete, num ginásio em Massachusetts.", "basketball|basquete|naismith", "James Naismith"],
+    ["Brasil", "Morre Dom Pedro II, exilado em Paris.", "pedro ii", "Pedro II do Brasil"],
+    ["Brasil", "É promulgada a primeira Constituição da República.", "constitui", "Constituição brasileira de 1891"]
+  ],
+  "1892": [
+    ["Cultura", "Conan Doyle reúne em livro “As Aventuras de Sherlock Holmes”.", "adventures of sherlock|aventuras de sherlock", "As Aventuras de Sherlock Holmes"],
+    ["Cultura", "Morre Walt Whitman.", "whitman", "Walt Whitman"],
+    ["Curiosidade", "Nasce a The Coca-Cola Company.", "coca-cola company|coca-cola", "The Coca-Cola Company"],
+    ["Ciência", "Dmitri Ivanovsky mostra que a doença do tabaco passa por um filtro que segura bactérias: o primeiro sinal de um vírus.", "ivanovsk|tobacco mosaic|mosaico do tabaco", "Dmitri Ivanovsky"],
+    ["Brasil", "A Comissão Cruls parte para demarcar no Planalto Central a área da futura capital.", "cruls", "Comissão Cruls"],
+    ["Ciência", "Rudolf Diesel patenteia o motor que leva seu nome.", "diesel", "Rudolf Diesel"],
+    ["Curiosidade", "Nasce a General Electric, da fusão da empresa de Edison com uma rival.", "general electric", "General Electric"],
+    ["Esporte", "É fundado o Liverpool Football Club.", "liverpool", "Liverpool Football Club"],
+    ["Cultura", "Nasce J. R. R. Tolkien, na África do Sul.", "tolkien", "J. R. R. Tolkien"],
+    ["Curiosidade", "Abre Ellis Island, a porta de entrada dos imigrantes em Nova York.", "ellis island", "Ellis Island"],
+    ["Música", "Estreia em São Petersburgo o balé “O Quebra-Nozes”.", "nutcracker|quebra-nozes|quebra nozes", "O Quebra-Nozes"]
+  ],
   "1893": [
+    ["Curiosidade", "Whitcomb Judson apresenta em Chicago o fecho que daria origem ao zíper.", "judson|zipper|ziper", "Zíper"],
+    ["Mundo", "Americanos derrubam a rainha Liliuokalani do Havaí.", "liliuokalani|hawaii|havai", "Derrubada do Reino do Havaí"],
+    ["Cultura", "Morre Guy de Maupassant.", "maupassant", "Guy de Maupassant"],
+    ["Música", "Dvořák estreia em Nova York a Sinfonia “Do Novo Mundo”.", "new world|novo mundo|dvorak", "Sinfonia n.º 9 (Dvořák)"],
     ["Música", "Tchaikovsky estreia a “Patética” e morre nove dias depois.", "tchaikovsky|tchaikovski|pathetique", "Sinfonia n.º 6 (Tchaikovski)"],
     ["Curiosidade", "A Exposição de Chicago apresenta a primeira roda-gigante.", "ferris|columbian exposition|roda-gigante", "Roda-gigante"],
     ["Mundo", "Gandhi é expulso de um trem na África do Sul por ser indiano.", "gandhi|pietermaritzburg", "Mahatma Gandhi"],
@@ -312,7 +878,39 @@
     ["Brasil", "Começa a Revolução Federalista, no Sul.", "federalist|federalista", "Revolução Federalista"],
     ["Brasil", "A Marinha se revolta contra Floriano Peixoto na Revolta da Armada.", "armada|naval revolt|revolta da armada", "Revolta da Armada"]
   ],
+  "1894": [
+    ["Mundo", "Nicolau II se torna o czar da Rússia.", "nicholas ii|nicolau ii", "Nicolau II da Rússia"],
+    ["Cultura", "Nasce Aldous Huxley.", "huxley", "Aldous Huxley"],
+    ["Ciência", "Alexandre Yersin identifica o bacilo da peste bubônica, em Hong Kong.", "yersin|plague|peste", "Alexandre Yersin"],
+    ["Música", "Estreia o “Prelúdio à tarde de um fauno”, de Debussy.", "faun|fauno|debussy", "Prélude à l'après-midi d'un faune"],
+    ["Mundo", "Começa a guerra entre China e Japão pelo controle da Coreia.", "sino-japanese|sino-japonesa", "Primeira Guerra Sino-Japonesa"],
+    ["Cultura", "Kipling publica “O Livro da Selva”.", "jungle book|livro da selva", "O Livro da Selva"],
+    ["Brasil", "Prudente de Morais é eleito, o primeiro presidente civil.", "prudente", "Prudente de Morais"],
+    ["Curiosidade", "É inaugurada a Tower Bridge, em Londres.", "tower bridge", "Tower Bridge"],
+    ["Mundo", "O capitão Alfred Dreyfus é condenado na França por uma traição que não cometeu.", "dreyfus", "Caso Dreyfus"],
+    ["Esporte", "Pierre de Coubertin funda o Comitê Olímpico Internacional.", "olympic committee|comite olimpico|coubertin", "Comitê Olímpico Internacional"],
+    ["Esporte", "Charles Miller volta da Inglaterra para São Paulo com duas bolas de futebol.", "charles miller", "Charles Miller"]
+  ],
+  "1895": [
+    ["Mundo", "Cuba retoma a guerra de independência e José Martí morre em combate.", "marti|cuba", "José Martí"],
+    ["Ciência", "Marconi faz as primeiras transmissões sem fio, na Itália.", "marconi", "Guglielmo Marconi"],
+    ["Cultura", "Oscar Wilde estreia “A Importância de Ser Prudente” e é preso meses depois.", "earnest|prudente|wilde", "A Importância de Ser Prudente"],
+    ["Brasil", "Termina a Revolução Federalista, no Sul.", "federalist|federalista", "Revolução Federalista"],
+    ["Mundo", "Derrotada, a China cede Taiwan ao Japão.", "shimonoseki|taiwan|formosa", "Tratado de Shimonoseki"],
+    ["Esporte", "William Morgan inventa o vôlei, nos EUA.", "volleyball|volei|voleibol", "Voleibol"],
+    ["Cultura", "H. G. Wells publica “A Máquina do Tempo”.", "time machine|maquina do tempo", "A Máquina do Tempo"],
+    ["Curiosidade", "Alfred Nobel assina o testamento que cria o prêmio com seu nome.", "nobel", "Alfred Nobel"],
+    ["Esporte", "Charles Miller organiza o primeiro jogo de futebol no Brasil, na Várzea do Carmo.", "charles miller|varzea do carmo", "Charles Miller"],
+    ["Esporte", "É fundado o Flamengo, como clube de regatas.", "flamengo", "Clube de Regatas do Flamengo"],
+    ["Ciência", "Röntgen descobre os raios X.", "rontgen|roentgen|x-ray|raios x", "Raios X"],
+    ["Cultura", "Os irmãos Lumière fazem em Paris a primeira sessão pública de cinema.", "lumiere|cinema", "Irmãos Lumière"]
+  ],
   "1896": [
+    ["Curiosidade", "Sai o primeiro índice Dow Jones.", "dow jones", "Dow Jones Industrial Average"],
+    ["Curiosidade", "Zanzibar se rende ao Reino Unido em menos de 40 minutos, na guerra mais curta da história.", "zanzibar", "Guerra Anglo-Zanzibari"],
+    ["Música", "Morre Carlos Gomes, autor de “O Guarani”, em Belém.", "carlos gomes", "Carlos Gomes"],
+    ["Curiosidade", "Um inglês leva a primeira multa por excesso de velocidade: 13 km/h.", "speeding|walter arnold|velocidade", "Walter Arnold"],
+    ["Mundo", "A Etiópia derrota a Itália em Adwa e garante a independência.", "adwa|adowa|adua", "Batalha de Adwa"],
     ["Cultura", "Tchekhov estreia a peça “A Gaivota”.", "seagull|gaivota", "A Gaivota"],
     ["Mundo", "Ouro achado no Canadá dá início à corrida do Klondike.", "klondike", "Corrida do Ouro de Klondike"],
     ["Música", "Puccini estreia a ópera “La Bohème”.", "boheme", "La Bohème"],
@@ -322,6 +920,11 @@
     ["Esporte", "Atenas sedia os primeiros Jogos Olímpicos da era moderna.", "olympic|olimpic", "Jogos Olímpicos de Verão de 1896"]
   ],
   "1897": [
+    ["Mundo", "Theodor Herzl reúne em Basileia o primeiro Congresso Sionista.", "zionist|sionista|herzl|basel|basileia", "Primeiro Congresso Sionista"],
+    ["Cultura", "Estreia em Paris “Cyrano de Bergerac”, de Edmond Rostand.", "cyrano|rostand", "Cyrano de Bergerac (peça)"],
+    ["Mundo", "O império britânico festeja o Jubileu de Diamante da rainha Vitória.", "diamond jubilee|jubileu de diamante", "Rainha Vitória"],
+    ["Ciência", "Ronald Ross mostra que o mosquito transmite a malária.", "ronald ross|malaria|mosquito", "Ronald Ross"],
+    ["Esporte", "Disputa-se a primeira Maratona de Boston.", "boston marathon|maratona de boston", "Maratona de Boston"],
     ["Música", "Morre Johannes Brahms.", "brahms", "Johannes Brahms"],
     ["Ciência", "J. J. Thomson descobre o elétron.", "electron|eletron|thomson", "Elétron"],
     ["Curiosidade", "Felix Hoffmann, da Bayer, sintetiza a aspirina.", "aspirin|aspirina", "Ácido acetilsalicílico"],
@@ -330,7 +933,81 @@
     ["Brasil", "Machado de Assis e outros fundam a Academia Brasileira de Letras.", "academia brasileira|academy of letters", "Academia Brasileira de Letras"],
     ["Brasil", "O Exército arrasa o arraial de Canudos e mata Antônio Conselheiro.", "canudos|conselheiro", "Guerra de Canudos"]
   ],
+  "1898": [
+    ["Mundo", "Morre Otto von Bismarck.", "bismarck", "Otto von Bismarck"],
+    ["Cultura", "Morre o poeta Stéphane Mallarmé.", "mallarme", "Stéphane Mallarmé"],
+    ["Mundo", "Kitchener vence em Omdurman e os britânicos ficam com o Sudão.", "omdurman|kitchener", "Batalha de Omdurman"],
+    ["Curiosidade", "O refrigerante “Brad’s Drink” ganha o nome de Pepsi-Cola.", "pepsi", "Pepsi"],
+    ["Brasil", "Santos Dumont sobe pela primeira vez no seu balão “Brasil”.", "santos dumont|santos-dumont", "Alberto Santos-Dumont"],
+    ["Curiosidade", "Os EUA anexam o Havaí.", "hawaii|havai", "Território do Havaí"],
+    ["Cultura", "H. G. Wells publica em livro “A Guerra dos Mundos”.", "war of the worlds|guerra dos mundos", "A Guerra dos Mundos"],
+    ["Esporte", "Remadores fundam no Rio o Club de Regatas Vasco da Gama.", "vasco", "Club de Regatas Vasco da Gama"],
+    ["Brasil", "Campos Sales é eleito presidente e renegocia a dívida em Londres.", "campos sales|funding loan", "Campos Sales"],
+    ["Cultura", "Émile Zola publica “Eu acuso!”, em defesa de Dreyfus.", "j'accuse|zola|eu acuso", "J'accuse…!"],
+    ["Mundo", "Na guerra contra os EUA, a Espanha perde Cuba, Porto Rico e as Filipinas.", "spanish-american|hispano-americana", "Guerra Hispano-Americana"],
+    ["Ciência", "Marie e Pierre Curie descobrem o polônio e o rádio.", "curie|radium|radio|polonium|polonio", "Marie Curie"]
+  ],
+  "1899": [
+    ["Esporte", "Ingleses fundam em Milão o clube que viria a ser o AC Milan.", "milan", "Associazione Calcio Milan"],
+    ["Mundo", "Começa a guerra entre os EUA e os filipinos.", "philippine-american|filipino-americana", "Guerra Filipino-Americana"],
+    ["Brasil", "O espanhol Luis Gálvez proclama no Acre uma república independente.", "galvez|acre", "Estado Independente do Acre"],
+    ["Mundo", "A primeira Conferência de Paz de Haia cria um tribunal de arbitragem entre países.", "hague|haia", "Convenções da Haia de 1899 e 1907"],
+    ["Música", "Scott Joplin publica o “Maple Leaf Rag”.", "maple leaf rag|joplin", "Maple Leaf Rag"],
+    ["Cultura", "Nascem Hemingway, Borges e Hitchcock.", "hemingway|borges|hitchcock", "Jorge Luis Borges"],
+    ["Mundo", "Começa na África do Sul a guerra entre britânicos e bôeres.", "boer|boeres", "Segunda Guerra dos Bôeres"],
+    ["Curiosidade", "A Bayer registra a marca Aspirina.", "aspirin|aspirina|bayer", "Ácido acetilsalicílico"],
+    ["Música", "Chiquinha Gonzaga compõe “Ó Abre Alas”, a primeira marchinha de carnaval.", "abre alas|chiquinha", "Ó Abre Alas"],
+    ["Esporte", "Joan Gamper funda o Futbol Club Barcelona.", "barcelona|gamper", "Futbol Club Barcelona"],
+    ["Brasil", "Machado de Assis publica “Dom Casmurro”.", "dom casmurro|machado", "Dom Casmurro"]
+  ],
+  "1900": [
+    ["Ciência", "Três cientistas redescobrem as leis de Mendel.", "mendel", "Gregor Mendel"],
+    ["Curiosidade", "A Kodak lança a Brownie, câmera de 1 dólar.", "brownie|kodak", "Kodak Brownie"],
+    ["Ciência", "Max Planck propõe que a energia vem em pacotes, os quanta.", "planck|quantum|quanta", "Max Planck"],
+    ["Mundo", "O rei Umberto I da Itália é assassinado por um anarquista.", "umberto", "Humberto I da Itália"],
+    ["Curiosidade", "Sai o primeiro Guia Michelin.", "michelin", "Guia Michelin"],
+    ["Ciência", "O primeiro dirigível Zeppelin voa sobre o lago de Constança.", "zeppelin", "Zeppelin"],
+    ["Brasil", "Nasce no Rio o Instituto Soroterápico de Manguinhos, futura Fiocruz.", "manguinhos|fiocruz|oswaldo cruz", "Fundação Oswaldo Cruz"],
+    ["Música", "Puccini estreia “Tosca”, em Roma.", "tosca|puccini", "Tosca"],
+    ["Cultura", "Morrem Nietzsche e Oscar Wilde.", "nietzsche|wilde", "Friedrich Nietzsche"],
+    ["Mundo", "A Revolta dos Boxers cerca as embaixadas estrangeiras em Pequim.", "boxer|boxers", "Rebelião dos Boxers"],
+    ["Esporte", "Paris recebe uma Olimpíada pela primeira vez, a primeira com mulheres.", "olympic|olimpi|paris", "Jogos Olímpicos de Verão de 1900"],
+    ["Brasil", "O Brasil comemora os 400 anos do descobrimento.", "descobrimento|cabral|400", "Descobrimento do Brasil"]
+  ],
+  "1901": [
+    ["Ciência", "Karl Landsteiner descobre os grupos sanguíneos.", "landsteiner|blood group|grupos sanguineos", "Karl Landsteiner"],
+    ["Cultura", "Picasso começa a “fase azul”.", "blue period|fase azul", "Período Azul de Picasso"],
+    ["Brasil", "É fundado o Instituto Butantan, em São Paulo.", "butantan", "Instituto Butantan"],
+    ["Cultura", "Thomas Mann publica “Os Buddenbrook”.", "buddenbrook", "Os Buddenbrook"],
+    ["Música", "Morre Giuseppe Verdi.", "verdi", "Giuseppe Verdi"],
+    ["Mundo", "As colônias da Austrália se unem numa só federação.", "australia|federation|federacao", "Federação da Austrália"],
+    ["Cultura", "Nasce Walt Disney, em Chicago.", "disney", "Walt Disney"],
+    ["Ciência", "Marconi transmite um sinal de rádio através do Atlântico.", "marconi|transatlantic|atlantico", "Guglielmo Marconi"],
+    ["Mundo", "O presidente McKinley é assassinado e Theodore Roosevelt assume.", "mckinley|roosevelt", "William McKinley"],
+    ["Brasil", "Santos Dumont contorna a Torre Eiffel com o dirigível nº 6 e ganha o Prêmio Deutsch.", "santos dumont|santos-dumont|deutsch", "Alberto Santos-Dumont"],
+    ["Mundo", "Morre a rainha Vitória, depois de 63 anos no trono.", "victoria|vitoria", "Rainha Vitória"],
+    ["Ciência", "São entregues os primeiros prêmios Nobel.", "nobel", "Prêmio Nobel"]
+  ],
+  "1902": [
+    ["Mundo", "Cuba se torna independente, sob tutela dos EUA.", "cuba", "Cuba"],
+    ["Cultura", "Conan Doyle publica “O Cão dos Baskervilles”.", "baskerville", "O Cão dos Baskervilles"],
+    ["Música", "Enrico Caruso faz as primeiras gravações em Milão e vira o primeiro astro do disco.", "caruso", "Enrico Caruso"],
+    ["Ciência", "Willis Carrier projeta o primeiro ar-condicionado moderno, para uma gráfica.", "carrier|air condition|ar-condicionado", "Willis Carrier"],
+    ["Brasil", "Graça Aranha publica “Canaã”.", "canaa|graca aranha", "Canaã (romance)"],
+    ["Curiosidade", "Uma charge de Theodore Roosevelt poupando um urso dá origem ao ursinho de pelúcia “Teddy”.", "teddy bear|teddy", "Urso de pelúcia"],
+    ["Esporte", "Disputa-se o primeiro Campeonato Paulista de futebol.", "campeonato paulista|paulista", "Campeonato Paulista de Futebol de 1902"],
+    ["Mundo", "Termina a guerra dos bôeres, na África do Sul.", "boer|boeres|vereeniging", "Segunda Guerra dos Bôeres"],
+    ["Curiosidade", "A erupção do Monte Pelée destrói a cidade de Saint-Pierre, na Martinica.", "pelee|saint-pierre|martinica|martinique", "Monte Pelée"],
+    ["Cultura", "Nasce Carlos Drummond de Andrade, em Itabira.", "drummond", "Carlos Drummond de Andrade"],
+    ["Cultura", "Méliès lança “Viagem à Lua”, com o foguete no olho da Lua.", "trip to the moon|viagem a lua|melies", "Le Voyage dans la Lune"],
+    ["Brasil", "Euclides da Cunha publica “Os Sertões”.", "sertoes|euclides", "Os Sertões"]
+  ],
   "1903": [
+    ["Brasil", "Oswaldo Cruz assume a Saúde Pública e começa a guerra à febre amarela no Rio.", "oswaldo cruz|yellow fever|febre amarela", "Oswaldo Cruz"],
+    ["Esporte", "Pittsburgh e Boston disputam a primeira World Series do beisebol.", "world series", "World Series de 1903"],
+    ["Mundo", "Emmeline Pankhurst funda a união das sufragistas britânicas.", "pankhurst|suffragette|sufragista", "Emmeline Pankhurst"],
+    ["Cultura", "Morre Paul Gauguin, nas Ilhas Marquesas.", "gauguin", "Paul Gauguin"],
+    ["Cultura", "Estreia “O Grande Roubo do Trem”, o primeiro faroeste.", "great train robbery|grande roubo do trem", "The Great Train Robbery (1903)"],
     ["Cultura", "Nasce George Orwell.", "orwell", "George Orwell"],
     ["Mundo", "O Panamá se separa da Colômbia, e os EUA garantem o direito de abrir o canal.", "panama", "Separação do Panamá da Colômbia"],
     ["Brasil", "Pelo Tratado de Petrópolis, o Acre passa da Bolívia para o Brasil.", "petropolis|acre", "Tratado de Petrópolis"],
@@ -340,6 +1017,10 @@
     ["Ciência", "Os irmãos Wright fazem o primeiro voo motorizado, em Kitty Hawk.", "wright|kitty hawk", "Irmãos Wright"]
   ],
   "1904": [
+    ["Ciência", "John Ambrose Fleming inventa a válvula diodo.", "fleming|valve|valvula|diode|diodo", "John Ambrose Fleming"],
+    ["Mundo", "Reino Unido e França assinam a Entente Cordiale.", "entente cordiale", "Entente Cordiale"],
+    ["Esporte", "Saint Louis sedia as Olimpíadas, as primeiras nos EUA.", "st. louis|saint louis|olympic|olimpi", "Jogos Olímpicos de Verão de 1904"],
+    ["Cultura", "Estreia em Londres a peça “Peter Pan”.", "peter pan", "Peter Pan"],
     ["Cultura", "Morre o dramaturgo Anton Tchekhov.", "chekhov|tchekhov", "Anton Tchekhov"],
     ["Mundo", "Começa a Guerra Russo-Japonesa.", "russo-japanese|russo-japonesa", "Guerra Russo-Japonesa"],
     ["Cultura", "Nasce Pablo Neruda.", "neruda", "Pablo Neruda"],
@@ -350,6 +1031,12 @@
     ["Brasil", "A vacinação obrigatória contra a varíola provoca a Revolta da Vacina, no Rio.", "vacina|vaccine", "Revolta da Vacina"]
   ],
   "1905": [
+    ["Cultura", "Nasce Jean-Paul Sartre.", "sartre", "Jean-Paul Sartre"],
+    ["Música", "Debussy estreia “O Mar”.", "la mer|o mar|debussy", "La Mer (Debussy)"],
+    ["Curiosidade", "Abre em Pittsburgh o primeiro “nickelodeon”, cinema de 5 centavos.", "nickelodeon", "Nickelodeon (cinema)"],
+    ["Mundo", "A Noruega se separa da Suécia.", "norway|noruega", "Dissolução da união entre Noruega e Suécia"],
+    ["Mundo", "O czar promete um parlamento, a Duma, no Manifesto de Outubro.", "duma|october manifesto|manifesto de outubro", "Manifesto de Outubro"],
+    ["Cultura", "Morre Júlio Verne.", "verne", "Júlio Verne"],
     ["Cultura", "Matisse e os “fauves” escandalizam o Salão de Outono de Paris.", "fauv", "Fauvismo"],
     ["Mundo", "Marinheiros se amotinam no encouraçado Potemkin.", "potemkin", "Couraçado Potemkin"],
     ["Curiosidade", "Las Vegas é fundada como parada de trem no deserto.", "las vegas", "Las Vegas"],
@@ -358,6 +1045,11 @@
     ["Ciência", "Einstein publica a teoria da relatividade restrita e o E = mc².", "einstein|relativ", "Relatividade restrita"]
   ],
   "1906": [
+    ["Ciência", "Alois Alzheimer descreve a doença que leva seu nome.", "alzheimer", "Doença de Alzheimer"],
+    ["Curiosidade", "Na noite de Natal, Fessenden transmite voz e música pelo rádio.", "fessenden", "Reginald Fessenden"],
+    ["Mundo", "O Reino Unido lança o encouraçado HMS Dreadnought.", "dreadnought", "HMS Dreadnought (1906)"],
+    ["Cultura", "Nasce Samuel Beckett.", "beckett", "Samuel Beckett"],
+    ["Esporte", "Le Mans recebe o primeiro Grande Prêmio de automobilismo.", "grand prix|grande premio|le mans", "Grande Prêmio da França de 1906"],
     ["Mundo", "A Finlândia dá às mulheres o direito de votar e de ser votadas.", "finland|finlandia", "Sufrágio feminino"],
     ["Brasil", "O Convênio de Taubaté tenta segurar o preço do café.", "taubate", "Convênio de Taubaté"],
     ["Mundo", "Alfred Dreyfus é inocentado e volta ao Exército francês.", "dreyfus", "Caso Dreyfus"],
@@ -366,7 +1058,24 @@
     ["Mundo", "Um terremoto destrói São Francisco.", "san francisco|sao francisco", "Sismo de São Francisco de 1906"],
     ["Brasil", "Santos Dumont voa com o 14-Bis em Paris.", "santos dumont|14-bis|14 bis", "14-bis"]
   ],
+  "1907": [
+    ["Brasil", "Rui Barbosa defende a igualdade entre os países na Conferência de Haia.", "rui barbosa|hague|haia", "Rui Barbosa"],
+    ["Curiosidade", "Desce pela primeira vez a bola de Ano-Novo na Times Square.", "times square|ball drop", "Times Square Ball"],
+    ["Mundo", "A Nova Zelândia vira um domínio britânico.", "new zealand|nova zelandia|dominion", "Domínio da Nova Zelândia"],
+    ["Ciência", "Leo Baekeland inventa a baquelite, o primeiro plástico sintético.", "bakelite|baquelite|baekeland", "Baquelite"],
+    ["Mundo", "Um acordo entre Reino Unido e Rússia fecha a Tríplice Entente com a França.", "triple entente|triplice entente|anglo-russian", "Tríplice Entente"],
+    ["Esporte", "Cinco carros partem de Pequim numa corrida até Paris.", "peking to paris|pequim|peking", "Pequim-Paris"],
+    ["Brasil", "Rondon começa a estender a linha telegráfica de Mato Grosso ao Amazonas.", "rondon", "Cândido Rondon"],
+    ["Brasil", "Oswaldo Cruz ganha a medalha de ouro na exposição de higiene de Berlim.", "oswaldo cruz", "Oswaldo Cruz"],
+    ["Curiosidade", "Baden-Powell faz o primeiro acampamento de escoteiros, na ilha de Brownsea.", "scout|escot|brownsea|baden-powell", "Escotismo"],
+    ["Cultura", "Nascem Frida Kahlo e Oscar Niemeyer.", "kahlo|niemeyer", "Oscar Niemeyer"],
+    ["Cultura", "Picasso pinta “Les Demoiselles d’Avignon”.", "demoiselles|avignon|picasso", "Les Demoiselles d'Avignon"]
+  ],
   "1908": [
+    ["Curiosidade", "Anna Jarvis organiza em Grafton, nos EUA, o primeiro Dia das Mães.", "mother's day|dia das maes|jarvis", "Dia das Mães"],
+    ["Mundo", "O rei D. Carlos e o herdeiro são mortos a tiros em Lisboa.", "regicide|regicidio|carlos i", "Regicídio de 1908"],
+    ["Cultura", "Nasce Guimarães Rosa, em Cordisburgo.", "guimaraes rosa", "João Guimarães Rosa"],
+    ["Mundo", "Morre a imperatriz Cixi e o menino Puyi vira imperador da China.", "cixi|puyi", "Puyi"],
     ["Mundo", "A Áustria-Hungria anexa a Bósnia.", "bosnia", "Crise bósnia"],
     ["Curiosidade", "É fundada a General Motors.", "general motors", "General Motors"],
     ["Esporte", "Londres sedia os Jogos Olímpicos, com a maratona de 42 km pela primeira vez.", "olympic|olimpic", "Jogos Olímpicos de Verão de 1908"],
@@ -375,7 +1084,24 @@
     ["Curiosidade", "A Ford lança o Modelo T, o carro do povo.", "model t|modelo t", "Ford Modelo T"],
     ["Brasil", "O navio Kasato Maru traz os primeiros imigrantes japoneses ao Brasil.", "kasato|japanese|japones", "Kasato Maru"]
   ],
+  "1909": [
+    ["Mundo", "Judeus fundam Tel Aviv, perto de Jafa.", "tel aviv", "Tel Aviv"],
+    ["Ciência", "Paul Ehrlich acha o Salvarsan, a “bala mágica” contra a sífilis.", "salvarsan|ehrlich", "Paul Ehrlich"],
+    ["Cultura", "Marinetti publica no “Le Figaro” o Manifesto Futurista.", "futuris|marinetti", "Manifesto Futurista"],
+    ["Música", "Os Ballets Russes de Diaguilev fazem a primeira temporada em Paris.", "ballets russes|diaghilev|diaguilev", "Ballets Russes"],
+    ["Esporte", "É fundado o Sport Club Internacional, em Porto Alegre.", "internacional", "Sport Club Internacional"],
+    ["Brasil", "Morre Afonso Pena e o vice Nilo Peçanha assume.", "afonso pena|nilo pecanha", "Nilo Peçanha"],
+    ["Brasil", "Euclides da Cunha é morto num tiroteio no Rio.", "euclides", "Euclides da Cunha"],
+    ["Mundo", "Robert Peary diz ter chegado ao Polo Norte.", "peary|north pole|polo norte", "Robert Peary"],
+    ["Brasil", "É inaugurado o Theatro Municipal do Rio de Janeiro.", "theatro municipal|teatro municipal", "Theatro Municipal do Rio de Janeiro"],
+    ["Ciência", "Louis Blériot atravessa o Canal da Mancha de avião.", "bleriot", "Louis Blériot"]
+  ],
   "1910": [
+    ["Curiosidade", "Morre Florence Nightingale.", "nightingale", "Florence Nightingale"],
+    ["Mundo", "Nasce a União Sul-Africana.", "union of south africa|uniao sul-africana", "União Sul-Africana"],
+    ["Música", "Estreia em Paris “O Pássaro de Fogo”, de Stravinsky.", "firebird|passaro de fogo|stravinsk", "O Pássaro de Fogo"],
+    ["Brasil", "Hermes da Fonseca toma posse como presidente.", "hermes da fonseca", "Hermes da Fonseca"],
+    ["Mundo", "O Japão anexa a Coreia.", "korea|coreia", "Coreia sob domínio japonês"],
     ["Cultura", "Morre Liev Tolstói.", "tolstoy|tolstoi", "Liev Tolstói"],
     ["Cultura", "Morre Mark Twain, que nascera na passagem anterior do cometa Halley.", "twain", "Mark Twain"],
     ["Mundo", "Começa a Revolução Mexicana.", "mexican revolution|revolucao mexicana", "Revolução Mexicana"],
@@ -384,7 +1110,23 @@
     ["Esporte", "Operários do Bom Retiro fundam o Corinthians.", "corinthians", "Sport Club Corinthians Paulista"],
     ["Brasil", "Marinheiros se revoltam contra os castigos físicos na Revolta da Chibata.", "chibata|lash", "Revolta da Chibata"]
   ],
+  "1911": [
+    ["Mundo", "A Itália entra em guerra com a Turquia e toma a Líbia.", "libya|libia|italo-turkish|italo-turca", "Guerra Ítalo-Turca"],
+    ["Ciência", "Kamerlingh Onnes descobre a supercondutividade, no mercúrio gelado.", "superconduct|supercondut|onnes", "Supercondutividade"],
+    ["Música", "Irving Berlin lança “Alexander’s Ragtime Band”.", "alexander's ragtime|irving berlin", "Irving Berlin"],
+    ["Ciência", "Rutherford propõe que o átomo tem um núcleo pequeno e denso.", "rutherford|nucleus|nucleo", "Modelo atômico de Rutherford"],
+    ["Brasil", "“Triste Fim de Policarpo Quaresma”, de Lima Barreto, sai em folhetim.", "policarpo|lima barreto", "Triste Fim de Policarpo Quaresma"],
+    ["Esporte", "Disputam-se as primeiras 500 Milhas de Indianápolis.", "indianapolis|indy", "500 Milhas de Indianápolis"],
+    ["Brasil", "É inaugurado o Theatro Municipal de São Paulo.", "theatro municipal|teatro municipal", "Theatro Municipal de São Paulo"],
+    ["Mundo", "A Revolução Xinhai derruba a última dinastia imperial da China.", "xinhai|qing", "Revolução Xinhai"],
+    ["Curiosidade", "Hiram Bingham chega às ruínas de Machu Picchu.", "machu picchu|bingham", "Machu Picchu"],
+    ["Curiosidade", "A “Mona Lisa” é roubada do Louvre.", "mona lisa|louvre", "Mona Lisa"],
+    ["Mundo", "Amundsen chega ao Polo Sul, um mês antes de Scott.", "amundsen|south pole|polo sul", "Roald Amundsen"]
+  ],
   "1912": [
+    ["Curiosidade", "A Nabisco lança o biscoito Oreo.", "oreo", "Oreo"],
+    ["Ciência", "Alfred Wegener propõe que os continentes se movem.", "wegener|continental drift|deriva continental", "Alfred Wegener"],
+    ["Esporte", "Jim Thorpe ganha o pentatlo e o decatlo em Estocolmo.", "thorpe|stockholm|estocolmo", "Jim Thorpe"],
     ["Mundo", "Novo México e Arizona viram estados dos EUA.", "new mexico|arizona", "Arizona"],
     ["Curiosidade", "Arqueólogos alemães acham o busto de Nefertiti no Egito.", "nefertiti", "Busto de Nefertiti"],
     ["Mundo", "Cai o último imperador da China e nasce a República.", "puyi|republic of china|republica da china", "Puyi"],
@@ -394,7 +1136,25 @@
     ["Curiosidade", "Inaugurado o bondinho do Pão de Açúcar.", "pao de acucar|sugarloaf|bondinho", "Bondinho do Pão de Açúcar"],
     ["Mundo", "O Titanic afunda na sua viagem inaugural.", "titanic", "RMS Titanic"]
   ],
+  "1913": [
+    ["Curiosidade", "Os EUA criam o imposto de renda federal.", "income tax|imposto de renda|sixteenth", "Décima Sexta Emenda à Constituição dos Estados Unidos"],
+    ["Mundo", "É criado o Federal Reserve, o banco central dos EUA.", "federal reserve", "Federal Reserve"],
+    ["Cultura", "Tagore é o primeiro não europeu a ganhar o Nobel de Literatura.", "tagore", "Rabindranath Tagore"],
+    ["Mundo", "A sufragista Emily Davison morre ao se jogar na frente do cavalo do rei, no Derby.", "davison|derby", "Emily Davison"],
+    ["Curiosidade", "O jornal “New York World” publica a primeira palavra cruzada.", "crossword|palavras cruzadas|cruzada", "Palavras cruzadas"],
+    ["Cultura", "O Armory Show leva a arte moderna a Nova York, com o “Nu Descendo uma Escada”, de Duchamp.", "armory show|duchamp", "Armory Show"],
+    ["Curiosidade", "É inaugurado o Grand Central Terminal, em Nova York.", "grand central", "Grand Central Terminal"],
+    ["Ciência", "Niels Bohr publica o modelo do átomo com órbitas fixas.", "bohr", "Modelo atômico de Bohr"],
+    ["Cultura", "Proust publica “No Caminho de Swann”, o 1º volume de “Em Busca do Tempo Perdido”.", "swann|proust", "No Caminho de Swann"],
+    ["Música", "Nasce Vinicius de Moraes, no Rio.", "vinicius", "Vinicius de Moraes"],
+    ["Música", "A estreia de “A Sagração da Primavera”, de Stravinsky, acaba em tumulto em Paris.", "rite of spring|sagracao da primavera|stravinsk", "A Sagração da Primavera"],
+    ["Curiosidade", "Henry Ford põe em marcha a linha de montagem móvel.", "assembly line|linha de montagem|ford", "Linha de montagem"]
+  ],
   "1914": [
+    ["Cultura", "James Joyce publica “Dublinenses”.", "dubliners|dublinenses", "Dublinenses"],
+    ["Curiosidade", "Shackleton parte na expedição do Endurance à Antártida.", "shackleton|endurance", "Expedição Imperial Transantártica"],
+    ["Brasil", "Theodore Roosevelt e Rondon descem o Rio da Dúvida, na Amazônia.", "rio da duvida|river of doubt|roosevelt|rondon", "Expedição Científica Rondon-Roosevelt"],
+    ["Mundo", "Os alemães derrotam os russos em Tannenberg.", "tannenberg", "Batalha de Tannenberg"],
     ["Brasil", "Venceslau Brás toma posse como presidente do Brasil.", "venceslau|wenceslau", "Venceslau Brás"],
     ["Mundo", "Franceses e britânicos param os alemães na Batalha do Marne.", "marne", "Primeira Batalha do Marne"],
     ["Mundo", "É inaugurado o Canal do Panamá.", "panama canal|canal do panama", "Canal do Panamá"],
@@ -403,7 +1163,38 @@
     ["Curiosidade", "Soldados inimigos fazem a Trégua de Natal nas trincheiras.", "christmas truce|tregua de natal", "Trégua de Natal"],
     ["Mundo", "O assassinato do arquiduque Francisco Ferdinando, em Sarajevo, leva à Primeira Guerra Mundial.", "sarajevo|franz ferdinand|francisco ferdinando", "Atentado de Sarajevo"]
   ],
+  "1915": [
+    ["Curiosidade", "Bell faz a primeira ligação telefônica de costa a costa nos EUA.", "transcontinental|telephone|telefon", "Alexander Graham Bell"],
+    ["Cultura", "Griffith lança “O Nascimento de uma Nação”.", "birth of a nation|nascimento de uma nacao", "The Birth of a Nation"],
+    ["Brasil", "O senador Pinheiro Machado é assassinado no Rio.", "pinheiro machado", "Pinheiro Machado"],
+    ["Curiosidade", "A Coca-Cola patenteia o desenho da garrafa contour.", "coca-cola|coca cola|contour", "Garrafa da Coca-Cola"],
+    ["Cultura", "Malevich expõe o “Quadrado Negro”.", "malevich|black square|quadrado negro", "Quadrado Negro"],
+    ["Música", "Nascem Frank Sinatra, Billie Holiday e Edith Piaf.", "sinatra|holiday|piaf", "Frank Sinatra"],
+    ["Mundo", "Começa a campanha de Galípoli, contra os turcos.", "gallipoli|galipoli", "Campanha de Galípoli"],
+    ["Mundo", "Começa o genocídio armênio, no Império Otomano.", "armenian genocide|genocidio armenio", "Genocídio armênio"],
+    ["Cultura", "Kafka publica “A Metamorfose”.", "metamorphosis|metamorfose", "A Metamorfose"],
+    ["Mundo", "Um submarino alemão afunda o transatlântico Lusitania.", "lusitania", "RMS Lusitania"],
+    ["Ciência", "Einstein apresenta a teoria da relatividade geral.", "general relativity|relatividade geral|einstein", "Relatividade geral"]
+  ],
+  "1916": [
+    ["Mundo", "O acordo secreto Sykes-Picot divide o Oriente Médio entre britânicos e franceses.", "sykes|picot", "Acordo Sykes-Picot"],
+    ["Mundo", "As frotas britânica e alemã se enfrentam na Jutlândia.", "jutland|jutlandia", "Batalha da Jutlândia"],
+    ["Curiosidade", "Os EUA criam o Serviço de Parques Nacionais.", "national park service|parques nacionais", "Serviço Nacional de Parques dos Estados Unidos"],
+    ["Ciência", "Einstein prevê as ondas gravitacionais.", "gravitational wave|ondas gravitacionais", "Onda gravitacional"],
+    ["Esporte", "A Argentina recebe o primeiro Campeonato Sul-Americano, a futura Copa América.", "south american championship|sul-americano|copa america", "Campeonato Sul-Americano de Futebol de 1916"],
+    ["Cultura", "Nasce o dadaísmo, no Cabaret Voltaire, em Zurique.", "dada|cabaret voltaire", "Dadaísmo"],
+    ["Brasil", "Entra em vigor o primeiro Código Civil brasileiro, de Clóvis Beviláqua.", "codigo civil|civil code|bevilaqua", "Código Civil brasileiro de 1916"],
+    ["Curiosidade", "Rasputin é assassinado em São Petersburgo.", "rasputin", "Grigori Rasputin"],
+    ["Mundo", "A Revolta da Páscoa, em Dublin, pede a independência da Irlanda.", "easter rising|revolta da pascoa", "Revolta da Páscoa"],
+    ["Música", "Donga registra “Pelo Telefone”, o primeiro samba gravado com esse nome.", "pelo telefone|donga", "Pelo Telefone"],
+    ["Mundo", "Começa a Batalha de Verdun.", "verdun", "Batalha de Verdun"],
+    ["Mundo", "No primeiro dia da Batalha do Somme, o Exército britânico perde quase 20 mil homens.", "somme", "Batalha do Somme"]
+  ],
   "1917": [
+    ["Música", "A Original Dixieland Jass Band grava o primeiro disco de jazz.", "dixieland|jass|jazz", "Original Dixieland Jass Band"],
+    ["Cultura", "Monteiro Lobato critica com dureza a exposição de Anita Malfatti.", "malfatti|lobato", "Anita Malfatti"],
+    ["Mundo", "Os EUA entram na Primeira Guerra Mundial.", "united states|estados unidos|entra", "Estados Unidos na Primeira Guerra Mundial"],
+    ["Mundo", "O telegrama Zimmermann propõe ao México uma aliança contra os EUA.", "zimmermann", "Telegrama Zimmermann"],
     ["Mundo", "O Reino Unido promete um lar judeu na Palestina, na Declaração Balfour.", "balfour", "Declaração Balfour"],
     ["Cultura", "Marcel Duchamp expõe um mictório como obra de arte, a “Fonte”.", "duchamp|fountain|fonte", "A Fonte"],
     ["Brasil", "Uma greve geral para São Paulo.", "greve geral|general strike", "Greve geral de 1917"],
@@ -413,6 +1204,8 @@
     ["Mundo", "Revolução Russa: os bolcheviques tomam o poder.", "bolshevik|bolchevique|october revolution|revolucao de outubro", "Revolução de Outubro"]
   ],
   "1918": [
+    ["Música", "Morre Claude Debussy.", "debussy", "Claude Debussy"],
+    ["Mundo", "O presidente Wilson apresenta os “Catorze Pontos” para a paz.", "fourteen points|catorze pontos|quatorze pontos", "Catorze Pontos"],
     ["Cultura", "Morre o poeta Olavo Bilac.", "bilac", "Olavo Bilac"],
     ["Curiosidade", "Os EUA adotam pela primeira vez o horário de verão.", "daylight saving|horario de verao", "Horário de verão"],
     ["Mundo", "As britânicas acima de 30 anos ganham o direito de votar.", "representation of the people|women|mulheres|sufrag", "Sufrágio feminino"],
@@ -423,6 +1216,11 @@
     ["Mundo", "O armistício de Compiègne encerra a Primeira Guerra Mundial.", "armistice|armisticio", "Armistício de 11 de novembro de 1918"]
   ],
   "1919": [
+    ["Ciência", "Rutherford transforma nitrogênio em oxigênio: a primeira reação nuclear provocada.", "rutherford|transmut", "Ernest Rutherford"],
+    ["Mundo", "Rosa Luxemburgo é assassinada em Berlim.", "luxemburg|luxemburgo", "Rosa Luxemburgo"],
+    ["Mundo", "Mussolini funda em Milão os primeiros grupos fascistas.", "fasci|fascis|mussolini", "Fascismo"],
+    ["Brasil", "Epitácio Pessoa é eleito presidente.", "epitacio", "Epitácio Pessoa"],
+    ["Mundo", "A Alemanha ganha a Constituição de Weimar.", "weimar", "Constituição de Weimar"],
     ["Cultura", "Walter Gropius funda a Bauhaus.", "bauhaus", "Bauhaus"],
     ["Mundo", "Tropas britânicas massacram indianos em Amritsar.", "amritsar|jallianwala", "Massacre de Amritsar"],
     ["Ciência", "Alcock e Brown fazem o primeiro voo sem escalas sobre o Atlântico.", "alcock", "Voo de Alcock e Brown"],
@@ -430,7 +1228,36 @@
     ["Ciência", "Um eclipse observado em Sobral, no Ceará, confirma a relatividade de Einstein.", "sobral|eclipse", "Eclipse solar de 29 de maio de 1919"],
     ["Mundo", "O Tratado de Versalhes impõe a paz à Alemanha.", "versailles|versalhes", "Tratado de Versalhes"]
   ],
+  "1920": [
+    ["Cultura", "Nasce Federico Fellini.", "fellini", "Federico Fellini"],
+    ["Ciência", "A KDKA, em Pittsburgh, faz a primeira transmissão de rádio comercial.", "kdka|radio", "KDKA"],
+    ["Brasil", "O rei Alberto da Bélgica visita o Brasil, a primeira visita de um rei.", "albert|alberto|belgica|belgium", "Alberto I da Bélgica"],
+    ["Brasil", "É criada a Universidade do Rio de Janeiro, a primeira universidade federal.", "universidade do rio de janeiro|ufrj", "Universidade Federal do Rio de Janeiro"],
+    ["Esporte", "Guilherme Paraense ganha no tiro o primeiro ouro olímpico do Brasil, em Antuérpia.", "paraense|antwerp|antuerpia", "Guilherme Paraense"],
+    ["Esporte", "O Boston Red Sox vende Babe Ruth ao New York Yankees.", "babe ruth", "Babe Ruth"],
+    ["Cultura", "Nasce Clarice Lispector, na Ucrânia.", "clarice|lispector", "Clarice Lispector"],
+    ["Mundo", "A Liga das Nações começa a funcionar.", "league of nations|liga das nacoes", "Liga das Nações"],
+    ["Mundo", "As americanas ganham o direito de votar.", "nineteenth amendment|19th amendment|sufrag|vote|voto", "Décima Nona Emenda à Constituição dos Estados Unidos"],
+    ["Curiosidade", "Começa a Lei Seca nos EUA.", "prohibition|lei seca", "Lei Seca nos Estados Unidos"]
+  ],
+  "1921": [
+    ["Cultura", "Pirandello estreia “Seis Personagens à Procura de um Autor”.", "six characters|seis personagens|pirandello", "Seis Personagens à Procura de um Autor"],
+    ["Mundo", "Brancos atacam e incendeiam o bairro negro de Greenwood, em Tulsa.", "tulsa|greenwood", "Massacre de Tulsa"],
+    ["Ciência", "A vacina BCG, contra a tuberculose, é dada pela primeira vez a uma pessoa.", "bcg", "Vacina BCG"],
+    ["Música", "Nasce Astor Piazzolla, em Mar del Plata.", "piazzolla", "Astor Piazzolla"],
+    ["Mundo", "É fundado o Partido Comunista da China, em Xangai.", "communist party of china|partido comunista da china|partido comunista chines", "Partido Comunista da China"],
+    ["Mundo", "O tratado anglo-irlandês cria o Estado Livre Irlandês.", "anglo-irish|anglo-irlandes|irish free state|estado livre irlandes", "Tratado Anglo-Irlandês"],
+    ["Curiosidade", "Atlantic City elege a primeira Miss America.", "miss america", "Miss America"],
+    ["Cultura", "Chaplin lança “O Garoto”.", "the kid|o garoto|chaplin", "The Kid (1921)"],
+    ["Brasil", "Nasce Paulo Freire, no Recife.", "paulo freire", "Paulo Freire"],
+    ["Ciência", "Banting e Best isolam a insulina, em Toronto.", "insulin|insulina|banting", "Insulina"],
+    ["Curiosidade", "Coco Chanel lança o perfume Chanel nº 5.", "chanel", "Chanel N° 5"]
+  ],
   "1922": [
+    ["Curiosidade", "Sai o primeiro número da “Seleções do Reader’s Digest”.", "reader's digest", "Reader's Digest"],
+    ["Cultura", "Estreia “Nosferatu”, de Murnau.", "nosferatu", "Nosferatu"],
+    ["Mundo", "É fundada a BBC, em Londres.", "bbc", "BBC"],
+    ["Brasil", "No centenário da Independência, o Brasil ouve a primeira transmissão de rádio.", "radio|centenario", "Rádio no Brasil"],
     ["Cultura", "James Joyce publica “Ulisses”.", "ulysses|ulisses", "Ulisses (livro)"],
     ["Brasil", "Fundado o Partido Comunista do Brasil.", "partido comunista|communist party", "Partido Comunista Brasileiro"],
     ["Brasil", "Tenentes se rebelam na Revolta dos 18 do Forte de Copacabana.", "copacabana|18 do forte", "Revolta dos 18 do Forte de Copacabana"],
@@ -440,7 +1267,25 @@
     ["Curiosidade", "Howard Carter descobre a tumba de Tutancâmon.", "tutankhamun|tutancamon|tutankamon|carter", "Tutancâmon"],
     ["Cultura", "A Semana de Arte Moderna agita São Paulo.", "semana de arte|modern art week", "Semana de Arte Moderna"]
   ],
+  "1923": [
+    ["Curiosidade", "Sai o primeiro número da revista “Time”.", "time magazine|time", "Time"],
+    ["Esporte", "Disputam-se as primeiras 24 Horas de Le Mans.", "le mans|24 hours|24 horas", "24 Horas de Le Mans"],
+    ["Música", "Bessie Smith grava “Downhearted Blues”, que vende centenas de milhares de discos.", "bessie smith", "Bessie Smith"],
+    ["Esporte", "O Vasco, com negros e operários no time, é campeão carioca.", "vasco", "Club de Regatas Vasco da Gama"],
+    ["Brasil", "Roquette-Pinto funda a Rádio Sociedade do Rio de Janeiro, a primeira do país.", "roquette|radio sociedade", "Edgard Roquette-Pinto"],
+    ["Cultura", "Nasce Maria Callas, em Nova York.", "callas", "Maria Callas"],
+    ["Curiosidade", "É erguido o letreiro “Hollywoodland”, nos morros de Los Angeles.", "hollywood sign|hollywoodland", "Letreiro de Hollywood"],
+    ["Ciência", "O grande terremoto de Kanto destrói Tóquio e Yokohama.", "kanto|tokyo|toquio", "Grande sismo de Kantō de 1923"],
+    ["Mundo", "A inflação na Alemanha chega a trilhões de marcos por dólar.", "hyperinflation|hiperinflacao|weimar", "Hiperinflação na República de Weimar"],
+    ["Mundo", "Atatürk proclama a República da Turquia.", "turkey|turquia|ataturk", "Mustafa Kemal Atatürk"],
+    ["Mundo", "Hitler tenta um golpe numa cervejaria de Munique e fracassa.", "beer hall putsch|putsch|cervejaria", "Putsch da Cervejaria"],
+    ["Curiosidade", "Walt e Roy Disney fundam o estúdio que viria a ser a Disney.", "disney", "The Walt Disney Company"]
+  ],
   "1924": [
+    ["Música", "Morre Giacomo Puccini.", "puccini", "Giacomo Puccini"],
+    ["Curiosidade", "A Computing-Tabulating-Recording Company passa a se chamar IBM.", "ibm", "IBM"],
+    ["Esporte", "Paavo Nurmi, o “finlandês voador”, ganha cinco ouros em Paris.", "nurmi", "Paavo Nurmi"],
+    ["Curiosidade", "A loja Macy’s faz o primeiro desfile do Dia de Ação de Graças, em Nova York.", "macy's|thanksgiving", "Macy's Thanksgiving Day Parade"],
     ["Cultura", "André Breton lança o Manifesto do Surrealismo.", "surreal", "Surrealismo"],
     ["Esporte", "Chamonix sedia os primeiros Jogos Olímpicos de Inverno.", "chamonix|winter olympics|jogos olimpicos de inverno", "Jogos Olímpicos de Inverno de 1924"],
     ["Curiosidade", "George Mallory e Andrew Irvine somem perto do topo do Everest.", "mallory|everest", "George Mallory"],
@@ -449,7 +1294,39 @@
     ["Brasil", "Rebeldes tenentistas tomam São Paulo, e a cidade é bombardeada.", "revolta paulista|sao paulo|tenent", "Revolta Paulista de 1924"],
     ["Mundo", "Morre Lenin.", "lenin", "Vladimir Lenin"]
   ],
+  "1925": [
+    ["Música", "Vai ao ar o programa de rádio “Grand Ole Opry”, de música country.", "grand ole opry", "Grand Ole Opry"],
+    ["Cultura", "Chaplin lança “Em Busca do Ouro”.", "gold rush|em busca do ouro", "The Gold Rush"],
+    ["Mundo", "Reza Khan se torna xá do Irã.", "reza|pahlavi", "Reza Pahlavi"],
+    ["Música", "Louis Armstrong grava os primeiros discos com o Hot Five.", "armstrong|hot five", "Louis Armstrong"],
+    ["Ciência", "Heisenberg formula a mecânica quântica em matrizes.", "heisenberg|matrix mechanics|mecanica matricial", "Werner Heisenberg"],
+    ["Curiosidade", "John Logie Baird transmite a primeira imagem de TV com tons de cinza, um boneco de ventríloquo.", "baird|television|televisao", "John Logie Baird"],
+    ["Brasil", "Começa a marcha da Coluna Prestes pelo interior do país.", "prestes", "Coluna Prestes"],
+    ["Curiosidade", "O “julgamento do macaco” condena um professor por ensinar evolução no Tennessee.", "scopes|monkey trial|macaco", "Julgamento de Scopes"],
+    ["Cultura", "Eisenstein lança “O Encouraçado Potemkin”.", "potemkin|eisenstein", "O Encouraçado Potemkin"],
+    ["Mundo", "Hitler publica o primeiro volume de “Mein Kampf”.", "mein kampf", "Mein Kampf"],
+    ["Cultura", "F. Scott Fitzgerald publica “O Grande Gatsby”.", "gatsby|fitzgerald", "O Grande Gatsby"]
+  ],
+  "1926": [
+    ["Brasil", "Washington Luís toma posse: “governar é abrir estradas”.", "washington luis", "Washington Luís"],
+    ["Cultura", "Morre o galã Rodolfo Valentino, aos 31 anos.", "valentino", "Rodolfo Valentino"],
+    ["Mundo", "Hirohito se torna imperador do Japão.", "hirohito", "Hirohito"],
+    ["Ciência", "Schrödinger publica a equação de onda da mecânica quântica.", "schrodinger", "Equação de Schrödinger"],
+    ["Mundo", "Uma greve geral para o Reino Unido por nove dias.", "general strike|greve geral", "Greve geral de 1926 no Reino Unido"],
+    ["Ciência", "Robert Goddard lança o primeiro foguete a combustível líquido.", "goddard|rocket|foguete", "Robert H. Goddard"],
+    ["Esporte", "Gertrude Ederle é a primeira mulher a atravessar a nado o Canal da Mancha.", "ederle", "Gertrude Ederle"],
+    ["Cultura", "A. A. Milne publica “Ursinho Pooh”.", "winnie|pooh", "Ursinho Pooh"],
+    ["Curiosidade", "Agatha Christie some por onze dias.", "agatha christie", "Agatha Christie"],
+    ["Curiosidade", "Morre Harry Houdini, no Dia das Bruxas.", "houdini", "Harry Houdini"],
+    ["Cultura", "Nascem Marilyn Monroe e Fidel Castro.", "marilyn|castro", "Marilyn Monroe"],
+    ["Mundo", "Nasce em Londres a futura rainha Elizabeth II.", "elizabeth", "Isabel II do Reino Unido"]
+  ],
   "1927": [
+    ["Ciência", "Heisenberg formula o princípio da incerteza.", "uncertainty|incerteza|heisenberg", "Princípio da incerteza de Heisenberg"],
+    ["Mundo", "Stálin expulsa Trótski do Partido Comunista.", "trotsk|stalin", "Leon Trótski"],
+    ["Esporte", "Babe Ruth faz 60 home runs numa temporada.", "babe ruth|60 home runs", "Babe Ruth"],
+    ["Brasil", "É fundada a Varig, em Porto Alegre.", "varig", "Varig"],
+    ["Cultura", "Nasce Gabriel García Márquez.", "garcia marquez|gabo", "Gabriel García Márquez"],
     ["Ciência", "Georges Lemaître propõe a ideia que daria origem ao Big Bang.", "lemaitre|big bang|expanding|expansao", "Georges Lemaître"],
     ["Curiosidade", "Começa a escultura dos presidentes no Monte Rushmore.", "rushmore", "Monte Rushmore"],
     ["Mundo", "Os anarquistas Sacco e Vanzetti são executados nos EUA.", "sacco|vanzetti", "Sacco e Vanzetti"],
@@ -459,6 +1336,10 @@
     ["Ciência", "Charles Lindbergh atravessa o Atlântico sozinho, sem escalas.", "lindbergh", "Charles Lindbergh"]
   ],
   "1928": [
+    ["Curiosidade", "Chega às lojas o pão de forma já fatiado.", "sliced bread|pao fatiado|fatiado", "Pão fatiado"],
+    ["Música", "Ravel estreia o “Bolero”.", "bolero|ravel", "Bolero (Ravel)"],
+    ["Mundo", "Stálin lança o primeiro plano quinquenal.", "five-year plan|plano quinquenal", "Planos quinquenais da União Soviética"],
+    ["Cultura", "Brecht e Weill estreiam “A Ópera dos Três Vinténs”.", "threepenny|tres vintens|brecht", "A Ópera dos Três Vinténs"],
     ["Curiosidade", "Fica pronto o dicionário Oxford, depois de 70 anos de trabalho.", "oxford english dictionary", "Oxford English Dictionary"],
     ["Mundo", "Dezenas de países assinam o Pacto Briand-Kellogg contra a guerra.", "kellogg", "Pacto Briand-Kellogg"],
     ["Cultura", "Oswald de Andrade lança o Manifesto Antropófago.", "antropof|anthropophag", "Manifesto Antropófago"],
@@ -468,17 +1349,20 @@
     ["Ciência", "Alexander Fleming descobre a penicilina.", "penicillin|penicilina|fleming", "Penicilina"]
   ],
   "1929": [
+    ["Cultura", "Abre em Nova York o Museu de Arte Moderna, o MoMA.", "moma|museum of modern art", "Museu de Arte Moderna (Nova Iorque)"],
+    ["Curiosidade", "O marinheiro Popeye aparece pela primeira vez nos quadrinhos.", "popeye", "Popeye"],
     ["Mundo", "O Tratado de Latrão cria o Estado do Vaticano.", "lateran|latrao|vatican|vaticano", "Tratado de Latrão"],
     ["Ciência", "Edwin Hubble mostra que as galáxias se afastam: o universo está em expansão.", "hubble", "Lei de Hubble"],
     ["Curiosidade", "Acontece a primeira cerimônia do Oscar.", "academy awards|oscar", "1.ª cerimônia do Oscar"],
     ["Curiosidade", "O Massacre do Dia de São Valentim choca Chicago.", "valentine|valentim", "Massacre do Dia de São Valentim"],
     ["Cultura", "Tintim aparece pela primeira vez nos quadrinhos.", "tintin|tintim", "Tintim"],
     ["Mundo", "Nasce Anne Frank.", "anne frank", "Anne Frank"],
-    ["Cultura", "Hollywood entrega o primeiro Oscar.", "academy awards|oscar", "Óscar"],
     ["Mundo", "Nasce Martin Luther King Jr.", "martin luther king", "Martin Luther King Jr."],
     ["Mundo", "A Bolsa de Nova York quebra.", "crash|quebra|wall street", "Crise de 1929"]
   ],
   "1930": [
+    ["Brasil", "Rachel de Queiroz publica “O Quinze”.", "o quinze|rachel de queiroz", "O Quinze"],
+    ["Cultura", "Drummond publica o primeiro livro, “Alguma Poesia”.", "alguma poesia|drummond", "Alguma Poesia"],
     ["Mundo", "Haile Selassie é coroado imperador da Etiópia.", "selassie", "Haile Selassie"],
     ["Ciência", "Nasce Neil Armstrong.", "armstrong", "Neil Armstrong"],
     ["Ciência", "É descoberto o planeta Plutão.", "pluto|plutao", "Plutão"],
@@ -488,6 +1372,7 @@
     ["Brasil", "Um movimento armado derruba Washington Luís e leva Getúlio Vargas ao poder.", "getulio|vargas|revolucao de 1930", "Revolução de 1930"]
   ],
   "1931": [
+    ["Mundo", "O Estatuto de Westminster dá independência legislativa aos domínios britânicos.", "westminster", "Estatuto de Westminster de 1931"],
     ["Ciência", "Kurt Gödel publica os teoremas da incompletude.", "godel|incomplete|incompletude", "Teoremas da incompletude de Gödel"],
     ["Mundo", "A Espanha proclama a Segunda República.", "spanish republic|segunda republica", "Segunda República Espanhola"],
     ["Mundo", "O Japão invade a Manchúria.", "manchuria|mukden", "Invasão japonesa da Manchúria"],
@@ -498,6 +1383,9 @@
     ["Brasil", "É inaugurado o Cristo Redentor, no Corcovado.", "cristo|christ the redeemer|redentor", "Cristo Redentor"]
   ],
   "1932": [
+    ["Ciência", "Carl Anderson descobre o pósitron, a primeira antimatéria.", "positron|positrao|anderson", "Pósitron"],
+    ["Curiosidade", "É inaugurada a ponte do porto de Sydney.", "sydney harbour bridge|ponte", "Ponte da Baía de Sydney"],
+    ["Mundo", "Ibn Saud unifica o reino e cria a Arábia Saudita.", "saudi|saudita|ibn saud", "Arábia Saudita"],
     ["Ciência", "James Chadwick descobre o nêutron.", "chadwick|neutron|neutron", "Nêutron"],
     ["Cultura", "Aldous Huxley publica “Admirável Mundo Novo”.", "brave new world|admiravel mundo novo", "Admirável Mundo Novo"],
     ["Curiosidade", "O filho do aviador Charles Lindbergh é sequestrado.", "lindbergh", "Rapto Lindbergh"],
@@ -507,6 +1395,8 @@
     ["Brasil", "São Paulo pega em armas na Revolução Constitucionalista.", "constitucionalista|constitutionalist", "Revolução Constitucionalista de 1932"]
   ],
   "1933": [
+    ["Curiosidade", "Aparecem as primeiras notícias do monstro do Lago Ness.", "loch ness|lago ness", "Monstro do Lago Ness"],
+    ["Mundo", "Os nazistas abrem o campo de concentração de Dachau.", "dachau", "Campo de concentração de Dachau"],
     ["Brasil", "Carlota Pereira de Queirós é eleita a primeira deputada federal do Brasil.", "carlota", "Carlota Pereira de Queirós"],
     ["Mundo", "O Reichstag pega fogo, e Hitler usa o incêndio para perseguir os comunistas.", "reichstag", "Incêndio do Reichstag"],
     ["Cultura", "Gilberto Freyre publica “Casa-Grande & Senzala”.", "casa-grande|casa grande|freyre", "Casa-Grande & Senzala"],
@@ -515,7 +1405,31 @@
     ["Curiosidade", "Acaba a Lei Seca nos EUA.", "prohibition|lei seca", "Lei Seca nos Estados Unidos"],
     ["Mundo", "Hitler se torna chanceler da Alemanha.", "hitler|chancellor|chanceler", "Adolf Hitler"]
   ],
+  "1934": [
+    ["Ciência", "Irène e Frédéric Joliot-Curie criam a radioatividade artificial.", "joliot", "Irène Joliot-Curie"],
+    ["Música", "Ella Fitzgerald, aos 17 anos, vence o concurso de calouros do Apollo.", "ella fitzgerald|apollo", "Ella Fitzgerald"],
+    ["Cultura", "Nascem Iuri Gagarin, Carl Sagan e Brigitte Bardot.", "gagarin|sagan|bardot", "Carl Sagan"],
+    ["Mundo", "Mao Tsé-tung começa a Longa Marcha.", "long march|longa marcha", "Longa Marcha"],
+    ["Brasil", "Nova Constituição garante o voto feminino; Vargas é eleito pelo Congresso.", "constitui|vargas", "Constituição brasileira de 1934"],
+    ["Brasil", "É fundada a Universidade de São Paulo.", "universidade de sao paulo|usp", "Universidade de São Paulo"],
+    ["Mundo", "Hitler manda matar rivais na Noite das Facas Longas.", "night of the long knives|facas longas", "Noite das Facas Longas"],
+    ["Curiosidade", "Bonnie e Clyde são mortos numa emboscada da polícia.", "bonnie|clyde", "Bonnie e Clyde"],
+    ["Esporte", "A Itália de Mussolini vence a Copa do Mundo em casa.", "world cup|copa|italy|italia", "Copa do Mundo FIFA de 1934"]
+  ],
+  "1935": [
+    ["Ciência", "Charles Richter cria a escala que mede terremotos.", "richter", "Escala de Richter"],
+    ["Ciência", "Schrödinger imagina o gato que está vivo e morto ao mesmo tempo.", "schrodinger|cat|gato", "Gato de Schrödinger"],
+    ["Curiosidade", "A Penguin lança os primeiros livros de bolso baratos.", "penguin", "Penguin Books"],
+    ["Música", "Gershwin estreia “Porgy and Bess”.", "porgy|gershwin", "Porgy and Bess"],
+    ["Mundo", "A Itália de Mussolini invade a Etiópia.", "ethiopia|etiopia|abyssinia|abissinia", "Segunda Guerra Ítalo-Etíope"],
+    ["Curiosidade", "A Parker Brothers lança o jogo Monopoly.", "monopoly", "Monopoly"],
+    ["Mundo", "As Leis de Nuremberg tiram a cidadania dos judeus alemães.", "nuremberg", "Leis de Nuremberg"],
+    ["Brasil", "Fracassa a Intentona Comunista, levante contra Vargas.", "intentona", "Intentona Comunista"],
+    ["Música", "Nasce Elvis Presley, em Tupelo.", "elvis|presley", "Elvis Presley"]
+  ],
   "1936": [
+    ["Ciência", "Alan Turing descreve a máquina que define o que um computador pode calcular.", "turing|computable|computaveis", "Máquina de Turing"],
+    ["Cultura", "Margaret Mitchell publica “E o Vento Levou”.", "gone with the wind|vento levou|mitchell", "Gone with the Wind"],
     ["Cultura", "Keynes publica a “Teoria Geral do Emprego, do Juro e da Moeda”.", "keynes|general theory|teoria geral", "Teoria Geral do Emprego, do Juro e da Moeda"],
     ["Cultura", "O poeta Federico García Lorca é fuzilado na Espanha.", "lorca", "Federico García Lorca"],
     ["Cultura", "Sérgio Buarque de Holanda publica “Raízes do Brasil”.", "raizes do brasil|sergio buarque", "Raízes do Brasil"],
@@ -526,6 +1440,7 @@
     ["Esporte", "Jesse Owens ganha quatro ouros nos Jogos Olímpicos de Berlim, diante de Hitler.", "owens|berlin|berlim", "Jesse Owens"]
   ],
   "1937": [
+    ["Cultura", "Tolkien publica “O Hobbit”.", "hobbit", "O Hobbit"],
     ["Mundo", "Tropas japonesas cometem o massacre de Nanquim.", "nanking|nanjing|nanquim", "Massacre de Nanquim"],
     ["Música", "Morre o sambista Noel Rosa.", "noel rosa", "Noel Rosa"],
     ["Curiosidade", "É inaugurada a ponte Golden Gate, em São Francisco.", "golden gate", "Ponte Golden Gate"],
@@ -536,6 +1451,7 @@
     ["Brasil", "Getúlio Vargas dá o golpe do Estado Novo.", "estado novo", "Estado Novo (Brasil)"]
   ],
   "1938": [
+    ["Mundo", "No Acordo de Munique, França e Reino Unido entregam a Hitler parte da Tchecoslováquia.", "munich|munique", "Acordo de Munique"],
     ["Ciência", "Otto Hahn e Fritz Strassmann descobrem a fissão do urânio.", "fission|fissao|hahn", "Fissão nuclear"],
     ["Curiosidade", "Os irmãos Bíró patenteiam a caneta esferográfica.", "biro|ballpoint|esferografica", "Caneta esferográfica"],
     ["Mundo", "A Alemanha anexa a Áustria.", "anschluss|austria", "Anschluss"],
@@ -547,6 +1463,7 @@
     ["Brasil", "Lampião e Maria Bonita são mortos em Angicos, Sergipe.", "lampiao|angicos", "Lampião"]
   ],
   "1939": [
+    ["Cultura", "John Steinbeck publica “As Vinhas da Ira”.", "grapes of wrath|vinhas da ira|steinbeck", "The Grapes of Wrath"],
     ["Mundo", "Alemanha e União Soviética assinam o Pacto Molotov–Ribbentrop.", "molotov|ribbentrop", "Pacto Molotov-Ribbentrop"],
     ["Ciência", "Morre Sigmund Freud, em Londres.", "freud", "Sigmund Freud"],
     ["Mundo", "Franco vence a Guerra Civil Espanhola.", "franco", "Guerra Civil Espanhola"],
@@ -556,7 +1473,23 @@
     ["Cultura", "Estreia “E o Vento Levou”.", "gone with the wind|vento levou", "Gone with the Wind"],
     ["Mundo", "A Alemanha invade a Polônia e começa a Segunda Guerra Mundial.", "poland|polonia|world war|guerra mundial", "Invasão da Polônia"]
   ],
+  "1940": [
+    ["Curiosidade", "Quatro jovens descobrem as pinturas da caverna de Lascaux.", "lascaux", "Caverna de Lascaux"],
+    ["Brasil", "É inaugurado o estádio do Pacaembu, em São Paulo.", "pacaembu", "Estádio do Pacaembu"],
+    ["Curiosidade", "Os irmãos McDonald abrem uma lanchonete em San Bernardino.", "mcdonald", "McDonald's"],
+    ["Brasil", "Vargas institui o salário mínimo.", "salario minimo|minimum wage", "Salário mínimo no Brasil"],
+    ["Mundo", "Trótski é assassinado no México.", "trotsk", "Leon Trótski"],
+    ["Cultura", "Chaplin lança “O Grande Ditador”.", "great dictator|grande ditador", "O Grande Ditador"],
+    ["Mundo", "Churchill vira primeiro-ministro; os britânicos escapam de Dunquerque.", "churchill|dunkirk|dunquerque", "Batalha de Dunquerque"],
+    ["Mundo", "A Alemanha ocupa Paris.", "paris|france|franca", "Batalha da França"],
+    ["Música", "Nasce John Lennon, em Liverpool.", "lennon", "John Lennon"],
+    ["Esporte", "Nasce Pelé, em Três Corações.", "pele", "Pelé"]
+  ],
   "1941": [
+    ["Cultura", "Virginia Woolf se afoga no rio Ouse.", "woolf", "Virginia Woolf"],
+    ["Curiosidade", "Ficam prontas as cabeças do Monte Rushmore.", "rushmore", "Monte Rushmore"],
+    ["Mundo", "Roosevelt e Churchill assinam a Carta do Atlântico, num navio.", "atlantic charter|carta do atlantico", "Carta do Atlântico"],
+    ["Brasil", "É instalada a Justiça do Trabalho.", "justica do trabalho|labour court", "Justiça do Trabalho"],
     ["Esporte", "Joe DiMaggio rebate em 56 jogos seguidos.", "dimaggio", "Joe DiMaggio"],
     ["Brasil", "Getúlio Vargas cria a Companhia Siderúrgica Nacional.", "siderurgica|csn", "Companhia Siderúrgica Nacional"],
     ["Cultura", "Stefan Zweig publica “Brasil, País do Futuro”.", "zweig|land of the future|pais do futuro", "Stefan Zweig"],
@@ -565,6 +1498,10 @@
     ["Mundo", "O Japão ataca Pearl Harbor e os EUA entram na guerra.", "pearl harbor", "Ataque a Pearl Harbor"]
   ],
   "1942": [
+    ["Cultura", "Albert Camus publica “O Estrangeiro”.", "stranger|estrangeiro|camus", "O Estrangeiro"],
+    ["Mundo", "Os britânicos vencem Rommel em El Alamein.", "alamein", "Segunda Batalha de El Alamein"],
+    ["Brasil", "O cruzeiro substitui o mil-réis.", "cruzeiro|mil-reis", "Cruzeiro (moeda)"],
+    ["Música", "Bing Crosby grava “White Christmas”.", "white christmas", "White Christmas"],
     ["Mundo", "Na Conferência de Wannsee, nazistas planejam o extermínio dos judeus.", "wannsee", "Conferência de Wannsee"],
     ["Ciência", "Enrico Fermi liga, em Chicago, o primeiro reator nuclear.", "fermi|chicago pile", "Chicago Pile-1"],
     ["Cultura", "O escritor Stefan Zweig se mata em Petrópolis.", "zweig|petropolis", "Stefan Zweig"],
@@ -573,6 +1510,17 @@
     ["Cultura", "Estreia “Casablanca”.", "casablanca", "Casablanca (filme)"],
     ["Mundo", "Começa a Batalha de Stalingrado.", "stalingrad|estalinegrado|stalingrado", "Batalha de Stalingrado"],
     ["Brasil", "Com navios brasileiros afundados por submarinos, o Brasil declara guerra ao Eixo.", "declar|axis|eixo", "Brasil na Segunda Guerra Mundial"]
+  ],
+  "1943": [
+    ["Ciência", "Albert Hofmann prova o LSD por acaso.", "hofmann|lsd", "LSD"],
+    ["Curiosidade", "Jacques Cousteau e Émile Gagnan criam o aqualung.", "aqualung|cousteau", "Jacques-Yves Cousteau"],
+    ["Brasil", "Estreia “Vestido de Noiva”, de Nelson Rodrigues.", "vestido de noiva|nelson rodrigues", "Vestido de Noiva"],
+    ["Mundo", "A Conferência de Teerã reúne Roosevelt, Churchill e Stálin.", "tehran|teera", "Conferência de Teerã"],
+    ["Mundo", "Os judeus do gueto de Varsóvia se revoltam.", "warsaw ghetto|gueto de varsovia", "Levante do Gueto de Varsóvia"],
+    ["Mundo", "Os aliados invadem a Itália e Mussolini é deposto.", "sicily|sicilia|mussolini", "Invasão Aliada da Itália"],
+    ["Mundo", "Os alemães se rendem em Stalingrado.", "stalingrad|estalinegrado|stalingrado", "Batalha de Stalingrado"],
+    ["Cultura", "Saint-Exupéry publica “O Pequeno Príncipe”.", "little prince|pequeno principe", "O Pequeno Príncipe"],
+    ["Brasil", "Vargas assina a Consolidação das Leis do Trabalho, a CLT.", "clt|consolidacao das leis do trabalho", "Consolidação das Leis do Trabalho"]
   ],
   "1944": [
     ["Mundo", "A conferência de Bretton Woods cria o FMI e o Banco Mundial.", "bretton", "Conferência de Bretton Woods"],
@@ -586,6 +1534,9 @@
     ["Mundo", "Dia D: os aliados desembarcam na Normandia.", "normand|d-day|dia d", "Desembarque da Normandia"]
   ],
   "1945": [
+    ["Ciência", "Os EUA explodem a primeira bomba atômica no deserto do Novo México.", "trinity|alamogordo", "Experiência Trinity"],
+    ["Mundo", "Soldados soviéticos libertam Auschwitz.", "auschwitz", "Campo de concentração de Auschwitz"],
+    ["Mundo", "Hitler se mata no bunker em Berlim.", "hitler|bunker", "Morte de Adolf Hitler"],
     ["Cultura", "Gabriela Mistral é a primeira latino-americana a ganhar o Nobel de Literatura.", "mistral", "Gabriela Mistral"],
     ["Cultura", "Morre Mário de Andrade.", "mario de andrade", "Mário de Andrade"],
     ["Cultura", "George Orwell publica “A Revolução dos Bichos”.", "animal farm|revolucao dos bichos", "A Revolução dos Bichos"],
@@ -595,6 +1546,9 @@
     ["Mundo", "Bombas atômicas caem sobre Hiroshima e Nagasaki.", "hiroshima|nagasaki", "Bombardeamentos de Hiroshima e Nagasaki"]
   ],
   "1946": [
+    ["Mundo", "Um plebiscito transforma a Itália em república.", "italian republic|republica italiana|referendum|plebiscito", "Referendo institucional italiano de 1946"],
+    ["Mundo", "Começa a guerra da Indochina, entre franceses e vietnamitas.", "indochina", "Guerra da Indochina"],
+    ["Cultura", "Estreia “A Felicidade Não Se Compra”.", "wonderful life|felicidade nao se compra", "It's a Wonderful Life"],
     ["Esporte", "Nasce a liga de basquete que viria a ser a NBA.", "basketball association|nba", "National Basketball Association"],
     ["Cultura", "Acontece o primeiro Festival de Cannes.", "cannes", "Festival de Cannes"],
     ["Mundo", "Perón é eleito presidente da Argentina.", "peron", "Juan Perón"],
@@ -603,6 +1557,17 @@
     ["Curiosidade", "Louis Réard lança o biquíni numa piscina de Paris.", "bikini|biquini", "Biquíni"],
     ["Mundo", "O tribunal de Nuremberg condena os líderes nazistas.", "nuremberg", "Julgamentos de Nuremberg"],
     ["Brasil", "Uma nova Constituição devolve a democracia ao Brasil depois do Estado Novo.", "constitui", "Constituição brasileira de 1946"]
+  ],
+  "1947": [
+    ["Curiosidade", "Dior lança o “New Look”.", "dior|new look", "Christian Dior"],
+    ["Brasil", "O Partido Comunista é posto na ilegalidade.", "partido comunista|pcb", "Partido Comunista Brasileiro"],
+    ["Música", "Luiz Gonzaga grava “Asa Branca”.", "asa branca|luiz gonzaga", "Asa Branca"],
+    ["Brasil", "Assis Chateaubriand e Pietro Maria Bardi fundam o MASP.", "masp", "Museu de Arte de São Paulo"],
+    ["Curiosidade", "Um pastor acha os Manuscritos do Mar Morto.", "dead sea scrolls|mar morto", "Manuscritos do Mar Morto"],
+    ["Esporte", "Jackie Robinson é o primeiro negro na liga principal do beisebol.", "jackie robinson", "Jackie Robinson"],
+    ["Curiosidade", "Chuck Yeager quebra a barreira do som; e o “caso Roswell” começa.", "yeager|roswell", "Chuck Yeager"],
+    ["Cultura", "Sai o “Diário de Anne Frank”.", "anne frank", "Diário de Anne Frank"],
+    ["Mundo", "A Índia fica independente e é dividida com o Paquistão.", "india|pakistan|paquistao", "Independência da Índia"]
   ],
   "1948": [
     ["Mundo", "É fundada a Organização dos Estados Americanos, em Bogotá.", "organization of american states|organizacao dos estados americanos|oea", "Organização dos Estados Americanos"],
@@ -617,6 +1582,8 @@
     ["Mundo", "Gandhi é assassinado.", "gandhi", "Mahatma Gandhi"]
   ],
   "1949": [
+    ["Cultura", "Simone de Beauvoir publica “O Segundo Sexo”.", "second sex|segundo sexo|beauvoir", "O Segundo Sexo"],
+    ["Mundo", "A Holanda reconhece a independência da Indonésia.", "indonesia", "Revolução Nacional da Indonésia"],
     ["Esporte", "Um avião com o time do Torino cai em Superga e mata todos a bordo.", "superga|torino", "Tragédia de Superga"],
     ["Cultura", "É fundada em São Bernardo a Companhia Cinematográfica Vera Cruz.", "vera cruz", "Companhia Cinematográfica Vera Cruz"],
     ["Mundo", "A Alemanha se divide em Ocidental e Oriental.", "east germany|west germany|federal republic|democratic republic|alemanha oriental|alemanha ocidental", "República Democrática Alemã"],
@@ -626,6 +1593,11 @@
     ["Mundo", "Mao Tsé-tung proclama a República Popular da China.", "mao|people's republic|popular da china", "República Popular da China"]
   ],
   "1950": [
+    ["Cultura", "Kurosawa lança “Rashomon”.", "rashomon|kurosawa", "Rashomon"],
+    ["Ciência", "Alan Turing propõe o “jogo da imitação” para saber se uma máquina pensa.", "turing|imitation game|teste de turing", "Teste de Turing"],
+    ["Curiosidade", "O Diners Club lança o primeiro cartão de crédito aceito em vários lugares.", "diners club|credit card|cartao de credito", "Diners Club"],
+    ["Mundo", "A Índia adota sua Constituição e vira república.", "india|republic|republica", "Constituição da Índia"],
+    ["Esporte", "É inaugurado o Maracanã, para a Copa no Brasil.", "maracana", "Estádio do Maracanã"],
     ["Mundo", "A China invade o Tibete.", "tibet|tibete", "Anexação do Tibete pela República Popular da China"],
     ["Esporte", "Silverstone recebe a primeira corrida do Mundial de Fórmula 1.", "silverstone|formula one|formula 1", "Campeonato Mundial de Fórmula 1 de 1950"],
     ["Curiosidade", "Charles Schulz publica a primeira tira de “Peanuts”, com Charlie Brown e Snoopy.", "peanuts|snoopy|schulz", "Peanuts"],
@@ -634,7 +1606,39 @@
     ["Brasil", "Vai ao ar a TV Tupi, a primeira emissora de TV do Brasil.", "tupi", "TV Tupi"],
     ["Esporte", "Maracanazo: o Uruguai vence o Brasil na final da Copa, no Maracanã.", "maracana|maracanazo|uruguay|uruguai", "Maracanaço"]
   ],
+  "1951": [
+    ["Ciência", "O reator EBR-I, nos EUA, acende as primeiras lâmpadas com energia nuclear.", "ebr-i|ebr-1", "EBR-I"],
+    ["Mundo", "Truman demite o general MacArthur.", "macarthur", "Douglas MacArthur"],
+    ["Cultura", "Marlon Brando estrela no cinema “Um Bonde Chamado Desejo”.", "streetcar|bonde chamado desejo", "A Streetcar Named Desire (filme)"],
+    ["Mundo", "Churchill volta a ser primeiro-ministro.", "churchill", "Winston Churchill"],
+    ["Curiosidade", "Londres elege a primeira Miss Mundo.", "miss world|miss mundo", "Miss Mundo"],
+    ["Ciência", "As células de Henrietta Lacks viram a linhagem HeLa.", "hela|lacks", "HeLa"],
+    ["Música", "“Rocket 88” é gravado: para muitos, o primeiro rock.", "rocket 88", "Rocket 88"],
+    ["Mundo", "O Tratado de Paris cria a Comunidade do Carvão e do Aço, embrião da União Europeia.", "coal and steel|carvao e do aco|ceca", "Comunidade Europeia do Carvão e do Aço"],
+    ["Esporte", "O Palmeiras vence a Copa Rio, no Maracanã.", "palmeiras|copa rio", "Copa Rio (1951)"],
+    ["Cultura", "Estreia “I Love Lucy”.", "i love lucy", "I Love Lucy"],
+    ["Cultura", "Salinger publica “O Apanhador no Campo de Centeio”.", "catcher in the rye|apanhador", "The Catcher in the Rye"],
+    ["Brasil", "É aberta a primeira Bienal de São Paulo.", "bienal", "Bienal de São Paulo"]
+  ],
+  "1952": [
+    ["Curiosidade", "Estreia em Londres “A Ratoeira”, de Agatha Christie, em cartaz até hoje.", "mousetrap|ratoeira", "The Mousetrap"],
+    ["Mundo", "Fulgencio Batista dá um golpe em Cuba.", "batista", "Fulgencio Batista"],
+    ["Mundo", "Dwight Eisenhower é eleito presidente dos EUA.", "eisenhower", "Dwight D. Eisenhower"],
+    ["Música", "O Reino Unido publica a primeira parada de sucessos de discos.", "uk singles chart|chart|parada", "UK Singles Chart"],
+    ["Brasil", "É criado o BNDE, o banco de desenvolvimento.", "bnde|bndes", "Banco Nacional de Desenvolvimento Econômico e Social"],
+    ["Mundo", "Militares egípcios derrubam o rei Faruk.", "farouk|faruk|egyptian revolution|revolucao egipcia", "Revolução Egípcia de 1952"],
+    ["Curiosidade", "O “Grande Nevoeiro” de fumaça mata milhares em Londres.", "great smog|nevoeiro", "Grande Nevoeiro de Londres"],
+    ["Ciência", "Os EUA explodem a primeira bomba de hidrogênio.", "hydrogen bomb|bomba de hidrogenio|ivy mike", "Ivy Mike"],
+    ["Cultura", "Gene Kelly estrela “Cantando na Chuva”; Hemingway publica “O Velho e o Mar”.", "singin' in the rain|cantando na chuva|old man and the sea|velho e o mar", "Singin' in the Rain"],
+    ["Mundo", "Morre Evita Perón.", "eva peron|evita", "Eva Perón"],
+    ["Esporte", "Adhemar Ferreira da Silva ganha o ouro do salto triplo em Helsinque.", "adhemar|helsinki|helsinque", "Adhemar Ferreira da Silva"],
+    ["Mundo", "Elizabeth II se torna rainha.", "elizabeth", "Isabel II do Reino Unido"]
+  ],
   "1953": [
+    ["Ciência", "Miller e Urey criam aminoácidos numa “sopa” de gases e faíscas.", "miller|urey", "Experiência de Miller-Urey"],
+    ["Cultura", "Estreia em Paris “Esperando Godot”, de Beckett.", "godot|beckett", "Esperando Godot"],
+    ["Cultura", "Ian Fleming publica “Cassino Royale”, o primeiro livro de James Bond.", "casino royale|cassino royale|fleming", "Casino Royale (livro)"],
+    ["Mundo", "Fidel Castro ataca o quartel Moncada e é preso.", "moncada", "Assalto ao quartel Moncada"],
     ["Curiosidade", "Hugh Hefner lança a revista Playboy, com Marilyn Monroe na capa.", "playboy", "Playboy"],
     ["Mundo", "O casal Rosenberg é executado nos EUA por espionagem.", "rosenberg", "Julius e Ethel Rosenberg"],
     ["Mundo", "Um armistício encerra os combates na Guerra da Coreia.", "armistice|armisticio|korean war|coreia", "Acordo de Armistício Coreano"],
@@ -645,6 +1649,10 @@
     ["Brasil", "Getúlio cria a Petrobras: “o petróleo é nosso”.", "petrobras", "Petrobras"]
   ],
   "1954": [
+    ["Ciência", "A União Soviética liga à rede a primeira usina nuclear, em Obninsk.", "obninsk|nuclear power|usina nuclear", "Usina Nuclear de Obninsk"],
+    ["Cultura", "Kurosawa lança “Os Sete Samurais”.", "seven samurai|sete samurais", "Os Sete Samurais"],
+    ["Ciência", "Médicos de Boston fazem o primeiro transplante de rim bem-sucedido, entre gêmeos.", "kidney transplant|transplante de rim|murray", "Transplante renal"],
+    ["Cultura", "Morre Frida Kahlo.", "kahlo", "Frida Kahlo"],
     ["Mundo", "Os franceses são derrotados em Dien Bien Phu.", "dien bien phu", "Batalha de Dien Bien Phu"],
     ["Esporte", "Roger Bannister corre a milha em menos de quatro minutos.", "bannister", "Roger Bennister"],
     ["Mundo", "A Suprema Corte dos EUA proíbe a segregação nas escolas.", "brown v|segregation|segregacao", "Brown v. Board of Education"],
@@ -655,6 +1663,8 @@
     ["Brasil", "Getúlio Vargas se mata com um tiro no Palácio do Catete.", "getulio|vargas|suic", "Suicídio de Getúlio Vargas"]
   ],
   "1955": [
+    ["Música", "Chuck Berry lança “Maybellene”.", "maybellene|chuck berry", "Maybellene"],
+    ["Mundo", "Um golpe militar derruba Perón na Argentina.", "peron", "Revolução Libertadora"],
     ["Esporte", "Começa a Copa dos Campeões da Europa, hoje Liga dos Campeões.", "european cup|champions|campeoes", "Liga dos Campeões da UEFA"],
     ["Curiosidade", "Sai a primeira edição do Guinness, o livro dos recordes.", "guinness", "Guinness World Records"],
     ["Mundo", "É criado o Pacto de Varsóvia.", "warsaw|varsovia", "Pacto de Varsóvia"],
@@ -666,7 +1676,26 @@
     ["Curiosidade", "Walt Disney inaugura a Disneylândia, na Califórnia.", "disneyland|disneylandia", "Disneyland"],
     ["Brasil", "Juscelino Kubitschek é eleito presidente.", "kubitschek|juscelino", "Juscelino Kubitschek"]
   ],
+  "1956": [
+    ["Esporte", "O Real Madrid vence a primeira Copa dos Campeões da Europa.", "real madrid|european cup", "Taça dos Clubes Campeões Europeus de 1955–56"],
+    ["Mundo", "Fidel Castro desembarca em Cuba com o iate Granma.", "granma", "Granma (iate)"],
+    ["Ciência", "A IBM lança o primeiro disco rígido, do tamanho de duas geladeiras.", "ramac|hard disk|disco rigido", "IBM 305 RAMAC"],
+    ["Brasil", "Estreia “Orfeu da Conceição”, primeira parceria de Vinicius e Tom Jobim.", "orfeu da conceicao|jobim|vinicius", "Orfeu da Conceição"],
+    ["Mundo", "Khrushchev denuncia os crimes de Stálin num discurso secreto.", "secret speech|discurso secreto|khrushchev", "Discurso secreto"],
+    ["Curiosidade", "Grace Kelly se casa com o príncipe Rainier, de Mônaco.", "grace kelly|rainier", "Grace Kelly"],
+    ["Esporte", "Adhemar Ferreira da Silva é bicampeão olímpico do salto triplo, em Melbourne.", "melbourne|adhemar", "Jogos Olímpicos de Verão de 1956"],
+    ["Brasil", "Guimarães Rosa publica “Grande Sertão: Veredas”.", "grande sertao|guimaraes rosa", "Grande Sertão: Veredas"],
+    ["Mundo", "O Egito nacionaliza o Canal de Suez e é invadido.", "suez", "Crise de Suez"],
+    ["Mundo", "Tanques soviéticos esmagam a revolta na Hungria.", "hungar", "Revolução Húngara de 1956"],
+    ["Música", "Elvis lança “Heartbreak Hotel”.", "heartbreak hotel|elvis", "Heartbreak Hotel"],
+    ["Brasil", "Juscelino Kubitschek toma posse, com o plano de “50 anos em 5”.", "kubitschek|juscelino", "Juscelino Kubitschek"]
+  ],
   "1957": [
+    ["Curiosidade", "A Wham-O lança o frisbee.", "frisbee", "Frisbee"],
+    ["Mundo", "François Duvalier, o “Papa Doc”, é eleito no Haiti.", "duvalier|papa doc", "François Duvalier"],
+    ["Música", "Estreia na Broadway “West Side Story”, de Leonard Bernstein.", "west side story|bernstein", "West Side Story"],
+    ["Brasil", "Começam as obras de Brasília.", "brasilia", "Construção de Brasília"],
+    ["Cultura", "Morre o pintor mexicano Diego Rivera.", "diego rivera", "Diego Rivera"],
     ["Cultura", "Jack Kerouac publica “On the Road”.", "on the road|kerouac", "On the Road"],
     ["Mundo", "Seis países assinam o Tratado de Roma, origem da União Europeia.", "treaty of rome|tratado de roma", "Tratado de Roma"],
     ["Mundo", "Gana é a primeira colônia da África negra a ficar independente.", "ghana|gana", "Gana"],
@@ -676,6 +1705,9 @@
     ["Ciência", "A União Soviética lança o Sputnik, o primeiro satélite artificial.", "sputnik", "Sputnik 1"]
   ],
   "1958": [
+    ["Curiosidade", "A Lego patenteia o bloco de encaixe.", "lego", "Lego"],
+    ["Mundo", "Mao lança o “Grande Salto Adiante”.", "great leap|grande salto", "Grande Salto Adiante"],
+    ["Brasil", "Jorge Amado publica “Gabriela, Cravo e Canela”.", "gabriela|jorge amado", "Gabriela, Cravo e Canela"],
     ["Ciência", "Jack Kilby, da Texas Instruments, monta o primeiro circuito integrado.", "kilby|integrated circuit|circuito integrado", "Circuito integrado"],
     ["Ciência", "Os EUA põem em órbita o seu primeiro satélite, o Explorer 1.", "explorer 1", "Explorer 1"],
     ["Mundo", "De Gaulle volta ao poder e a França aprova a constituição da Quinta República.", "de gaulle|fifth republic|quinta republica", "Quinta República Francesa"],
@@ -687,6 +1719,11 @@
     ["Esporte", "Na Suécia, o Brasil ganha a sua primeira Copa do Mundo.", "world cup|copa|sweden|suecia", "Copa do Mundo FIFA de 1958"]
   ],
   "1959": [
+    ["Brasil", "O rinoceronte Cacareco tem quase 100 mil votos para vereador em São Paulo.", "cacareco", "Cacareco"],
+    ["Brasil", "É criada a Sudene, com Celso Furtado.", "sudene|celso furtado", "Superintendência do Desenvolvimento do Nordeste"],
+    ["Música", "Miles Davis lança “Kind of Blue”.", "kind of blue|miles davis", "Kind of Blue"],
+    ["Cultura", "Truffaut lança “Os Incompreendidos”, marco da nouvelle vague.", "400 blows|quatre cents coups|incompreendidos|truffaut", "Les Quatre Cents Coups"],
+    ["Esporte", "O Brasil é campeão mundial de basquete, no Chile.", "basketball|basquete", "Campeonato Mundial de Basquetebol Masculino de 1959"],
     ["Ciência", "A sonda soviética Luna 2 é o primeiro objeto humano a tocar a Lua.", "luna 2", "Luna 2"],
     ["Mundo", "Doze países assinam o Tratado da Antártida.", "antarctic|antartida", "Tratado da Antártida"],
     ["Mundo", "O Dalai Lama foge do Tibete para a Índia.", "dalai", "Dalai Lama"],
@@ -697,6 +1734,10 @@
     ["Mundo", "Fidel Castro toma o poder em Cuba.", "castro|cuban revolution|revolucao cubana", "Revolução Cubana"]
   ],
   "1960": [
+    ["Ciência", "Theodore Maiman faz funcionar o primeiro laser.", "laser|maiman", "Laser"],
+    ["Mundo", "A polícia sul-africana mata 69 manifestantes em Sharpeville.", "sharpeville", "Massacre de Sharpeville"],
+    ["Esporte", "Cassius Clay, o futuro Muhammad Ali, ganha o ouro olímpico em Roma.", "cassius clay|muhammad ali", "Muhammad Ali"],
+    ["Cultura", "Fellini lança “A Doce Vida”.", "dolce vita|doce vida|fellini", "La Dolce Vita"],
     ["Mundo", "Dezessete países africanos ficam independentes: é o “Ano da África”.", "year of africa|ano da africa|independen", "Descolonização de África"],
     ["Ciência", "O terremoto de Valdivia, no Chile, é o mais forte já medido.", "valdivia", "Sismo de Valdivia de 1960"],
     ["Esporte", "O etíope Abebe Bikila vence descalço a maratona olímpica de Roma.", "bikila", "Abebe Bikila"],
@@ -707,6 +1748,10 @@
     ["Brasil", "É inaugurada Brasília, a nova capital.", "brasilia", "Brasília"]
   ],
   "1961": [
+    ["Mundo", "Patrice Lumumba, primeiro-ministro do Congo, é assassinado.", "lumumba", "Patrice Lumumba"],
+    ["Brasil", "Jânio Quadros condecora Che Guevara em Brasília.", "che guevara|cruzeiro do sul", "Jânio Quadros"],
+    ["Ciência", "Alan Shepard é o primeiro americano no espaço.", "shepard", "Alan Shepard"],
+    ["Cultura", "Estreia o filme “Amor, Sublime Amor”.", "west side story|amor, sublime amor", "West Side Story (filme de 1961)"],
     ["Mundo", "É fundada a Anistia Internacional.", "amnesty|anistia|amnistia", "Amnistia Internacional"],
     ["Cultura", "Ernest Hemingway se mata.", "hemingway", "Ernest Hemingway"],
     ["Cultura", "Audrey Hepburn estrela “Bonequinha de Luxo”.", "breakfast at tiffany|bonequinha", "Breakfast at Tiffany's"],
@@ -717,6 +1762,11 @@
     ["Mundo", "É erguido o Muro de Berlim.", "berlin wall|muro de berlim", "Muro de Berlim"]
   ],
   "1962": [
+    ["Ciência", "Rachel Carson publica “Primavera Silenciosa”, contra os pesticidas.", "silent spring|primavera silenciosa|carson", "Primavera Silenciosa"],
+    ["Mundo", "A Jamaica fica independente do Reino Unido.", "jamaica", "Jamaica"],
+    ["Cultura", "Andy Warhol expõe as latas de sopa Campbell.", "campbell|warhol", "Campbell's Soup Cans"],
+    ["Música", "Os Rolling Stones fazem o primeiro show, em Londres.", "rolling stones", "The Rolling Stones"],
+    ["Música", "Tom e Vinicius apresentam “Garota de Ipanema” no show do Bon Gourmet, no Rio.", "ipanema|bon gourmet", "Garota de Ipanema"],
     ["Mundo", "Começa o Concílio Vaticano II.", "vatican council|vaticano ii", "Concílio Vaticano II"],
     ["Mundo", "A Argélia conquista a independência da França.", "algeria|argelia", "Guerra da Argélia"],
     ["Cultura", "“O Pagador de Promessas” ganha a Palma de Ouro em Cannes.", "pagador de promessas|keeper of promises|palme d'or|palma de ouro", "O Pagador de Promessas (filme)"],
@@ -727,6 +1777,11 @@
     ["Esporte", "O Brasil é bicampeão mundial, no Chile.", "world cup|copa|chile", "Copa do Mundo FIFA de 1962"]
   ],
   "1963": [
+    ["Mundo", "Moscou e Washington instalam a “linha vermelha”, ligação direta entre os governos.", "hotline|linha direta|linha vermelha", "Linha direta Moscou-Washington"],
+    ["Brasil", "Sargentos se revoltam em Brasília.", "sargentos|sergeants", "Revolta dos Sargentos"],
+    ["Curiosidade", "Assaltantes levam milhões de libras do trem pagador entre Glasgow e Londres.", "great train robbery|trem pagador", "Grande Roubo do Trem"],
+    ["Cultura", "Hitchcock lança “Os Pássaros”.", "the birds|os passaros", "The Birds"],
+    ["Música", "Os Beatles lançam “She Loves You”.", "she loves you", "She Loves You"],
     ["Esporte", "O Brasil é campeão mundial de basquete, no Rio.", "basketball|basquete", "Campeonato Mundial de Basquetebol Masculino de 1963"],
     ["Mundo", "Morre o papa João XXIII; Paulo VI é eleito.", "paul vi|paulo vi|john xxiii|joao xxiii", "Papa Paulo VI"],
     ["Música", "Os Beatles lançam o primeiro LP, “Please Please Me”.", "please please me", "Please Please Me"],
@@ -736,6 +1791,11 @@
     ["Mundo", "John F. Kennedy é assassinado em Dallas.", "kennedy|dallas", "Assassinato de John F. Kennedy"]
   ],
   "1964": [
+    ["Ciência", "Murray Gell-Mann propõe que prótons e nêutrons são feitos de quarks.", "quark|gell-mann", "Quark"],
+    ["Mundo", "Um incidente no golfo de Tonkin leva os EUA a entrar de vez no Vietnã.", "tonkin|tonquim", "Incidente do Golfo de Tonkin"],
+    ["Cultura", "Kubrick lança “Dr. Fantástico”.", "strangelove|dr. fantastico", "Dr. Strangelove"],
+    ["Esporte", "Cassius Clay vence Sonny Liston e é campeão dos pesos-pesados.", "liston|cassius clay", "Muhammad Ali"],
+    ["Música", "Sai o disco “Getz/Gilberto”, que leva “Garota de Ipanema” ao mundo.", "getz|astrud|ipanema", "Getz/Gilberto"],
     ["Mundo", "Kruschev é afastado do poder na União Soviética.", "khrushchev|kruschev|khrushchov", "Nikita Khrushchov"],
     ["Cultura", "Glauber Rocha lança “Deus e o Diabo na Terra do Sol”.", "deus e o diabo|black god|glauber", "Deus e o Diabo na Terra do Sol"],
     ["Mundo", "Nelson Mandela é condenado à prisão perpétua.", "mandela|rivonia", "Nelson Mandela"],
@@ -745,6 +1805,9 @@
     ["Brasil", "Um golpe militar derruba João Goulart.", "goulart|golpe|coup", "Golpe de Estado no Brasil em 1964"]
   ],
   "1965": [
+    ["Ciência", "Penzias e Wilson captam a radiação cósmica de fundo, eco do Big Bang.", "cosmic microwave|radiacao cosmica|penzias", "Radiação cósmica de fundo em micro-ondas"],
+    ["Música", "Bob Dylan troca o violão pela guitarra elétrica no festival de Newport e é vaiado.", "dylan|newport", "Bob Dylan"],
+    ["Mundo", "Martin Luther King lidera a marcha de Selma a Montgomery.", "selma", "Marchas de Selma a Montgomery"],
     ["Mundo", "Singapura se separa da Malásia e vira país.", "singapore|singapura", "Singapura"],
     ["Mundo", "Morre Winston Churchill.", "churchill", "Winston Churchill"],
     ["Brasil", "O AI-2 extingue os partidos e cria a Arena e o MDB.", "ai-2|institutional act|ato institucional|arena", "Ato Institucional n.º 2"],
@@ -756,6 +1819,11 @@
     ["Cultura", "A TV Globo entra no ar, no Rio.", "globo", "TV Globo"]
   ],
   "1966": [
+    ["Brasil", "É criado o FGTS.", "fgts|fundo de garantia", "Fundo de Garantia do Tempo de Serviço"],
+    ["Música", "Os Beach Boys lançam “Pet Sounds”.", "pet sounds|beach boys", "Pet Sounds"],
+    ["Cultura", "Estreia a série “Batman”, com Adam West.", "batman", "Batman (série de televisão)"],
+    ["Mundo", "Guiana, Botsuana e Barbados ficam independentes do Reino Unido.", "guyana|guiana|botswana|botsuana|barbados", "Guiana"],
+    ["Música", "Os Beatles fazem o último show com ingresso, em San Francisco.", "candlestick|beatles", "Candlestick Park"],
     ["Mundo", "Indira Gandhi se torna primeira-ministra da Índia.", "indira", "Indira Gandhi"],
     ["Ciência", "A sonda soviética Luna 9 faz o primeiro pouso suave na Lua.", "luna 9", "Luna 9"],
     ["Cultura", "Estreia a série “Jornada nas Estrelas”.", "star trek|jornada nas estrelas", "Star Trek: The Original Series"],
@@ -765,6 +1833,10 @@
     ["Esporte", "A Inglaterra vence a Copa em casa; o Brasil cai na primeira fase.", "world cup|copa|england|inglaterra", "Copa do Mundo FIFA de 1966"]
   ],
   "1967": [
+    ["Curiosidade", "O banco Barclays instala em Londres o primeiro caixa eletrônico.", "atm|cash machine|caixa eletronico|barclays", "Caixa eletrônico"],
+    ["Mundo", "Coronéis dão um golpe e instalam uma ditadura na Grécia.", "greek junta|junta|grecia|greece", "Ditadura dos Coronéis"],
+    ["Brasil", "É criada a Funai.", "funai", "Fundação Nacional dos Povos Indígenas"],
+    ["Música", "Jimi Hendrix põe fogo na guitarra no festival de Monterey.", "monterey|hendrix", "Festival Pop de Monterey"],
     ["Curiosidade", "É lançada a revista Rolling Stone.", "rolling stone", "Rolling Stone"],
     ["Brasil", "O cruzeiro novo substitui o cruzeiro.", "cruzeiro novo", "Cruzeiro novo"],
     ["Cultura", "García Márquez publica “Cem Anos de Solidão”.", "hundred years|cem anos", "Cem Anos de Solidão"],
@@ -775,6 +1847,10 @@
     ["Mundo", "Che Guevara é morto na Bolívia.", "guevara", "Che Guevara"]
   ],
   "1968": [
+    ["Música", "Caetano Veloso enfrenta vaias com “É Proibido Proibir”.", "proibido proibir", "É Proibido Proibir"],
+    ["Esporte", "Tommie Smith e John Carlos erguem o punho no pódio olímpico do México.", "tommie smith|john carlos|black power", "Saudação Black Power nos Jogos Olímpicos de 1968"],
+    ["Mundo", "Robert Kennedy é assassinado em Los Angeles.", "robert kennedy|rfk", "Robert F. Kennedy"],
+    ["Cultura", "Kubrick lança “2001: Uma Odisseia no Espaço”.", "2001|space odyssey|odisseia", "2001: A Space Odyssey"],
     ["Mundo", "O Massacre de Tlatelolco mata estudantes dias antes das Olimpíadas do México.", "tlatelolco", "Massacre de Tlatelolco"],
     ["Ciência", "A Apollo 8 é a primeira missão tripulada a dar a volta na Lua.", "apollo 8", "Apollo 8"],
     ["Música", "Sai o disco “Tropicália ou Panis et Circencis”.", "tropicalia|panis", "Tropicália ou Panis et Circencis"],
@@ -785,6 +1861,10 @@
     ["Brasil", "A ditadura decreta o AI-5.", "ai-5|institutional act number five|ato institucional", "Ato Institucional n.º 5"]
   ],
   "1969": [
+    ["Brasil", "É criada a Embraer.", "embraer", "Embraer"],
+    ["Música", "Caetano Veloso e Gilberto Gil partem para o exílio em Londres.", "caetano|gilberto gil|exil", "Caetano Veloso"],
+    ["Ciência", "O Boeing 747, o “jumbo”, faz o primeiro voo.", "747|jumbo", "Boeing 747"],
+    ["Cultura", "Estreia na TV americana a “Vila Sésamo”.", "sesame street|vila sesamo", "Sesame Street"],
     ["Mundo", "Muammar Kadafi toma o poder na Líbia.", "gaddafi|kadafi|qaddafi", "Muammar al-Gaddafi"],
     ["Ciência", "A ARPANET, avó da internet, troca a primeira mensagem entre computadores.", "arpanet", "ARPANET"],
     ["Ciência", "O Concorde faz o seu primeiro voo.", "concorde", "Concorde"],
@@ -795,6 +1875,11 @@
     ["Ciência", "Neil Armstrong pisa na Lua.", "armstrong|apollo 11|moon|lua", "Apollo 11"]
   ],
   "1970": [
+    ["Música", "Tim Maia lança o primeiro LP.", "tim maia", "Tim Maia"],
+    ["Mundo", "Morrem Charles de Gaulle e Gamal Abdel Nasser.", "de gaulle|nasser", "Charles de Gaulle"],
+    ["Curiosidade", "O Boeing 747 começa a voar com passageiros, de Nova York a Londres.", "747|jumbo|pan am", "Boeing 747"],
+    ["Esporte", "A Fórmula 1 tem o primeiro campeão póstumo, Jochen Rindt.", "rindt", "Jochen Rindt"],
+    ["Ciência", "A sonda soviética Venera 7 é a primeira a transmitir da superfície de Vênus.", "venera 7|venus|venera", "Venera 7"],
     ["Mundo", "Os EUA celebram o primeiro Dia da Terra.", "earth day|dia da terra", "Dia da Terra"],
     ["Brasil", "O governo Médici começa a abrir a Transamazônica.", "transamazon", "Rodovia Transamazônica"],
     ["Mundo", "Salvador Allende é eleito presidente do Chile.", "allende", "Salvador Allende"],
@@ -803,7 +1888,25 @@
     ["Música", "Os Beatles se separam.", "beatles", "The Beatles"],
     ["Esporte", "O Brasil é tricampeão mundial, no México.", "world cup|copa|mexico", "Copa do Mundo FIFA de 1970"]
   ],
+  "1971": [
+    ["Mundo", "Nixon acaba com a conversão do dólar em ouro.", "nixon shock|gold standard|padrao-ouro|ouro", "Choque Nixon"],
+    ["Ciência", "A Mariner 9 é a primeira sonda a orbitar outro planeta, Marte.", "mariner 9", "Mariner 9"],
+    ["Ciência", "Ray Tomlinson manda o primeiro e-mail entre computadores com o “@”.", "tomlinson|email|e-mail", "Ray Tomlinson"],
+    ["Curiosidade", "Abre a primeira loja da Starbucks, em Seattle.", "starbucks", "Starbucks"],
+    ["Brasil", "O guerrilheiro Carlos Lamarca é morto no sertão da Bahia.", "lamarca", "Carlos Lamarca"],
+    ["Ciência", "A Intel lança o 4004, o primeiro microprocessador.", "4004|intel|microprocessor", "Intel 4004"],
+    ["Mundo", "Bangladesh se separa do Paquistão; a China comunista entra na ONU.", "bangladesh|china", "Guerra de Libertação de Bangladesh"],
+    ["Cultura", "Kubrick lança “Laranja Mecânica”.", "clockwork orange|laranja mecanica", "A Clockwork Orange (filme)"],
+    ["Música", "Chico Buarque lança “Construção”.", "construcao|chico buarque", "Construção (álbum)"],
+    ["Esporte", "Ali e Frazier fazem a “Luta do Século”; Pelé se despede da seleção.", "ali|frazier|pele", "Luta do Século"],
+    ["Curiosidade", "Abre o Walt Disney World, na Flórida.", "disney world", "Walt Disney World"],
+    ["Música", "John Lennon lança “Imagine”.", "imagine|lennon", "Imagine (canção)"]
+  ],
   "1972": [
+    ["Brasil", "Os restos de D. Pedro I chegam ao Brasil no sesquicentenário da Independência.", "sesquicentenario|pedro i", "Sesquicentenário da Independência do Brasil"],
+    ["Ciência", "A Magnavox lança o Odyssey, o primeiro videogame doméstico; a Atari lança o “Pong”.", "odyssey|pong|atari", "Pong"],
+    ["Música", "David Bowie lança “Ziggy Stardust”.", "ziggy|bowie", "The Rise and Fall of Ziggy Stardust and the Spiders from Mars"],
+    ["Esporte", "Mark Spitz ganha sete ouros na natação, em Munique.", "spitz", "Mark Spitz"],
     ["Ciência", "A Apollo 17 é a última missão tripulada à Lua.", "apollo 17", "Apollo 17"],
     ["Esporte", "Bobby Fischer vence Spassky no “match do século” de xadrez.", "fischer|spassky", "Bobby Fischer"],
     ["Mundo", "Nixon visita a China.", "nixon|china", "Visita de Richard Nixon à China em 1972"],
@@ -814,6 +1917,10 @@
     ["Esporte", "Emerson Fittipaldi é o primeiro brasileiro campeão da Fórmula 1.", "fittipaldi", "Emerson Fittipaldi"]
   ],
   "1973": [
+    ["Brasil", "Estreia a novela “O Bem-Amado”, a primeira em cores.", "bem-amado|bem amado", "O Bem-Amado (telenovela)"],
+    ["Esporte", "Billie Jean King vence Bobby Riggs na “batalha dos sexos”.", "billie jean|riggs", "Batalha dos Sexos (tênis)"],
+    ["Cultura", "Estreia “O Exorcista”.", "exorcist|exorcista", "The Exorcist (filme)"],
+    ["Ciência", "Os EUA lançam a estação espacial Skylab.", "skylab", "Skylab"],
     ["Mundo", "A Suprema Corte dos EUA garante o direito ao aborto, no caso Roe contra Wade.", "roe|wade", "Roe v. Wade"],
     ["Brasil", "Brasil e Paraguai assinam o tratado para construir Itaipu.", "itaipu", "Usina Hidrelétrica de Itaipu"],
     ["Curiosidade", "É inaugurada a Ópera de Sydney.", "sydney opera", "Sydney Opera House"],
@@ -824,6 +1931,9 @@
     ["Mundo", "Pinochet derruba Salvador Allende num golpe no Chile.", "pinochet|allende", "Golpe de Estado no Chile em 1973"]
   ],
   "1974": [
+    ["Música", "O ABBA vence o festival Eurovisão com “Waterloo”.", "abba|waterloo|eurovis", "ABBA"],
+    ["Esporte", "A Alemanha Ocidental vence a Copa em casa.", "world cup|copa|west germany|alemanha", "Copa do Mundo FIFA de 1974"],
+    ["Curiosidade", "Um pacote de chiclete é o primeiro produto vendido com código de barras lido no caixa.", "barcode|codigo de barras|upc", "Código de barras"],
     ["Ciência", "Pesquisadores acham na Etiópia o fóssil “Lucy”.", "lucy", "Lucy (fóssil)"],
     ["Brasil", "Ernesto Geisel toma posse como presidente.", "geisel", "Ernesto Geisel"],
     ["Curiosidade", "O húngaro Ernő Rubik inventa o cubo mágico.", "rubik", "Cubo de Rubik"],
@@ -835,6 +1945,9 @@
     ["Mundo", "Nixon renuncia por causa do caso Watergate.", "nixon|resign|renuncia", "Caso Watergate"]
   ],
   "1975": [
+    ["Cultura", "Milos Forman lança “Um Estranho no Ninho”.", "cuckoo|estranho no ninho", "One Flew Over the Cuckoo's Nest (filme)"],
+    ["Ciência", "A revista “Popular Electronics” põe na capa o Altair 8800, que inspira Gates e Allen.", "altair", "Altair 8800"],
+    ["Mundo", "O Khmer Vermelho toma Phnom Penh e esvazia as cidades do Camboja.", "khmer rouge|khmer vermelho|phnom penh", "Khmer Vermelho"],
     ["Ciência", "Naves americana e soviética se acoplam em órbita na missão Apollo–Soyuz.", "apollo-soyuz|apollo–soyuz|soyuz", "Apollo–Soyuz"],
     ["Brasil", "O governo lança o Proálcool.", "proalcool|pro-alcool|ethanol|etanol", "Programa Nacional do Álcool"],
     ["Mundo", "Angola e Moçambique ficam independentes de Portugal.", "angola|mozambique|mocambique", "Angola"],
@@ -846,6 +1959,9 @@
     ["Mundo", "Saigon cai e termina a Guerra do Vietnã.", "saigon|vietnam|vietna", "Queda de Saigon"]
   ],
   "1976": [
+    ["Música", "Os Ramones lançam o primeiro disco, marco do punk.", "ramones", "Ramones (álbum)"],
+    ["Mundo", "Militares dão um golpe na Argentina e derrubam Isabelita Perón.", "argentin|videla|isabel peron", "Golpe de Estado na Argentina em 1976"],
+    ["Ciência", "O primeiro surto conhecido de ebola acontece no Zaire e no Sudão.", "ebola", "Ébola"],
     ["Mundo", "Estudantes negros são massacrados em Soweto, na África do Sul.", "soweto", "Levante de Soweto"],
     ["Ciência", "A sonda Viking 1 pousa em Marte.", "viking", "Viking 1"],
     ["Curiosidade", "O Concorde começa a voar com passageiros.", "concorde", "Concorde"],
@@ -857,6 +1973,10 @@
     ["Brasil", "Morrem Juscelino Kubitschek e João Goulart.", "kubitschek|goulart|juscelino", "Juscelino Kubitschek"]
   ],
   "1977": [
+    ["Música", "Os Sex Pistols lançam “Never Mind the Bollocks”.", "sex pistols|bollocks", "Never Mind the Bollocks, Here's the Sex Pistols"],
+    ["Esporte", "Pelé faz o último jogo, entre Cosmos e Santos.", "pele|cosmos", "Pelé"],
+    ["Curiosidade", "A Somália registra o último caso natural de varíola.", "smallpox|variola|somalia", "Varíola"],
+    ["Mundo", "O presidente egípcio Anwar Sadat visita Jerusalém.", "sadat|jerusalem", "Anwar Sadat"],
     ["Brasil", "Com o Pacote de Abril, Geisel fecha o Congresso.", "pacote de abril|april package", "Pacote de Abril"],
     ["Ciência", "São lançadas as sondas Voyager.", "voyager", "Programa Voyager"],
     ["Ciência", "A Apple lança o computador Apple II.", "apple ii", "Apple II"],
@@ -867,6 +1987,10 @@
     ["Cultura", "Estreia “Guerra nas Estrelas”.", "star wars|guerra nas estrelas", "Star Wars (filme)"]
   ],
   "1978": [
+    ["Mundo", "As Brigadas Vermelhas sequestram e matam o ex-premiê italiano Aldo Moro.", "aldo moro", "Aldo Moro"],
+    ["Mundo", "É o “ano dos três papas”: Paulo VI morre e João Paulo I fica só 33 dias.", "paul vi|paulo vi|john paul i|joao paulo i", "João Paulo I"],
+    ["Brasil", "O Congresso aprova a emenda que acaba com o AI-5.", "ai-5|ato institucional", "Ato Institucional n.º 5"],
+    ["Cultura", "Christopher Reeve estrela “Superman, o Filme”.", "superman", "Superman (filme)"],
     ["Curiosidade", "O gato Garfield estreia nas tiras de jornal.", "garfield", "Garfield"],
     ["Mundo", "Mais de 900 seguidores de Jim Jones morrem em Jonestown, na Guiana.", "jonestown|jim jones", "Massacre de Jonestown"],
     ["Mundo", "Egito e Israel assinam os acordos de Camp David.", "camp david", "Acordos de Camp David"],
@@ -877,6 +2001,8 @@
     ["Mundo", "O polonês Karol Wojtyła é eleito papa: João Paulo II.", "john paul ii|joao paulo ii|wojtyla", "Papa João Paulo II"]
   ],
   "1979": [
+    ["Ciência", "A Voyager 1 passa por Júpiter.", "voyager|jupiter", "Voyager 1"],
+    ["Mundo", "Estudantes iranianos tomam a embaixada dos EUA em Teerã.", "hostage|refens|embassy|embaixada", "Crise dos reféns americanos no Irã"],
     ["Mundo", "Os sandinistas tomam o poder na Nicarágua.", "sandinista", "Revolução Sandinista"],
     ["Ciência", "Um reator nuclear derrete em parte em Three Mile Island, nos EUA.", "three mile", "Acidente nuclear de Three Mile Island"],
     ["Música", "Pink Floyd lança “The Wall”.", "the wall", "The Wall"],
@@ -889,6 +2015,9 @@
     ["Brasil", "A Lei da Anistia traz os exilados de volta ao Brasil.", "anistia|amnesty", "Lei da Anistia"]
   ],
   "1980": [
+    ["Esporte", "Os EUA boicotam as Olimpíadas de Moscou.", "moscow|moscou|boycott|boicote", "Jogos Olímpicos de Verão de 1980"],
+    ["Curiosidade", "A CNN entra no ar, a primeira TV só de notícias 24 horas.", "cnn", "CNN"],
+    ["Ciência", "A OMS declara a varíola erradicada.", "smallpox|variola", "Varíola"],
     ["Ciência", "O vulcão Santa Helena entra em erupção nos EUA.", "st. helens|santa helena|saint helens", "Monte Santa Helena"],
     ["Mundo", "Nasce o sindicato Solidariedade, nos estaleiros de Gdansk.", "solidarity|solidariedade|gdansk", "Solidarność"],
     ["Mundo", "Começa a Guerra Irã–Iraque.", "iran-iraq|ira-iraque|iran–iraq", "Guerra Irã-Iraque"],
@@ -900,6 +2029,10 @@
     ["Música", "John Lennon é assassinado em Nova York.", "lennon", "Assassinato de John Lennon"]
   ],
   "1981": [
+    ["Ciência", "O ônibus espacial Columbia faz o primeiro voo.", "columbia|space shuttle|onibus espacial", "Columbia (ônibus espacial)"],
+    ["Esporte", "Nelson Piquet é campeão mundial de Fórmula 1 pela primeira vez.", "piquet", "Nelson Piquet"],
+    ["Mundo", "François Mitterrand é eleito presidente da França.", "mitterrand", "François Mitterrand"],
+    ["Mundo", "O presidente egípcio Anwar Sadat é assassinado.", "sadat", "Anwar Sadat"],
     ["Ciência", "A IBM lança o seu computador pessoal, o IBM PC.", "ibm pc|personal computer", "IBM PC"],
     ["Música", "Morre Bob Marley.", "marley", "Bob Marley"],
     ["Música", "A MTV entra no ar com o clipe “Video Killed the Radio Star”.", "mtv", "MTV"],
@@ -910,6 +2043,10 @@
     ["Esporte", "O Flamengo de Zico vence o Liverpool e é campeão mundial.", "flamengo|zico", "Clube de Regatas do Flamengo"]
   ],
   "1982": [
+    ["Cultura", "Estreia “Blade Runner”.", "blade runner", "Blade Runner"],
+    ["Ciência", "Barney Clark recebe o primeiro coração artificial permanente.", "artificial heart|coracao artificial|jarvik", "Jarvik-7"],
+    ["Mundo", "Morre o líder soviético Leonid Brejnev.", "brezhnev|brejnev", "Leonid Brejnev"],
+    ["Esporte", "A Itália de Paolo Rossi é tricampeã mundial, na Espanha.", "italy|italia|paolo rossi", "Copa do Mundo FIFA de 1982"],
     ["Curiosidade", "O CD chega às lojas, no Japão.", "compact disc|cd", "Compact disc"],
     ["Cultura", "Gabriel García Márquez ganha o Nobel de Literatura.", "garcia marquez|marquez", "Gabriel García Márquez"],
     ["Mundo", "Argentina e Reino Unido entram em guerra pelas Malvinas.", "falklands|malvinas", "Guerra das Malvinas"],
@@ -920,6 +2057,11 @@
     ["Esporte", "O Brasil de Telê perde para a Itália no Sarriá e cai da Copa.", "sarria|world cup|copa|italy|italia", "Tragédia do Sarriá"]
   ],
   "1983": [
+    ["Música", "Michael Jackson faz o “moonwalk” pela primeira vez na TV, em “Billie Jean”.", "moonwalk|billie jean", "Moonwalk (dança)"],
+    ["Mundo", "Raúl Alfonsín toma posse e a Argentina volta à democracia.", "alfonsin", "Raúl Alfonsín"],
+    ["Ciência", "O Instituto Pasteur isola o vírus que depois se chamaria HIV.", "hiv|montagnier|aids|sida", "HIV"],
+    ["Mundo", "Os EUA invadem a ilha de Granada.", "grenada|granada", "Invasão de Granada"],
+    ["Música", "Madonna lança o primeiro disco.", "madonna", "Madonna (álbum)"],
     ["Ciência", "A rede ARPANET adota o protocolo TCP/IP, base da internet.", "tcp|arpanet", "TCP/IP"],
     ["Mundo", "A União Soviética derruba um avião da Korean Air com 269 pessoas.", "korean air|007", "Voo Korean Air Lines 007"],
     ["Ciência", "Sally Ride é a primeira americana no espaço.", "sally ride", "Sally Ride"],
@@ -929,6 +2071,11 @@
     ["Curiosidade", "A taça Jules Rimet é roubada da sede da CBF, no Rio.", "jules rimet", "Taça Jules Rimet"]
   ],
   "1984": [
+    ["Música", "Band Aid grava “Do They Know It’s Christmas?”.", "band aid|do they know", "Band Aid"],
+    ["Cultura", "Estreia “Os Caça-Fantasmas”.", "ghostbusters|caca-fantasmas", "Ghostbusters"],
+    ["Esporte", "Carl Lewis repete Jesse Owens e ganha quatro ouros em Los Angeles.", "carl lewis", "Carl Lewis"],
+    ["Cultura", "Estreia “O Exterminador do Futuro”.", "terminator|exterminador", "The Terminator"],
+    ["Mundo", "Reino Unido e China acertam a devolução de Hong Kong.", "hong kong|joint declaration", "Declaração Conjunta Sino-Britânica"],
     ["Mundo", "Um vazamento químico em Bhopal, na Índia, mata milhares de pessoas.", "bhopal", "Desastre de Bhopal"],
     ["Mundo", "Indira Gandhi é assassinada.", "indira", "Indira Gandhi"],
     ["Brasil", "A usina de Itaipu começa a gerar energia.", "itaipu", "Usina Hidrelétrica de Itaipu"],
@@ -938,6 +2085,10 @@
     ["Brasil", "Diretas Já: comícios gigantes pedem eleição direta para presidente.", "diretas", "Diretas Já"]
   ],
   "1985": [
+    ["Ciência", "Cientistas britânicos revelam o buraco na camada de ozônio sobre a Antártida.", "ozone|ozonio", "Buraco na camada de ozônio"],
+    ["Curiosidade", "A Coca-Cola muda a fórmula, o público reclama e a antiga volta em três meses.", "new coke", "New Coke"],
+    ["Esporte", "Ayrton Senna vence a primeira corrida na Fórmula 1, no Estoril.", "senna|estoril", "Grande Prêmio de Portugal de 1985"],
+    ["Música", "Dezenas de astros gravam “We Are the World”.", "we are the world", "We Are the World"],
     ["Mundo", "Mikhail Gorbachev assume o comando da União Soviética.", "gorbachev", "Mikhail Gorbachev"],
     ["Ciência", "A Microsoft lança o Windows 1.0.", "windows", "Windows 1.0"],
     ["Curiosidade", "Uma expedição acha os destroços do Titanic.", "titanic", "RMS Titanic"],
@@ -948,6 +2099,10 @@
     ["Brasil", "Tancredo Neves é eleito pelo Colégio Eleitoral, mas morre antes da posse.", "tancredo", "Tancredo Neves"]
   ],
   "1986": [
+    ["Música", "O Legião Urbana lança “Dois”.", "legiao urbana|dois", "Dois (álbum)"],
+    ["Mundo", "Corazon Aquino derruba Ferdinand Marcos nas Filipinas.", "aquino|marcos|people power", "Revolução do Poder Popular"],
+    ["Esporte", "A Argentina de Maradona é bicampeã mundial, no México.", "world cup|copa|argentin", "Copa do Mundo FIFA de 1986"],
+    ["Ciência", "A Voyager 2 passa por Urano.", "uranus|urano|voyager", "Voyager 2"],
     ["Cultura", "Morre Jorge Luis Borges.", "borges", "Jorge Luis Borges"],
     ["Cultura", "Estreia “Top Gun”.", "top gun", "Top Gun"],
     ["Ciência", "O cometa Halley passa perto da Terra.", "halley", "Cometa Halley"],
@@ -958,6 +2113,12 @@
     ["Mundo", "Explode um reator em Chernobyl.", "chernobyl", "Acidente nuclear de Chernobil"]
   ],
   "1987": [
+    ["Cultura", "Morre Carlos Drummond de Andrade.", "drummond", "Carlos Drummond de Andrade"],
+    ["Esporte", "Nelson Piquet é tricampeão mundial de Fórmula 1.", "piquet", "Nelson Piquet"],
+    ["Música", "U2 lança “The Joshua Tree”.", "joshua tree|u2", "The Joshua Tree"],
+    ["Curiosidade", "Estreia “Os Simpsons” em quadrinhos curtos no programa de Tracey Ullman.", "simpsons|tracey ullman", "The Tracey Ullman Show"],
+    ["Ciência", "Uma supernova na Grande Nuvem de Magalhães aparece a olho nu.", "supernova|1987a", "SN 1987A"],
+    ["Mundo", "Começa a primeira Intifada palestina.", "intifada", "Primeira Intifada"],
     ["Curiosidade", "Um jovem alemão pousa um pequeno avião na Praça Vermelha, em Moscou.", "rust|red square|praca vermelha", "Mathias Rust"],
     ["Curiosidade", "“Os Lírios”, de Van Gogh, é vendido pelo maior preço já pago por um quadro.", "irises|lirios", "Vincent van Gogh"],
     ["Mundo", "EUA e União Soviética assinam um tratado que elimina os mísseis de médio alcance.", "inf treaty|intermediate-range|intermediate range", "Tratado de Forças Nucleares de Alcance Intermediário"],
@@ -966,6 +2127,10 @@
     ["Brasil", "Um aparelho de radioterapia abandonado espalha césio-137 em Goiânia.", "goiania|cesio|caesium|cesium", "Acidente radiológico de Goiânia"]
   ],
   "1988": [
+    ["Esporte", "Florence Griffith-Joyner bate os recordes mundiais dos 100 e dos 200 metros, que duram até hoje.", "griffith|flo-jo", "Florence Griffith-Joyner"],
+    ["Mundo", "Benazir Bhutto é a primeira mulher a governar um país muçulmano.", "bhutto", "Benazir Bhutto"],
+    ["Cultura", "Giuseppe Tornatore lança “Cinema Paradiso”.", "cinema paradiso", "Nuovo Cinema Paradiso"],
+    ["Mundo", "Uma bomba derruba um avião da Pan Am sobre Lockerbie, na Escócia.", "lockerbie", "Atentado de Lockerbie"],
     ["Mundo", "Termina a guerra entre Irã e Iraque.", "iran-iraq|ira-iraque|iran–iraq", "Guerra Irã-Iraque"],
     ["Ciência", "Stephen Hawking publica “Uma Breve História do Tempo”.", "brief history of time|breve historia do tempo", "Uma Breve História do Tempo"],
     ["Mundo", "Um plebiscito tira Pinochet do poder no Chile.", "pinochet|plebiscit", "Plebiscito nacional do Chile de 1988"],
@@ -976,6 +2141,10 @@
     ["Brasil", "É promulgada a “Constituição Cidadã”.", "constitui", "Constituição brasileira de 1988"]
   ],
   "1989": [
+    ["Ciência", "A sonda Voyager 2 passa por Netuno.", "neptune|netuno|voyager", "Voyager 2"],
+    ["Música", "Madonna lança “Like a Prayer”.", "like a prayer", "Like a Prayer (canção)"],
+    ["Mundo", "Um navio da Exxon derrama milhões de litros de petróleo no Alasca.", "exxon valdez", "Derramamento de petróleo do Exxon Valdez"],
+    ["Mundo", "Morre o imperador Hirohito, do Japão.", "hirohito", "Hirohito"],
     ["Mundo", "O aiatolá Khomeini decreta a morte de Salman Rushdie.", "rushdie|fatwa", "Salman Rushdie"],
     ["Ciência", "Tim Berners-Lee propõe a World Wide Web.", "berners-lee|world wide web", "World Wide Web"],
     ["Mundo", "A Revolução de Veludo derruba o comunismo na Tchecoslováquia.", "velvet|veludo", "Revolução de Veludo"],
@@ -986,6 +2155,10 @@
     ["Mundo", "Cai o Muro de Berlim.", "berlin wall|muro de berlim", "Queda do Muro de Berlim"]
   ],
   "1990": [
+    ["Música", "Os Três Tenores cantam juntos pela primeira vez, em Roma.", "three tenors|tres tenores", "Os Três Tenores"],
+    ["Ciência", "Começa o Projeto Genoma Humano.", "human genome|genoma", "Projeto Genoma Humano"],
+    ["Mundo", "Lech Wałęsa é eleito presidente da Polônia.", "walesa", "Lech Wałęsa"],
+    ["Esporte", "Ayrton Senna é bicampeão mundial.", "senna", "Ayrton Senna"],
     ["Ciência", "É lançado o telescópio espacial Hubble.", "hubble", "Telescópio espacial Hubble"],
     ["Mundo", "O Iraque invade o Kuwait.", "kuwait|kuwait", "Invasão do Kuwait"],
     ["Música", "Morre Cazuza.", "cazuza", "Cazuza"],
@@ -996,6 +2169,10 @@
     ["Brasil", "O Plano Collor bloqueia a poupança.", "collor", "Plano Collor"]
   ],
   "1991": [
+    ["Cultura", "Estreia “O Silêncio dos Inocentes”.", "silence of the lambs|silencio dos inocentes", "The Silence of the Lambs (filme)"],
+    ["Mundo", "A África do Sul revoga as últimas leis do apartheid.", "apartheid", "Apartheid"],
+    ["Curiosidade", "Alpinistas acham nos Alpes Ötzi, um homem congelado há mais de 5 mil anos.", "otzi|iceman|homem do gelo", "Ötzi"],
+    ["Esporte", "Magic Johnson anuncia que tem HIV e se aposenta.", "magic johnson", "Magic Johnson"],
     ["Mundo", "Eslovênia e Croácia declaram independência e começam as guerras na Iugoslávia.", "slovenia|croatia|eslovenia|croacia", "Guerras iugoslavas"],
     ["Ciência", "O primeiro site da web vai ao ar.", "website|web site|world wide web", "World Wide Web"],
     ["Mundo", "O Tratado de Assunção cria o Mercosul.", "mercosur|mercosul", "Mercosul"],
@@ -1006,6 +2183,11 @@
     ["Mundo", "Acaba a União Soviética.", "soviet union|uniao sovietica|dissolution|dissolucao", "Dissolução da União Soviética"]
   ],
   "1992": [
+    ["Esporte", "O “Dream Team” do basquete americano vence em Barcelona.", "dream team", "Dream Team"],
+    ["Ciência", "A Igreja reconhece o erro na condenação de Galileu.", "galileo|galileu", "Galileu Galilei"],
+    ["Curiosidade", "Um engenheiro manda a primeira mensagem SMS: “Merry Christmas”.", "sms|text message", "Serviço de mensagens curtas"],
+    ["Cultura", "Estreia “Aladdin”, da Disney.", "aladdin", "Aladdin (1992)"],
+    ["Esporte", "O São Paulo de Telê vence o Barcelona e é campeão mundial.", "sao paulo|barcelona", "Copa Intercontinental de 1992"],
     ["Mundo", "O Tratado de Maastricht cria a União Europeia.", "maastricht", "Tratado de Maastricht"],
     ["Mundo", "Começa o cerco de Sarajevo, na Guerra da Bósnia.", "sarajevo", "Cerco de Sarajevo"],
     ["Mundo", "Bill Clinton é eleito presidente dos EUA.", "clinton", "Bill Clinton"],
@@ -1015,6 +2197,11 @@
     ["Brasil", "Caras-pintadas vão às ruas e Collor sofre impeachment.", "collor|impeach", "Impeachment de Fernando Collor"]
   ],
   "1993": [
+    ["Mundo", "Uma bomba explode na garagem do World Trade Center.", "world trade center", "Atentado ao World Trade Center em 1993"],
+    ["Esporte", "Ayrton Senna vence em Adelaide a última corrida da carreira.", "senna|adelaide", "Grande Prêmio da Austrália de 1993"],
+    ["Curiosidade", "A chacina de Vigário Geral mata 21 moradores no Rio.", "vigario geral", "Chacina de Vigário Geral"],
+    ["Cultura", "Estreia “A Lista de Schindler”.", "schindler", "Schindler's List"],
+    ["Esporte", "O Palmeiras acaba com 16 anos sem título e é campeão paulista.", "palmeiras", "Campeonato Paulista de Futebol de 1993"],
     ["Ciência", "O navegador Mosaic populariza a web.", "mosaic", "Mosaic"],
     ["Esporte", "Michael Jordan anuncia a primeira aposentadoria.", "jordan", "Michael Jordan"],
     ["Mundo", "Israel e a OLP apertam as mãos nos Acordos de Oslo.", "oslo", "Acordos de Oslo"],
@@ -1024,6 +2211,9 @@
     ["Cultura", "Spielberg lança “Jurassic Park”.", "jurassic", "Jurassic Park (filme)"]
   ],
   "1994": [
+    ["Ciência", "O cometa Shoemaker-Levy 9 se choca contra Júpiter.", "shoemaker|jupiter", "Shoemaker-Levy 9"],
+    ["Cultura", "Tarantino lança “Pulp Fiction”.", "pulp fiction|tarantino", "Pulp Fiction"],
+    ["Mundo", "Entra em vigor o Nafta, entre EUA, Canadá e México.", "nafta", "Tratado Norte-Americano de Livre Comércio"],
     ["Curiosidade", "É inaugurado o Eurotúnel, sob o Canal da Mancha.", "channel tunnel|eurotunel|eurotunnel", "Eurotúnel"],
     ["Mundo", "Genocídio em Ruanda.", "rwanda|ruanda", "Genocídio em Ruanda"],
     ["Música", "Morre Kurt Cobain.", "cobain", "Kurt Cobain"],
@@ -1035,6 +2225,11 @@
     ["Esporte", "O Brasil é tetracampeão, nos EUA.", "world cup|copa|united states|estados unidos", "Copa do Mundo FIFA de 1994"]
   ],
   "1995": [
+    ["Ciência", "Descoberto o primeiro planeta em volta de uma estrela como o Sol, 51 Pegasi b.", "51 pegasi|exoplanet|exoplaneta", "51 Pegasi b"],
+    ["Esporte", "O Grêmio vence a Libertadores.", "gremio|libertadores", "Copa Libertadores da América de 1995"],
+    ["Cultura", "Carla Camurati lança “Carlota Joaquina”, marco da retomada do cinema brasileiro.", "carlota joaquina", "Carlota Joaquina, Princesa do Brazil"],
+    ["Curiosidade", "Começa a funcionar o site de leilões que viria a ser o eBay.", "ebay|auctionweb", "eBay"],
+    ["Mundo", "Uma seita solta gás sarin no metrô de Tóquio.", "sarin|tokyo|toquio|aum", "Ataque com sarin no metrô de Tóquio"],
     ["Mundo", "Morrem 168 pessoas num atentado em Oklahoma City.", "oklahoma", "Atentado de Oklahoma City"],
     ["Esporte", "A África do Sul de Mandela vence em casa a Copa do Mundo de rúgbi.", "rugby|rugbi", "Copa do Mundo de Rugby de 1995"],
     ["Mundo", "Tropas sérvias massacram 8 mil muçulmanos em Srebrenica.", "srebrenica", "Massacre de Srebrenica"],
@@ -1044,6 +2239,10 @@
     ["Cultura", "Estreia “Toy Story”, o primeiro longa todo feito em computador.", "toy story", "Toy Story"]
   ],
   "1996": [
+    ["Cultura", "Estreia “Independence Day”.", "independence day", "Independence Day (filme)"],
+    ["Esporte", "Atlanta sedia as Olimpíadas do centenário.", "atlanta", "Jogos Olímpicos de Verão de 1996"],
+    ["Ciência", "A Nasa anuncia possíveis fósseis de micróbios num meteorito de Marte.", "alh84001|meteorite|meteorito", "ALH 84001"],
+    ["Música", "As Spice Girls lançam “Wannabe”.", "wannabe|spice girls", "Wannabe"],
     ["Mundo", "O Talibã toma Cabul.", "taliban|kabul|cabul", "Talibã"],
     ["Música", "O rapper Tupac Shakur é morto a tiros.", "tupac", "Tupac Shakur"],
     ["Curiosidade", "A Nintendo lança os primeiros jogos de Pokémon, no Japão.", "pokemon", "Pokémon Red & Blue"],
@@ -1054,6 +2253,9 @@
     ["Música", "Os Mamonas Assassinas morrem num acidente aéreo.", "mamonas", "Mamonas Assassinas"]
   ],
   "1997": [
+    ["Ciência", "A sonda Pathfinder pousa em Marte com o jipinho Sojourner.", "pathfinder|sojourner", "Mars Pathfinder"],
+    ["Esporte", "Mike Tyson morde a orelha de Evander Holyfield.", "tyson|holyfield", "Evander Holyfield vs. Mike Tyson II"],
+    ["Cultura", "Morre o designer Gianni Versace, assassinado em Miami.", "versace", "Gianni Versace"],
     ["Brasil", "O Congresso aprova a reeleição para presidente.", "reelei|re-election|reelection", "Emenda Constitucional n.º 16 à Constituição brasileira de 1988"],
     ["Ciência", "O computador Deep Blue vence Kasparov no xadrez.", "deep blue|kasparov", "Deep Blue"],
     ["Ciência", "Cientistas anunciam a clonagem da ovelha Dolly.", "dolly", "Dolly (ovelha)"],
@@ -1065,6 +2267,9 @@
     ["Mundo", "A princesa Diana morre num acidente em Paris.", "diana", "Diana, Princesa de Gales"]
   ],
   "1998": [
+    ["Ciência", "Começa a montagem da Estação Espacial Internacional.", "international space station|estacao espacial", "Estação Espacial Internacional"],
+    ["Curiosidade", "A Apple lança o iMac colorido.", "imac", "iMac"],
+    ["Cultura", "Estreia “O Resgate do Soldado Ryan”.", "saving private ryan|soldado ryan", "Saving Private Ryan"],
     ["Mundo", "O Acordo da Sexta-Feira Santa traz paz à Irlanda do Norte.", "good friday|sexta-feira santa", "Acordo de Belfast"],
     ["Música", "Morre Frank Sinatra.", "sinatra", "Frank Sinatra"],
     ["Mundo", "Estoura o caso Clinton–Lewinsky.", "lewinsky", "Escândalo Lewinsky"],
@@ -1076,6 +2281,10 @@
     ["Esporte", "A França vence a Copa em casa, e o Brasil perde a final com Ronaldo passando mal.", "world cup|copa|france|franca", "Copa do Mundo FIFA de 1998"]
   ],
   "1999": [
+    ["Esporte", "O Manchester United ganha a Liga dos Campeões com dois gols nos acréscimos.", "manchester united", "Final da Liga dos Campeões da UEFA de 1998–99"],
+    ["Esporte", "Ronaldinho Gaúcho estreia na seleção e o Brasil ganha a Copa América.", "copa america|ronaldinho", "Copa América de 1999"],
+    ["Mundo", "A Otan bombardeia a Iugoslávia por causa do Kosovo.", "nato|otan|yugoslavia|iugoslavia|kosovo", "Bombardeamento da Iugoslávia pela OTAN"],
+    ["Cultura", "Estreia “Star Wars: A Ameaça Fantasma”.", "phantom menace|ameaca fantasma", "Star Wars: Episode I – The Phantom Menace"],
     ["Mundo", "Macau volta para a China.", "macau|macao", "Transferência da soberania de Macau"],
     ["Curiosidade", "A população mundial chega a seis bilhões.", "six billion|seis bilh|6 billion", "População mundial"],
     ["Ciência", "O Napster passa a permitir a troca de músicas pela internet.", "napster", "Napster"],
@@ -1086,6 +2295,10 @@
     ["Cultura", "Estreia “Matrix”.", "matrix", "The Matrix"]
   ],
   "2000": [
+    ["Ciência", "Os primeiros astronautas se mudam para a Estação Espacial Internacional.", "international space station|estacao espacial", "Estação Espacial Internacional"],
+    ["Esporte", "O Corinthians ganha o primeiro Mundial de Clubes da FIFA, no Brasil.", "corinthians|club world", "Campeonato Mundial de Clubes da FIFA de 2000"],
+    ["Mundo", "Vicente Fox acaba com 71 anos do PRI no poder no México.", "fox|pri", "Vicente Fox"],
+    ["Cultura", "Estreia “Gladiador”.", "gladiator|gladiador", "Gladiator (2000)"],
     ["Mundo", "Vladimir Putin é eleito presidente da Rússia pela primeira vez.", "putin", "Vladimir Putin"],
     ["Curiosidade", "Um Concorde cai perto de Paris.", "concorde", "Voo Air France 4590"],
     ["Curiosidade", "A Sony lança o PlayStation 2.", "playstation 2", "PlayStation 2"],
@@ -1096,6 +2309,11 @@
     ["Curiosidade", "O mundo teme o “bug do milênio” nos computadores.", "y2k|bug do milenio|millennium bug", "Problema do ano 2000"]
   ],
   "2001": [
+    ["Cultura", "Estreia “O Fabuloso Destino de Amélie Poulain”.", "amelie", "O Fabuloso Destino de Amélie Poulain"],
+    ["Esporte", "Guga é número 1 do mundo e tricampeão de Roland Garros.", "guga|kuerten|roland garros", "Gustavo Kuerten"],
+    ["Mundo", "A China entra na Organização Mundial do Comércio.", "wto|omc|world trade organization", "Organização Mundial do Comércio"],
+    ["Mundo", "George W. Bush toma posse como presidente dos EUA.", "bush", "George W. Bush"],
+    ["Cultura", "Estreia “O Senhor dos Anéis: A Sociedade do Anel”.", "fellowship|sociedade do anel", "The Lord of the Rings: The Fellowship of the Ring"],
     ["Ciência", "É criada a Wikipédia.", "wikipedia", "Wikipédia"],
     ["Mundo", "A Argentina afunda em crise, com o “corralito”.", "corralito|argentina", "Corralito"],
     ["Ciência", "A Apple lança o iPod.", "ipod", "iPod"],
@@ -1105,6 +2323,11 @@
     ["Mundo", "Atentados de 11 de Setembro em Nova York e Washington.", "september 11|11 de setembro|world trade center", "Ataques de 11 de setembro de 2001"]
   ],
   "2002": [
+    ["Cultura", "Estreia “O Senhor dos Anéis: As Duas Torres”.", "two towers|duas torres", "The Lord of the Rings: The Two Towers"],
+    ["Esporte", "O Santos de Robinho e Diego é campeão brasileiro.", "santos|robinho", "Campeonato Brasileiro de Futebol de 2002 – Série A"],
+    ["Mundo", "Começa a funcionar o Tribunal Penal Internacional.", "international criminal court|tribunal penal", "Tribunal Penal Internacional"],
+    ["Mundo", "Hugo Chávez é tirado do poder por um golpe e volta dois dias depois.", "chavez|coup|golpe", "Tentativa de golpe de Estado na Venezuela em 2002"],
+    ["Cultura", "Estreia “Homem-Aranha”, com Tobey Maguire.", "spider-man|homem-aranha", "Spider-Man (2002)"],
     ["Mundo", "O Timor-Leste se torna independente.", "timor", "Timor-Leste"],
     ["Brasil", "O jornalista Tim Lopes é assassinado no Rio.", "tim lopes", "Tim Lopes"],
     ["Mundo", "Notas e moedas de euro começam a circular.", "euro", "Euro"],
@@ -1114,6 +2337,9 @@
     ["Esporte", "O Brasil é pentacampeão, na Coreia e no Japão.", "world cup|copa|korea|coreia|japan|japao", "Copa do Mundo FIFA de 2002"]
   ],
   "2003": [
+    ["Ciência", "Uma onda de calor mata dezenas de milhares na Europa.", "heat wave|onda de calor", "Onda de calor na Europa em 2003"],
+    ["Curiosidade", "O Skype é lançado.", "skype", "Skype"],
+    ["Música", "Morre Johnny Cash.", "johnny cash", "Johnny Cash"],
     ["Ciência", "O Projeto Genoma Humano é concluído.", "genome|genoma", "Projeto Genoma Humano"],
     ["Curiosidade", "O Concorde faz o último voo.", "concorde", "Concorde"],
     ["Ciência", "O ônibus espacial Columbia se desintegra na volta à Terra.", "columbia", "Acidente do ônibus espacial Columbia"],
@@ -1125,6 +2351,11 @@
     ["Brasil", "Lula toma posse como presidente.", "lula", "Luiz Inácio Lula da Silva"]
   ],
   "2004": [
+    ["Esporte", "Vanderlei Cordeiro de Lima é atacado por um espectador na maratona olímpica e leva o bronze.", "vanderlei|cordeiro de lima", "Vanderlei Cordeiro de Lima"],
+    ["Ciência", "Os jipes-robôs Spirit e Opportunity pousam em Marte.", "spirit|opportunity", "Opportunity"],
+    ["Brasil", "O Brasil lidera a missão de paz da ONU no Haiti.", "haiti|minustah", "Missão das Nações Unidas para a Estabilização no Haiti"],
+    ["Mundo", "Dez países, quase todos do Leste Europeu, entram na União Europeia.", "enlargement|alargamento|european union|uniao europeia", "Alargamento da União Europeia de 2004"],
+    ["Mundo", "Morre Yasser Arafat.", "arafat", "Yasser Arafat"],
     ["Brasil", "Morre Leonel Brizola.", "brizola", "Leonel Brizola"],
     ["Mundo", "Bombas explodem em trens de Madri.", "madrid|madri", "Atentados de 11 de março de 2004 em Madrid"],
     ["Ciência", "O Google lança o Gmail.", "gmail", "Gmail"],
@@ -1134,6 +2365,10 @@
     ["Mundo", "Um tsunami no Oceano Índico mata mais de 200 mil pessoas.", "tsunami|indian ocean|oceano indico", "Sismo e tsunâmi do Oceano Índico de 2004"]
   ],
   "2005": [
+    ["Esporte", "O São Paulo vence o Liverpool e é campeão mundial de clubes.", "sao paulo|liverpool", "Campeonato Mundial de Clubes da FIFA de 2005"],
+    ["Ciência", "A sonda Huygens pousa em Titã, lua de Saturno.", "huygens|titan|tita", "Huygens (sonda)"],
+    ["Esporte", "Fernando Alonso é o campeão mais jovem da F1 até então.", "alonso", "Fernando Alonso"],
+    ["Mundo", "O Protocolo de Kyoto entra em vigor.", "kyoto|quioto", "Protocolo de Quioto"],
     ["Brasil", "A missionária Dorothy Stang é assassinada no Pará.", "stang", "Dorothy Stang"],
     ["Mundo", "Angela Merkel se torna chanceler da Alemanha.", "merkel", "Angela Merkel"],
     ["Mundo", "Bombas explodem no metrô de Londres.", "london|londres", "Atentados de 7 de julho de 2005 em Londres"],
@@ -1144,6 +2379,9 @@
     ["Mundo", "Morre o papa João Paulo II; Bento XVI é eleito.", "benedict|bento|john paul|joao paulo", "Papa Bento XVI"]
   ],
   "2006": [
+    ["Mundo", "Evo Morales toma posse como presidente da Bolívia.", "evo morales", "Evo Morales"],
+    ["Esporte", "O Internacional vence o Barcelona e é campeão mundial de clubes.", "internacional|barcelona", "Campeonato Mundial de Clubes da FIFA de 2006"],
+    ["Mundo", "Morre o ex-ditador chileno Augusto Pinochet.", "pinochet", "Augusto Pinochet"],
     ["Curiosidade", "O Google compra o YouTube.", "youtube", "YouTube"],
     ["Ciência", "É fundado o Twitter.", "twitter", "Twitter"],
     ["Brasil", "Ataques do PCC param São Paulo.", "pcc|primeiro comando", "Atos de violência organizada no Brasil em 2006"],
@@ -1155,6 +2393,11 @@
     ["Ciência", "Plutão deixa de ser considerado planeta.", "pluto|plutao", "Plutão"]
   ],
   "2007": [
+    ["Ciência", "Cientistas japoneses e americanos fazem células de pele virarem células-tronco.", "ips|induced pluripotent|celulas-tronco", "Célula-tronco pluripotente induzida"],
+    ["Esporte", "Kaká é eleito o melhor jogador do mundo.", "kaka|ballon d'or|bola de ouro", "Kaká"],
+    ["Mundo", "Cristina Kirchner é eleita presidente da Argentina.", "cristina|kirchner", "Cristina Fernández de Kirchner"],
+    ["Mundo", "Bulgária e Romênia entram na União Europeia.", "bulgaria|romania|romenia", "Alargamento da União Europeia de 2007"],
+    ["Música", "Morre Luciano Pavarotti.", "pavarotti", "Luciano Pavarotti"],
     ["Cultura", "Sai o último livro de Harry Potter.", "deathly hallows|reliquias da morte|harry potter", "Harry Potter e as Relíquias da Morte"],
     ["Esporte", "A FIFA confirma o Brasil como sede da Copa do Mundo.", "fifa|world cup|copa", "Copa do Mundo FIFA de 2014"],
     ["Cultura", "Estreia “Tropa de Elite”.", "tropa de elite|elite squad", "Tropa de Elite (filme)"],
@@ -1164,6 +2407,10 @@
     ["Ciência", "A Apple lança o primeiro iPhone.", "iphone", "iPhone"]
   ],
   "2008": [
+    ["Ciência", "O LHC, o grande acelerador de partículas, é ligado em Genebra.", "lhc|large hadron", "Grande Colisor de Hádrons"],
+    ["Esporte", "Usain Bolt bate os recordes dos 100 e 200 metros em Pequim.", "bolt", "Usain Bolt"],
+    ["Esporte", "Felipe Massa perde o título da F1 na última curva, em Interlagos.", "massa|hamilton|interlagos", "Felipe Massa"],
+    ["Cultura", "Estreia “Batman: O Cavaleiro das Trevas”.", "dark knight|cavaleiro das trevas", "The Dark Knight"],
     ["Mundo", "O Kosovo declara independência da Sérvia.", "kosovo", "Kosovo"],
     ["Cultura", "Morre Dercy Gonçalves.", "dercy", "Dercy Gonçalves"],
     ["Mundo", "Fidel Castro deixa a presidência de Cuba.", "castro", "Fidel Castro"],
@@ -1174,6 +2421,9 @@
     ["Mundo", "Barack Obama é eleito presidente dos EUA.", "obama", "Barack Obama"]
   ],
   "2009": [
+    ["Esporte", "Usain Bolt corre os 100 metros em 9s58, em Berlim.", "bolt|9.58", "Usain Bolt"],
+    ["Mundo", "Honduras: militares tiram do poder o presidente Manuel Zelaya.", "zelaya|honduras", "Crise constitucional em Honduras em 2009"],
+    ["Curiosidade", "Um avião pousa no rio Hudson e todos se salvam.", "hudson|sully|sullenberger", "Voo US Airways 1549"],
     ["Ciência", "Surge o bitcoin.", "bitcoin", "Bitcoin"],
     ["Ciência", "É fundado o WhatsApp.", "whatsapp", "WhatsApp"],
     ["Brasil", "Um apagão deixa 18 estados no escuro.", "blackout|apagao", "Apagão no Brasil e Paraguai em 2009"],
@@ -1185,6 +2435,10 @@
     ["Música", "Morre Michael Jackson.", "michael jackson|jackson", "Michael Jackson"]
   ],
   "2010": [
+    ["Música", "Justin Bieber estoura com “Baby”.", "bieber|baby", "Baby (canção de Justin Bieber)"],
+    ["Ciência", "O vulcão Eyjafjallajökull, na Islândia, fecha o espaço aéreo da Europa.", "eyjafjallajokull|islandia|iceland", "Erupção do Eyjafjallajökull em 2010"],
+    ["Esporte", "O Internacional ganha a segunda Libertadores.", "internacional|libertadores", "Copa Libertadores da América de 2010"],
+    ["Curiosidade", "É inaugurado em Dubai o Burj Khalifa, o prédio mais alto do mundo.", "burj khalifa", "Burj Khalifa"],
     ["Mundo", "O WikiLeaks divulga telegramas diplomáticos dos EUA.", "wikileaks", "WikiLeaks"],
     ["Brasil", "Polícia e Forças Armadas ocupam o Complexo do Alemão, no Rio.", "alemao", "Complexo do Alemão"],
     ["Ciência", "É lançado o Instagram.", "instagram", "Instagram"],
@@ -1195,6 +2449,10 @@
     ["Esporte", "A Espanha vence a Copa da África do Sul.", "world cup|copa|south africa|africa do sul", "Copa do Mundo FIFA de 2010"]
   ],
   "2011": [
+    ["Esporte", "Novak Djokovic perde só seis partidas no ano e vira número 1.", "djokovic", "Novak Djokovic"],
+    ["Música", "Adele lança “21”.", "adele", "21 (álbum de Adele)"],
+    ["Mundo", "O príncipe William se casa com Kate Middleton.", "william|kate|middleton", "Casamento do príncipe William e Catherine Middleton"],
+    ["Curiosidade", "A ONU estima que a população mundial chegou a 7 bilhões.", "seven billion|7 bilhoes|population|populacao", "População mundial"],
     ["Mundo", "O Sudão do Sul se torna independente.", "south sudan|sudao do sul", "Sudão do Sul"],
     ["Brasil", "Chuvas devastam a Região Serrana do Rio.", "serrana|regiao serrana|floods|enchentes", "Enchentes e deslizamentos de terra no Rio de Janeiro em 2011"],
     ["Esporte", "O Santos de Neymar ganha a Libertadores.", "santos|libertadores", "Copa Libertadores da América de 2011"],
@@ -1205,6 +2463,9 @@
     ["Mundo", "Os EUA matam Osama bin Laden.", "bin laden", "Morte de Osama bin Laden"]
   ],
   "2012": [
+    ["Cultura", "Estreia a novela “Avenida Brasil”.", "avenida brasil", "Avenida Brasil (telenovela)"],
+    ["Música", "Morre Whitney Houston.", "whitney", "Whitney Houston"],
+    ["Brasil", "Morre o humorista Chico Anysio.", "chico anysio", "Chico Anysio"],
     ["Curiosidade", "O navio Costa Concordia naufraga na costa da Itália.", "concordia", "Naufrágio do Costa Concordia"],
     ["Ciência", "Cientistas do CERN anunciam a descoberta do bóson de Higgs.", "higgs", "Bóson de Higgs"],
     ["Brasil", "O STF julga o mensalão e condena políticos.", "mensal", "Escândalo do Mensalão"],
@@ -1216,6 +2477,11 @@
     ["Esporte", "Londres sedia as Olimpíadas.", "london|londres|olympic|olimpic", "Jogos Olímpicos de Verão de 2012"]
   ],
   "2013": [
+    ["Ciência", "Um meteoro explode sobre Tcheliabinsk, na Rússia, e fere mais de mil pessoas.", "chelyabinsk|tcheliabinsk", "Meteoro de Tcheliabinsk"],
+    ["Esporte", "O Atlético Mineiro de Ronaldinho ganha a Libertadores.", "atletico mineiro|libertadores", "Copa Libertadores da América de 2013"],
+    ["Mundo", "Morre Hugo Chávez.", "chavez", "Hugo Chávez"],
+    ["Cultura", "Estreia “Frozen”, da Disney.", "frozen", "Frozen (2013)"],
+    ["Mundo", "Duas bombas explodem na maratona de Boston.", "boston marathon|maratona de boston", "Atentado à Maratona de Boston"],
     ["Mundo", "Edward Snowden revela a espionagem da NSA.", "snowden|nsa", "Edward Snowden"],
     ["Esporte", "O Brasil vence a Copa das Confederações no Maracanã.", "confederations|confederacoes", "Copa das Confederações FIFA de 2013"],
     ["Brasil", "Um incêndio na boate Kiss, em Santa Maria, mata 242 pessoas.", "kiss|santa maria", "Incêndio na boate Kiss"],
@@ -1225,6 +2491,10 @@
     ["Mundo", "Jorge Bergoglio é eleito o papa Francisco.", "francis|francisco|bergoglio", "Papa Francisco"]
   ],
   "2014": [
+    ["Ciência", "A sonda Philae pousa num cometa.", "philae|rosetta|cometa", "Philae (sonda)"],
+    ["Curiosidade", "O “desafio do balde de gelo” viraliza nas redes.", "ice bucket|balde de gelo", "Ice Bucket Challenge"],
+    ["Mundo", "O Estado Islâmico proclama um califado na Síria e no Iraque.", "islamic state|estado islamico|caliphate|califado", "Estado Islâmico"],
+    ["Cultura", "Estreia “Interestelar”.", "interstellar|interestelar", "Interstellar"],
     ["Curiosidade", "Desaparece o voo MH370 da Malaysia Airlines.", "mh370|malaysia", "Voo Malaysia Airlines 370"],
     ["Cultura", "Morre Gabriel García Márquez.", "garcia marquez|marquez", "Gabriel García Márquez"],
     ["Mundo", "Uma epidemia de ebola se espalha pela África Ocidental.", "ebola", "Epidemia de ébola na África Ocidental"],
@@ -1235,6 +2505,10 @@
     ["Esporte", "7 a 1: a Alemanha atropela o Brasil na Copa em casa.", "7–1|7-1|7 a 1|mineirazo|germany|alemanha", "Brasil 1–7 Alemanha"]
   ],
   "2015": [
+    ["Esporte", "O FBI prende dirigentes da FIFA num hotel em Zurique.", "fifa|zurich|zurique", "Escândalo de corrupção na FIFA em 2015"],
+    ["Mundo", "EUA e Cuba reatam relações diplomáticas.", "cuba", "Degelo cubano"],
+    ["Esporte", "O Barcelona de Messi, Suárez e Neymar ganha a Liga dos Campeões.", "barcelona|champions league", "Final da Liga dos Campeões da UEFA de 2014–15"],
+    ["Mundo", "Justin Trudeau é eleito primeiro-ministro do Canadá.", "trudeau", "Justin Trudeau"],
     ["Ciência", "A sonda New Horizons passa por Plutão e manda as primeiras fotos de perto.", "new horizons|pluto|plutao", "New Horizons"],
     ["Mundo", "Quase 200 países assinam o Acordo de Paris sobre o clima.", "paris agreement|acordo de paris", "Acordo de Paris (2015)"],
     ["Ciência", "O vírus zika é ligado a casos de microcefalia no Brasil.", "zika|microcefal|microceph", "Febre zika"],
@@ -1245,6 +2519,10 @@
     ["Brasil", "Uma barragem da Samarco se rompe em Mariana, Minas Gerais.", "mariana|samarco|bento rodrigues", "Rompimento de barragem em Mariana"]
   ],
   "2016": [
+    ["Ciência", "Cientistas anunciam a primeira detecção de ondas gravitacionais.", "gravitational wave|ondas gravitacionais|ligo", "Observação de ondas gravitacionais"],
+    ["Mundo", "Morre Fidel Castro.", "fidel|castro", "Fidel Castro"],
+    ["Mundo", "A Colômbia assina a paz com as Farc.", "farc", "Acordo de paz entre o governo da Colômbia e as FARC"],
+    ["Música", "Morre Leonard Cohen.", "leonard cohen", "Leonard Cohen"],
     ["Música", "Bob Dylan ganha o Nobel de Literatura.", "dylan", "Bob Dylan"],
     ["Música", "Morrem David Bowie e Prince.", "bowie|prince", "David Bowie"],
     ["Curiosidade", "Pokémon Go vira febre.", "pokemon go", "Pokémon GO"],
@@ -1255,6 +2533,10 @@
     ["Esporte", "O Rio de Janeiro sedia as Olimpíadas.", "olympic|olimpi|rio", "Jogos Olímpicos de Verão de 2016"]
   ],
   "2017": [
+    ["Música", "Morre Chester Bennington, do Linkin Park.", "chester|linkin park", "Chester Bennington"],
+    ["Esporte", "O Grêmio ganha a terceira Libertadores.", "gremio|libertadores", "Copa Libertadores da América de 2017"],
+    ["Mundo", "A Catalunha faz um referendo de independência que a Espanha não reconhece.", "catalonia|catalunha", "Referendo sobre a independência da Catalunha em 2017"],
+    ["Mundo", "Emmanuel Macron é eleito presidente da França.", "macron", "Emmanuel Macron"],
     ["Curiosidade", "Um eclipse total do Sol atravessa os Estados Unidos de costa a costa.", "eclipse", "Eclipse solar de 21 de agosto de 2017"],
     ["Mundo", "Denúncias contra Harvey Weinstein dão força ao movimento #MeToo.", "me too|metoo|weinstein", "Movimento Me Too"],
     ["Mundo", "Um atirador mata 58 pessoas num show em Las Vegas.", "las vegas", "Tiroteio de Las Vegas Strip em 2017"],
@@ -1265,6 +2547,10 @@
     ["Mundo", "Donald Trump toma posse como presidente dos EUA.", "trump", "Donald Trump"]
   ],
   "2018": [
+    ["Mundo", "O príncipe Harry se casa com Meghan Markle.", "harry|meghan", "Casamento do príncipe Harry e Meghan Markle"],
+    ["Esporte", "O Real Madrid ganha a terceira Liga dos Campeões seguida.", "real madrid|champions league", "Final da Liga dos Campeões da UEFA de 2017–18"],
+    ["Cultura", "Estreia “Pantera Negra”.", "black panther|pantera negra", "Black Panther (filme)"],
+    ["Mundo", "López Obrador é eleito presidente do México.", "lopez obrador|amlo", "Andrés Manuel López Obrador"],
     ["Mundo", "Doze meninos presos numa caverna na Tailândia são resgatados.", "thai cave|tham luang|caverna", "Resgate da caverna de Tham Luang"],
     ["Ciência", "Morre Stephen Hawking.", "hawking", "Stephen Hawking"],
     ["Mundo", "Donald Trump e Kim Jong-un se encontram em Singapura.", "singapore|singapura|kim jong", "Kim Jong-un"],
@@ -1275,6 +2561,10 @@
     ["Brasil", "Jair Bolsonaro é eleito presidente.", "bolsonaro", "Jair Bolsonaro"]
   ],
   "2019": [
+    ["Esporte", "O Brasil ganha a Copa América em casa.", "copa america", "Copa América de 2019"],
+    ["Cultura", "Estreia “Vingadores: Ultimato”, maior bilheteria da história até então.", "endgame|ultimato|avengers|vingadores", "Avengers: Endgame"],
+    ["Mundo", "Protestos enormes tomam Hong Kong.", "hong kong", "Protestos em Hong Kong em 2019–2020"],
+    ["Mundo", "Evo Morales renuncia na Bolívia.", "evo morales", "Crise política na Bolívia em 2019"],
     ["Ciência", "Cientistas mostram a primeira foto de um buraco negro.", "black hole|buraco negro", "Buraco negro"],
     ["Cultura", "“Parasita” ganha a Palma de Ouro em Cannes.", "parasite|parasita", "Parasite (filme)"],
     ["Música", "Morre João Gilberto.", "joao gilberto", "João Gilberto"],
@@ -1285,6 +2575,10 @@
     ["Brasil", "Uma barragem da Vale se rompe em Brumadinho.", "brumadinho", "Rompimento de barragem em Brumadinho"]
   ],
   "2020": [
+    ["Cultura", "“Parasita” é o primeiro filme não falado em inglês a ganhar o Oscar de melhor filme.", "parasite|parasita", "Parasite (filme)"],
+    ["Mundo", "O Reino Unido sai oficialmente da União Europeia.", "brexit", "Brexit"],
+    ["Ciência", "A SpaceX leva astronautas à Estação Espacial, a primeira nave privada a fazer isso.", "spacex|crew dragon|demo-2", "SpaceX Demo-2"],
+    ["Esporte", "O Bayern ganha a Liga dos Campeões em Lisboa, sem público.", "bayern|champions league", "Final da Liga dos Campeões da UEFA de 2019–20"],
     ["Mundo", "Uma explosão destrói o porto de Beirute.", "beirut|beirute", "Explosões no porto de Beirute em 2020"],
     ["Esporte", "Kobe Bryant morre num acidente de helicóptero.", "kobe", "Kobe Bryant"],
     ["Brasil", "O Banco Central lança o Pix.", "pix", "Pix"],
