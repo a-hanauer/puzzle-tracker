@@ -14,7 +14,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const EPOCA = [2026, 11, 14];                       // desafio #1 = segunda, 14/12/2026
 const PISTAS = [6, 6, 6, 5, 5, 4, 4];
 const DESDE = [1950, 1930, 1900, 1880, 1800, 1500, 1500];
-const VOLTA = +(process.env.VOLTA || 240);                                   // um ano só volta depois de ~8 meses, com pistas que ainda não saíram
+const VOLTA = +(process.env.VOLTA || 210);                // um ano só volta depois de ~7 meses, com pistas que ainda não saíram
 const PUBLICADOS = 7;                                // dias que já foram ao ar e não mudam (#7 = 20/12/2026)
 
 const banco = JSON.parse(fs.readFileSync(path.join(AQUI, "pistas.json"), "utf8"));
