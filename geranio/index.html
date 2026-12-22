@@ -93,6 +93,9 @@
   .palco { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; }
   .palavra { height: 60px; flex: none; display: flex; align-items: center; justify-content: center; margin-top: 10px; max-width: 100%;
     font-size: 2rem; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+  /* 22/12/2026: a linha da palavra ocupa a largura toda e pinta só dentro dela. Antes ela encolhia com o texto (aviso largo →
+     palavra curta) e o iPhone às vezes não repintava a sobra: ficava um traço cinza solto à esquerda da palavra. */
+  .palavra { align-self: stretch; contain: paint; }
   .palavra .c { color: var(--acc); }
   .palavra .cur { display: inline-block; width: 3px; height: 1.8rem; background: var(--acc); margin-left: 3px; border-radius: 2px; animation: pisca 1.1s steps(1) infinite; }
   @keyframes pisca { 50% { opacity: 0; } }

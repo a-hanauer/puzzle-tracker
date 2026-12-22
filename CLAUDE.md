@@ -756,6 +756,10 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   acentuadas); duas grafias = duas linhas seguidas. Ordem: verbetes.py → grafia.py → gerador.mjs.
   **Versão 6.1** (7 letras, palavras do dia = comuns + flexões, base.json/comuns.mjs) guardada no ramo `geranio-6.1`.
 
+- **Traço cinza solto à esquerda da palavra** (22/12/2026, achado do dono no iPhone, às vezes, depois de alguns palpites; não reproduz no
+  Chromium): a `.palavra` encolhia com o conteúdo (aviso largo → palavra curta) e o iPhone deixava a sobra sem repintar. Agora ela ocupa a
+  largura toda (`align-self: stretch`) e pinta só dentro de si (`contain: paint`); a linha da palavra ficou idêntica pixel a pixel nos dois
+  modos e temas (palavra, aviso de erro e de acerto). Se voltar a aparecer, o próximo passo é pôr a `.palavra` numa camada própria.
 - Pasta `geranio/` desde 05/11/2026 (`girassol/` só redireciona). O id (`girassol`) e as chaves salvas (`girassol:`) ficaram
   com o nome antigo, para não perder progresso.
   Cores (opção "A"): pétalas vermelhas (#e2433f / escuro #d93a37) com letras brancas, miolo amarelo (#f6d77a) com letra
