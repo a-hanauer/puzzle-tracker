@@ -16,7 +16,7 @@ https://a-hanauer.github.io/puzzle-tracker/
 | 💵 5PILA | `5pila/` | Dedução por contagem de letras (estilo Word500) |
 | 🌗 Eclipse | `eclipse/` | Um sol e uma lua em cada linha, coluna e região (estilo Queens) |
 | 🧶 Novelo | `novelo/` | Um fio por todas as casas, passando pelos números em ordem (estilo Zip) |
-| 🟦 Azulejo | `azulejo/` | Dividir o tabuleiro em painéis retangulares (estilo Patches) |
+| 🟥 Mondrian | `mondrian/` | Dividir o tabuleiro em painéis retangulares (estilo Patches) |
 | ☕ Cortado | `cortado/` | Café e leite em equilíbrio, com sinais = e × (estilo Tango) |
 | 🧵 Cordel | `cordel/` | Palavras escondidas numa grade com forma (estilo Wend) |
 | 🌺 Gerânio | `geranio/` | Palavras com as 7 letras da flor (estilo Spelling Bee) |
@@ -29,8 +29,8 @@ Todos têm um desafio do dia igual para todo mundo, com dificuldade que sobe na 
 e um **jogo livre** (toque longo no nome do jogo) com desafios extras que não contam nas estatísticas.
 
 Alguns ids e chaves salvas guardam o nome antigo do jogo, para não perder progresso: 5PILA = `quinhentos`,
-Azulejo = `retalhos`, Cortado = `pingado`, Gerânio = `girassol`, Cofre = `engrenagem`. As pastas `sando/`, `misto/`,
-`quinhentos/`, `retalhos/`, `pingado/`, `girassol/` e `engrenagem/` só redirecionam. **Não mude um id**: o progresso é salvo por ele.
+Mondrian = `retalhos`, Cortado = `pingado`, Gerânio = `girassol`, Cofre = `engrenagem`. As pastas `sando/`, `misto/`,
+`quinhentos/`, `retalhos/`, `azulejo/`, `pingado/`, `girassol/` e `engrenagem/` só redirecionam. **Não mude um id**: o progresso é salvo por ele.
 
 ## Jogos de fora
 
@@ -90,7 +90,7 @@ Os jogos de lógica só aceitam desafios com solução única que saem só por d
 ```sh
 node eclipse/gerador.mjs [dias] [tamanho] [semente]   # padrão: 730 dias
 node novelo/gerador.mjs [dias] [semente]
-node azulejo/gerador.mjs [dias] [semente]
+node mondrian/gerador.mjs [dias] [semente]
 node cortado/gerador.mjs [dias] [semente]
 node brigadeiro/gerador.mjs [dias] [semente]
 node cruzadinha/gerador.mjs [dias] [semente]          # Ponto Cruz

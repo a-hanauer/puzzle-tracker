@@ -30,7 +30,6 @@
   .celebra > svg { width: min(64%, 300px); height: auto; overflow: visible; filter: drop-shadow(0 10px 24px rgba(30, 20, 10, .28)); }
   .celebra .entra, .celebra .surge, .celebra .brilha, .celebra [class^="cafe-"], .celebra [class^="ecl-"], .celebra .nov-bola,
   .celebra .pila-nota, .celebra [class^="sando-"] { transform-box: fill-box; transform-origin: center; }
-  .celebra .azu-q { transform-box: fill-box; transform-origin: 0 0; }
   .celebra .entra { animation: cel-entra .37s cubic-bezier(.3, 1.4, .45, 1) var(--d, 0s) both; }
   .celebra .surge { animation: cel-surge .33s ease var(--d, 0s) both; }
   .celebra .traco { stroke-dasharray: var(--l, 400); stroke-dashoffset: var(--l, 400); animation: cel-traco var(--t, .53s) ease-in-out var(--d, 0s) forwards; }
@@ -71,9 +70,11 @@
   .celebra .nov-bola { animation: cel-entra .37s cubic-bezier(.3, 1.4, .45, 1) both, cel-gira 1.73s cubic-bezier(.2, .6, .3, 1) .07s both; }
   @keyframes cel-gira { from { transform: rotate(-200deg); } to { transform: none; } }
 
-  /* Azulejo: os quartos do desenho giram e se encaixam */
-  .celebra .azu-q { animation: cel-encaixa .33s cubic-bezier(.3, 1.4, .45, 1) var(--d) both; }
-  @keyframes cel-encaixa { from { transform: rotate(-90deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  /* Mondrian: as linhas correm de borda a borda e os planos se enchem de tinta */
+  .celebra .mon-l { transform-box: fill-box; transform-origin: 0 0; animation: cel-monl .42s cubic-bezier(.6, 0, .2, 1) var(--d) both; }
+  .celebra .mon-p { transform-box: fill-box; transform-origin: 0 0; animation: cel-monp .3s cubic-bezier(.3, .8, .4, 1) var(--d) both; }
+  @keyframes cel-monl { from { transform: scale(var(--sx, 1), var(--sy, 1)); } to { transform: none; } }
+  @keyframes cel-monp { from { transform: scaleX(0); } to { transform: none; } }
 
   /* 5PILA: notas caem girando e se empilham */
   .celebra .pila-nota { animation: cel-nota .47s cubic-bezier(.3, 1.2, .5, 1) var(--d) both; }
@@ -310,26 +311,14 @@
     },
 
     retalhos: () => {
-      const q = (rot, d) => `<g transform="rotate(${rot})"><g class="azu-q" style="--d:${d}s">
-          <rect x="0" y="0" width="70" height="70" fill="#f4f1e8"/><rect x="0" y="0" width="70" height="70" fill="rgba(255,225,170,.14)"/>
-          <g filter="url(#cel-mao)">
-          <path d="M0 0H70V70A70 70 0 0 1 0 0Z" fill="#1f4fa3" opacity=".12"/>
-          <path d="M0 0Q48 8 58 58Q8 48 0 0Z" fill="#1f4fa3"/><path d="M6 6Q40 14 50 50" fill="none" stroke="#3b72c9" stroke-width="3" opacity=".7"/>
-          <circle cx="52" cy="18" r="7" fill="#3b72c9"/><circle cx="18" cy="52" r="7" fill="#3b72c9"/>
-          <path d="M70 70m-20 0a20 20 0 0 1 20-20" fill="none" stroke="#1f4fa3" stroke-width="6"/></g>
-          <path d="M8 30L20 34L30 26L44 30M20 34L18 50L28 62" fill="none" stroke="#3a3020" stroke-opacity=".28" stroke-width="1"/>
-        </g></g>`;
+      // as cores são as variáveis do próprio jogo (no escuro, tela preta e linhas claras)
+      const p = (x, y, w, h, c, d) => `<rect class="mon-p" style="--d:${d}s" x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${c})"/>`;
+      const l = (x, y, w, h, d) => `<rect class="mon-l" style="--d:${d}s;${w > h ? "--sx:0" : "--sy:0"}" x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--linha, #141414)"/>`;
       return `
-        <defs><filter id="cel-mao"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-          <linearGradient id="cel-azb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
-          <linearGradient id="cel-azm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5bb0"/><stop offset="1" stop-color="#112f6b"/></linearGradient>
-          <filter id="cel-azs" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="rgba(10,30,70,.35)"/></filter></defs>
-        <g class="entra"><rect x="-86" y="-86" width="172" height="172" rx="14" fill="url(#cel-azm)" filter="url(#cel-azs)"/><rect x="-76" y="-76" width="152" height="152" rx="6" fill="#f4f1e8"/></g>
-        <g transform="scale(1.086)">${q(180, .33)}${q(270, .53)}${q(0, .73)}${q(90, .93)}</g>
-        <path d="M-76 0H76M0 -76V76" stroke="#e9ecef" stroke-width="3"/>
-        <rect class="surge" style="--d:1.1s" x="-76" y="-76" width="152" height="152" rx="6" fill="url(#cel-azb)"/>
-        <path class="surge" style="--d:1.1s" d="M-74 70V-74H70" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/>
-        <circle class="entra" style="--d:1.2s" r="15" fill="#f4f1e8"/><circle class="entra" style="--d:1.27s" r="9" fill="#1f4fa3"/><circle class="entra" style="--d:1.3s" cx="-3" cy="-3" r="3" fill="#fff" opacity=".6"/>`;
+        <defs><filter id="cel-mons" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="rgba(0,0,0,.3)"/></filter></defs>
+        <g class="entra"><rect x="-84" y="-84" width="168" height="168" fill="var(--br, #fbfaf6)" filter="url(#cel-mons)"/></g>
+        ${p(-33, -36, 117, 74, "vm", .8)}${p(-84, 28, 51, 56, "az", .95)}${p(46, 38, 38, 46, "am", 1.1)}
+        ${l(-84, -41, 168, 11, .3)}${l(-38, -84, 11, 168, .42)}${l(-33, 33, 117, 11, .54)}${l(-84, 23, 51, 11, .6)}${l(41, 38, 11, 46, .7)}`;
     },
     quinhentos: () => {
       const nota = (y, r, d, r0, top) => `<g transform="translate(0 ${y}) rotate(${r})"><g class="pila-nota" style="--d:${d}s;--r0:${r0}deg">

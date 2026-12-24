@@ -73,7 +73,7 @@
      O painel guarda em "jogosDoDia.grupo" os resultados de hoje do grupo de amigos (nuvem.js). Aqui, no fim da
      partida, junta o resultado de quem joga (lido do próprio jogo) com os dos amigos e mostra a posição no grupo.
      Sem grupo (ou sem conta), não aparece nada. */
-  var PASTA = { engrenagem: "engrenagem", eclipse: "eclipse", novelo: "novelo", azulejo: "retalhos", cortado: "pingado", cordel: "cordel", cruzadinha: "cruzadinha",
+  var PASTA = { engrenagem: "engrenagem", eclipse: "eclipse", novelo: "novelo", mondrian: "retalhos", cortado: "pingado", cordel: "cordel", cruzadinha: "cruzadinha",
     geranio: "girassol", brigadeiro: "brigadeiro", sanduba: "sanduba", "5pila": "quinhentos", almanaque: "almanaque" };
   var EPOCA = { engrenagem: [2026, 10, 27], eclipse: [2026, 8, 27], novelo: [2026, 8, 28], retalhos: [2026, 8, 28], pingado: [2026, 8, 28], cordel: [2026, 9, 4],
     cruzadinha: [2026, 9, 10], brigadeiro: [2026, 9, 17], girassol: [2026, 10, 4], almanaque: [2026, 11, 14] };
