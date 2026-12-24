@@ -175,6 +175,7 @@ html[data-minimal][data-jogo="eclipse"] { --veil: var(--m-ink); --veu-auto: 0; -
 
 /* ---------- Mondrian (24/12/2026, opção "M3"): o quadro com as primárias; linhas em tinta, contornando também a tela.
    Exceção escolhida pelo dono à regra mono: aqui vermelho, azul e amarelo são tinta do quadro, não estado ---------- */
+html[data-minimal][data-jogo="mondrian"] #tab:not(#_):not(#_):not(#_):not(#_) { background: var(--m-bg) !important; }   /* pontilhado só dentro das casas; vãos lisos */
 html[data-minimal][data-jogo="mondrian"] .b-cell { fill: url(#mTx) !important; stroke: var(--m-hair) !important; stroke-width: 1px !important; vector-effect: non-scaling-stroke; }
 html[data-minimal][data-jogo="mondrian"] .ln { fill: var(--m-ink); }
 html[data-minimal][data-jogo="mondrian"] .t-br, html[data-minimal][data-jogo="mondrian"] .t-cz, html[data-minimal][data-jogo="mondrian"] .tg-fundo { fill: var(--m-bg); }
