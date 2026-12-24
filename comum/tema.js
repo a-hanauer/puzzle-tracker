@@ -172,7 +172,7 @@
     }
   } catch (e) {}
   // Telas dos jogos (<html data-fixa>): a página não rola nem "estica" com o dedo — o arrasto
-  // é do jogo (Novelo, Azulejo...). Continua rolando o que precisa rolar (texto das
+  // é do jogo (Novelo, Mondrian...). Continua rolando o que precisa rolar (texto das
   // bandejas, fileiras que rolam para o lado) e, se num celular pequeno a página não couber na tela, ela rola normalmente.
   try {
     if (document.documentElement.hasAttribute("data-fixa")) {
@@ -281,7 +281,7 @@ window.jogoVeterano = function (prefixo) {
    usados também no painel, na doca e na celebração. <html data-jogo="pasta"> diz em que jogo está (ou "painel"). */
 (function () {
   var KEY = "jogosDoDia.minimal", root = document.documentElement;
-  var JOGOS = ["sanduba", "5pila", "eclipse", "novelo", "azulejo", "cordel", "geranio", "brigadeiro", "cruzadinha", "cortado", "cofre", "almanaque"];
+  var JOGOS = ["sanduba", "5pila", "eclipse", "novelo", "mondrian", "cordel", "geranio", "brigadeiro", "cruzadinha", "cortado", "cofre", "almanaque"];
   var on = function () { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
   var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/tema\.js.*$/, "") : "comum/";
   var m = location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/), pasta = m && JOGOS.indexOf(m[1]) >= 0 ? m[1] : "painel";
@@ -306,7 +306,7 @@ window.jogoVeterano = function (prefixo) {
     "5pila": '<rect x="5" y="9" width="24" height="16" rx="3"/><path d="M13 13h7M13 13v4h5a2.5 2.5 0 0 1 0 5h-5"/>',
     eclipse: '<circle cx="17" cy="17" r="10"/><path d="M17 7a10 10 0 0 1 0 20z" fill="currentColor"/>',
     novelo: '<circle cx="15" cy="15" r="10"/><path d="M6.5 11c4 2.2 12.5 2.2 17 0M5.4 16.5c5 2.2 14.2 2.2 19.2 0M8 21.6c4 1.6 10 1.6 14 0"/><path d="M15 25c3.5 0 4 2.6 7 2.6s3.5-1.6 6-1.6"/>',
-    azulejo: '<rect x="6" y="6" width="10" height="10" rx="1.5"/><rect x="18" y="6" width="10" height="10" rx="1.5" fill="currentColor"/><rect x="6" y="18" width="10" height="10" rx="1.5" fill="currentColor"/><rect x="18" y="18" width="10" height="10" rx="1.5"/>',
+    mondrian: '<rect x="6" y="6" width="22" height="22"/><path d="M13 6v14M6 12.5h22M6 20h22M19.5 20v8"/><rect x="13" y="12.5" width="15" height="7.5" fill="currentColor"/>',
     cordel: '<path d="M10 9l14 16M10 25l5-5.5"/><path d="M23 6v6M20 9h6" />',
     geranio: '<circle cx="17" cy="17" r="3.6" fill="currentColor"/><circle cx="17" cy="8.2" r="3.6"/><circle cx="24.6" cy="12.6" r="3.6"/><circle cx="24.6" cy="21.4" r="3.6"/><circle cx="17" cy="25.8" r="3.6"/><circle cx="9.4" cy="21.4" r="3.6"/><circle cx="9.4" cy="12.6" r="3.6"/>',
     brigadeiro: '<path d="M9 19l2.5 8h11l2.5-8z"/><circle cx="17" cy="15.5" r="6.5"/>',
@@ -322,7 +322,7 @@ window.jogoVeterano = function (prefixo) {
     "5pila": ".........../###########/#.........#/#...###...#/#...#.....#/#...###...#/#.....#...#/#...###...#/#.........#/###########/...........",
     "eclipse": "...#####.../.##..#####./.#...#####./#....######/#....######/#....######/#....######/#....######/.#...#####./.##..#####./...#####...",
     "novelo": "..#####..../.#.....#.../#.#####.#../#.......#../#.#####.#../#.......#../#.#####.#../.#.....#.../..#####..#./........#.#/...........",
-    "azulejo": "#####.#####/#...#.#####/#...#.#####/#...#.#####/#####.#####/.........../#####.#####/#####.#...#/#####.#...#/#####.#...#/#####.#####",
+    "mondrian": "###########/#..#......#/#..#......#/###########/#..########/#..########/#..########/###########/#.....#...#/#.....#...#/###########",
     "cordel": "........#../.......###./.#......#../..#......../...#......./....#....../.....#...../......#..../...#...#.../..#.....#../.#.......#.",
     "geranio": "....###..../....#.#..../###.###.###/#.#.....#.#/###.###.###/....###..../###.###.###/#.#.....#.#/###.###.###/....#.#..../....###....",
     "brigadeiro": ".........../...#####.../..#.....#../.#.......#./.#.......#./.#.......#./###########/.#.......#./.#.......#./..#.....#../..#######..",
@@ -427,8 +427,8 @@ window.jogoVeterano = function (prefixo) {
     { s: '[data-jogo="cortado"] .m-cafe', m: "cheio" },
     { s: '[data-jogo="cortado"] .m-leite', m: "contorno" },
     { s: '[data-jogo="cortado"] .sg', m: "traco" },
-    { s: '[data-jogo="azulejo"] .tg-sh', m: "contorno" },
-    { s: '[data-jogo="azulejo"] svg.g rect, [data-jogo="azulejo"] svg.g path', m: "cheio" },
+    { s: '[data-jogo="mondrian"] .tg-sh', m: "contorno" },
+    { s: '[data-jogo="mondrian"] svg.g rect, [data-jogo="mondrian"] svg.g path', m: "cheio" },
   ];
   var NS = "http://www.w3.org/2000/svg";
   function pontilha() {

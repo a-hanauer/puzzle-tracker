@@ -673,6 +673,21 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 - `data-jogo="sanduba"` (pasta) nos seletores do minimal.css e nas chaves de `GLIFOS`/`PX` em tema.js. As classes internas da
   celebração (`.sando-cam` etc. em comum/celebra.js) ficaram com o nome antigo (não aparecem para ninguém).
 
+## Mondrian (pasta `mondrian/`, id e chaves `retalhos`; chamou-se Retalhos e depois Azulejo, até 24/12/2026)
+
+- `azulejo/` e `retalhos/` só redirecionam. As regras, os desafios e as chaves salvas (`retalhos:`) não mudaram. O que este arquivo diz
+  de "Azulejo" em datas anteriores vale para o Mondrian, salvo o desenho dos painéis (abaixo).
+- **Normal** (opção "A", escolha do dono): linhas pretas, cada reta com a sua espessura de ponta a ponta (10, 15 ou 21, `espessura`), sem
+  contornar a tela; casa vazia = tela crua. **No escuro a tela é preta e as linhas, claras** (pedido do dono).
+- **Cores** (`compoe()`, "conforme os padrões do artista"): o branco domina; cada primária no máximo uma vez (às vezes falta uma), longe
+  uma da outra e perto da borda; um ou dois cinzas. Sai só das etiquetas (casa e número), nunca da solução: a cor não é pista. O campo `c`
+  dos desafios não é mais usado.
+- **Minimalista** (opção "M3"): as mesmas cores, linhas de uma espessura só, contornando também a tela. Exceção escolhida pelo dono à regra
+  mono: aqui vermelho, azul e amarelo são tinta do quadro. Prévia certa e selo seguem em verde.
+- Etiqueta pendente = cheia; no painel certo = contorno, menor, na mesma casa; **quadro pronto = sem etiquetas**.
+- No normal, certo e errado sem cor: prévia contínua = bate, tracejada = não bate; painel errado = listras e contorno tracejado.
+- Celebração `ARTE.retalhos`: as linhas correm e os planos se enchem; usa as variáveis de cor da página do jogo.
+
 ## Brigadeiro (no lugar da Panelinha desde 17/10/2026)
 
 - Inclinar a assadeira (7 × 8): cada seta faz TODOS os brigadeiros rolarem juntos até bater (chocolate, borda, outro doce,

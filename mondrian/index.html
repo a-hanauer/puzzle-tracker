@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="gh-carregando" data-espera data-fixa>
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#efeeeb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mondrian">
+<title>MONDRIAN — uma tela em retângulos</title>
+<link rel="icon" type="image/png" href="icon.png?v=39">
+<script src="../comum/tema.js?v=297"></script>
+<script src="../comum/cabecalho.js?v=172"></script>
+<script src="../comum/dica.js?v=171"></script>
+<link rel="apple-touch-icon" href="icon.png?v=39">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #efeeeb;
+    --surface: #ffffff;
+    --surface-2: #e0deda;
+    --ink: #161616;
+    --muted: #6d6b66;
+    --line: #dcdad5;
+    /* o quadro: linhas pretas, primárias e muito branco; casa vazia = tela crua */
+    --linha: #141414; --br: #fbfaf6; --cz: #d5d7d6;
+    --vm: #d1261b; --az: #1c449c; --am: #f3c50f;
+    --crua: #e6e2d8; --guia: #cbc6ba;
+    --tag-ink: #141414; --tag-fg: #ffffff;
+    --ok: #161616; --bad: #161616;   /* certo e errado sem cor: verde não é do quadro e vermelho é tinta */
+    --accent: #161616;
+    --on-accent: #fff;
+    --shadow: 0 1px 2px rgba(20, 20, 20, .07), 0 6px 18px rgba(20, 20, 20, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1b1a;
+      --surface: #292826;
+      --surface-2: #3d3b38;
+      --ink: #f0eee8;
+      --muted: #a19e96;
+      --line: #3a3835;
+      /* no escuro a tela é preta e as linhas, claras */
+      --linha: #ece8dc; --br: #0a0a0a; --cz: #45443f;
+      --vm: #cf2a1f; --az: #2450ac; --am: #edbf14;
+      --crua: #302e2b; --guia: #48453f;
+      --tag-ink: #ece8dc; --tag-fg: #141414;
+      --ok: #f0eee8; --bad: #f0eee8;
+      --accent: #f0eee8;
+      --on-accent: #141414;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 6px 18px rgba(0, 0, 0, .22);
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #1c1b1a;
+      --surface: #292826;
+      --surface-2: #3d3b38;
+      --ink: #f0eee8;
+      --muted: #a19e96;
+      --line: #3a3835;
+      /* no escuro a tela é preta e as linhas, claras */
+      --linha: #ece8dc; --br: #0a0a0a; --cz: #45443f;
+      --vm: #cf2a1f; --az: #2450ac; --am: #edbf14;
+      --crua: #302e2b; --guia: #48453f;
+      --tag-ink: #ece8dc; --tag-fg: #141414;
+      --ok: #f0eee8; --bad: #f0eee8;
+      --accent: #f0eee8;
+      --on-accent: #141414;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 6px 18px rgba(0, 0, 0, .22);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body, a, button { touch-action: manipulation; }
+  html { height: 100%; background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 520px;
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: calc(12px + env(safe-area-inset-top)) 16px max(8px, calc(env(safe-area-inset-bottom) - 12px));
+    min-height: calc(100% + var(--sobra, 0px));
+    display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none; user-select: none;
+  }
+  .linkbtn { border: none; background: none; padding: 0 0 0 2px; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
+
+  /* ---------- tabuleiro ----------
+     Um SVG só: a tela crua com as casas, os planos do quadro, as linhas
+     e as etiquetas por cima. */
+  .stage { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 0; }
+  .stage > .fim-subrow { align-self: stretch; }
+  .tab { position: relative; line-height: 0; flex-shrink: 0; }   /* moldura do tabuleiro: recebe os toques (e o label da vibração no iPhone) */
+  #board { display: block; touch-action: none; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .18)) drop-shadow(0 8px 18px rgba(0, 0, 0, .10)); }
+  .b-cell { fill: var(--crua); stroke: var(--guia); stroke-width: 2; }   /* casa vazia: tela crua, com a grade a lápis */
+  /* planos e linhas (as cores de cada painel: compoe()) */
+  .t-br { fill: var(--br); } .t-cz { fill: var(--cz); } .t-vm { fill: var(--vm); } .t-az { fill: var(--az); } .t-am { fill: var(--am); }
+  .ln { fill: var(--linha); }
+  .p-bad { fill: url(#hatch); }
+  .p-st { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 14 12; }
+  .hb { fill: var(--crua); } .hl { fill: var(--ink); opacity: .6; }
+  /* etiqueta = o formato do painel, com o número; formato livre = uma cruz gorda. Pendente = cheia;
+     já dentro do painel certo = só o contorno, na cor que lê sobre o plano; quadro pronto = sem etiquetas */
+  .tg-sh { fill: var(--tag-ink); }
+  .tg-n { fill: var(--tag-fg); font: 800 34px "Noto Sans", -apple-system, sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .tg.on { --lt: var(--ink); } .tg.on.s-vm, .tg.on.s-az { --lt: #fff; } .tg.on.s-am { --lt: #141414; }
+  .tg.on .tg-sh { fill: none; stroke: var(--lt); stroke-width: 5; } .tg.on .tg-n { fill: var(--lt); }
+  /* prévia do arrasto: contínua = bate com a etiqueta; tracejada = não bate */
+  .prev { fill: color-mix(in srgb, var(--ink) 6%, transparent); stroke: var(--ink); stroke-width: 7; }
+  .prev.bad { fill: none; stroke-width: 5; stroke-dasharray: 14 12; }
+  .prev-badge { fill: var(--ink); }
+  .prev-t { fill: var(--bg); font: 800 28px "Noto Sans", -apple-system, sans-serif; text-anchor: middle; dominant-baseline: central; }
+
+  /* ---------- controles ---------- */
+  .controls { display: flex; gap: 10px; padding-top: 14px; }
+  .controls > button {
+    flex: 0 0 52px; height: 56px; padding: 0; border-radius: 16px; border: none; cursor: pointer;
+    background: var(--surface); color: var(--muted); box-shadow: var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: flex-basis .45s ease, margin .45s ease, opacity .25s ease; overflow: hidden;
+  }
+  .controls > button:active { transform: scale(.95); }
+  .controls > button:disabled { opacity: .45; }
+  .controls > button svg { width: 22px; height: 22px; }
+  .prog {
+    position: relative; overflow: hidden; flex: 1; height: 56px; border-radius: 16px;
+    background: var(--surface); box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 12px; padding: 0 18px;
+    transition: background .5s ease;
+  }
+  .prog .bar { flex: 1; height: 8px; border-radius: 0; background: var(--surface-2); overflow: hidden; }
+  .prog .bar i { display: block; height: 100%; width: 0; border-radius: 0; background: var(--vm); transition: width .2s ease; }
+  .prog .n { font-weight: 700; font-size: .95rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .prog .n b { color: var(--ink); font-weight: 800; }
+  .prog > .bar, .prog > .n { transition: opacity .25s ease; }
+  .controls.done > button { flex-basis: 0; opacity: 0; pointer-events: none; }
+  .controls.done #undoBtn { margin-right: -10px; }
+  .controls.done #clearBtn { margin-left: -10px; }
+  .controls.done .prog { border-radius: 0; background: linear-gradient(90deg, var(--vm) 0 70px, var(--linha) 70px 75px, var(--br) 75px calc(100% - 62px), var(--linha) calc(100% - 62px) calc(100% - 57px), var(--am) calc(100% - 57px)); }
+  .controls.done .prog > .bar, .controls.done .prog > .n { opacity: 0; }
+  .done-bar {
+    position: absolute; inset: 0; display: flex; align-items: center; gap: 12px;
+    padding: 0 20px 0 92px; margin: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease .15s;
+  }
+  .controls.done .done-bar { opacity: 1; pointer-events: auto; }
+  .done-bar .txt { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .done-bar .txt b { font-size: 1.32rem; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .done-bar .txt span { font-size: .78rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .done-bar .chev { margin-left: auto; width: 18px; height: 18px; flex-shrink: 0; stroke: #141414; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tip { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 12px; line-height: 1.45; min-height: 2.3em; }
+  .tip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tip.warn b { color: var(--bad); }
+
+  /* ---------- janelas ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 10; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(20, 15, 10, .42); backdrop-filter: blur(3px);
+  }
+  .overlay.open { display: flex; animation: fade .2s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    width: 100%; max-width: 400px; max-height: 88vh; overflow: auto;
+    background: var(--surface); border-radius: 22px; padding: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  }
+  .modal h2 { margin: 0 0 12px; font-size: 1.25rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .modal .close { border: none; background: var(--surface-2); color: var(--muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+  .modal p, .modal li { font-size: .92rem; line-height: 1.5; color: var(--ink); }
+  .modal ul { padding-left: 20px; margin: 8px 0; }
+  .modal li { margin: 4px 0; }
+  .modal .g { display: inline-block; width: 26px; height: 18px; vertical-align: -4px; }
+  .demo { display: flex; justify-content: center; gap: 18px; margin: 14px 0 6px; }
+  .demo figure { margin: 0; text-align: center; font-size: .72rem; color: var(--muted); font-weight: 600; }
+  .demo svg { display: block; width: 124px; height: 124px; margin: 0 auto 6px; }
+  .btn-main {
+    width: 100%; padding: 13px; border-radius: 14px; border: none; cursor: pointer;
+    background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; font-size: .95rem;
+  }
+</style>
+<link rel="stylesheet" href="../comum/cabecalho.css?v=185">
+<style>
+  :root { --fim-btn-bg: var(--accent); --fim-btn-ink: var(--on-accent); --mpad: 22px; --gh-ink: var(--ink); --gh-muted: var(--muted); --gh-surface: var(--surface); --gh-track: var(--surface-2); --gh-accent: var(--accent); --gh-line: var(--line); }
+</style>
+</head>
+<body>
+
+<header class="gh">
+  <a class="gh-back" href="../" aria-label="Voltar aos Jogos do Dia" title="Jogos do Dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="gh-brand" href="./" aria-label="Mondrian — recarregar"><img src="icon.png?v=39" data-escuro="icon-escuro.png?v=39" alt=""><h1>MONDRIAN</h1></a>
+  <div class="gh-pill" id="timer" aria-label="Tempo">0:00</div>
+  <button class="gh-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6h.01"/></svg></button>
+</header>
+
+<div class="gh-meta">
+  <span class="gh-info" id="dayInfo"></span>
+  <label class="gh-free" title="Desafios extras, que não contam nas estatísticas">
+    <span>Jogo livre</span>
+    <input type="checkbox" id="freeToggle"><span class="gh-switch"></span>
+  </label>
+</div>
+
+<div class="stage" id="stage"><div class="tab" id="tab" data-tabuleiro data-haptico><svg id="board" role="img" aria-label="Tabuleiro"></svg></div></div>
+
+<div class="controls" id="controls">
+  <button id="undoBtn" disabled aria-label="Desfazer" title="Desfazer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+  </button>
+  <div class="prog" aria-live="polite">
+    <span class="bar"><i id="progBar"></i></span><span class="n" id="progN"><b>0</b>/0</span>
+    <button class="done-bar" id="doneBar" tabindex="-1" aria-label="Jogo completo: ver resultado">
+      <span class="txt"><b id="doneTitle">Quadro completo</b><span id="doneSub"></span></span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <button id="clearBtn" aria-label="Recomeçar" title="Recomeçar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+  </button>
+</div>
+<div class="tip" id="tip"></div>
+
+<!-- Como jogar -->
+<div class="overlay" id="helpOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Divida o tabuleiro em painéis retangulares, sem sobrepor. Cada painel tem uma etiqueta: o número é a área e o desenho é o formato (horizontal, vertical, quadrado ou cruz). Arraste para montar; toque num painel para desfazer.</p></div>
+    <p class="ajuda-full">Componha o quadro: divida a tela em <b>painéis retangulares</b>, sem sobrar casa e sem sobrepor.</p>
+    <ul class="ajuda-full">
+      <li>Cada painel tem <b>exatamente uma etiqueta</b>.</li>
+      <li>O <b>número</b> dentro da etiqueta é quantas casas o painel tem.</li>
+      <li>O <b>desenho da etiqueta</b> é o formato do painel:
+        <svg class="g" viewBox="0 0 26 18"><rect x="2" y="4" width="22" height="11" rx="2.5" fill="currentColor"/></svg> horizontal (mais largo que alto),
+        <svg class="g" viewBox="0 0 26 18"><rect x="8" y="1" width="10" height="16" rx="2.5" fill="currentColor"/></svg> vertical (mais alto que largo),
+        <svg class="g" viewBox="0 0 26 18"><rect x="6" y="2" width="14" height="14" rx="2.5" fill="currentColor"/></svg> quadrado e
+        <svg class="g" viewBox="0 0 26 18"><path d="M10 1h6v5h5v6h-5v5h-6v-5H5V6h5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/ class="ajuda-full"></svg> cruz: formato livre.</li>
+      <li>Algumas etiquetas não têm número: aí vale só o formato.</li>
+    </ul>
+    <div class="demo">
+      <figure><svg id="demoA" viewBox="0 0 330 330"></svg>etiquetas</figure>
+      <figure><svg id="demoB" viewBox="0 0 330 330"></svg>quadro pronto</figure>
+    </div>
+    <p class="ajuda-full">Arraste o dedo de um canto ao outro para montar um painel; ele não pode passar por cima de outro painel. Para aumentar ou diminuir um painel, arraste a partir dele: o canto oposto fica parado. Para desfazer um painel, toque nele. Enquanto você arrasta, o contorno fica contínuo quando o painel bate com a etiqueta e tracejado quando não bate (com o motivo). Painéis errados ficam com listras.</p>
+    <p class="ajuda-full">Todo desafio tem uma única solução e pode ser resolvido só com lógica. A dificuldade sobe ao longo da semana: <b>segunda é nível 1</b> (6×6) e <b>domingo é nível 7</b> (7×7).</p>
+    <p class="ajuda-full">No <b>Jogo livre</b> você joga desafios extras, que não contam nas estatísticas: escolha o <b>nível</b> (1 a 7) no botão ao lado de "Extra" e toque em ↻ para sortear outro.</p>
+  </div>
+</div>
+
+<!-- Confirmação para recomeçar -->
+<div class="overlay" id="clearOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:320px;text-align:center">
+    <h2 style="justify-content:center">Limpar o quadro?</h2>
+    <p style="color:var(--muted);margin:0 0 18px">Todos os painéis saem. Dá para desfazer depois.</p>
+    <button class="btn-main" id="clearYes">Recomeçar</button>
+    <button class="close" data-close style="margin-top:12px;width:auto;padding:0 18px;height:36px;border-radius:99px">Cancelar</button>
+  </div>
+</div>
+
+<!-- Fim de jogo -->
+<div class="overlay" id="endOverlay">
+  <div class="modal fim" role="dialog" aria-modal="true">
+    <div class="fim-top"><button class="fim-close" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fim-art"><img src="icon.png?v=39" data-escuro="icon-escuro.png?v=39" alt="" style="height:96px;border-radius:24px;box-shadow:0 4px 14px rgba(60,45,20,.15)"></div>
+    <h2 class="fim-title" id="endTitle">Quadro completo!</h2>
+    <div class="fim-result"><div class="fim-time" id="endTime">0:00</div><button class="fim-share" id="shareBtn" aria-label="Compartilhar resultado" title="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M7.5 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 17.5 11h-1"/></g><path class="ok" d="M5.5 12.5l4 4 9-9"/></svg></button></div>
+    <p class="fim-sub" id="endSub"></p>
+    <button class="fim-btn" id="againBtn" hidden>Jogar outro</button>
+    <div class="fim-count" id="nextBox">Próximo Mondrian em <b id="countdown" data-contagem>--:--:--</b></div>
+    <div data-proximo hidden></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const WEEK = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const LS = "retalhos:";
+  const load = (k, d) => { try { const v = localStorage.getItem(LS + k); return v === null ? d : JSON.parse(v); } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch {} };
+  const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const dayNumber = ep => Math.max(1, Math.round((today0() - new Date(ep[0], ep[1], ep[2])) / 86400000) + 1);
+
+  // ---------- estado ----------
+  // etiqueta: { i: casa, f: "q" quadrado | "l" largo | "a" alto | "*" qualquer, n: casas (0 = sem número), c: cor }
+  let N = 0, C = 0, P = null, PID = "", clues = [], clueAt = null;
+  let patches = [], history = [], finished = false, kind = "dia", dayNum = 0, DAILY = null, FREE = null, freeIdx = -1;
+  let timer = null, startedAt = 0, elapsed = 0;
+  const U = 100, MINI = !!(window.jogosMinimal && jogosMinimal.on()), PAD = MINI ? 14 : 0;   // no normal as linhas vão até a borda da tela
+  const shapeOf = (h, w) => (h === w ? "q" : w > h ? "l" : "a");
+
+  function recomputeStats(st) {
+    const days = Object.keys(st.times).map(Number).sort((a, b) => a - b);
+    let best = 0, run = 0, prev = -9;
+    for (const d of days) { run = d === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; }
+    st.played = days.length; st.best = best; st.streak = run; st.lastDay = days.at(-1) || 0;
+    return st;
+  }
+
+  let dicaUsada = false, dica = null;   // uma dica por desafio (comum/dica.js)
+  function setup(puzzle, saved, k) {
+    stopTimer();
+    kind = k; P = puzzle; N = P.n; C = N * N;
+    clues = P.e.split(",").map((t, j) => { const m = t.match(/^(\d+)([qla*])(\d*)$/); return { i: +m[1], f: m[2], n: +(m[3] || 0), c: +(P.c[j] || 0) }; });
+    clueAt = new Int16Array(C).fill(-1);
+    clues.forEach((c, j) => (clueAt[c.i] = j));
+    PID = P.e;
+    if (saved && saved.pid !== PID) saved = null;
+    patches = saved?.patches ? parsePatches(saved.patches) : [];
+    elapsed = saved?.elapsed || 0;
+    finished = !!saved?.done;
+    dicaUsada = !!saved?.dica;
+    history = [];
+    const now = new Date();
+    $("dayInfo").innerHTML = kind === "dia"
+      ? `${WEEK[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} · nível ${P.l} de 7`
+      : "";
+    if (kind === "livre") ghNivel($("dayInfo"), { niveis: NIVEIS, atual: P.l, aoMudar: l => newFree(l), aoSortear: () => newFree() });
+    else $("dayInfo").classList.remove("gh-nivel");
+    build(); fit(); render(); showTime();
+  }
+  const packPatches = () => patches.map(p => `${p.r0}.${p.c0}.${p.h}.${p.w}`).join(",");
+  function parsePatches(s) {
+    if (!s) return [];
+    const out = [];
+    for (const t of s.split(",")) {
+      const [r0, c0, h, w] = t.split(".").map(Number);
+      if ([r0, c0, h, w].some(x => !Number.isInteger(x)) || r0 < 0 || c0 < 0 || h < 1 || w < 1 || r0 + h > N || c0 + w > N) continue;
+      const p = { r0, c0, h, w };
+      if (!out.some(q => overlap(p, q)) && temEtiqueta(p)) out.push(p);   // painel sem etiqueta não vale
+    }
+    return out;
+  }
+  const overlap = (a, b) => a.r0 < b.r0 + b.h && b.r0 < a.r0 + a.h && a.c0 < b.c0 + b.w && b.c0 < a.c0 + a.w;
+  const contains = (p, i) => { const r = (i / N) | 0, c = i % N; return r >= p.r0 && r < p.r0 + p.h && c >= p.c0 && c < p.c0 + p.w; };
+  // todo painel precisa ter pelo menos uma etiqueta (número e/ou formato) dentro
+  const temEtiqueta = p => clues.some(c => contains(p, c.i));
+
+  // estado de um painel: índice da etiqueta se estiver certo; -1 sem etiqueta; -2 errado
+  function statusOf(p) {
+    const inside = clues.filter(c => contains(p, c.i));
+    if (!inside.length) return { s: -1 };
+    if (inside.length > 1) return { s: -2 };
+    const c = inside[0];
+    const ok = (!c.n || c.n === p.h * p.w) && (c.f === "*" || c.f === shapeOf(p.h, p.w));
+    return ok ? { s: clues.indexOf(c) } : { s: -2, c: clues.indexOf(c) };
+  }
+
+  function loadDaily() {
+    const { data } = DAILY;
+    const puzzle = data.puzzles[Math.min(dayNum, data.puzzles.length) - 1];
+    setup(puzzle, load("dia:" + dayNum, null), "dia");
+    persist();
+  }
+  // jogo livre: desafios extras do nível escolhido (1 a 7, guardado no aparelho)
+  const NIVEIS = [1, 2, 3, 4, 5, 6, 7].map(l => ({ v: l, rotulo: `Nível ${l}`, curto: String(l) }));
+  async function loadFree(forceNew) {
+    if (!FREE) FREE = await fetch("livre.json").then(r => r.json());
+    const nivel = load("nivel-livre", 4);
+    const saved = load("livre", null);
+    const doNivel = [...FREE.puzzles.keys()].filter(k => FREE.puzzles[k].l === nivel);
+    const lista = doNivel.length ? doNivel : [...FREE.puzzles.keys()];
+    if (!forceNew && saved && !saved.done && FREE.puzzles[saved.idx] && lista.includes(saved.idx)) freeIdx = saved.idx;
+    else { let k; do { k = lista[Math.floor(Math.random() * lista.length)]; } while (lista.length > 1 && k === saved?.idx); freeIdx = k; }
+    setup(FREE.puzzles[freeIdx], saved && saved.idx === freeIdx ? saved : null, "livre");
+    persist();
+    if (!finished) startTimer();
+  }
+  function newFree(nivel) { if (nivel) save("nivel-livre", nivel); closeAll(); loadFree(true); }
+  $("freeToggle").addEventListener("change", async e => {
+    persist();
+    if (e.target.checked) await loadFree(false);
+    else { loadDaily(); if (!finished) startTimer(); }
+  });
+
+  fetch("desafios.json").then(r => r.json()).then(data => {
+    requestAnimationFrame(() => window.ghPronto && ghPronto());   // a tela aparece já com o tabuleiro (comum/proximo.js)
+    dayNum = dayNumber(data.epoch);
+    DAILY = { data };
+    loadDaily();
+    if (finished) { /* já terminado: a faixa de fim fica à mostra; a bandeja só abre pelo toque nela */ }
+    else if (!load("viu-regras", false)) { openModal("helpOverlay"); save("viu-regras", true); }
+    else startTimer();
+  }).catch(() => { $("stage").innerHTML = '<p class="tip">Não foi possível carregar o desafio. Verifique a conexão e tente de novo.</p>'; });
+
+  // ---------- desenho ----------
+  let gP, gT, gV, W = 0;
+  function build() {
+    W = N * U + 2 * PAD;
+    const b = $("board");
+    b.setAttribute("viewBox", `0 0 ${W} ${W}`);
+    let s = `<defs>
+      <pattern id="mTx" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="var(--m-tx-c)"/></pattern>
+      <pattern id="hatch" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hb" width="20" height="20"/><rect class="hl" width="6" height="20"/></pattern></defs>`;
+    s += casas(N);
+    s += `<g id="gP"></g><g id="gT"></g><g id="gV"></g>`;
+    b.innerHTML = s;
+    gP = $("gP"); gT = $("gT"); gV = $("gV");
+    tintas = compoe();
+  }
+  function fit() {
+    const st = $("stage"), b = $("board");
+    if (!st || !b) return;
+    b.style.width = b.style.height = "0px";
+    const sub = st.querySelector(".fim-subrow:not([hidden])");   // linha de fim logo abaixo do tabuleiro
+    const size = Math.floor(Math.min(st.clientWidth, st.clientHeight - 8 - (sub ? sub.offsetHeight + 10 : 0)));
+    b.style.width = b.style.height = Math.max(160, size) + "px";
+  }
+  window.addEventListener("resize", () => { if (N) fit(); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (N) fit(); });
+
+  const casas = n => {
+    let s = "";
+    const f = MINI ? 4 : 0;   // minimalista: casas soltas, com vão
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+      s += `<rect class="b-cell" x="${PAD + c * U + f}" y="${PAD + r * U + f}" width="${U - 2 * f}" height="${U - 2 * f}"/>`;
+    return s;
+  };
+  // sorteio com semente (0 a 1): o mesmo desafio dá sempre o mesmo quadro
+  const sorte = (...a) => { let h = 2166136261; for (const x of a) { h ^= x + 77; h = Math.imul(h, 16777619); h ^= h >>> 13; } return (h >>> 0) / 4294967296; };
+  // ---------- composição ----------
+  // Como nos quadros dele (1921–1935): o branco domina, cada primária aparece uma vez só (às vezes falta uma), longe
+  // uma da outra e perto da borda, e no máximo um ou dois cinzas. Usa só o que as etiquetas já mostram (casa e número),
+  // nunca a solução: a cor de um painel não é pista.
+  let tintas = [];
+  function compoe() {
+    const t = clues.map(() => "br"), sm = clues.reduce((a, c) => a * 31 + c.i * 7 + c.n | 0, N), K = clues.length;
+    const lin = j => (clues[j].i / N) | 0, col = j => clues[j].i % N;
+    const longe = (a, b) => Math.max(Math.abs(lin(a) - lin(b)), Math.abs(col(a) - col(b)));
+    const borda = j => (lin(j) === 0 || lin(j) === N - 1 ? 1 : 0) + (col(j) === 0 || col(j) === N - 1 ? 1 : 0);
+    let melhor = null, nota = -1;
+    for (let a = 0; a < K; a++) for (let b = a + 1; b < K; b++) for (let c = b + 1; c < K; c++) {
+      const v = 2 * Math.min(longe(a, b), longe(a, c), longe(b, c)) + .7 * (borda(a) + borda(b) + borda(c)) + .3 * Math.max(clues[a].n, clues[b].n, clues[c].n) + sorte(sm, a, b, c);
+      if (v > nota) { nota = v; melhor = [a, b, c]; }
+    }
+    if (!melhor) return t;
+    melhor.sort((a, b) => clues[b].n - clues[a].n);                       // o maior número fica com a cor dominante
+    const cores = [["vm", "az", "am"], ["vm", "am", "az"], ["az", "vm", "am"], ["am", "az", "vm"]][Math.floor(sorte(sm, 1) * 4)];
+    const quantas = sorte(sm, 2) < .2 ? 2 : 3;
+    melhor.slice(0, quantas).forEach((j, k) => (t[j] = cores[k]));
+    const livres = clues.map((_, j) => j).filter(j => t[j] === "br").sort((a, b) => sorte(sm, a, 3) - sorte(sm, b, 3));
+    if (livres.length) {
+      t[livres[0]] = "cz";
+      if (K >= 10) t[livres.slice(1).sort((a, b) => longe(b, livres[0]) - longe(a, livres[0]))[0]] = "cz";   // o segundo cinza, longe do primeiro
+    }
+    return t;
+  }
+  // linhas do quadro: cada reta (linha ou coluna da grade) tem uma espessura, igual de ponta a ponta.
+  // No normal elas não contornam a tela; no minimalista contornam, porque a página é da cor do fundo.
+  const espessura = (hz, k) => MINI ? 6 : [10, 15, 21][Math.floor(sorte(k, hz + 5) * 3)];
+  function linhasSVG(ps) {
+    const tem = new Set(), vale = k => MINI || (k > 0 && k < N);
+    for (const p of ps) {
+      for (let i = 0; i < p.w; i++) for (const r of [p.r0, p.r0 + p.h]) if (vale(r)) tem.add([1, r, p.c0 + i].join());
+      for (let j = 0; j < p.h; j++) for (const c of [p.c0, p.c0 + p.w]) if (vale(c)) tem.add([0, c, p.r0 + j].join());
+    }
+    const canto = (hz, k, i) => tem.has([hz, k, i].join()) || tem.has([hz, k, i - 1].join()) ? espessura(hz, k) / 2 : 0;
+    let s = "";
+    for (const a of tem) {                       // cada trecho contínuo é um retângulo só (sem emendas)
+      const [hz, k, i0] = a.split(",").map(Number);
+      if (tem.has([hz, k, i0 - 1].join())) continue;
+      let i1 = i0 + 1;
+      while (tem.has([hz, k, i1].join())) i1++;
+      const t = espessura(hz, k), de = i0 * U - canto(1 - hz, i0, k), ate = i1 * U + canto(1 - hz, i1, k);
+      s += hz ? `<rect class="ln" x="${de}" y="${k * U - t / 2}" width="${ate - de}" height="${t}"/>` : `<rect class="ln" x="${k * U - t / 2}" y="${de}" width="${t}" height="${ate - de}"/>`;
+    }
+    return s;
+  }
+  // painel certo = plano na sua tinta, com as linhas em volta; errado = listras e contorno tracejado
+  function quadroSVG(ps, sts) {
+    let s = "";
+    ps.forEach((p, k) => {
+      const x = p.c0 * U, y = p.r0 * U, w = p.w * U, h = p.h * U;
+      s += sts[k].s >= 0 ? `<rect class="t-${tintas[sts[k].s]}" x="${x}" y="${y}" width="${w}" height="${h}"/>`
+        : `<rect class="p-bad" x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}"/><rect class="p-st b" x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}"/>`;
+    });
+    return `<g transform="translate(${PAD} ${PAD})">${s}${linhasSVG(ps.filter((_, k) => sts[k].s >= 0))}</g>`;
+  }
+  // desenho da etiqueta, em unidades da casa (1 casa = 100)
+  const TAG = { q: [58, 58], l: [78, 44], a: [44, 78] };
+  function tagSVG(c, on, tinta, sempre) {
+    if (finished && !sempre) return "";                       // quadro pronto: só a pintura
+    const x = PAD + (c.i % N) * U + U / 2, y = PAD + ((c.i / N) | 0) * U + U / 2;
+    const [w, h] = TAG[c.f] || [0, 0];
+    const d = c.f === "*" ? cross(x, y, 78, 42, 0) : `M${x - w / 2} ${y - h / 2}h${w}v${h}h${-w}z`;
+    // dentro do painel certo ela só encolhe, no lugar (a posição é parte da lógica)
+    return `<g class="tg${on ? " on s-" + tinta : ""}"${on ? ` transform="translate(${x} ${y}) scale(.72) translate(${-x} ${-y})"` : ""}>` +
+      (MINI && on ? `<path class="tg-fundo" d="${d}"/>` : "") + `<path class="tg-sh" d="${d}"/>` +
+      (c.n ? `<text class="tg-n" x="${x}" y="${y + 1}" style="font-size:${on ? 38 : c.f === "a" && c.n > 9 ? 28 : 34}px">${c.n}</text>` : "") + "</g>";
+  }
+  // contorno da cruz com cantos arredondados (externos r, internos r/2)
+  function cross(x, y, L, T, r) {
+    const a = L / 2, b = T / 2, q = r / 2;
+    return `M${x - b + r} ${y - a}H${x + b - r}Q${x + b} ${y - a} ${x + b} ${y - a + r}V${y - b - q}Q${x + b} ${y - b} ${x + b + q} ${y - b}` +
+      `H${x + a - r}Q${x + a} ${y - b} ${x + a} ${y - b + r}V${y + b - r}Q${x + a} ${y + b} ${x + a - r} ${y + b}H${x + b + q}Q${x + b} ${y + b} ${x + b} ${y + b + q}` +
+      `V${y + a - r}Q${x + b} ${y + a} ${x + b - r} ${y + a}H${x - b + r}Q${x - b} ${y + a} ${x - b} ${y + a - r}V${y + b + q}Q${x - b} ${y + b} ${x - b - q} ${y + b}` +
+      `H${x - a + r}Q${x - a} ${y + b} ${x - a} ${y + b - r}V${y - b + r}Q${x - a} ${y - b} ${x - a + r} ${y - b}H${x - b - q}Q${x - b} ${y - b} ${x - b} ${y - b - q}` +
+      `V${y - a + r}Q${x - b} ${y - a} ${x - b + r} ${y - a}Z`;
+  }
+  function render() {
+    if (dica) dica.atualiza();
+    // o painel que está sendo redesenhado some enquanto o dedo arrasta
+    const shown = patches.filter((_, k) => !(drag && drag.moved && k === drag.edit));
+    const sts = shown.map(statusOf);
+    gP.innerHTML = quadroSVG(shown, sts);
+    const covered = new Set();
+    shown.forEach((p, k) => { if (sts[k].s >= 0) covered.add(sts[k].s); });
+    gT.innerHTML = clues.map((c, j) => tagSVG(c, covered.has(j), tintas[j])).join("");
+    const good = covered.size;
+    $("progBar").style.width = (100 * good / clues.length) + "%";
+    $("progN").innerHTML = `<b>${good}</b>/${clues.length}`;
+    $("undoBtn").disabled = finished || !history.length;
+    $("clearBtn").disabled = finished || !patches.length;
+    $("board").classList.toggle("won", finished);
+    $("controls").classList.toggle("done", finished);
+    if (!finished) $("controls").classList.remove("play");
+    $("doneBar").tabIndex = finished ? 0 : -1;
+    if (finished) {
+      $("doneTitle").textContent = fmt(elapsed);
+      const rec = kind === "dia" && window.recordeDoDia ? recordeDoDia("retalhos:", dayNum) : null;   // comum/recorde.js
+      $("doneSub").textContent = `${kind === "dia" ? (rec ? `recorde de ${rec.dia}` : "Quadro completo") : "Resolvido"}${dicaUsada ? " · com dica" : ""}${kind === "dia" ? "" : " · jogar outro"}`;
+    }
+    updateTip(sts);
+    $("board").setAttribute("aria-label", `Tabuleiro ${N} por ${N}: ${good} de ${clues.length} painéis certos`);
+  }
+
+  function persist() {
+    if (!P) return;
+    const good = new Set(patches.map(statusOf).filter(s => s.s >= 0).map(s => s.s)).size;
+    const data = { pid: PID, patches: packPatches(), elapsed: currentElapsed(), done: finished, prog: [good, clues.length], started: patches.length > 0 , dica: dicaUsada };
+    if (kind === "livre") { save("livre", { idx: freeIdx, ...data }); return; }
+    save("dia:" + dayNum, { ...data, time: finished ? elapsed : null });
+  }
+
+  // ---------- desenhar painéis ----------
+  function cellAt(e, clamp) {
+    const r = $("board").getBoundingClientRect();
+    let x = (e.clientX - r.left) / r.width * W - PAD, y = (e.clientY - r.top) / r.height * W - PAD;
+    if (!clamp && (x < 0 || y < 0 || x >= N * U || y >= N * U)) return -1;
+    x = Math.max(0, Math.min(N * U - 1, x)); y = Math.max(0, Math.min(N * U - 1, y));
+    return ((y / U) | 0) * N + ((x / U) | 0);
+  }
+  const rectOf = (a, b) => {
+    const r1 = (a / N) | 0, c1 = a % N, r2 = (b / N) | 0, c2 = b % N;
+    return { r0: Math.min(r1, r2), c0: Math.min(c1, c2), h: Math.abs(r1 - r2) + 1, w: Math.abs(c1 - c2) + 1 };
+  };
+  const SHAPE_NAME = { q: "quadrado", l: "horizontal", a: "vertical" };
+  // enquanto arrasta: o contorno e o selo dizem se o painel bate com a etiqueta
+  function preview(p) {
+    if (!p) { gV.innerHTML = ""; return; }
+    const x = PAD + p.c0 * U + 4, y = PAD + p.r0 * U + 4, w = p.w * U - 8, h = p.h * U - 8;
+    const inside = clues.filter(c => contains(p, c.i)), area = p.h * p.w;
+    let label = `${p.w}×${p.h}`, cls = "";
+    if (patches.some((q, k) => k !== drag?.edit && overlap(p, q))) { cls = "bad"; label += " · sobrepõe"; }
+    else if (!inside.length) { cls = "bad"; label += " · sem etiqueta"; }
+    else if (inside.length > 1) { cls = "bad"; label += ` · ${inside.length} etiquetas`; }
+    else if (inside.length === 1) {
+      const c = inside[0];
+      if (c.n && c.n !== area) { cls = "bad"; label += ` · ${area} de ${c.n}`; }
+      else if (c.f !== "*" && c.f !== shapeOf(p.h, p.w)) { cls = "bad"; label += ` · não é ${SHAPE_NAME[c.f]}`; }
+      else { cls = "ok"; label += ` · ${area} ✓`; }
+    }
+    const bw = 17 * label.length + 26;
+    const bx = Math.max(PAD, Math.min(x + w - bw - 8, W - PAD - bw)), by = y + h - 52;
+    gV.innerHTML = `<rect class="prev ${cls}" x="${x}" y="${y}" width="${w}" height="${h}"/>
+      <rect class="prev-badge ${cls}" x="${bx}" y="${by}" width="${bw}" height="44"/>
+      <text class="prev-t" x="${bx + bw / 2}" y="${by + 23}">${label}</text>`;
+  }
+  // Arrastar numa casa livre desenha um painel novo. Arrastar começando dentro
+  // de um painel já feito o redesenha: o canto oposto ao dedo fica parado e o
+  // painel cresce ou encolhe acompanhando o dedo. Um painel nunca passa por
+  // cima de outro nem fica sem etiqueta dentro (aí o desenho não vale; um toque sem
+  // querer numa casa vazia não cria nada). Para desfazer um painel, é só tocar nele.
+  let drag = null;
+  const rectNow = d => d.edit >= 0 ? rectOf(d.anchor, d.b) : rectOf(d.a, d.b);
+  $("tab").addEventListener("pointerdown", e => {
+    if (finished || !N) return;
+    const i = cellAt(e, false);
+    if (i < 0) return;
+    e.preventDefault();
+    const edit = patches.findIndex(p => contains(p, i));
+    let anchor = -1;
+    if (edit >= 0) {                                        // canto do painel mais longe do dedo
+      const p = patches[edit], r = (i / N) | 0, c = i % N;
+      const ar = Math.abs(r - p.r0) >= Math.abs(p.r0 + p.h - 1 - r) ? p.r0 : p.r0 + p.h - 1;
+      const ac = Math.abs(c - p.c0) >= Math.abs(p.c0 + p.w - 1 - c) ? p.c0 : p.c0 + p.w - 1;
+      anchor = ar * N + ac;
+    }
+    drag = { a: i, b: i, moved: false, edit, anchor, before: packPatches(), id: e.pointerId };
+    try { e.target.setPointerCapture(e.pointerId); } catch {}   // no próprio alvo do toque (no iPhone, o label da vibração)
+    startTimer();
+  });
+  $("tab").addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const i = cellAt(e, true);
+    if (i === drag.b) return;
+    drag.b = i;
+    if (window.jogosHaptico) jogosHaptico();   // cada casa nova no desenho do painel
+    if (i !== drag.a && !drag.moved) { drag.moved = true; if (drag.edit >= 0) render(); }
+    preview(drag.moved ? rectNow(drag) : null);
+  });
+  const endDrag = e => {
+    if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    const d = drag; drag = null;
+    preview(null);
+    if (!d.moved) {
+      if (d.edit >= 0) patches.splice(d.edit, 1);            // toque num painel: desfaz
+      else if (clueAt[d.a] >= 0) patches.push(rectOf(d.a, d.a));   // toque numa etiqueta livre: painel 1×1 (em casa vazia, nada)
+    } else {
+      const p = rectNow(d);
+      // não vale se passar por cima de outro painel ou se não tiver etiqueta dentro
+      if (!patches.some((q, k) => k !== d.edit && overlap(p, q)) && temEtiqueta(p)) {
+        if (d.edit >= 0) patches[d.edit] = p; else patches.push(p);
+      }
+    }
+    if (packPatches() !== d.before) { history.push(d.before); if (history.length > 300) history.shift(); }
+    checkWin();
+    render(); persist();
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  $("undoBtn").addEventListener("click", () => {
+    if (!history.length || finished) return;
+    patches = parsePatches(history.pop());
+    render(); persist();
+  });
+  $("clearBtn").addEventListener("click", () => { if (!finished && patches.length) openModal("clearOverlay"); });
+  $("clearYes").addEventListener("click", () => {
+    closeModal($("clearOverlay"));
+    if (finished || !patches.length) return;
+    history.push(packPatches());
+    patches = [];
+    render(); persist();
+  });
+
+  // ---------- cronômetro ----------
+  const fmt = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`; };
+  const currentElapsed = () => elapsed + (timer ? (Date.now() - startedAt) / 1000 : 0);
+  function showTime() { $("timer").textContent = fmt(currentElapsed()); }
+  function startTimer() {
+    if (timer || finished || document.hidden || !N) return;
+    startedAt = Date.now();
+    timer = setInterval(showTime, 500);
+    showTime();
+  }
+  function stopTimer() {
+    if (!timer) return;
+    elapsed = currentElapsed();
+    clearInterval(timer); timer = null;
+    showTime();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!N) return;
+    if (document.hidden) { stopTimer(); persist(); }
+    else if (!finished && !document.querySelector(".overlay.open")) startTimer();
+  });
+  setInterval(() => { if (timer) persist(); }, 5000);
+
+
+  // ---------- dica (comum/dica.js): tira um painel errado ou coloca um certo ----------
+  // raciocínio "de gente" para a dica: opções de cada etiqueta, casas com um dono só
+  function raciocinio(M, colocados) {
+    const all = M.candidates(N, clues), C2 = N * N;
+    const at = i => `linha ${((i / N) | 0) + 1}, coluna ${(i % N) + 1}`;
+    const igual = (p, q) => p.r0 === q.r0 && p.c0 === q.c0 && p.h === q.h && p.w === q.w;
+    const dono = new Int16Array(C2).fill(-1);
+    const feito = clues.map((cl, k) => colocados.find(p => all[k].some(q => igual(p, q) && q.cells.includes(cl.i))) || null);
+    feito.forEach((p, k) => { if (p) all[k].find(q => igual(p, q)).cells.forEach(i => (dono[i] = k)); });
+    let op = all.map((l, k) => feito[k] ? [] : l.filter(q => q.cells.every(i => dono[i] < 0)));
+    let nota = "";
+    for (let volta = 0; volta < 200; volta++) {
+      const k1 = op.findIndex((l, k) => !feito[k] && l.length === 1);
+      if (k1 >= 0) return { k: k1, q: op[k1][0], motivo: `A etiqueta da ${at(clues[k1].i)} só cabe de um jeito.` + (nota ? " " + nota : "") };
+      const reach = [...Array(C2)].map(() => []);
+      op.forEach((l, k) => l.forEach(q => q.cells.forEach(i => reach[i].push([k, q]))));
+      const unica = [...Array(C2).keys()].find(i => dono[i] < 0 && reach[i].length === 1);
+      if (unica !== undefined) { const [k, q] = reach[unica][0]; return { k, q, motivo: `A casa da ${at(unica)} só pode ser coberta por esse painel.` + (nota ? " " + nota : "") }; }
+      let mudou = false;
+      for (let i = 0; i < C2 && !mudou; i++) {
+        if (dono[i] >= 0) continue;
+        const ks = new Set(reach[i].map(x => x[0]));
+        if (ks.size !== 1) continue;
+        const k = [...ks][0], f = op[k].filter(q => q.cells.includes(i));
+        if (f.length < op[k].length) { op[k] = f; mudou = true; nota = `A casa da ${at(i)} só é alcançada pela etiqueta da ${at(clues[k].i)}, então o painel dela tem que cobri-la.`; }
+      }
+      for (let k = 0; k < op.length && !mudou; k++) {
+        if (op[k].length < 2) continue;
+        const certas = op[k][0].cells.filter(i => op[k].every(q => q.cells.includes(i)));
+        for (const i of certas) for (let k2 = 0; k2 < op.length; k2++) if (k2 !== k) {
+          const f = op[k2].filter(q => !q.cells.includes(i));
+          if (f.length < op[k2].length) { op[k2] = f; mudou = true; nota = `Todo jeito de montar o painel da etiqueta da ${at(clues[k].i)} ocupa a casa da ${at(i)}: nenhum outro painel pode usá-la.`; }
+        }
+      }
+      if (!mudou) return null;
+    }
+    return null;
+  }
+  async function pedirDica() {
+    const M = await import("./motor.mjs");
+    const r = M.countSolutions(N, clues, 1, 3e6);
+    if (!r.sols.length) return "";
+    const sol = r.sols[0], igual = (p, q) => p.r0 === q.r0 && p.c0 === q.c0 && p.h === q.h && p.w === q.w;
+    history.push(packPatches());
+    dicaUsada = true;
+    const k = patches.findIndex(p => !sol.some(q => igual(p, q)));
+    if (k >= 0) {
+      const tirado = patches.splice(k, 1)[0];
+      const certos = patches.filter(p => sol.some(q => igual(p, q)));
+      // com o painel errado no lugar: alguma etiqueta ou casa fica sem saída?
+      const all = M.candidates(N, clues), usadas = new Set();
+      for (const p of [...certos, tirado]) for (let rr = p.r0; rr < p.r0 + p.h; rr++) for (let cc = p.c0; cc < p.c0 + p.w; cc++) usadas.add(rr * N + cc);
+      const dono = k => [...certos, tirado].some(p => { const r = (clues[k].i / N) | 0, c = clues[k].i % N; return r >= p.r0 && r < p.r0 + p.h && c >= p.c0 && c < p.c0 + p.w; });
+      const vivas = all.map((l, k) => dono(k) ? [] : l.filter(q => q.cells.every(i => !usadas.has(i))));
+      const semJeito = clues.findIndex((cl, k) => !dono(k) && !vivas[k].length);
+      const semDono = [...Array(N * N).keys()].find(i => !usadas.has(i) && !vivas.some(l => l.some(q => q.cells.includes(i))));
+      const at = i => `linha ${((i / N) | 0) + 1}, coluna ${(i % N) + 1}`;
+      render(); persist();
+      return `Tirei o painel de ${tirado.h}×${tirado.w} que começava na linha ${tirado.r0 + 1}, coluna ${tirado.c0 + 1}. ` +
+        (semJeito >= 0 ? `Com ele, a etiqueta da ${at(clues[semJeito].i)} ficava sem jeito de caber.`
+          : semDono !== undefined ? `Com ele, a casa da ${at(semDono)} ficava sem nenhum painel possível.`
+          : "Ele não é o formato que fecha o tabuleiro: mais adiante, alguma etiqueta acabaria sem lugar.");
+    }
+    let p = raciocinio(M, patches);
+    if (!p) { const q = sol.find(q => !patches.some(x => igual(x, q))); if (!q) { persist(); return ""; } p = { q, motivo: "Aqui não há uma dedução curta: esse é o painel da solução." }; }
+    patches.push({ r0: p.q.r0, c0: p.q.c0, h: p.q.h, w: p.q.w });
+    checkWin(); render(); persist();
+    return `Coloquei um painel de ${p.q.h}×${p.q.w}. ${p.motivo}`;
+  }
+
+
+  // ---------- vitória ----------
+  function checkWin() {
+    if (finished) return;
+    const area = patches.reduce((s, p) => s + p.h * p.w, 0);
+    if (area !== C || patches.length !== clues.length || !patches.every(p => statusOf(p).s >= 0)) return;
+    stopTimer();
+    finished = true;
+    $("controls").classList.add("play");
+    elapsed = Math.round(elapsed);
+    showTime();
+    if (kind === "dia") {
+      const st = load("stats", { played: 0, streak: 0, best: 0, lastDay: 0, times: {} });
+      if (st.times[dayNum] == null) { st.times[dayNum] = elapsed; save("stats", recomputeStats(st)); }
+    }
+    persist();
+    celebrar("retalhos", { alvo: $("stage"), esmaecer: $("board") }).then(() => setTimeout(showEnd, fimEspera(200)));   // comum/celebra.js
+  }
+  function showEnd() {
+    $("endTime").textContent = fmt(elapsed);
+    const daily = kind === "dia";
+    $("endSub").textContent = (daily ? `#${dayNum} · nível ${P.l} de 7 · ${N}×${N}` : `Jogo livre · nível ${P.l} de 7 · ${N}×${N}`) + (dicaUsada ? " · com dica" : "");
+    const rec = daily && window.recordeDoDia ? recordeDoDia("retalhos:", dayNum) : null;
+    if (window.seloRecorde) seloRecorde($("endSub"), rec && `Seu melhor tempo de ${rec.dia} · antes ${fmt(rec.antes)}`);
+    if (window.semanaFim) semanaFim($("endSub"), daily ? semanaTempos("retalhos:", dayNum) : null, "tempo");   // últimos 7 dias
+    $("shareBtn").hidden = !daily;
+    $("againBtn").hidden = daily;
+    $("nextBox").hidden = !daily;
+    openModal("endOverlay");
+  }
+  function updateTip(sts) {
+    const t = $("tip");
+    t.classList.remove("warn");
+    if (finished) {
+      t.innerHTML = kind === "dia" ? `Próximo Mondrian em <b data-contagem>${$("countdown").textContent}</b>` : "Desafio extra resolvido · não conta nas estatísticas";
+      return;
+    }
+    const free = C - patches.reduce((s, p) => s + p.h * p.w, 0);
+    if (sts.some(s => s.s === -2)) { t.classList.add("warn"); t.innerHTML = "Tem painel que <b>não bate</b> com a etiqueta<br>(contorno tracejado)."; }
+    else if (!patches.length) t.innerHTML = jogoVeterano(LS) ? "" : "Arraste de um canto ao outro para montar um painel.<br>Toque num painel para desfazê-lo.";
+    else if (!free && sts.some(s => s.s === -1)) { t.classList.add("warn"); t.innerHTML = "Todo painel precisa de <b>uma etiqueta</b>."; }
+    else t.innerHTML = `Faltam <b>${free}</b> casas para completar o quadro`;
+  }
+
+  $("shareBtn").addEventListener("click", () => {
+    const text = `MONDRIAN #${dayNum} · nível ${P.l} de 7\n🟥 ${fmt(elapsed)}${dicaUsada ? " 💡" : ""}\nhttps://a-hanauer.github.io/puzzle-tracker/mondrian/`;
+    ghCompartilhar($("shareBtn"), text);
+  });
+  $("againBtn").addEventListener("click", () => newFree());
+  $("doneBar").addEventListener("click", () => { if (finished) (kind === "dia" ? showEnd() : newFree()); });
+
+  // ---------- janelas ----------
+  function openModal(id) { $(id).classList.add("open"); stopTimer(); }
+  function closeAll() { document.querySelectorAll(".overlay.open").forEach(o => o.classList.remove("open")); }
+  function closeModal(el) {
+    el.classList.remove("open");
+    if (!finished && !document.querySelector(".overlay.open")) startTimer();
+  }
+  document.querySelectorAll(".overlay").forEach(o => {
+    o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-close]")) closeModal(o); });
+  });
+  dica = ghDica({ usada: () => dicaUsada, bloqueada: () => finished || !N, pedir: pedirDica });
+  $("helpBtn").addEventListener("click", () => openModal("helpOverlay"));
+
+  // exemplo no Como jogar (3×3): etiquetas soltas e o quadro pronto
+  function demo(id, solved) {
+    const antes = [N, clues, tintas];
+    N = 3;
+    clues = [{ i: 0, f: "l", n: 3, c: 0 }, { i: 5, f: "a", n: 0, c: 1 }, { i: 6, f: "*", n: 4, c: 3 }];
+    tintas = ["br", "am", "vm"];
+    const ps = [{ r0: 0, c0: 0, h: 1, w: 3 }, { r0: 1, c0: 2, h: 2, w: 1 }, { r0: 1, c0: 0, h: 2, w: 2 }];
+    const L = 300 + 2 * PAD;
+    $(id).setAttribute("viewBox", `0 0 ${L} ${L}`);
+    $(id).innerHTML = casas(3) + (solved ? quadroSVG(ps, ps.map((_, k) => ({ s: k }))) : "") + clues.map((c, j) => tagSVG(c, solved, tintas[j], true)).join("");
+    [N, clues, tintas] = antes;
+  }
+  demo("demoA", false);
+  demo("demoB", true);
+})();
+</script>
+<script src="../comum/catalogo.js?v=181"></script>
+<script src="../comum/celebra.js?v=180"></script>
+<script src="../comum/recorde.js?v=182"></script>
+<script src="../comum/proximo.js?v=187" data-jogo="retalhos"></script>
+</body>
+</html>

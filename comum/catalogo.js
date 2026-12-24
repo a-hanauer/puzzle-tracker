@@ -29,7 +29,7 @@ const BASE_GAMES = [
   { id: "linkedin",   name: "LinkedIn",   emoji: "💼", desc: "Queens, Tango, Zip, Pinpoint…", url: "https://www.linkedin.com/games/", app: true },
   { id: "eclipse",    name: "Eclipse",    emoji: "🌗", desc: "Um sol e uma lua em cada linha", url: "eclipse/", icon: "eclipse/icon-claro.png?v=21", iconDark: "eclipse/icon-escuro.png?v=21", iconFull: true, cor: ["#c6ccf1", "#161b3b", "#20243c", "#ebecf4"] },
   { id: "novelo",     name: "Novelo",     emoji: "🧶", desc: "Um fio por todas as casas",     url: "novelo/", icon: "novelo/icon.png?v=21", iconDark: "novelo/icon-escuro.png?v=21", iconFull: true, cor: ["#f1c6c9", "#3b1619", "#3c2022", "#f4ebec"] },
-  { id: "retalhos",   name: "Azulejo",    emoji: "🟦", desc: "Uma parede de painéis",         url: "azulejo/", icon: "azulejo/icon.png?v=21", iconDark: "azulejo/icon-escuro.png?v=21", iconFull: true, cor: ["#c6e5f1", "#16313b", "#20343c", "#ebf2f4"] },
+  { id: "retalhos",   name: "Mondrian",   emoji: "🟥", desc: "Uma tela em retângulos",        url: "mondrian/", icon: "mondrian/icon.png?v=22", iconDark: "mondrian/icon-escuro.png?v=22", iconFull: true, cor: ["#e3dfd4", "#2b2820", "#34322e", "#f1efe9"] },
   { id: "cordel",     name: "Cordel",     emoji: "🧵", desc: "Palavras escondidas na grade",  url: "cordel/", icon: "cordel/icon.png?v=22", iconDark: "cordel/icon-escuro.png?v=22", iconFull: true, cor: ["#dcd9d2", "#141210", "#2b2a28", "#f1e7d6"] },
   { id: "girassol",   name: "Gerânio",    emoji: "🌺", desc: "Palavras com as letras da flor", url: "geranio/", icon: "geranio/icon.png?v=4", iconDark: "geranio/icon-escuro.png?v=4", iconFull: true, cor: ["#f7cdc6", "#4a1410", "#3c2220", "#f7ebe9"] },
   { id: "almanaque",  name: "Almanaque",  emoji: "📜", desc: "Em que ano foi?",              url: "almanaque/", icon: "almanaque/icon.png?v=2", iconDark: "almanaque/icon-escuro.png?v=2", iconFull: true, cor: ["#f1e8d3", "#3a1410", "#2e2620", "#f6efe0"] },
@@ -42,7 +42,7 @@ const BASE_GAMES = [
 /* ============================================================ */
 
 /* ---------- Progresso dos jogos deste repositório ----------
-   Azulejo (id "retalhos", o nome antigo), Sanduba (id "sanduba") e 5PILA (id "quinhentos", o nome antigo) rodam no mesmo endereço do painel, então o painel
+   Mondrian (id "retalhos", o nome antigo), Sanduba (id "sanduba") e 5PILA (id "quinhentos", o nome antigo) rodam no mesmo endereço do painel, então o painel
    consegue ler a partida do dia que eles salvam no navegador.
    Cada função devolve null (não começou) ou { tries, max, finished, won }. */
 function readJSON(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
