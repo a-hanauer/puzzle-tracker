@@ -694,8 +694,9 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   forminha cheia). O doce cai na forminha da cor do seu granulado ao passar por ela; forminha de outra cor não segura.
   (Começou como "empurrar caixas" com colher de pau; trocado no mesmo dia, ano todo refeito.)
 - Visual: assadeira de alumínio, papel-manteiga, paredes de barra de chocolate, forminhas rosa/azul/amarelo/verde;
-  ícone e fim = um brigadeiro caindo na forminha rosa. Setas no formato do teclado físico (Desfazer ↑ Recomeçar / ← ↓ →);
-  seta apagada = não mexe nada.
+  ícone e fim = um brigadeiro caindo na forminha rosa. Desde 27/12/2026 (pedido do dono) **sem botões de seta também no
+  normal**: só o gesto de deslizar no tabuleiro, como no minimalista (no computador, as setas do teclado). Embaixo, uma linha só:
+  Desfazer · forminhas e contagem · Recomeçar.
 - `brigadeiro/motor.mjs` (inclinar + busca em largura do mínimo de inclinações) serve o gerador e a dica da página.
 - `brigadeiro/gerador.mjs`: sorteia paredes, forminhas e doces e resolve. Desde 22/10/2026 a semana vai de 3 doces e 4–6
   inclinações mínimas na segunda (o antigo nível 3) a 4 doces e 10–13 no domingo; sábado e domingo como antes.

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Brigadeiro">
 <title>BRIGADEIRO — incline a assadeira até cada doce cair na forminha</title>
 <link rel="icon" type="image/png" href="icon.png?v=18">
-<script src="../comum/tema.js?v=297"></script>
+<script src="../comum/tema.js?v=298"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <link rel="apple-touch-icon" href="icon.png?v=18">
@@ -71,26 +71,23 @@
   @media (prefers-reduced-motion: reduce) { #tab.treme, #tab .chegou > g { animation: none !important; } #tab .peca { transition: none; } }
 
   /* ---------- placar e botões ---------- */
-  .status { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 2px 10px; }
+  .status { grid-column: 2; grid-row: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
   .cups { display: flex; gap: 6px; }
   .cups svg { width: 30px; height: 30px; }
-  .cont { font-size: .86rem; line-height: 1.25; font-weight: 600; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .cont { font-size: .86rem; line-height: 1.25; font-weight: 600; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
   .cont b { color: var(--ink); font-size: 1.12rem; font-weight: 800; }
-  .tec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 4px; }
+  .cont span { display: inline-block; margin: 0 5px; white-space: nowrap; }
+  /* uma linha só embaixo da assadeira: Desfazer · forminhas e contagem · Recomeçar (27/12/2026: sem setas, só o gesto, nos dois modos) */
+  .tec { display: grid; grid-template-columns: 76px minmax(0, 1fr) 76px; gap: 4px; margin: 10px 0 4px; }
   .tec button { border: 0; padding: 0; height: 58px; border-radius: 12px; background: var(--kb-bg); color: var(--kb-ink); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: 700 .74rem/1 inherit; }
   .tec button:active { transform: translateY(1px); }
   .tec svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .tec button:disabled { opacity: .45; cursor: default; }
-  .tec .seta-btn svg { width: 26px; height: 26px; stroke-width: 2.6; }
-  .tec .seta-btn.empurra { background: var(--accent); color: var(--on-accent); }   /* essa seta empurra um doce */
-  .tec .seta-btn:disabled { opacity: .3; }
-  /* setas sozinhas em T invertido; Desfazer e Recomeçar ficam do outro lado da assadeira, longe do polegar */
-  .tec [data-d="0"] { grid-column: 2; grid-row: 1; } .tec [data-d="3"] { grid-column: 1; grid-row: 2; }
-  .tec [data-d="2"] { grid-column: 2; grid-row: 2; } .tec [data-d="1"] { grid-column: 3; grid-row: 2; }
-  /* Desfazer e Recomeçar nos cantos ao lado do ↑ (opção "A", 28/11/2026): sem fundo de tecla, ícone e nome, para não parecer seta */
+  /* ferramentas sem fundo de tecla: ícone e nome (opção "A", 28/11/2026) */
   .tec .acao { grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: transparent; color: var(--muted, var(--kb-ink));
     font: inherit; font-size: .72rem; font-weight: 600; }
+  [data-minimal] .tec { gap: 8px; margin-top: 0; }
   .tec #desfazBtn { grid-column: 1; } .tec #recomecaBtn { grid-column: 3; }
   .tec .acao svg { width: 20px; height: 20px; }
 
@@ -144,18 +141,13 @@
 
 <div class="stage" id="stage"><svg id="tab" data-tabuleiro role="grid" aria-label="Assadeira com brigadeiros e forminhas"></svg></div>
 
-<div class="status" id="status">
-  <div class="cups" id="cups" aria-label="Forminhas preenchidas"></div>
-  <div class="cont" id="cont"></div>
-</div>
-<!-- setas como no teclado físico (inclinam a assadeira): Desfazer ↑ Recomeçar / ← ↓ → (opção "A", 28/11/2026) -->
 <div class="tec" id="tec">
   <button class="acao" id="desfazBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Desfazer</span></button>
+  <div class="status" id="status">
+    <div class="cups" id="cups" aria-label="Forminhas preenchidas"></div>
+    <div class="cont" id="cont"></div>
+  </div>
   <button class="acao" id="recomecaBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Recomeçar</span></button>
-  <button class="seta-btn" data-d="0" type="button" aria-label="Para cima"><svg viewBox="0 0 24 24" style="transform:rotate(0deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
-  <button class="seta-btn" data-d="3" type="button" aria-label="Para a esquerda"><svg viewBox="0 0 24 24" style="transform:rotate(270deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
-  <button class="seta-btn" data-d="2" type="button" aria-label="Para baixo"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
-  <button class="seta-btn" data-d="1" type="button" aria-label="Para a direita"><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 </div>
 
 <div class="controls" id="controls">
@@ -171,13 +163,13 @@
 <!-- Como jogar -->
 <div class="overlay" id="helpOverlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Incline o tabuleiro: todas as peças rolam juntas até pararem. Leve cada peça até o alvo da sua cor; alvos de outra cor não seguram e os cheios viram obstáculo. Use as setas ou deslize no tabuleiro.</p></div>
+    <h2>Como jogar <button class="close" data-close aria-label="Fechar">✕</button></h2><div class="ajuda-min"><p>Incline o tabuleiro: todas as peças rolam juntas até pararem. Leve cada peça até o alvo da sua cor; alvos de outra cor não seguram e os cheios viram obstáculo. Deslize o dedo no tabuleiro para inclinar.</p></div>
     <p class="ajuda-full">Incline a assadeira para levar cada brigadeiro até a forminha da cor do granulado dele.</p>
     <div class="demo" id="demo"></div>
     <ul class="ajuda-full">
-      <li>Cada <b>seta</b> (ou deslizar o dedo no tabuleiro) inclina a assadeira para um lado: <b>todos</b> os brigadeiros rolam juntos até bater no chocolate, na borda ou em outro doce.</li>
+      <li><b>Deslize o dedo</b> no tabuleiro para cima, para baixo ou para os lados: a assadeira inclina e <b>todos</b> os brigadeiros rolam juntos até bater no chocolate, na borda ou em outro doce.</li>
       <li>Quando um brigadeiro passa pela forminha da <b>sua cor</b>, cai nela e fica. Forminha de outra cor não segura: ele passa por cima. Forminha cheia vira obstáculo.</li>
-      <li>A seta apagada não mexe nada. Se um doce ficar preso sem saída, o jogo avisa: é hora de <b>Desfazer</b>.</li>
+      <li>Se um doce ficar preso sem saída, o jogo avisa: é hora de <b>Desfazer</b>.</li>
       <li>A <b>dica</b> (a lâmpada) faz a próxima inclinação do melhor caminho e diz quantas faltam. Se você travou, ela volta até onde ainda dava. Uma por dia.</li>
     </ul>
     <p class="ajuda-full">Todo desafio tem solução, e embaixo aparece o mínimo de inclinações possível. Ao longo da semana vêm mais doces e caminhos mais longos.</p>
@@ -370,21 +362,12 @@
       el.style.transform = tr(d.i, d.dentro);
       if (seco) { void el.getBoundingClientRect(); el.style.transition = ""; }
     });
-    setas();
-  }
-  // setas do teclado: apagadas quando inclinar para aquele lado não mexe nada
-  function setas() {
-    document.querySelectorAll(".seta-btn").forEach(b => {
-      const d = +b.dataset.d;
-      b.disabled = !P || finished || !M || !M.inclina(T, estado(), d).mexeu;
-      b.classList.remove("empurra");
-    });
   }
   function placar() {
     const mini = (cheia, cor) => MIN ? `<svg viewBox="-50 -50 100 100" aria-hidden="true">${formaMin(cor, 0, 0, 32, cheia ? "m-doce m-cheia" : "m-forminha")}</svg>` : `<svg viewBox="-50 -50 100 100" aria-hidden="true">${forminha(0, 0, CUPS[cor])}${cheia ? `<circle r="27" fill="#4a2a17"/><ellipse cx="-9" cy="-11" rx="8" ry="4.5" fill="rgba(255,235,215,.25)"/>` : ""}</svg>`;
     $("cups").innerHTML = T.forminhas.map((f, k) => mini((cheias >> k) & 1, f.cor)).join("");
     $("cups").setAttribute("aria-label", `${caidos()} de ${T.doces.length} brigadeiros nas forminhas`);
-    $("cont").innerHTML = MIN ? `<b>${inc}</b>/${P.m}` : `<b>${inc}</b> ${inc === 1 ? "inclinação" : "inclinações"}<br>mínimo ${P.m}`;   // minimalista: "0/9", como a pílula do painel
+    $("cont").innerHTML = MIN ? `<b>${inc}</b>/${P.m}` : `<span><b>${inc}</b> ${inc === 1 ? "inclinação" : "inclinações"}</span><span>mínimo ${P.m}</span>`;   // minimalista: "0/9", como a pílula do painel
     $("desfazBtn").disabled = finished || !history.length;
     $("recomecaBtn").disabled = finished || (!history.length && inc === 0);
     if (finished) { $("doneTitle").textContent = `${inc} ${inc === 1 ? "inclinação" : "inclinações"}`; $("doneSub").textContent = inc === P.m ? "No mínimo possível!" : `Mínimo ${P.m}`; }
@@ -429,9 +412,9 @@
     if (!MIN && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       $("tab").animate([{ transform: "none" }, { transform: incl, offset: .18 }, { transform: incl, offset: .7 }, { transform: "none" }],
         { duration: total + 260, easing: "ease-in-out" });
-    ocupado = true; setas();
+    ocupado = true;
     setTimeout(() => {
-      ocupado = false; placar(); persist(); setas();
+      ocupado = false; placar(); persist();
       if (doces.every(x => x.dentro)) { ganhou(); return; }
       if (!depois) avisaTravado();
       depois && depois();
@@ -459,14 +442,13 @@
   }
   $("desfazBtn").addEventListener("click", () => setTimeout(desfaz, 0));
   $("recomecaBtn").addEventListener("click", () => setTimeout(recomeca, 0));
-  document.querySelectorAll(".seta-btn").forEach(b => b.addEventListener("click", () => setTimeout(() => inclina(+b.dataset.d), 0)));
   document.addEventListener("keydown", e => {
     if (!P || finished || document.querySelector(".overlay.open") || e.metaKey || e.ctrlKey || e.altKey) return;
     const d = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3, W: 0, D: 1, S: 2, A: 3 }[e.key];
     if (d != null) { inclina(d); e.preventDefault(); }
     else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { desfaz(); e.preventDefault(); }
   });
-  // deslizar o dedo no tabuleiro inclina a assadeira (29/11/2026; no minimalista as setas somem e o gesto é o jeito de jogar)
+  // deslizar o dedo no tabuleiro inclina a assadeira (29/11/2026; desde 27/12/2026 é o jeito de jogar nos dois modos; no computador, as setas do teclado)
   (function () {
     const st = $("stage"); let x0 = null, y0 = 0, id = null;
     st.style.touchAction = "none";
@@ -481,7 +463,7 @@
     st.addEventListener("pointerup", solta);
     st.addEventListener("pointercancel", () => { x0 = null; });
   })();
-  motor().then(() => setas());
+  motor();
 
   // ---------- dica: a próxima inclinação do melhor caminho; se travou, volta até onde ainda dava ----------
   async function pedirDica() {
@@ -511,7 +493,7 @@
     const st = load("stats", { played: 0, streak: 0, best: 0, lastDay: 0, times: {}, inc: {} });
     st.inc = st.inc || {};
     if (!teste && st.inc[dayNum] == null) { st.inc[dayNum] = [inc, P.m]; save("stats", recomputeStats(st)); }
-    persist(); setas();
+    persist();
     if (window.jogosHaptico) jogosHaptico(true);
     placar();
     if (dica) dica.atualiza();
