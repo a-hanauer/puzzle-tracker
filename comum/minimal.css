@@ -229,8 +229,6 @@ html[data-minimal][data-jogo="brigadeiro"] .m-casa { fill: url(#mTx) !important;
 [data-minimal][data-jogo="brigadeiro"] .m-forminha { fill: none; stroke: var(--m-sub); stroke-width: 2; stroke-dasharray: 5 6; }
 [data-minimal][data-jogo="brigadeiro"] .m-doce { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 3.5; }
 [data-minimal][data-jogo="brigadeiro"] .chegou .m-doce, [data-minimal][data-jogo="brigadeiro"] .m-doce.m-cheia { fill: var(--m-red); stroke: var(--m-red); }
-[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn { background: var(--m-tom) !important; background-image: none !important; border: 0 !important; color: var(--m-ink) !important; }
-[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn.empurra { background: var(--m-ink) !important; color: var(--m-bg) !important; }
 [data-minimal][data-jogo="brigadeiro"] .cont, [data-minimal][data-jogo="brigadeiro"] .aviso { color: var(--m-sub) !important; }
 [data-minimal][data-jogo="brigadeiro"] .cont b, [data-minimal][data-jogo="brigadeiro"] .aviso b { color: var(--m-ink) !important; font-family: var(--m-num) !important; }
 
@@ -704,8 +702,7 @@ html[data-minimal] .gh #timer.gh-pill { visibility: hidden !important; }
 html[data-minimal][data-jogo="painel"] .gelo-card .gl-tx small:not(#_) { display: none !important; }
 /* bandeja de fim (29/11/2026): fechar e compartilhar só com o ícone, sem caixa (regra das ferramentas) */
 html[data-minimal] .modal.fim :is(.fim-close, .fim-share):not(#_):not(#_) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
-/* Brigadeiro (29/11/2026): sem o teclado de setas — deslizar o dedo no tabuleiro inclina; ficam só Desfazer e Recomeçar, nos cantos */
-html[data-minimal][data-jogo="brigadeiro"] .tec .seta-btn { display: none !important; }
+/* Brigadeiro (29/11/2026): deslizar o dedo no tabuleiro inclina; Desfazer e Recomeçar ficam nos cantos */
 html[data-minimal][data-jogo="brigadeiro"] .tec { grid-template-columns: auto 1fr auto; }
 html[data-minimal][data-jogo="brigadeiro"] .tec #recomecaBtn { grid-column: 3; }
 /* Gerânio (29/11/2026, escolha do dono): sem o número de palavras que faltam junto de cada letra — repetia as pílulas de começos, que ficam */
