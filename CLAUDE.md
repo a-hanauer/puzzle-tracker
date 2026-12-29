@@ -511,6 +511,11 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 - `node loja/monta.mjs` monta `dist-loja/` (fora do git) a partir dos mesmos arquivos, com trocas de texto que conferem se acharam o trecho:
   mexeu num trecho trocado, o script para com erro e a troca precisa ser refeita. Sem jogos de fora, sem adicionar pelo link, sem nomes de
   jogos de terceiros; o que a pessoa já tinha salvo deles fica guardado, só não aparece (nem o tempo deles no ranking).
+- Na loja o Mondrian se chama **Moldura** (escolha do dono, 29/12/2026; na web segue Mondrian). Pasta e chaves salvas iguais.
+- **Excluir conta** (29/12/2026, Ajustes → Conta na nuvem, `gSheetExcluir` / `nuvem.excluirConta`; exigência da Apple até para conta anônima): apaga
+  resultados nos grupos, passe, apelido, cópia do progresso e a conta; o progresso do aparelho fica. Com e-mail, pede a senha. Sair de um grupo
+  (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.
+  **Depende das regras novas** (`firestore.rules`): publicar as regras antes de pôr esta versão em main. Testado nos emuladores do Firebase.
 
 ## Publicar
 

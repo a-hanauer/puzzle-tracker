@@ -3033,7 +3033,7 @@ function gSheetEditar(e, d) {
     <div class="x-lbl">Membros · ${d.membros.length}</div><div class="ml">` +
     d.membros.map(u => `<div class="p e">${rkAv(u, d.nomes[u])}<span style="min-width:0"><b>${escHTML(d.nomes[u] || "?")}</b><small>${u === e.uid ? "você · criou o grupo" : "membro"}</small></span>${u === e.uid ? "<span></span>" : `<button class="rm" data-u="${escHTML(u)}">Remover</button>`}</div>`).join("") +
     `</div><div class="x-err" id="gErrEd"></div><button class="x-sair" id="gSairEd">Sair do grupo</button>
-    <p class="x-nota">Quem for removido some do ranking deste grupo, mas pode voltar com o código de convite. Se você sair, o grupo continua para os outros, sem ninguém para editar.</p>`, "Pronto");
+    <p class="x-nota">Quem for removido some do ranking deste grupo, mas pode voltar com o código de convite. Se você sair, o grupo passa para outra pessoa.</p>`, "Pronto");
   const err = $("gErrEd");
   $("gOk").onclick = async () => {
     const nome = $("gNomeEd").value.trim();
@@ -3096,7 +3096,8 @@ function renderConta() {
     ${e.grupos.length ? `<div class="set-info" id="contaHist">Histórico no ranking<small>${e.envio?.total ? `${e.envio.total} resultados, desde ${e.envio.desde.split("-").reverse().join("/")}${e.envio.falhas ? ` · ${e.envio.falhas} recusados na última vez` : ""}` : "Ainda enviando…"}</small></div>
       <button class="set-btn" id="contaReenv">${I_SOBE}<span class="tx">Enviar meu histórico de novo</span></button>` : ""}
     ${e.anonimo ? `<button class="set-btn" id="contaLigar">${I_MAIL}<span class="tx">Ligar e-mail e senha<small>Para usar a mesma conta em outro aparelho</small></span></button>` : ""}
-    <button class="set-btn" id="contaJaLog">${e.anonimo ? I_ENTRA : I_SAI}<span class="tx">${e.anonimo ? "Entrar numa conta que já tenho" : "Sair da conta"}</span></button></div><div class="conta-form" id="contaFormLog"></div>`;
+    <button class="set-btn" id="contaJaLog">${e.anonimo ? I_ENTRA : I_SAI}<span class="tx">${e.anonimo ? "Entrar numa conta que já tenho" : "Sair da conta"}</span></button>
+    <button class="set-btn" id="contaExc" aria-haspopup="dialog">${TRASH}<span class="tx">Excluir conta</span></button></div><div class="conta-form" id="contaFormLog"></div>`;
   if ($("contaLigar")) $("contaLigar").onclick = () => contaForm("ligar");
   if ($("contaReenv")) $("contaReenv").onclick = async () => {
     const b = $("contaReenv"); b.disabled = true; b.querySelector(".tx").textContent = "Enviando…";
@@ -3104,7 +3105,28 @@ function renderConta() {
     catch (x) { console.warn(x); toast("Não deu certo agora"); }
     renderConta();
   };
+  $("contaExc").onclick = () => gSheetExcluir(e);
   $("contaJaLog").onclick = () => e.anonimo ? contaForm("entrar") : n.sair().then(renderConta);
+}
+// excluir a conta (29/12/2026): diz o que some e o que fica, e pede um segundo toque (com e-mail, a senha)
+function gSheetExcluir(e) {
+  gSheet("Excluir conta", `<p class="x-nota" style="margin:0 0 10px;padding:0">Apaga da nuvem o seu apelido, a cópia do progresso e os seus resultados nos grupos${e.email ? ", e também o seu e-mail" : ""}. Não dá para desfazer.</p>
+    <p class="x-nota" style="margin:0 0 16px;padding:0">O progresso salvo neste aparelho continua aqui.</p>
+    ${e.anonimo ? "" : `<input class="x-in" id="excSenha" type="password" placeholder="Sua senha" autocomplete="current-password">`}
+    <div class="x-err" id="excErr" role="alert"></div><button class="x-sair" id="excOk">Excluir conta</button>`);
+  const b = $("excOk"), err = $("excErr");
+  b.onclick = async () => {
+    const senha = $("excSenha")?.value || "";
+    if (!e.anonimo && !senha) { err.textContent = "Digite a sua senha para confirmar."; $("excSenha").focus(); return; }
+    if (!b.classList.contains("conf")) { b.classList.add("conf"); b.textContent = "Toque de novo para excluir"; return; }
+    b.disabled = true; b.textContent = "Excluindo…"; err.textContent = "";
+    try { await window.nuvem.excluirConta(senha); rkCod = null; rkCache = {}; gFecha(); renderAtual(); render(); toast("Conta excluída"); }
+    catch (x) {
+      console.warn(x); const c = x.code || "";
+      err.textContent = /password|credential/.test(c) ? "A senha não confere." : c.includes("too-many") ? "Muitas tentativas. Espere um pouco e tente de novo." : "Não deu certo agora. Confira a internet e tente de novo.";
+      b.disabled = false; b.classList.remove("conf"); b.textContent = "Excluir conta";
+    }
+  };
 }
 function contaForm(modo) {
   const f = $("contaFormAnon") || $("contaFormLog");

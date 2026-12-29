@@ -9,8 +9,8 @@
 // resultado na hora em que a partida termina e ouvem ao vivo os resultados de hoje do grupo (ouvirDia).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously, EmailAuthProvider, linkWithCredential,
-  signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where, writeBatch,
+  signInWithEmailAndPassword, signOut, sendPasswordResetEmail, reauthenticateWithCredential, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where, writeBatch, deleteDoc,
   arrayUnion, arrayRemove, deleteField, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app = initializeApp({
@@ -32,7 +32,7 @@ const idChave = k => encodeURIComponent(k).replace(/\./g, "%2E");
 const ouvintes = new Set();
 const avisa = () => ouvintes.forEach(f => { try { f(); } catch {} });
 
-let user = null, prefixos = [], fundir = null, sincronizando = null, ultimaSync = 0, erro = "";
+let user = null, prefixos = [], fundir = null, sincronizando = null, ultimaSync = 0, erro = "", excluindo = false;
 const pronto = new Promise(res => onAuthStateChanged(auth, u => { user = u; res(); avisa(); }));
 
 // ---------- progresso ----------
@@ -60,7 +60,7 @@ function junta(k, local, remoto) {
   return local.length >= remoto.length ? local : remoto;
 }
 async function sincroniza() {
-  if (!user || !navigator.onLine) return;
+  if (excluindo || !user || !navigator.onLine) return;
   const s = ler(); s.env ||= {};
   const col = collection(db, "users", user.uid, "prog");
   // 1) recebe o que mudou desde a última vez
@@ -114,6 +114,22 @@ async function guardaChave(cod) {
   try { await setDoc(doc(db, "grupos", cod, "chaves", user.uid), { s: passe() }); const s = ler(); s.chaves = { ...(s.chaves || {}), [cod]: 1 }; gravar(s); }
   catch (e) { console.warn("nuvem: chave", cod, e); }
 }
+const apagaLotes = async docs => { for (let i = 0; i < docs.length; i += 400) { const b = writeBatch(db); docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); } };
+const apagaMeusRes = async cod => apagaLotes((await getDocs(query(collection(db, "grupos", cod, "res"), where("uid", "==", user.uid)))).docs);
+// sai de um grupo sem deixar nada (29/12/2026): apaga os meus resultados, o passe e o apelido; o grupo passa para outra pessoa se eu
+// era quem editava, e some se eu era a única. Se voltar com o código, o histórico sobe de novo.
+async function deixaGrupo(cod) {
+  const ref = doc(db, "grupos", cod), eu = user.uid, d = await getDoc(ref);
+  if (!d.exists()) return;
+  await apagaMeusRes(cod);
+  for (const x of ["trocas", "chaves"]) await deleteDoc(doc(db, "grupos", cod, x, eu)).catch(e => console.warn("nuvem:", x, e));
+  const g = d.data(), outros = (g.membros || []).filter(u => u !== eu);
+  if (outros.length === (g.membros || []).length) return;   // já não estava no grupo
+  if (!outros.length) return deleteDoc(ref);
+  const upd = { membros: arrayRemove(eu), [`nomes.${eu}`]: deleteField() };
+  if (g.dono === eu) upd.dono = outros[0];
+  await updateDoc(ref, upd);
+}
 async function perfil() {
   const s = ler();
   if (!user) return s;
@@ -132,7 +148,7 @@ async function salvaPerfil(s) { await setDoc(doc(db, "users", user.uid), { apeli
 // dias anteriores nunca subia. Se um lote falhar, tenta um a um, para um resultado estranho não segurar os outros.
 const RES_V = 3;   // subir para reenviar tudo de todo mundo (3: 10/11/2026, para garantir o histórico antigo de todos)
 async function enviaResultados(lista) {
-  const s = ler(); if (!user || !s.grupos?.length || !navigator.onLine) return;
+  const s = ler(); if (excluindo || !user || !s.grupos?.length || !navigator.onLine) return;
   if (s.resV !== RES_V) { s.res = {}; s.resV = RES_V; }
   s.res ||= {};
   const marca = r => hash(JSON.stringify(r) + s.apelido + s.grupos.map(g => g.cod).join());
@@ -233,7 +249,7 @@ window.nuvem = {
   passe,
   async sairGrupo(cod) {
     const s = ler();
-    try { await updateDoc(doc(db, "grupos", cod), { membros: arrayRemove(user.uid), [`nomes.${user.uid}`]: deleteField() }); } catch {}
+    try { await deixaGrupo(cod); } catch (e) { console.warn("nuvem: sair", e); await updateDoc(doc(db, "grupos", cod), { membros: arrayRemove(user.uid), [`nomes.${user.uid}`]: deleteField() }).catch(() => {}); }
     s.grupos = (s.grupos || []).filter(g => g.cod !== cod);
     await salvaPerfil(s);
   },
@@ -251,7 +267,7 @@ window.nuvem = {
     for (const g of s.grupos) {
       try {
         const d = await getDoc(doc(db, "grupos", g.cod));
-        if (!d.exists() || !(d.data().membros || []).includes(user.uid)) { mudou = true; continue; }
+        if (!d.exists() || !(d.data().membros || []).includes(user.uid)) { mudou = true; if (d.exists()) await apagaMeusRes(g.cod); continue; }
         const nome = d.data().nome; if (nome && nome !== g.nome) { g.nome = nome; mudou = true; }
       } catch {}
       fica.push(g);
@@ -298,6 +314,25 @@ window.nuvem = {
   },
   // esqueci a senha: o Firebase manda um e-mail com um link para criar uma senha nova
   async recuperarSenha(email) { await sendPasswordResetEmail(auth, (email || "").trim()); },
+  // apaga a conta e tudo o que é dela na nuvem (exigência da App Store, até para a conta anônima); o progresso deste aparelho fica.
+  // Com e-mail, o Firebase pede a senha de novo. Se algo falhar no meio, dá para tentar de novo: a conta só sai no fim.
+  async excluirConta(senha) {
+    if (!user) return;
+    if (!navigator.onLine) throw new Error("offline");
+    if (!user.isAnonymous) await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, senha || ""));
+    if (sincronizando) await sincronizando;
+    excluindo = true;
+    try {
+      const s = await perfil();
+      for (const g of s.grupos || []) await deixaGrupo(g.cod);
+      await apagaLotes((await getDocs(collection(db, "users", user.uid, "prog"))).docs);
+      await deleteDoc(doc(db, "users", user.uid));
+      try { await deleteUser(user); }
+      catch (e) { if (!user.isAnonymous || e.code !== "auth/requires-recent-login") throw e; await signOut(auth); }   // anônima antiga: já sem nenhum dado, só o número
+      ["nuvem", "grupo", "rankVisto", "reentrar"].forEach(k => localStorage.removeItem("jogosDoDia." + k));
+      user = null; ultimaSync = 0; erro = "";
+    } finally { excluindo = false; avisa(); }
+  },
   async sair() { await signOut(auth); gravar({}); user = null; avisa(); },
 };
 window.dispatchEvent(new Event("nuvem"));

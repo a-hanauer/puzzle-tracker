@@ -33,6 +33,7 @@ function troca(arq, pares) {
 troca("comum/catalogo.js", [
   ...FORA.map(id => [new RegExp(`^  \\{ id: "${id}",.*\\n`, "m"), ""]),
   ['desc: "Betweenle em português"', 'desc: "A palavra está no recheio"'],
+  ['name: "Mondrian"', 'name: "Moldura"'],
   ['desc: "Word500 em português"', 'desc: "Dedução por contagem"'],
 ]);
 troca("comum/proximo.js", [["...s.custom.map(c => ({ ...c, custom: true }))", ""]]);
@@ -48,6 +49,8 @@ troca("index.html", [
   [/    \["~", "Jogos de fora",.*\n/, ""],
 ]);
 troca("index.html", [[" (ex.: wordle.com)", ""]]);
+// Moldura (29/12/2026, escolha do dono): na loja o Mondrian não leva o nome do pintor. A pasta e as chaves salvas seguem as mesmas.
+troca("mondrian/index.html", [["Mondrian", "Moldura", 4], ["MONDRIAN", "MOLDURA", 3]]);
 troca("nuvem.js", [["(r => r && ", '(r => r && r.tipo !== "fora" && ']]);   // ranking: amigos que jogam pela web também mandam tempo de jogos de fora
 troca("sanduba/index.html", [
   [", igual ao Betweenle original", ""],
@@ -65,6 +68,7 @@ let bytes = 0;
     bytes += s.size;
     if (!/\.(html|js|mjs|css)$/.test(f)) continue;
     const m = semComentario(readFileSync(p, "utf8")).match(NOMES);
+    if (/Mondrian|MONDRIAN/.test(semComentario(readFileSync(p, "utf8")))) throw new Error(`${relative(SAIDA, p)}: ainda cita Mondrian`);
     if (m) throw new Error(`${relative(SAIDA, p)}: ainda cita "${m[0]}"`);
   }
 })(SAIDA);
