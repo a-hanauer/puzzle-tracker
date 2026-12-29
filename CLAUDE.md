@@ -88,6 +88,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   depois de jogar, "🥇 1º de 2" + quem está perto ("Bia 3:40 💡" / "Bia lidera com 142 pts"); antes, quem jogou, o melhor e "sua vez ›" (toque = Ranking) e um pontinho no troféu quando há
   resultado novo de amigo (`jogosDoDia.rankVisto`). Toque num nome no ranking = perfil (refeito em 02/12/2026, abaixo).
 
+- **Pasta de jogo renomeada** (29/12/2026): o fim de jogo acha o jogo pela pasta (`PASTA` em comum/recorde.js: pasta → id). O Cofre ficou
+  sem o ranking do grupo e sem envio na hora porque lá ainda estava a pasta antiga (`engrenagem`). Renomeou uma pasta: atualizar `PASTA`.
+
 - **Perfil no Ranking, refeito** (02/12/2026, pedido do dono: as duas telas estavam ruins): **ao tocar em você no
   Ranking, o app abre a aba Estatísticas** — não há perfil de si mesmo (a tela repetia o seletor Semana | Mês | Sempre e
   os números das Estatísticas). O perfil agora é **só de outra pessoa**: cabeçalho com avatar, nome, sequência e grupo;
