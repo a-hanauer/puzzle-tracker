@@ -3185,10 +3185,11 @@ scheduleMidnight();
   var probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;bottom:0;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
-  var max = -1;
+  var max = 0;   // 0 não trava: no app da loja a área segura chega um instante depois da página, e até lá vale o env() do CSS
   function read() { var v = parseFloat(getComputedStyle(probe).paddingBottom) || 0; if (v > max) { max = v; document.documentElement.style.setProperty('--sab-lock', v + 'px'); } }
   read(); window.addEventListener('resize', read); if (window.visualViewport) visualViewport.addEventListener('resize', read);
   window.addEventListener('pageshow', read);
+  if (window.ResizeObserver) new ResizeObserver(read).observe(probe, { box: 'border-box' });
 })();
 /* Barra de abas flutuante, como no iOS 26: encolhe para uma bolinha com a aba atual ao rolar para baixo e volta
    inteira ao rolar para cima, ao chegar no topo, ao trocar de aba ou ao tocar nela. */

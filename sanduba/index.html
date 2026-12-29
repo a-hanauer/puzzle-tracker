@@ -569,7 +569,7 @@
     <p class="ajuda-full">Você pode digitar qualquer palavra válida de 5 letras como palpite — inclusive plurais, flexões de verbo e variações de gênero. Já o recheio em si é sempre sorteado só entre palavras "de dicionário" (sem plural nem flexão), pra não vir algo impossível de adivinhar.</p>
     <p class="ajuda-full">Digite usando o teclado abaixo — o mesmo alfabeto de A a Z sempre disponível, igual ao Betweenle original. Não se preocupe com acentos: digitar "c" também aceita palavras com "ç", "a" aceita "á"/"ã", e assim por diante. Ao confirmar, se a combinação não existir no dicionário ou já tiver sido eliminada pelo intervalo atual, o jogo avisa e não gasta uma tentativa — descobrir quais letras ainda fazem sentido é parte do desafio.</p>
     <p class="ajuda-full">No painel "letras possíveis", as letras já descartadas pelo intervalo atual para o próximo espaço aparecem apagadas e riscadas; as que ainda podem entrar ficam em destaque. É só uma dica visual — não trava nada no teclado.</p>
-    <p class="ajuda-full">Depois de confirmar, a palavra vira uma nova fatia em cima ou embaixo, junto com uma <b>pontuação fixa</b> — quanto menor o número, mais perto do recheio ela está. Essa escala não muda ao longo da partida, então dá pra comparar a distância de qualquer palpite com qualquer outro. O recheio está sempre escondido entre as duas fatias. Você tem <b>14 tentativas</b>.</p>
+    <p class="ajuda-full">Depois de confirmar, a palavra vira uma nova fatia em cima ou embaixo, junto com uma <b>pontuação fixa</b> — quanto menor o número, mais perto do recheio ela está. Essa escala não muda ao longo da partida, então dá pra comparar a distância de qualquer palpite com qualquer outro. O recheio está sempre escondido entre as duas fatias. Você tem <b>20 tentativas</b> na segunda e na terça, <b>14</b> de quarta a sexta e <b>10</b> no fim de semana.</p>
     <p class="credit">Inspirado em <a href="https://betweenle.com/" target="_blank" rel="noopener">betweenle.com</a><br>Lista de palavras: <a href="https://github.com/LibreOffice/dictionaries/tree/master/pt_BR" target="_blank" rel="noopener">VERO</a>, do LibreOffice (licenças LGPLv3 e MPL)</p>
   </div>
 </div>
@@ -648,7 +648,7 @@
   var LOSE_ICON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.6 15.6a4.6 4.6 0 0 1 6.8 0"/><path d="M9.2 9.6h.01M14.8 9.6h.01" stroke-width="2.6"/></g></svg>';
 
   var MAX_GUESSES = 14;
-  // jogo livre: a dificuldade é o número de tentativas (o desafio do dia é sempre 14)
+  // jogo livre: a dificuldade é o número de tentativas (o do dia segue a semana)
   var TRIES_LIVRE = { facil: 20, normal: 14, dificil: 10 };
   // nível do desafio do dia pela semana: seg–ter Fácil, qua–sex Normal, sáb–dom Difícil (o jogo livre escolhe à parte)
   var NIVEL_SEMANA = ['dificil', 'facil', 'facil', 'normal', 'normal', 'normal', 'dificil'];   // getDay(): domingo = 0
