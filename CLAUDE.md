@@ -40,7 +40,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Login anônimo (sem cadastro, criado ao entrar no Ranking) + e-mail/senha opcional para outro aparelho.
   Regras em `firestore.rules` (cópia; publicar pela ferramenta do Firebase). **Cuidado**: a ferramenta do Firebase no Mac
   guarda o projeto ativo por pasta e o mesmo usuário tem o projeto **Nightrun** (`nightrun-3a57c`, pasta /tmp): publicar
-  sempre a partir de /var/tmp com o projeto ativo conferido (`firebase_get_environment`) antes do deploy.
+  sempre a partir de `~/Projetos/puzzle-tracker/firebase-regras` (criada em 29/12/2026, fora do git, com `.firebaserc` fixado no projeto certo; copiar
+  o `firestore.rules` para lá antes) com o projeto ativo conferido (`firebase_get_environment`) antes do deploy. `/var/tmp` não serve mais: a ferramenta
+  diz que trocou o projeto e continua no Nightrun. No fim, devolver a pasta ativa que estava (o Bardo usa `~/Projetos/bardo-firebase`).
 - `nuvem.js` (módulo, SDK 10.14.1 do gstatic; só o painel carrega): copia para `users/{uid}/prog/{chave}` as chaves dos
   jogos (os prefixos do backup, `BK_PREFIXOS`) e traz o que mudou em outro aparelho; se mudou dos dois lados, junta
   (partida terminada vale mais; Gerânio soma as achadas; o estado do painel soma histórico e resultados — `fundirPainel`).
@@ -511,11 +513,14 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 - `node loja/monta.mjs` monta `dist-loja/` (fora do git) a partir dos mesmos arquivos, com trocas de texto que conferem se acharam o trecho:
   mexeu num trecho trocado, o script para com erro e a troca precisa ser refeita. Sem jogos de fora, sem adicionar pelo link, sem nomes de
   jogos de terceiros; o que a pessoa já tinha salvo deles fica guardado, só não aparece (nem o tempo deles no ranking).
+- **Cobrança** (escolha do dono, 29/12/2026): desafio do dia dos 12 jogos grátis; uma **compra única** libera o arquivo de dias anteriores e os extras
+  (estatísticas detalhadas, temas, ícones). Só Brasil no começo. A web será fechada pelo dono depois do lançamento: os links de compartilhar
+  apontam para ela e o progresso de quem já joga só passa pelo backup.
 - Na loja o Mondrian se chama **Moldura** (escolha do dono, 29/12/2026; na web segue Mondrian). Pasta e chaves salvas iguais.
 - **Excluir conta** (29/12/2026, Ajustes → Conta na nuvem, `gSheetExcluir` / `nuvem.excluirConta`; exigência da Apple até para conta anônima): apaga
   resultados nos grupos, passe, apelido, cópia do progresso e a conta; o progresso do aparelho fica. Com e-mail, pede a senha. Sair de um grupo
   (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.
-  **Depende das regras novas** (`firestore.rules`): publicar as regras antes de pôr esta versão em main. Testado nos emuladores do Firebase.
+  As regras novas (`firestore.rules`) estão no ar desde 29/12/2026. Por escolha do dono, a web não recebe isto agora: só a versão da loja. Testado nos emuladores do Firebase.
 
 ## Publicar
 
