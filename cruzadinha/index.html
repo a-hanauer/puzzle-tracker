@@ -82,13 +82,13 @@
   .tec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
   .dados { display: contents; }
   .tec button { border: 0; padding: 0; height: 62px; border-radius: 12px; background: var(--kb-bg); color: var(--kb-ink); cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: 700 .74rem/1 inherit; }
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: inherit; font-weight: 700; font-size: .74rem; line-height: 1; }
   .dados button[data-n="1"] { order: 1; } .dados button[data-n="2"] { order: 2; } .dados button[data-n="3"] { order: 3; } #apagaBtn { order: 4; }
   .dados button[data-n="4"] { order: 5; } .dados button[data-n="5"] { order: 6; } .dados button[data-n="6"] { order: 7; } #desfazBtn { order: 8; }
   .tec .acao svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .tec button:disabled { opacity: .45; cursor: default; }
   .nota-barra { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; margin: 8px 0 4px; border: 0; border-radius: 12px;
-    background: var(--kb-bg); color: var(--kb-ink); font: 700 .9rem inherit; cursor: pointer; }
+    background: var(--kb-bg); color: var(--kb-ink); font-family: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
   .nota-barra svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .nota-barra.on { background: var(--accent); color: var(--on-accent); }
   .nota-linha { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 8px; margin: 8px 0 4px; } .nota-linha .nota-barra { margin: 0; height: 44px; }

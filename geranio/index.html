@@ -130,6 +130,7 @@
   /* começo vivo: enquanto digita, quantas palavras do dia faltam com esse começo (1 ou 2 letras) e de que tamanhos */
   .vivo { position: absolute; top: 66px; left: 0; right: 0; z-index: 1; pointer-events: none; text-align: center; font-size: .86rem;
     color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; }
+  html:not([data-minimal]) .vivo { top: 59px; padding: 0; }   /* acima dos botões redondos de cima */
   .vivo b { color: var(--ink); letter-spacing: .06em; margin-right: 4px; }
   .vivo small { font-size: .75em; }
   .flor .pgc { font-size: 13px; opacity: .8; }
@@ -504,7 +505,7 @@
     if (!ws.length) { el.innerHTML = `<b>${pre}…</b> nenhuma do dia falta com esse começo`; return; }
     const t = {}; ws.forEach(n => (t[n.length] = (t[n.length] || 0) + 1));
     el.innerHTML = `<b>${pre}…</b> ${ws.length} ${ws.length > 1 ? "faltam" : "falta"}: ` +
-      Object.keys(t).sort((a, b) => a - b).map(k => (t[k] > 1 ? `${k} <small>(×${t[k]})</small>` : k)).join(", ") + " letras";
+      Object.keys(t).sort((a, b) => a - b).map(k => (t[k] > 1 ? `${k} <small>(×${t[k]})</small>` : k)).join(", ") + (Object.keys(t).length > 5 ? "" : " letras");   // com muitos tamanhos, a palavra "letras" cortava os últimos
   }
   function fit() {
     const f = $("flor"), svg = $("florSvg");
