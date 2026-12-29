@@ -522,6 +522,10 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   da nuvem: `monta.mjs` embute fontes e Firebase (e para se sobrar endereço do Google Fonts, gstatic ou da web), troca a vibração pela do sistema e tira o link da web
   dos textos de compartilhar. `CapacitorView.swift` tem o roteador que abre `pasta/index.html` (o padrão do Capacitor abriria sempre o painel).
   Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto. Ícone provisório (ampliado de 512 px).
+- **Teste no iPhone simulado** (29/12/2026, iPhone 18 Pro): `--sab-lock` do painel não trava em 0 e relê com ResizeObserver (`border-box`), porque no app a área
+  segura chega depois da página; tela de abertura = `UILaunchScreen` com a cor `Fundo`. Ajustes aprovados com prévia: Gerânio normal, linha do começo vivo em 59 px e
+  sem "letras" com mais de 5 tamanhos; Ponto Cruz, botões em Noto Sans negrito (`font: … inherit` com tamanho é inválido); Cofre, "Um número de cada por raio".
+  5PILA: "/N" do compartilhar e estatística seguem as tentativas do dia (10/8/6).
 - **Excluir conta** (29/12/2026, Ajustes → Conta na nuvem, `gSheetExcluir` / `nuvem.excluirConta`; exigência da Apple até para conta anônima): apaga
   resultados nos grupos, passe, apelido, cópia do progresso e a conta; o progresso do aparelho fica. Com e-mail, pede a senha. Sair de um grupo
   (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.
