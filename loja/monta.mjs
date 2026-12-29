@@ -43,6 +43,7 @@ troca("index.html", [
   ['<div class="cat" id="catExternal">', '<div class="cat" id="catExternal" hidden style="display:none">'],
   ['<ul class="list" id="gridExternal">', '<ul class="list" id="gridExternal" hidden style="display:none">'],
   ['LOCAL_PROGRESS[g.id] ? "jogo da casa" : "outro jogo"', "escHTML(g.desc)"],   // todos são da casa: a linha de baixo diz o que é o jogo
+  ['<ul class="mlist" id="mlist">', '<ul class="mlist" id="mlist" style="grid-template-columns:minmax(0,1fr)">'],   // descrição comprida (Cofre) corta com "…" em vez de alargar a lista
   ['    <div class="set-label">Seus jogos</div>\n', ""],
   [/    \["~", "Jogos de fora",.*\n/, ""],
 ]);
