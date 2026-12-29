@@ -517,6 +517,11 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (estatísticas detalhadas, temas, ícones). Só Brasil no começo. A web será fechada pelo dono depois do lançamento: os links de compartilhar
   apontam para ela e o progresso de quem já joga só passa pelo backup.
 - Na loja o Mondrian se chama **Moldura** (escolha do dono, 29/12/2026; na web segue Mondrian). Pasta e chaves salvas iguais.
+- **App do iPhone** (`loja/app/`, Capacitor 9, 29/12/2026): pede Node 24+ e Xcode 27+. Uma vez: `cd loja/app && npm install`; a cada mudança: `npm run sync`
+  (monta `dist-loja/` e copia para o projeto) e `npm run abrir`. Id `com.ahanauer.jogosdodia`, só iPhone, em pé. O app não carrega nada da internet, fora os dados
+  da nuvem: `monta.mjs` embute fontes e Firebase (e para se sobrar endereço do Google Fonts, gstatic ou da web), troca a vibração pela do sistema e tira o link da web
+  dos textos de compartilhar. `CapacitorView.swift` tem o roteador que abre `pasta/index.html` (o padrão do Capacitor abriria sempre o painel).
+  Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto. Ícone provisório (ampliado de 512 px).
 - **Excluir conta** (29/12/2026, Ajustes → Conta na nuvem, `gSheetExcluir` / `nuvem.excluirConta`; exigência da Apple até para conta anônima): apaga
   resultados nos grupos, passe, apelido, cópia do progresso e a conta; o progresso do aparelho fica. Com e-mail, pede a senha. Sair de um grupo
   (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.

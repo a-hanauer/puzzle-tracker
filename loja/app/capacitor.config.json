@@ -1,0 +1,6 @@
+{
+  "appId": "com.ahanauer.jogosdodia",
+  "appName": "Jogos do Dia",
+  "webDir": "../../dist-loja",
+  "ios": { "contentInset": "never", "scrollEnabled": true }
+}

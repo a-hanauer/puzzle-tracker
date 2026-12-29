@@ -3,9 +3,10 @@
 // Diferenças (29/12/2026, escolha do dono): só os jogos da casa; sem adicionar jogo pelo link; sem nomes de jogos de terceiros.
 // O que a pessoa já tem salvo (jogos adicionados, histórico dos de fora) continua guardado: só não aparece.
 // Cada troca confere que achou o trecho; se o código mudou, para com erro em vez de sair incompleta.
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), ".."), SAIDA = join(RAIZ, "dist-loja");
 const JOGOS = ["5pila", "almanaque", "brigadeiro", "cofre", "cordel", "cortado", "cruzadinha", "eclipse", "geranio", "mondrian", "novelo", "sanduba"];
@@ -13,6 +14,9 @@ const FORA = ["termo", "spotle", "betweenle", "word500", "foximax", "linkedin"];
 // ferramentas de geração não vão para o app
 const NAO = [/gerador.*\.mjs$/, /\.py$/, /\/temas.*\.mjs$/, /comum\/(acervo|banco|selecao)\.mjs$/, /almanaque\/banco\//, /\.cache/,
   /geranio\/(comuns\.mjs|base\.json|uso\.json|verbetes\.json|bloqueadas\.txt|nomes-proprios\.txt|vocabulos-.*\.txt)$/, /cordel\/(alternativas|respostas)\.json$/];
+
+const APP = join(RAIZ, "loja/app"), MOD = join(APP, "node_modules");
+if (!existsSync(join(MOD, "firebase"))) throw new Error("falta instalar as dependências: cd loja/app && npm install");
 
 rmSync(SAIDA, { recursive: true, force: true });
 mkdirSync(SAIDA);
@@ -57,6 +61,72 @@ troca("sanduba/index.html", [
   ['Inspirado em <a href="https://betweenle.com/" target="_blank" rel="noopener">betweenle.com</a><br>', ""],
 ]);
 
+// ---------- nada carregado da internet (a Apple pede o app completo; e abre sem conexão) ----------
+// Fontes: as mesmas do Google Fonts, dos pacotes do Fontsource (todas OFL), só latim. Um CSS para todas as páginas.
+const FONTES = [
+  ["@fontsource-variable/noto-sans", "wdth.css", "Noto Sans"],
+  ["@fontsource-variable/playfair-display", "wght.css", "Playfair Display"],
+  ["@fontsource-variable/doto", "wght.css", "Doto"],
+  ["@fontsource/libre-caslon-text", "400.css", "Libre Caslon Text"],
+  ["@fontsource/libre-caslon-text", "400-italic.css", "Libre Caslon Text"],
+  ["@fontsource/libre-caslon-text", "700.css", "Libre Caslon Text"],
+  ["@fontsource/ibm-plex-mono", "400.css", "IBM Plex Mono"],
+  ["@fontsource/ibm-plex-mono", "600.css", "IBM Plex Mono"],
+  ["@fontsource/ibm-plex-mono", "700.css", "IBM Plex Mono"],
+];
+mkdirSync(join(SAIDA, "comum/fontes/loja"), { recursive: true });
+let css = "";
+for (const [pac, arq, nome] of FONTES) {
+  const blocos = readFileSync(join(MOD, pac, arq), "utf8").match(/@font-face \{[^}]*\}/g).filter(b => /-latin(-ext)?-[^/]*\.woff2/.test(b));
+  if (!blocos.length) throw new Error(`${pac}/${arq}: não achei o latim`);
+  for (const b of blocos) {
+    const f = b.match(/files\/([^)]+\.woff2)/)[1];
+    cpSync(join(MOD, pac, "files", f), join(SAIDA, "comum/fontes/loja", f));
+    css += b.replace(/font-family: [^;]+;/, `font-family: "${nome}";`).replace(/src: [^;]+;/, `src: url("fontes/loja/${f}") format("woff2");`) + "\n";
+  }
+  cpSync(join(MOD, pac, "LICENSE"), join(SAIDA, "comum/fontes/loja", `${nome.replace(/ /g, "")}-OFL.txt`));
+}
+writeFileSync(join(SAIDA, "comum/fontes-loja.css"), css);
+for (const arq of ["index.html", ...JOGOS.map(j => j + "/index.html")]) {
+  const p = join(SAIDA, arq), raiz = arq === "index.html" ? "" : "../";
+  let n = 0;
+  const t = readFileSync(p, "utf8").replace(/<link rel="preconnect"[^>]*>\n?/g, "")
+    .replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/g, () => (n++, `<link href="${raiz}comum/fontes-loja.css" rel="stylesheet">`));
+  if (n !== 1) throw new Error(`${arq}: esperava 1 folha de fontes e achei ${n}`);
+  writeFileSync(p, t);
+}
+troca("comum/tema.js", [['"https://fonts.googleapis.com/css2?family=Doto:wght@700;800;900&display=swap"', 'base + "fontes-loja.css"']]);
+troca("index.html", [['<link rel="manifest" href="manifest.json">\n', ""]]);
+
+// Firebase dentro do app. initializeAuth no lugar de getAuth: o getAuth carrega a janela de login do Google pela internet, que o app não usa e trava fora do navegador.
+const { buildSync } = createRequire(join(APP, "package.json"))("esbuild");
+buildSync({ stdin: { contents: `export { initializeApp } from "firebase/app";
+export { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInAnonymously, EmailAuthProvider, linkWithCredential,
+  signInWithEmailAndPassword, signOut, sendPasswordResetEmail, reauthenticateWithCredential, deleteUser } from "firebase/auth";
+export { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where, writeBatch, deleteDoc, arrayUnion, arrayRemove, deleteField, onSnapshot } from "firebase/firestore";`,
+  resolveDir: APP }, bundle: true, format: "esm", minify: true, platform: "browser", target: "safari16", legalComments: "none", outfile: join(SAIDA, "comum/firebase.js") });
+troca("nuvem.js", [
+  [/https:\/\/www\.gstatic\.com\/firebasejs\/[\d.]+\/firebase-(app|auth|firestore)\.js/g, "./comum/firebase.js", 3],
+  ["import { getAuth, ", "import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, "],
+  ["getAuth(app)", "initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })"],
+]);
+
+// ---------- o que muda por ser app ----------
+// Vibração: a do sistema (plugin Haptics), em todo toque e também no meio do arrasto; sai o interruptor escondido por cima dos botões.
+troca("comum/tema.js", [
+  ["if (navigator.vibrate) { try { navigator.vibrate(forte ? [14, 40, 14] : 8); } catch (e) {} }",
+   'try { window.Capacitor.nativePromise("Haptics", "impact", { style: forte ? "MEDIUM" : "LIGHT" }).catch(function () {}); } catch (e) {}'],
+  ['if ((k && !k.disabled) || t.closest("[data-tabuleiro], #board")) haptico();',
+   'var b = t.closest("[data-haptico], button, a[href], [role=button], [role=switch]");\n      if ((k && !k.disabled) || (b && !b.disabled) || t.closest("[data-tabuleiro], #board")) haptico();'],
+  ["    if (IOS) {\n", "    if (false) {\n"],
+]);
+// Compartilhar: sem o endereço da web, que vai fechar. Quando o app tiver link na App Store, ele entra aqui.
+for (const j of JOGOS) {
+  const p = join(SAIDA, j, "index.html"), t = readFileSync(p, "utf8");
+  writeFileSync(p, t.replace(/\\nhttps:\/\/a-hanauer\.github\.io\/puzzle-tracker\/[\w/-]*/g, "").replace(/ *lines\.push\('https:\/\/a-hanauer\.github\.io[^\n]*\n/, ""));
+}
+troca("index.html", [["\\nhttps://a-hanauer.github.io/puzzle-tracker/`", "`"]]);
+
 // conferência: nenhum endereço nem nome de jogo de fora no que a pessoa vê (comentários do código não contam)
 const semComentario = t => t.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;,{}])\/\/.*$/gm, "$1");
 const NOMES = /term\.ooo|spotle|betweenle|word500|foximax|linkedin|wordle/i;
@@ -66,9 +136,10 @@ let bytes = 0;
     const p = join(d, f), s = statSync(p);
     if (s.isDirectory()) { anda(p); continue; }
     bytes += s.size;
-    if (!/\.(html|js|mjs|css)$/.test(f)) continue;
+    if (!/\.(html|js|mjs|css)$/.test(f) || f === "firebase.js") continue;   // firebase.js é biblioteca, não texto do app
     const m = semComentario(readFileSync(p, "utf8")).match(NOMES);
     if (/Mondrian|MONDRIAN/.test(semComentario(readFileSync(p, "utf8")))) throw new Error(`${relative(SAIDA, p)}: ainda cita Mondrian`);
+    if (/fonts\.googleapis|gstatic\.com|a-hanauer\.github\.io/.test(semComentario(readFileSync(p, "utf8")))) throw new Error(`${relative(SAIDA, p)}: ainda usa um endereço da internet`);
     if (m) throw new Error(`${relative(SAIDA, p)}: ainda cita "${m[0]}"`);
   }
 })(SAIDA);
