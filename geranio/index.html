@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=298"></script>
+<script src="../comum/tema.js?v=299"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -130,7 +130,8 @@
   /* começo vivo: enquanto digita, quantas palavras do dia faltam com esse começo (1 ou 2 letras) e de que tamanhos */
   .vivo { position: absolute; top: 66px; left: 0; right: 0; z-index: 1; pointer-events: none; text-align: center; font-size: .86rem;
     color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; }
-  html:not([data-minimal]) .vivo { top: 59px; padding: 0; }   /* acima dos botões redondos de cima */
+  html:not([data-minimal]) .vivo { top: 55px; padding: 0; }   /* acima dos botões redondos de cima */
+  @media (max-height: 700px) { html:not([data-minimal]) .vivo { top: 53px; } }
   .vivo b { color: var(--ink); letter-spacing: .06em; margin-right: 4px; }
   .vivo small { font-size: .75em; }
   .flor .pgc { font-size: 13px; opacity: .8; }

@@ -105,6 +105,23 @@ export { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onA
   signInWithEmailAndPassword, signOut, sendPasswordResetEmail, reauthenticateWithCredential, deleteUser } from "firebase/auth";
 export { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where, writeBatch, deleteDoc, arrayUnion, arrayRemove, deleteField, onSnapshot } from "firebase/firestore";`,
   resolveDir: APP }, bundle: true, format: "esm", minify: true, platform: "browser", target: "safari16", legalComments: "none", outfile: join(SAIDA, "comum/firebase.js") });
+// Proteção de apelidos e grupos (ver loja/moderacao.js): o filtro e o bloqueio envolvem a nuvem em todas as páginas; as telas, só no painel.
+cpSync(join(RAIZ, "loja/moderacao.js"), join(SAIDA, "comum/moderacao.js"));
+cpSync(join(RAIZ, "loja/moderacao-telas.js"), join(SAIDA, "comum/moderacao-telas.js"));
+troca("nuvem.js", [
+  ["window.nuvem = {", "window.nuvem = modera({"],
+  ['\n};\nwindow.dispatchEvent(new Event("nuvem"))', '\n});\nwindow.dispatchEvent(new Event("nuvem"))'],
+  ["const app = initializeApp(", 'import { modera } from "./comum/moderacao.js";\nconst app = initializeApp('],
+]);
+troca("index.html", [
+  ['<script type="module" src="nuvem.js?v=28"></script>', '<script src="comum/moderacao-telas.js"></script>\n<script type="module" src="nuvem.js?v=28"></script>'],
+  // o aviso do filtro aparece no lugar do erro genérico (todos os trechos têm o erro em x)
+  ['"Não deu certo agora. Confira a internet e tente de novo."', "erroNome(x)", 7],
+  ["  el.innerHTML = h;\n  el.querySelectorAll(\"#pfPer button\")", "  el.innerHTML = h;\n  modPerfil(el, e, uid, nome, dados.grupo || {});\n  el.querySelectorAll(\"#pfPer button\")"],
+  ["  const bg = $(\"gSheet\");\n  bg.querySelectorAll(\".og\")", "  modGrupo(d);\n  const bg = $(\"gSheet\");\n  bg.querySelectorAll(\".og\")"],
+  ['  if ($("contaLigar")) $("contaLigar").onclick', '  modConta();\n  if ($("contaLigar")) $("contaLigar").onclick'],
+  ['    <p class="rk-nota">Sem cadastro:', '    <p class="rk-nota">${MOD_REGRA}</p>\n    <p class="rk-nota">Sem cadastro:'],
+]);
 troca("nuvem.js", [
   [/https:\/\/www\.gstatic\.com\/firebasejs\/[\d.]+\/firebase-(app|auth|firestore)\.js/g, "./comum/firebase.js", 3],
   ["import { getAuth, ", "import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, "],

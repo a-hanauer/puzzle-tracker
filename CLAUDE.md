@@ -523,13 +523,18 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   dos textos de compartilhar. `CapacitorView.swift` tem o roteador que abre `pasta/index.html` (o padrão do Capacitor abriria sempre o painel).
   Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto. Ícone provisório (ampliado de 512 px).
 - **Teste no iPhone simulado** (29/12/2026, iPhone 18 Pro): `--sab-lock` do painel não trava em 0 e relê com ResizeObserver (`border-box`), porque no app a área
-  segura chega depois da página; tela de abertura = `UILaunchScreen` com a cor `Fundo`. Ajustes aprovados com prévia: Gerânio normal, linha do começo vivo em 59 px e
+  segura chega depois da página; tela de abertura = `UILaunchScreen` com a cor `Fundo`. Ajustes aprovados com prévia: Gerânio normal, linha do começo vivo em 55 px (53 em tela baixa; em 59 encostava nos botões no iPhone) e
   sem "letras" com mais de 5 tamanhos; Ponto Cruz, botões em Noto Sans negrito (`font: … inherit` com tamanho é inválido); Cofre, "Um número de cada por raio".
   5PILA: "/N" do compartilhar e estatística seguem as tentativas do dia (10/8/6).
 - **Excluir conta** (29/12/2026, Ajustes → Conta na nuvem, `gSheetExcluir` / `nuvem.excluirConta`; exigência da Apple até para conta anônima): apaga
   resultados nos grupos, passe, apelido, cópia do progresso e a conta; o progresso do aparelho fica. Com e-mail, pede a senha. Sair de um grupo
   (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.
   As regras novas (`firestore.rules`) estão no ar desde 29/12/2026. Por escolha do dono, a web não recebe isto agora: só a versão da loja. Testado nos emuladores do Firebase.
+- **Proteção de apelidos e grupos** (30/12/2026; diretriz 1.2 da Apple: filtro, denúncia, bloqueio, contato), só na loja: `loja/moderacao.js` envolve o `window.nuvem`
+  (`modera()`; vale também dentro dos jogos) e `loja/moderacao-telas.js` tem as bandejas; `monta.mjs` põe as chamadas. Filtro (`ofensivo`): palavra inteira ou trecho, com acento,
+  número no lugar de letra e letra repetida; nome ofensivo que venha da web aparece como "Participante"/"Grupo". Bloquear: some só para quem bloqueou (`jogosDoDia.bloqueados`); se quem bloqueia
+  criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
+  console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; as regras novas **só vão ao ar com o aval do dono**.
 
 ## Publicar
 

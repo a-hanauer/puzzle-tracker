@@ -927,3 +927,5 @@ html[data-minimal][data-jogo="geranio"] .ib.cima:not(#_) { background: transpare
 /* 5. Contador no meio da fileira de baixo (Brigadeiro, como o Cortado): desfazer · 0/9 · recomeçar */
 html[data-minimal][data-jogo="brigadeiro"] .tec #cont:not(#_) { grid-column: 2; grid-row: 1; justify-self: center; align-self: center; font-size: var(--m-f3) !important; text-align: center; }
 html[data-minimal][data-jogo="brigadeiro"] .status[hidden] { display: none !important; }
+/* 30/12/2026: erro escrito nunca é vermelho (regra do vermelho) */
+html[data-minimal][data-jogo="painel"] :is(.rk-erro, .x-err) { color: var(--m-ink) !important; }
