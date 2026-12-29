@@ -392,6 +392,8 @@ header{
 .row.falta{opacity:.55;transition:opacity .2s ease;}
 .row.falta .tile{background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--tecla-aro) 70%, transparent);}
 .tile.correct,.tile.present,.tile.absent,.tile.maybe{box-shadow:0 3px 0 0 rgba(0,0,0,.28),inset 0 2px 2px rgba(255,255,255,.35);}
+  .modal .credit { text-align: center; font-size: .72rem; opacity: .75; margin-top: 14px; }
+  .modal .credit a { color: inherit; }
 </style>
 
 <link rel="stylesheet" href="../comum/cabecalho.css?v=185">
@@ -473,6 +475,7 @@ header{
     <p class="ajuda-full">Na linha que você está digitando dá pra escrever fora de ordem: toque numa ficha pra levar o cursor até ela e digite. Também dá pra navegar com <b>Tab</b> / <b>Shift+Tab</b> ou com as setas.</p>
     <p class="ajuda-full">A palavra secreta nunca repete letras (e não usa K, W ou Y — as menos comuns no português), mas seu palpite pode ser qualquer palavra válida de 5 letras.</p>
     <p class="ajuda-full"><b>Letra repetida no palpite conta uma vez só.</b> O jogo confere primeiro as letras no lugar certo; se nenhuma cópia estiver no lugar, conta a mais à esquerda. As outras cópias entram como <b>ausentes</b> na conta, mesmo a letra estando na palavra. Quando uma cópia está verde ou amarela, as outras da mesma linha ficam <b>vermelhas</b> sozinhas — só aquelas fichas: a letra continua na palavra, no teclado e nos outros palpites. Tocar numa delas troca qual cópia conta, e o vermelho numa cópia repetida de uma letra que já está na palavra também vale só para ela.</p>
+    <p class="credit">Lista de palavras: <a href="https://github.com/LibreOffice/dictionaries/tree/master/pt_BR" target="_blank" rel="noopener">VERO</a>, do LibreOffice (licenças LGPLv3 e MPL)</p>
   </div>
 </div>
 
