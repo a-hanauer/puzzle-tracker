@@ -7,18 +7,13 @@ const MOD_BANDEIRA = modIC('<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>'), MOD_BLOQ = 
 const MOTIVOS = [["nome", "Nome ofensivo"], ["outra-pessoa", "Finge ser outra pessoa"], ["ofensa", "Ofensa ou assédio"], ["outro", "Outro motivo"]];
 
 document.head.insertAdjacentHTML("beforeend", `<style>#gSheet .mod-err { margin: 10px 4px 0; } #gSheet .mod-err:empty { display: none; }
-  #gSheet .mod-tx { margin: 0 4px 16px; font-size: .9rem; } #gSheet .rm.mod-de { color: var(--text); background: var(--surface-2); min-height: 36px; padding: 5px 14px; position: relative; } #gSheet .rm.mod-de::after { content: ""; position: absolute; inset: -4px 0; }
-  .mod-mais { position: relative; } .mod-mais::after { content: ""; position: absolute; inset: -2px; }</style>`);
-let modOnde = "topo";
+  #gSheet .mod-tx { margin: 0 4px 16px; font-size: .9rem; } #gSheet .rm.mod-de { color: var(--text); background: var(--surface-2); min-height: 36px; padding: 5px 14px; position: relative; } #gSheet .rm.mod-de::after { content: ""; position: absolute; inset: -4px 0; }</style>`);
+// no pé do perfil, depois dos recordes (escolha do dono, 29/12/2026)
 function modPerfil(el, e, uid, nome, g) {
-  const den = () => modDenunciar(uid, nome, g, e), blo = () => modBloquear(uid, nome, g, e);
-  const linhas = `<button class="ia-acao" data-a="d" aria-haspopup="dialog">${MOD_BANDEIRA}Denunciar</button><button class="ia-acao" data-a="b" aria-haspopup="dialog">${MOD_BLOQ}Bloquear</button>`;
-  const liga = x => { x.querySelector('[data-a="d"]').onclick = den; x.querySelector('[data-a="b"]').onclick = blo; };
-  if (modOnde === "pe") { const b = document.createElement("div"); b.className = "mod-pe"; b.innerHTML = linhas; liga(b); el.appendChild(b); return; }
-  const topo = $("pfVolta")?.parentNode; if (!topo) return;
-  topo.querySelector(".mod-mais")?.remove();   // trocar de período redesenha o perfil
-  topo.insertAdjacentHTML("beforeend", `<button class="ia-ic mod-mais" aria-haspopup="dialog" aria-label="Mais sobre ${escHTML(nome)}: denunciar ou bloquear">${modIC('<path stroke-width="3.2" d="M5 12h.01M12 12h.01M19 12h.01"/>')}</button>`);
-  topo.lastElementChild.onclick = () => { gSheet(escHTML(nome), linhas); liga($("gSheet")); };
+  const b = document.createElement("div"); b.className = "mod-pe";
+  b.innerHTML = `<button class="ia-acao" aria-haspopup="dialog">${MOD_BANDEIRA}Denunciar</button><button class="ia-acao" aria-haspopup="dialog">${MOD_BLOQ}Bloquear</button>`;
+  b.children[0].onclick = () => modDenunciar(uid, nome, g, e); b.children[1].onclick = () => modBloquear(uid, nome, g, e);
+  el.appendChild(b);
 }
 // denúncia: um toque no motivo envia; depois oferece o bloqueio (uma pessoa) ou a saída já está no menu (o grupo)
 function modDenunciar(uid, nome, g, e) {

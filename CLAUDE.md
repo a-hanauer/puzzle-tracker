@@ -531,7 +531,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.
   As regras novas (`firestore.rules`) estão no ar desde 29/12/2026. Por escolha do dono, a web não recebe isto agora: só a versão da loja. Testado nos emuladores do Firebase.
 - **Proteção de apelidos e grupos** (30/12/2026; diretriz 1.2 da Apple: filtro, denúncia, bloqueio, contato), só na loja: `loja/moderacao.js` envolve o `window.nuvem`
-  (`modera()`; vale também dentro dos jogos) e `loja/moderacao-telas.js` tem as bandejas; `monta.mjs` põe as chamadas. Filtro (`ofensivo`): palavra inteira ou trecho, com acento,
+  (`modera()`; vale também dentro dos jogos) e `loja/moderacao-telas.js` tem as bandejas (Denunciar e Bloquear no pé do perfil, escolha do dono); `monta.mjs` põe as chamadas. Filtro (`ofensivo`): palavra inteira ou trecho, com acento,
   número no lugar de letra e letra repetida; nome ofensivo que venha da web aparece como "Participante"/"Grupo". Bloquear: some só para quem bloqueou (`jogosDoDia.bloqueados`); se quem bloqueia
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
   console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; as regras novas **só vão ao ar com o aval do dono**.
