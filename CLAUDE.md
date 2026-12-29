@@ -505,6 +505,13 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 - `node proto/bump-v.mjs [--dry-run] [asset …]` — sobe o `?v=` dos assets comuns em todos os HTML e o
   `CACHE` do `sw.js` (passar `comum/tema.js`, por exemplo, para subir só aquele; sem argumento, sobe tudo).
 
+## Versão da App Store (pasta `loja/`, desde 29/12/2026)
+
+- Escolha do dono: na loja vão **só os 12 jogos da casa**; a web segue com os de fora. Começa pelo TestFlight.
+- `node loja/monta.mjs` monta `dist-loja/` (fora do git) a partir dos mesmos arquivos, com trocas de texto que conferem se acharam o trecho:
+  mexeu num trecho trocado, o script para com erro e a troca precisa ser refeita. Sem jogos de fora, sem adicionar pelo link, sem nomes de
+  jogos de terceiros; o que a pessoa já tinha salvo deles fica guardado, só não aparece (nem o tempo deles no ranking).
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
