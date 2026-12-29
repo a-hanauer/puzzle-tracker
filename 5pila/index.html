@@ -454,7 +454,7 @@ header{
 <div class="overlay" id="overlay-help">
   <div class="modal" role="dialog" aria-modal="true">
     <h2>Como jogar<button class="close" data-close="overlay-help">✕</button></h2><div class="ajuda-min"><p>Descubra a palavra de 5 letras. Cada palpite mostra só a quantidade de letras certas, no lugar errado e ausentes — não quais. Toque nas letras para marcar: 1 toque = ausente, 2 = lugar errado, 3 = certa.</p><p>Letra repetida no palpite conta uma vez só; as outras cópias entram como ausentes e ficam vermelhas.</p></div>
-    <p class="ajuda-full">Adivinhe a palavra secreta de <b>5 letras</b> em até <b>8 tentativas</b>.</p>
+    <p class="ajuda-full">Adivinhe a palavra secreta de <b>5 letras</b> em até <b>10 tentativas</b> na segunda e na terça, <b>8</b> de quarta a sexta e <b>6</b> no fim de semana.</p>
     <p class="ajuda-full">Depois de cada palpite, o jogo <b>não</b> mostra quais letras estão certas — só a <b>quantidade</b> de cada tipo, como um valor na caixa registradora ao lado do palpite:</p>
     <div class="legend"><div class="row2"><span class="pilas"><span class="g">1</span>,<span class="y">2</span><span class="r">2</span></span><span>1 certa · 2 no lugar errado · 2 que não existem.<span class="sem-min"> Acertar a palavra é fechar a conta em <b>5,00</b>: 5 pilas!</span></span></div></div>
     <div class="legend">
@@ -1354,7 +1354,7 @@ header{
           st.wins += 1;
           st.streak += 1;
           if(st.streak > st.maxStreak) st.maxStreak = st.streak;
-          st.dist[state.guesses.length-1] += 1;
+          st.dist[state.guesses.length-1] = (st.dist[state.guesses.length-1] || 0) + 1;   // segunda e terça vão até 10
         } else {
           st.streak = 0;
         }
@@ -1375,7 +1375,7 @@ header{
     var distEl = document.getElementById(prefix+'-dist');
     distEl.innerHTML='';
     var maxD = Math.max.apply(null, st.dist.concat([1]));
-    for(var i=0;i<8;i++){
+    for(var i=0;i<Math.max(8, st.dist.length);i++){
       var r = document.createElement('div');
       r.className = 'dist-row' + ((state && state.won && state.guesses.length-1===i)?' win':'');
       var n = document.createElement('div'); n.className='n'; n.textContent=(i+1);
@@ -1393,7 +1393,7 @@ header{
   /* ============ COMPARTILHAR ============ */
   function shareText(){
     var emojiMap = {correct:'🟩', present:'🟨', absent:'⬛'};
-    var lines = ['5PILA #'+state.dayNum+(state.won?' '+state.guesses.length+'/8':' X/8')+(state.dica?' 💡':'')];
+    var lines = ['5PILA #'+state.dayNum+(state.won?' '+state.guesses.length:' X')+'/'+(state.max||MAX_TRIES)+(state.dica?' 💡':'')];
     for(var i=0;i<state.statuses.length;i++){
       var tl = state.tallies[i];
       lines.push(state.statuses[i].map(function(s){return emojiMap[s];}).join('') + (tl ? ' ' + tl.g + ',' + tl.y + tl.r : ''));
