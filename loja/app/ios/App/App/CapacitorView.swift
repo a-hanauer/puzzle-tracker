@@ -57,7 +57,7 @@ final class IconePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 }
 
-/// Barra de abas do iOS, por cima do painel (loja/abas-nativas.js manda o estado). Fora do painel ela some:
+/// Barra de abas do iOS, por cima do painel, só no modo normal: no minimalista a página pede para escondê-la (loja/abas-nativas.js manda o estado). Fora do painel ela some:
 /// ao abrir um jogo o endereço muda, e a barra só volta quando o painel manda o estado de novo.
 final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
     let identifier = "AbasPlugin"
@@ -69,13 +69,14 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
     private weak var pagina: WKWebView?
     private var endereco: NSKeyValueObservation?
     private var corDaPagina: NSKeyValueObservation?
-    private var minimal: Bool?
     private var visivel = false
 
     func monta(em view: UIView, webView: WKWebView) {
         pagina = webView
         barra.delegate = self
-        barra.items = Self.abas.enumerated().map { UITabBarItem(title: $1.1, image: nil, tag: $0) }
+        barra.items = Self.abas.enumerated().map { UITabBarItem(title: $1.1, image: UIImage(named: "aba-\($1.0)"), tag: $0) }
+        barra.items?[1].badgeColor = UIColor(red: 0xE2 / 255, green: 0x43 / 255, blue: 0x3F / 255, alpha: 1)
+        barra.tintColor = .label
         barra.isHidden = true
         barra.alpha = 0
         barra.translatesAutoresizingMaskIntoConstraints = false
@@ -101,44 +102,21 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
         pagina.underPageBackgroundColor = cor
     }
 
-    private static func cor(_ claro: UInt32, _ escuro: UInt32) -> UIColor {
-        UIColor { t in
-            let c = t.userInterfaceStyle == .dark ? escuro : claro
-            return UIColor(red: CGFloat(c >> 16 & 255) / 255, green: CGFloat(c >> 8 & 255) / 255, blue: CGFloat(c & 255) / 255, alpha: 1)
-        }
-    }
-
     private static func ehPainel(_ url: URL?) -> Bool { ["", "/", "/index.html"].contains(url?.path ?? "") }
 
     @objc func estado(_ call: CAPPluginCall) {
         let aba = call.getString("aba", "jogos"), tema = call.getString("tema", "")
-        let min = call.getBool("minimal", false), novo = call.getBool("novo", false), ver = call.getBool("visivel", true)
+        let novo = call.getBool("novo", false), ver = call.getBool("visivel", true)
         DispatchQueue.main.async { [self] in
             guard let view = barra.superview else { return call.reject("sem barra") }
             // o tema escolhido em Ajustes vale para a janela toda: barra, relógio e fundo atrás da página (também dentro dos jogos)
             view.window?.overrideUserInterfaceStyle = tema == "dark" ? .dark : tema == "light" ? .light : .unspecified
-            veste(min)
             barra.items?[1].badgeValue = novo ? "" : nil
             let i = Self.abas.firstIndex { $0.0 == aba } ?? 0
             if barra.selectedItem?.tag != i { barra.selectedItem = barra.items?[i] }
             mostra(ver && Self.ehPainel(pagina?.url), anima: true)
             view.layoutIfNeeded()
             call.resolve(["altura": Double(view.bounds.maxY - barra.frame.minY)])
-        }
-    }
-
-    /// Ícones e cores do modo: normal = traço, aba atual na cor do texto; minimalista = pontos, aba atual em vermelho ("agora").
-    private func veste(_ min: Bool) {
-        guard minimal != min else { return }
-        minimal = min
-        for (i, aba) in Self.abas.enumerated() { barra.items?[i].image = UIImage(named: "aba-\(aba.0)" + (min ? "-min" : "")) }
-        barra.tintColor = min ? Self.cor(0xD71921, 0xFF2B2B) : .label
-        barra.unselectedItemTintColor = min ? Self.cor(0x66665F, 0x9C9C96) : .secondaryLabel
-        let fonte: [NSAttributedString.Key: Any]? = min ? [.font: UIFont.monospacedSystemFont(ofSize: 10, weight: .medium)] : nil
-        barra.items?.forEach { item in
-            item.setTitleTextAttributes(fonte, for: .normal)
-            item.setTitleTextAttributes(fonte, for: .selected)
-            item.badgeColor = Self.cor(0xE2433F, 0xE2433F)
         }
     }
 

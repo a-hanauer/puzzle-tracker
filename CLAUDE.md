@@ -540,9 +540,10 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
   console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
 
-- **Barra de abas do iOS** (30/12/2026, em prévia; só no app): `AbasPlugin` (CapacitorView.swift) põe um `UITabBar` por cima do painel, nos dois modos, com os
-  mesmos ícones da barra da página (`monta.mjs` os tira de index.html e de `ICO`, em tema.js, para `Assets.xcassets/aba-*`). `loja/abas-nativas.js` manda aba, tema,
-  modo e novidade do Ranking, esconde a barra da página (segue no lugar, invisível) e recebe o toque (`abaNativa` → `irPara`). Some nos jogos e com bandeja aberta.
+- **Barra de abas do iOS** (30/12/2026, escolha do dono com prévia; só no app e **só no modo normal** — o minimalista segue com a barra plana da página):
+  `AbasPlugin` (CapacitorView.swift) põe um `UITabBar` por cima do painel, com os mesmos ícones da barra da página (`monta.mjs` os tira de index.html para
+  `Assets.xcassets/aba-*`). `loja/abas-nativas.js` manda aba, tema e novidade do Ranking, esconde a barra da página (segue no lugar, invisível) e recebe o toque
+  (`abaNativa` → `irPara`). Some nos jogos e com bandeja aberta. O iOS não aceita cinza nas abas não escolhidas, e a barra não encolhe ao rolar.
   A barra da página já nasce escondida (classe `abas-nativas` no `<head>`); só volta se o app não responder. O tema escolhido em Ajustes vale para a janela do app
   (relógio inclusive), e a faixa do relógio usa a cor de fundo real de cada página (`loja/cor-fundo.js` mantém a `theme-color`).
 

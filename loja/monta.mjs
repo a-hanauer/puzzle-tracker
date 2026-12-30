@@ -169,7 +169,7 @@ troca("index.html", [
   ["</body>", '<script>try { window.Capacitor.nativePromise("Icone", "usar", { minimal: document.documentElement.hasAttribute("data-minimal") }).catch(function () {}); } catch (e) {}</script>\n</body>'],
 ]);
 
-// Barra de abas do iOS (30/12/2026): os ícones são os mesmos da barra da página, nos dois modos, tirados daqui para o projeto como SVG.
+// Barra de abas do iOS (30/12/2026): só no modo normal; os ícones são os mesmos da barra da página, tirados daqui para o projeto como SVG.
 cpSync(join(RAIZ, "loja/abas-nativas.js"), join(SAIDA, "comum/abas-nativas.js"));
 cpSync(join(RAIZ, "loja/cor-fundo.js"), join(SAIDA, "comum/cor-fundo.js"));
 for (const arq of ["index.html", ...JOGOS.map(j => j + "/index.html")])
@@ -177,27 +177,19 @@ for (const arq of ["index.html", ...JOGOS.map(j => j + "/index.html")])
 // a barra da página já nasce escondida: no fim do <body> seria tarde, e as duas apareceriam juntas ao voltar de um jogo
 troca("index.html", [
   ["</head>", `<style>html.abas-nativas #tabbar { visibility: hidden !important; pointer-events: none !important; }</style>
-<script>if (window.Capacitor && Capacitor.nativePromise) document.documentElement.classList.add("abas-nativas");</script>\n</head>`],
+<script>if (window.Capacitor && Capacitor.nativePromise && !document.documentElement.hasAttribute("data-minimal")) document.documentElement.classList.add("abas-nativas");</script>\n</head>`],
   ["</body>", '<script src="comum/abas-nativas.js"></script>\n</body>'],
 ]);
 {
-  const painel = readFileSync(join(RAIZ, "index.html"), "utf8"), tema = readFileSync(join(RAIZ, "comum/tema.js"), "utf8");
-  const PONTOS = { jogos: "grade", ranking: "trofeu", estatisticas: "barras", configuracoes: "ajustes" };
-  for (const [aba, grade] of Object.entries(PONTOS)) {
-    const traco = painel.match(new RegExp(`data-aba="${aba}"[^>]*>(<svg[\\s\\S]*?</svg>)`))?.[1], linhas = tema.match(new RegExp(`"${grade}": "([.#/]+)"`))?.[1]?.split("/");
-    if (!traco || linhas?.length !== 9) throw new Error(`barra de abas: não achei o ícone de "${aba}"`);
-    const passo = 24 / 9, pontos = linhas.flatMap((l, y) => [...l].map((c, x) => c === "#" ? `<circle cx="${((x + .5) * passo).toFixed(3)}" cy="${((y + .5) * passo).toFixed(3)}" r="${(passo * .44).toFixed(3)}"/>` : "")).join("");
-    const svgs = {
-      [`aba-${aba}`]: traco.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" ').replace(' aria-hidden="true"', "").replace(/currentColor/g, "#000"),
-      [`aba-${aba}-min`]: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#000">${pontos}</svg>`,
-    };
-    for (const [nome, svg] of Object.entries(svgs)) {
-      const d = join(APP, "ios/App/App/Assets.xcassets", nome + ".imageset");
-      mkdirSync(d, { recursive: true });
-      writeFileSync(join(d, nome + ".svg"), svg + "\n");
-      writeFileSync(join(d, "Contents.json"), JSON.stringify({ images: [{ filename: nome + ".svg", idiom: "universal" }], info: { author: "xcode", version: 1 },
-        properties: { "preserves-vector-representation": true, "template-rendering-intent": "template" } }, null, 2) + "\n");
-    }
+  const painel = readFileSync(join(RAIZ, "index.html"), "utf8");
+  for (const aba of ["jogos", "ranking", "estatisticas", "configuracoes"]) {
+    const traco = painel.match(new RegExp(`data-aba="${aba}"[^>]*>(<svg[\\s\\S]*?</svg>)`))?.[1], nome = `aba-${aba}`;
+    if (!traco) throw new Error(`barra de abas: não achei o ícone de "${aba}"`);
+    const d = join(APP, "ios/App/App/Assets.xcassets", nome + ".imageset");
+    mkdirSync(d, { recursive: true });
+    writeFileSync(join(d, nome + ".svg"), traco.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" ').replace(' aria-hidden="true"', "").replace(/currentColor/g, "#000") + "\n");
+    writeFileSync(join(d, "Contents.json"), JSON.stringify({ images: [{ filename: nome + ".svg", idiom: "universal" }], info: { author: "xcode", version: 1 },
+      properties: { "preserves-vector-representation": true, "template-rendering-intent": "template" } }, null, 2) + "\n");
   }
 }
 
