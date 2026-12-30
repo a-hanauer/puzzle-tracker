@@ -538,7 +538,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (`modera()`; vale também dentro dos jogos) e `loja/moderacao-telas.js` tem as bandejas (Denunciar e Bloquear no pé do perfil, escolha do dono); `monta.mjs` põe as chamadas. Filtro (`ofensivo`): palavra inteira ou trecho, com acento,
   número no lugar de letra e letra repetida; nome ofensivo que venha da web aparece como "Participante"/"Grupo". Bloquear: some só para quem bloqueou (`jogosDoDia.bloqueados`); se quem bloqueia
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
-  console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; as regras novas **só vão ao ar com o aval do dono**.
+  console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
 
 ## Publicar
 
