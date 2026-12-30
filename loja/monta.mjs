@@ -145,7 +145,7 @@ for (const j of JOGOS) {
 troca("index.html", [["\\nhttps://a-hanauer.github.io/puzzle-tracker/`", "`"]]);
 
 // Nome e ícone do app (30/12/2026): o nome mora só em loja/nome.json (com as formas "do …" e "ao …"); trocou lá, `npm run sync` leva para as telas,
-// o nome embaixo do ícone e o projeto. As chaves salvas, o código de backup e o id do app não dependem do nome.
+// o nome embaixo do ícone e o projeto. As chaves salvas e o código de backup não dependem do nome; o id do app é fixo (com.ahanauer.cachola).
 const NOME = JSON.parse(readFileSync(join(RAIZ, "loja/nome.json"), "utf8"));
 for (const arq of ["index.html", "comum/proximo.js", ...JOGOS.map(j => j + "/index.html")]) {
   const p = join(SAIDA, arq), t = readFileSync(p, "utf8");

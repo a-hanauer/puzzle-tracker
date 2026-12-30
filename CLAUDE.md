@@ -518,13 +518,13 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   apontam para ela e o progresso de quem já joga só passa pelo backup.
 - Na loja o Mondrian se chama **Moldura** (escolha do dono, 29/12/2026; na web segue Mondrian). Pasta e chaves salvas iguais.
 - **App do iPhone** (`loja/app/`, Capacitor 9, 29/12/2026): pede Node 24+ e Xcode 27+. Uma vez: `cd loja/app && npm install`; a cada mudança: `npm run sync`
-  (monta `dist-loja/` e copia para o projeto) e `npm run abrir`. Id `com.ahanauer.jogosdodia`, só iPhone, em pé. O app não carrega nada da internet, fora os dados
+  (monta `dist-loja/` e copia para o projeto) e `npm run abrir`. Id `com.ahanauer.cachola`, só iPhone, em pé. O app não carrega nada da internet, fora os dados
   da nuvem: `monta.mjs` embute fontes e Firebase (e para se sobrar endereço do Google Fonts, gstatic ou da web), troca a vibração pela do sistema e tira o link da web
   dos textos de compartilhar. `CapacitorView.swift` tem o roteador que abre `pasta/index.html` (o padrão do Capacitor abriria sempre o painel).
   Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto.
 - **Nome e ícone: Cachola** (30/12/2026, escolha do dono; só na loja, a web segue "Jogos do Dia"). O nome depende da consulta de marca, por isso mora só em
   `loja/nome.json` (com as formas "do …" e "ao …"): mudar lá e `npm run sync`; `monta.mjs` leva para as telas, `appName` e `Info.plist`, e para se sobrar o nome antigo.
-  Id do app, chaves salvas e código de backup não levam o nome. Ícones: desenhos em `loja/icones/*.svg`; no projeto, `AppIcon` (claro, escuro, tingido) e `AppIconMinimal`,
+  O id do app (`com.ahanauer.cachola`, escolha do dono) não muda depois do primeiro envio à Apple, mesmo se o nome mudar. Chaves salvas e código de backup não levam o nome. Ícones: desenhos em `loja/icones/*.svg`; no projeto, `AppIcon` (claro, escuro, tingido) e `AppIconMinimal`,
   que acompanha o Modo minimalista (`IconePlugin` em CapacitorView.swift, chamado pelo painel ao abrir; o iPhone mostra um aviso próprio a cada troca).
 - **Teste no iPhone simulado** (29/12/2026, iPhone 18 Pro): `--sab-lock` do painel não trava em 0 e relê com ResizeObserver (`border-box`), porque no app a área
   segura chega depois da página; tela de abertura = `UILaunchScreen` com a cor `Fundo`. Ajustes aprovados com prévia: Gerânio normal, linha do começo vivo em 55 px (53 em tela baixa; em 59 encostava nos botões no iPhone) e
