@@ -2576,9 +2576,11 @@ function resultadosParaRanking(dias = 730) {
   return [...out.values()];
 }
 // junta a versão daqui e a de outro aparelho do estado do painel: histórico e resultados somam
-function fundirPainel(k, local, remoto) {
+function fundirPainel(k, local, remoto, conta) {   // conta: acabou de entrar nela; nas preferências vale o que está lá
   if (k !== KEY) return null;
-  const a = JSON.parse(local), b = JSON.parse(remoto), m = { ...b, ...a };
+  const a = JSON.parse(local), b = JSON.parse(remoto), m = conta ? { ...a, ...b } : { ...b, ...a };
+  m.custom = [...(m.custom || []), ...[...(a.custom || []), ...(b.custom || [])].filter(c => !(m.custom || []).some(x => x.id === c.id))].filter((c, i, l) => l.findIndex(x => x.id === c.id) === i);
+  if (a.marcos || b.marcos) m.marcos = [...new Set([...(b.marcos || []), ...(a.marcos || [])])].sort((x, y) => x - y);
   m.history = { ...(b.history || {}) };
   for (const [d, l] of Object.entries(a.history || {})) m.history[d] = [...new Set([...(m.history[d] || []), ...l])];
   m.results = { ...(b.results || {}) };
@@ -2619,18 +2621,18 @@ async function reentraGrupos(n) {
   try {
     const e0 = n.estado;
     if (!e0.conectado || !e0.apelido) await n.entrar(e0.apelido || r.apelido || "Eu");
-    const ja = new Set(n.estado.grupos.map(g => g.cod)); let feitos = 0, novo = 0;
+    const ja = new Set(n.estado.grupos.map(g => g.cod)), faltam = []; let feitos = 0, novo = 0;
     for (const g of r.grupos) {
       if (ja.has(g.cod) && !(r.uid && r.uid !== n.estado.uid)) continue;
       try {
         // backup de outra conta (atalho novo): assume o lugar dela com o passe; sem passe (backup antigo), entra como participante novo
         let ok = false;
-        if (r.uid && r.uid !== n.estado.uid && r.passe && n.assumir) { try { ok = await n.assumir(g.cod, r.uid, r.passe); } catch (x) { console.warn("assumir", g.cod, x); } }
+        if (r.uid && r.uid !== n.estado.uid && r.passe && n.assumir) { try { ok = await n.assumir(g.cod, r.uid, r.passe); } catch (x) { console.warn("assumir", g.cod, x); if (x.code === "unavailable") throw x; } }
         if (!ok && !ja.has(g.cod)) { await n.entrarGrupo(g.cod); if (r.uid && r.uid !== n.estado.uid) novo++; }
         feitos++;
-      } catch (x) { console.warn("reentrar", g.cod, x); }
+      } catch (x) { console.warn("reentrar", g.cod, x); if (x.code === "unavailable" || !navigator.onLine) faltam.push(g); }
     }
-    localStorage.removeItem(REENTRAR);
+    if (faltam.length) localStorage.setItem(REENTRAR, JSON.stringify({ ...r, grupos: faltam })); else localStorage.removeItem(REENTRAR);   // caiu a internet no meio: tenta de novo depois
     if (novo) toast("Você entrou no grupo como participante novo. Para seguir o mesmo, entre com o e-mail da conta antiga.");
     else if (feitos) toast(feitos === 1 ? "Você voltou para o seu grupo" : `Você voltou para ${feitos} grupos`);
   } catch (x) { console.warn("reentrar", x); }
@@ -3076,8 +3078,9 @@ function gSheetCriar(e) {
 }
 
 // ---------- Configurações → Conta na nuvem ----------
-function renderConta() {
+function renderConta(forca) {
   const el = $("contaBox"), n = window.nuvem; if (!el) return;
+  if (forca !== true && el.querySelector(".conta-form input")) return;   // digitando e-mail e senha: a sincronização não fecha o formulário
   if (!n) { el.innerHTML = `<div class="set-note" style="margin-top:0"><span class="sem-min">A nuvem não carregou (sem internet?). O progresso continua salvo neste aparelho.</span><span class="so-min">Sem conexão. O progresso segue salvo aqui.</span></div><button class="add-btn rk-tenta" type="button">Tentar de novo</button>`; el.querySelector(".rk-tenta").onclick = tentaNuvem; return; }
   const e = n.estado;
   const IC = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -3146,7 +3149,7 @@ function contaForm(modo) {
     try {
       if (modo === "ligar") await window.nuvem.ligarEmail(em, se);
       else { await window.nuvem.entrarEmail(em, se); const novo = load(); Object.keys(state).forEach(k => delete state[k]); Object.assign(state, novo); render(); }
-      renderConta();
+      renderConta(true);
     } catch (x) {
       const c = x.code || "";
       er.textContent = c.includes("email-already") ? "Esse e-mail já tem conta: use “entrar nela”." : c.includes("weak-password") ? "Senha fraca: use 6 caracteres ou mais."

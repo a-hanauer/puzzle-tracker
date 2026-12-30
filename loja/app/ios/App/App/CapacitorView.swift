@@ -29,6 +29,7 @@ final class JogosViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(IconePlugin())
         bridge?.registerPluginInstance(abas)
+        bridge?.registerPluginInstance(LoginPlugin())
         // sem o elástico da rolagem mostrando branco: o fundo acompanha o tema do iPhone até a página pintar
         view.backgroundColor = UIColor(named: "Fundo")
         webView?.isOpaque = false

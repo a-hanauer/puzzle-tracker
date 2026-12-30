@@ -102,7 +102,8 @@ troca("index.html", [['<link rel="manifest" href="manifest.json">\n', ""]]);
 const { buildSync } = createRequire(join(APP, "package.json"))("esbuild");
 buildSync({ stdin: { contents: `export { initializeApp } from "firebase/app";
 export { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInAnonymously, EmailAuthProvider, linkWithCredential,
-  signInWithEmailAndPassword, signOut, sendPasswordResetEmail, reauthenticateWithCredential, deleteUser } from "firebase/auth";
+  signInWithEmailAndPassword, signOut, sendPasswordResetEmail, reauthenticateWithCredential, deleteUser,
+  signInWithCredential, getAdditionalUserInfo, OAuthProvider, GoogleAuthProvider } from "firebase/auth";
 export { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where, writeBatch, deleteDoc, arrayUnion, arrayRemove, deleteField, onSnapshot } from "firebase/firestore";`,
   resolveDir: APP }, bundle: true, format: "esm", minify: true, platform: "browser", target: "safari16", legalComments: "none", outfile: join(SAIDA, "comum/firebase.js") });
 // Proteção de apelidos e grupos (ver loja/moderacao.js): o filtro e o bloqueio envolvem a nuvem em todas as páginas; as telas, só no painel.
@@ -121,6 +122,33 @@ troca("index.html", [
   ["  const bg = $(\"gSheet\");\n  bg.querySelectorAll(\".og\")", "  modGrupo(d);\n  const bg = $(\"gSheet\");\n  bg.querySelectorAll(\".og\")"],
   ['  if ($("contaLigar")) $("contaLigar").onclick', '  modConta();\n  if ($("contaLigar")) $("contaLigar").onclick'],
   ['    <p class="rk-nota">Sem cadastro:', '    <p class="rk-nota">${MOD_REGRA}</p>\n    <p class="rk-nota">Sem cadastro:'],
+]);
+// Entrar com Apple e Google (30/12/2026): as telas em loja/login-telas.js, o pedido ao iPhone em LoginPlugin.swift. O ID do Google é o do app iOS no
+// Firebase (termina em .apps.googleusercontent.com; não é segredo) e mora em loja/login.json; vazio = o botão do Google não aparece.
+const LOGIN = JSON.parse(readFileSync(join(RAIZ, "loja/login.json"), "utf8"));
+if (LOGIN.googleClientId && !/^[\w-]+\.apps\.googleusercontent\.com$/.test(LOGIN.googleClientId)) throw new Error("loja/login.json: o ID do Google não parece certo");
+if (!LOGIN.googleClientId) console.warn("aviso: sem o ID do Google em loja/login.json; o botão do Google não vai aparecer");
+writeFileSync(join(SAIDA, "comum/login-telas.js"), readFileSync(join(RAIZ, "loja/login-telas.js"), "utf8").replace('const LOGIN_GOOGLE = "";', `const LOGIN_GOOGLE = ${JSON.stringify(LOGIN.googleClientId)};`));
+troca("index.html", [
+  ['<script src="comum/moderacao-telas.js"></script>', '<script src="comum/moderacao-telas.js"></script>\n<script src="comum/login-telas.js"></script>'],
+  ['Sem conta ainda<small>Entre no Ranking para salvar seu progresso na nuvem e jogar com amigos.</small></div>', '${LOGIN_TX}</div>${loginBotoes(e)}'],
+  ['<button class="set-btn" id="contaRk">${I_TROFEU}<span class="tx">Abrir o Ranking</span></button>', ""],
+  ['    $("contaRk").onclick = () => irPara("#ranking");\n', "    loginLiga(e);\n"],
+  ['<span class="tx">Já tenho conta com e-mail</span>', '<span class="tx">Entrar com e-mail e senha</span>'],
+  ['${e.email ? escHTML(e.email) : "Conta deste aparelho"}', "${loginQuem(e)}"],
+  ['    ${e.grupos.length ? `<div class="set-info" id="contaHist">', '    ${loginBotoes(e)}${e.grupos.length ? `<div class="set-info" id="contaHist">'],
+  ['Ligar e-mail e senha<small>Para usar a mesma conta em outro aparelho</small>', "Criar conta com e-mail e senha"],
+  ['"Entrar numa conta que já tenho" : "Sair da conta"', '"Entrar com e-mail e senha" : "Sair da conta"'],
+  ['  modConta();\n', "  modConta();\n  loginLiga(e);\n"],
+  ['e.anonimo ? contaForm("entrar") : n.sair().then(renderConta);', 'e.anonimo ? contaForm("entrar") : loginSair();'],
+  ['Object.assign(state, novo); render(); }\n      renderConta(true);', 'Object.assign(state, novo); render(); return loginChegou("juntou"); }\n      renderConta(true);'],
+  // excluir: quem entrou com Apple ou Google confirma por lá, em vez da senha
+  ['${e.anonimo ? "" : `<input class="x-in" id="excSenha"', '${e.anonimo || loginProva(e) ? "" : `<input class="x-in" id="excSenha"'],
+  ["if (!e.anonimo && !senha) {", "if (!e.anonimo && !loginProva(e) && !senha) {"],
+  ["await window.nuvem.excluirConta(senha);", "await window.nuvem.excluirConta(loginProva(e) ? await loginPede(loginProva(e)) : senha);"],
+  ['err.textContent = /password|credential/.test(c)', 'err.textContent = x.code === "cancelado" ? "" : loginProva(e) && loginErro(x) ? loginErro(x) : /password|credential/.test(c)'],
+  ["Para usar em outro celular, ligue um e-mail e senha em Ajustes → Conta na nuvem.</p>", 'Para levar tudo para outro iPhone, entre com a sua conta em Ajustes.</p>\n    <button class="rk-link" id="lgJa">Já tenho conta</button>'],
+  ['  $("rkTenho").onclick = () =>', '  $("lgJa").onclick = loginAbre;\n  $("rkTenho").onclick = () =>'],
 ]);
 troca("nuvem.js", [
   [/https:\/\/www\.gstatic\.com\/firebasejs\/[\d.]+\/firebase-(app|auth|firestore)\.js/g, "./comum/firebase.js", 3],
