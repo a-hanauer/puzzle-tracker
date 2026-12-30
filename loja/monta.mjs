@@ -169,6 +169,30 @@ troca("index.html", [
   ["</body>", '<script>try { window.Capacitor.nativePromise("Icone", "usar", { minimal: document.documentElement.hasAttribute("data-minimal") }).catch(function () {}); } catch (e) {}</script>\n</body>'],
 ]);
 
+// Barra de abas do iOS (30/12/2026): os ícones são os mesmos da barra da página, nos dois modos, tirados daqui para o projeto como SVG.
+cpSync(join(RAIZ, "loja/abas-nativas.js"), join(SAIDA, "comum/abas-nativas.js"));
+troca("index.html", [["</body>", '<script src="comum/abas-nativas.js"></script>\n</body>']]);
+{
+  const painel = readFileSync(join(RAIZ, "index.html"), "utf8"), tema = readFileSync(join(RAIZ, "comum/tema.js"), "utf8");
+  const PONTOS = { jogos: "grade", ranking: "trofeu", estatisticas: "barras", configuracoes: "ajustes" };
+  for (const [aba, grade] of Object.entries(PONTOS)) {
+    const traco = painel.match(new RegExp(`data-aba="${aba}"[^>]*>(<svg[\\s\\S]*?</svg>)`))?.[1], linhas = tema.match(new RegExp(`"${grade}": "([.#/]+)"`))?.[1]?.split("/");
+    if (!traco || linhas?.length !== 9) throw new Error(`barra de abas: não achei o ícone de "${aba}"`);
+    const passo = 24 / 9, pontos = linhas.flatMap((l, y) => [...l].map((c, x) => c === "#" ? `<circle cx="${((x + .5) * passo).toFixed(3)}" cy="${((y + .5) * passo).toFixed(3)}" r="${(passo * .44).toFixed(3)}"/>` : "")).join("");
+    const svgs = {
+      [`aba-${aba}`]: traco.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" ').replace(' aria-hidden="true"', "").replace(/currentColor/g, "#000"),
+      [`aba-${aba}-min`]: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#000">${pontos}</svg>`,
+    };
+    for (const [nome, svg] of Object.entries(svgs)) {
+      const d = join(APP, "ios/App/App/Assets.xcassets", nome + ".imageset");
+      mkdirSync(d, { recursive: true });
+      writeFileSync(join(d, nome + ".svg"), svg + "\n");
+      writeFileSync(join(d, "Contents.json"), JSON.stringify({ images: [{ filename: nome + ".svg", idiom: "universal" }], info: { author: "xcode", version: 1 },
+        properties: { "preserves-vector-representation": true, "template-rendering-intent": "template" } }, null, 2) + "\n");
+    }
+  }
+}
+
 // conferência: nenhum endereço nem nome de jogo de fora no que a pessoa vê (comentários do código não contam)
 const semComentario = t => t.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;,{}])\/\/.*$/gm, "$1");
 const NOMES = /term\.ooo|spotle|betweenle|word500|foximax|linkedin|wordle/i;

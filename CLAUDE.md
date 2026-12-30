@@ -540,6 +540,11 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
   console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
 
+- **Barra de abas do iOS** (30/12/2026, em prévia; só no app): `AbasPlugin` (CapacitorView.swift) põe um `UITabBar` por cima do painel, nos dois modos, com os
+  mesmos ícones da barra da página (`monta.mjs` os tira de index.html e de `ICO`, em tema.js, para `Assets.xcassets/aba-*`). `loja/abas-nativas.js` manda aba, tema,
+  modo e novidade do Ranking, esconde a barra da página (segue no lugar, invisível) e recebe o toque (`abaNativa` → `irPara`). Some nos jogos e com bandeja aberta.
+  Sem resposta do app, a barra da página continua à vista.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
