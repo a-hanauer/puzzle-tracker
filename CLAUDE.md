@@ -540,6 +540,10 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
   console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
 
+- **Xcode Cloud** (30/12/2026): `loja/app/ios/App/ci_scripts/ci_post_clone.sh` instala o Node, as dependências e monta a loja antes de compilar; o esquema `App` é
+  compartilhado (sem ele o Xcode Cloud não acha o app). O fluxo compila o ramo da loja, nunca `main` (lá não há `loja/`). O número de build é do Xcode Cloud, não do projeto:
+  o próximo se ajusta no App Store Connect, acima do último já enviado. Dependência remota nova do Swift: pôr o `Package.resolved` no git.
+
 - **Barra de abas do iOS** (30/12/2026, escolha do dono com prévia; só no app e **só no modo normal** — o minimalista segue com a barra plana da página):
   `AbasPlugin` (CapacitorView.swift) põe um `UITabBar` por cima do painel, com os mesmos ícones da barra da página (`monta.mjs` os tira de index.html para
   `Assets.xcassets/aba-*`). `loja/abas-nativas.js` manda aba, tema e novidade do Ranking, esconde a barra da página (segue no lugar, invisível) e recebe o toque
