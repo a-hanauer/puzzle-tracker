@@ -521,7 +521,11 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (monta `dist-loja/` e copia para o projeto) e `npm run abrir`. Id `com.ahanauer.jogosdodia`, só iPhone, em pé. O app não carrega nada da internet, fora os dados
   da nuvem: `monta.mjs` embute fontes e Firebase (e para se sobrar endereço do Google Fonts, gstatic ou da web), troca a vibração pela do sistema e tira o link da web
   dos textos de compartilhar. `CapacitorView.swift` tem o roteador que abre `pasta/index.html` (o padrão do Capacitor abriria sempre o painel).
-  Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto. Ícone provisório (ampliado de 512 px).
+  Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto.
+- **Nome e ícone: Cachola** (30/12/2026, escolha do dono; só na loja, a web segue "Jogos do Dia"). O nome depende da consulta de marca, por isso mora só em
+  `loja/nome.json` (com as formas "do …" e "ao …"): mudar lá e `npm run sync`; `monta.mjs` leva para as telas, `appName` e `Info.plist`, e para se sobrar o nome antigo.
+  Id do app, chaves salvas e código de backup não levam o nome. Ícones: desenhos em `loja/icones/*.svg`; no projeto, `AppIcon` (claro, escuro, tingido) e `AppIconMinimal`,
+  que acompanha o Modo minimalista (`IconePlugin` em CapacitorView.swift, chamado pelo painel ao abrir; o iPhone mostra um aviso próprio a cada troca).
 - **Teste no iPhone simulado** (29/12/2026, iPhone 18 Pro): `--sab-lock` do painel não trava em 0 e relê com ResizeObserver (`border-box`), porque no app a área
   segura chega depois da página; tela de abertura = `UILaunchScreen` com a cor `Fundo`. Ajustes aprovados com prévia: Gerânio normal, linha do começo vivo em 55 px (53 em tela baixa; em 59 encostava nos botões no iPhone) e
   sem "letras" com mais de 5 tamanhos; Ponto Cruz, botões em Noto Sans negrito (`font: … inherit` com tamanho é inválido); Cofre, "Um número de cada por raio".

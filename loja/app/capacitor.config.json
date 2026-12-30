@@ -1,6 +1,6 @@
 {
   "appId": "com.ahanauer.jogosdodia",
-  "appName": "Jogos do Dia",
+  "appName": "Cachola",
   "webDir": "../../dist-loja",
   "ios": { "contentInset": "never", "scrollEnabled": true }
 }

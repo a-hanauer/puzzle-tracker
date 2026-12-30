@@ -21,7 +21,7 @@ if (!existsSync(join(MOD, "firebase"))) throw new Error("falta instalar as depen
 rmSync(SAIDA, { recursive: true, force: true });
 mkdirSync(SAIDA);
 const copia = p => cpSync(join(RAIZ, p), join(SAIDA, p), { recursive: true, filter: f => !NAO.some(r => r.test(relative(RAIZ, f))) });
-["index.html", "nuvem.js", "comum", ...JOGOS, ...readdirSync(RAIZ).filter(f => f.endsWith(".png"))].forEach(copia);
+["index.html", "nuvem.js", "comum", ...JOGOS].forEach(copia);
 
 function troca(arq, pares) {
   const p = join(SAIDA, arq);
@@ -144,6 +144,31 @@ for (const j of JOGOS) {
 }
 troca("index.html", [["\\nhttps://a-hanauer.github.io/puzzle-tracker/`", "`"]]);
 
+// Nome e ícone do app (30/12/2026): o nome mora só em loja/nome.json (com as formas "do …" e "ao …"); trocou lá, `npm run sync` leva para as telas,
+// o nome embaixo do ícone e o projeto. As chaves salvas, o código de backup e o id do app não dependem do nome.
+const NOME = JSON.parse(readFileSync(join(RAIZ, "loja/nome.json"), "utf8"));
+for (const arq of ["index.html", "comum/proximo.js", ...JOGOS.map(j => j + "/index.html")]) {
+  const p = join(SAIDA, arq), t = readFileSync(p, "utf8");
+  if (!t.includes("Jogos do Dia")) throw new Error(`${arq}: não achei o nome do app`);
+  writeFileSync(p, t.replace(/\baos Jogos do Dia/g, NOME.ao).replace(/\bdos Jogos do Dia/g, NOME.do).replace(/Jogos do Dia/g, NOME.nome));
+}
+troca("index.html", [["`recibo-jogos-do-dia-", "`recibo-" + NOME.arquivo + "-"], ["`jogos-do-dia-backup-", "`" + NOME.arquivo + "-backup-", 2]]);
+for (const [arq, de, para] of [
+  ["capacitor.config.json", /("appName": ")[^"]*/, NOME.nome],
+  ["ios/App/App/Info.plist", /(<key>CFBundleDisplayName<\/key>\s*<string>)[^<]*/, NOME.nome],
+]) {
+  const p = join(APP, arq), t = readFileSync(p, "utf8");
+  if (!de.test(t)) throw new Error(`${arq}: não achei onde fica o nome`);
+  writeFileSync(p, t.replace(de, (_, a) => a + para));
+}
+for (const n of ["claro", "escuro"]) cpSync(join(RAIZ, `loja/icones/painel-${n}.png`), join(SAIDA, `icone-${n}.png`));
+troca("index.html", [
+  [/<link rel="icon" id="favicon"[^>]*>\n<link rel="apple-touch-icon"[^>]*>\n/, ""],
+  ['<img src="icon-192.png?v=23" alt="">', '<img src="icone-claro.png" data-escuro="icone-escuro.png" alt="">'],
+  // o ícone na tela de início acompanha o Modo minimalista (CapacitorView.swift, IconePlugin)
+  ["</body>", '<script>try { window.Capacitor.nativePromise("Icone", "usar", { minimal: document.documentElement.hasAttribute("data-minimal") }).catch(function () {}); } catch (e) {}</script>\n</body>'],
+]);
+
 // conferência: nenhum endereço nem nome de jogo de fora no que a pessoa vê (comentários do código não contam)
 const semComentario = t => t.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;,{}])\/\/.*$/gm, "$1");
 const NOMES = /term\.ooo|spotle|betweenle|word500|foximax|linkedin|wordle/i;
@@ -156,6 +181,7 @@ let bytes = 0;
     if (!/\.(html|js|mjs|css)$/.test(f) || f === "firebase.js") continue;   // firebase.js é biblioteca, não texto do app
     const m = semComentario(readFileSync(p, "utf8")).match(NOMES);
     if (/Mondrian|MONDRIAN/.test(semComentario(readFileSync(p, "utf8")))) throw new Error(`${relative(SAIDA, p)}: ainda cita Mondrian`);
+    if (/Jogos do Dia/.test(semComentario(readFileSync(p, "utf8")))) throw new Error(`${relative(SAIDA, p)}: ainda usa o nome antigo`);
     if (/fonts\.googleapis|gstatic\.com|a-hanauer\.github\.io/.test(semComentario(readFileSync(p, "utf8")))) throw new Error(`${relative(SAIDA, p)}: ainda usa um endereço da internet`);
     if (m) throw new Error(`${relative(SAIDA, p)}: ainda cita "${m[0]}"`);
   }

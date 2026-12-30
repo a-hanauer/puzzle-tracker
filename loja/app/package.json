@@ -2,7 +2,7 @@
   "name": "jogos-do-dia-app",
   "private": true,
   "version": "1.0.0",
-  "description": "App de iPhone do Jogos do Dia (Capacitor) e o que a versão da loja embute (fontes, Firebase)",
+  "description": "App de iPhone (Capacitor; nome em loja/nome.json) e o que a versão da loja embute (fontes, Firebase)",
   "engines": {
     "node": ">=24"
   },
