@@ -9,3 +9,11 @@ node --version
 cd "$(dirname "$0")/../../.."   # loja/app
 npm ci --no-audit --no-fund
 npm run sync
+
+# o Team da conta não fica no repositório, que é público: vem do próprio Xcode Cloud
+if [ -n "$CI_TEAM_ID" ]; then
+  P=ios/App/App.xcodeproj/project.pbxproj
+  sed -i.antes "s/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = $CI_TEAM_ID;/" "$P"
+  rm "$P.antes"
+  grep -q "DEVELOPMENT_TEAM = $CI_TEAM_ID;" "$P"
+fi
