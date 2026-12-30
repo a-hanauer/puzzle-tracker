@@ -96,7 +96,8 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
         let min = call.getBool("minimal", false), novo = call.getBool("novo", false), ver = call.getBool("visivel", true)
         DispatchQueue.main.async { [self] in
             guard let view = barra.superview else { return call.reject("sem barra") }
-            barra.overrideUserInterfaceStyle = tema == "dark" ? .dark : tema == "light" ? .light : .unspecified
+            // o tema escolhido em Ajustes vale para a janela toda: barra, relógio e fundo atrás da página (também dentro dos jogos)
+            view.window?.overrideUserInterfaceStyle = tema == "dark" ? .dark : tema == "light" ? .light : .unspecified
             veste(min)
             barra.items?[1].badgeValue = novo ? "" : nil
             let i = Self.abas.firstIndex { $0.0 == aba } ?? 0

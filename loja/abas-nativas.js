@@ -18,15 +18,15 @@
     if (s === ultimo && !repete) return;
     ultimo = s;
     cap.nativePromise("Abas", "estado", e).then(function (r) {
-      if (!r || !(r.altura > 0)) return;
+      if (!r || !(r.altura > 0)) throw 0;
       raiz.style.setProperty("--tb-h", r.altura + "px");
       raiz.style.setProperty("--tb-b", "0px");
-      raiz.classList.add("abas-nativas");
-    }).catch(function () {});   // sem a barra do iOS, a da página continua à vista
+    }).catch(function () { raiz.classList.remove("abas-nativas"); });   // sem a barra do iOS, a da página volta
   }
   var st = document.createElement("style");
   st.textContent = "html.abas-nativas #tabbar { visibility: hidden !important; pointer-events: none !important; }";
   document.head.appendChild(st);
+  raiz.classList.add("abas-nativas");   // já some aqui, antes da resposta do app: senão as duas aparecem juntas ao voltar de um jogo
   new MutationObserver(function () { manda(); }).observe(raiz, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-current", "class", "hidden", "data-theme"] });
   window.addEventListener("pageshow", function () { manda(true); });
   window.addEventListener("resize", function () { manda(true); });
