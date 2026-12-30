@@ -40,7 +40,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Login anônimo (sem cadastro, criado ao entrar no Ranking) + e-mail/senha opcional para outro aparelho.
   Regras em `firestore.rules` (cópia; publicar pela ferramenta do Firebase). **Cuidado**: a ferramenta do Firebase no Mac
   guarda o projeto ativo por pasta e o mesmo usuário tem o projeto **Nightrun** (`nightrun-3a57c`, pasta /tmp): publicar
-  sempre a partir de `~/Projetos/Puzzles/puzzle-tracker/firebase-regras` (criada em 29/12/2026, fora do git, com `.firebaserc` fixado no projeto certo; copiar
+  sempre a partir de `~/Projetos/Cachola/app-web/firebase-regras` (criada em 29/12/2026, fora do git, com `.firebaserc` fixado no projeto certo; copiar
   o `firestore.rules` para lá antes) com o projeto ativo conferido (`firebase_get_environment`) antes do deploy. `/var/tmp` não serve mais: a ferramenta
   diz que trocou o projeto e continua no Nightrun. No fim, devolver a pasta ativa que estava (o Bardo usa `~/Projetos/bardo-firebase`).
 - `nuvem.js` (módulo, SDK 10.14.1 do gstatic; só o painel carrega): copia para `users/{uid}/prog/{chave}` as chaves dos
@@ -566,6 +566,12 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   - Quem espera a nuvem relê `ler()` antes de `gravar`: uma cópia velha já apagou um grupo recém-chegado.
   - Excluir conta com Apple/Google: a pessoa entra de novo para confirmar; com a Apple, o acesso é cancelado (`accounts:revokeToken`), o que pede no Firebase o Services ID, o Team ID e a chave da Apple.
   - Testado nos emuladores do Firebase com provas simuladas (firebase-tools 14, por causa do Java 21); o Swift só compila no Mac.
+
+- **Contato e privacidade no app** (30/12/2026, para o teste externo; diretrizes 1.2 e 5.1.1 da Apple): `loja/sobre-telas.js` põe Ajustes → Sobre
+  (e-mail público e política de privacidade numa bandeja). O e-mail mora em `loja/nome.json` (`contato`). Mudou o que o app guarda: atualizar a política ali e no
+  documento público, com a data nova.
+- **Teste externo no TestFlight**: o envio tem de ser "App Store Connect" (o "TestFlight Internal Only" nunca vai para gente de fora), e a primeira build de cada
+  versão passa pela revisão da Apple. Cada envio pede número de build novo (`CURRENT_PROJECT_VERSION`).
 
 ## Publicar
 

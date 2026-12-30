@@ -20,7 +20,7 @@ function modDenunciar(uid, nome, g, e) {
   const grupo = uid === "grupo", cod = rkCod;
   gSheet(grupo ? "Denunciar grupo" : `Denunciar ${escHTML(nome)}`, `<div class="x-lbl" style="margin-top:0">Qual é o problema?</div>
     ${MOTIVOS.filter(([m]) => !grupo || m !== "outra-pessoa").map(([m, t]) => `<button class="ia-acao" data-m="${m}">${t}</button>`).join("")}
-    <div class="x-err mod-err" id="modErr" role="alert"></div><p class="x-nota">${grupo ? "Ninguém do grupo" : escHTML(nome) + " não"} fica sabendo. A denúncia leva o nome, o grupo e o motivo.</p>`);
+    <div class="x-err mod-err" id="modErr" role="alert"></div><p class="x-nota">${grupo ? "Ninguém do grupo" : escHTML(nome) + " não"} fica sabendo. A denúncia leva o nome, o grupo e o motivo. Para contar mais, escreva para ${CONTATO}.</p>`);
   const bg = $("gSheet"), bs = [...bg.querySelectorAll("[data-m]")];
   bs.forEach(b => (b.onclick = async () => {
     bs.forEach(x => (x.disabled = true)); $("modErr").textContent = "Enviando…";

@@ -181,6 +181,14 @@ for (const arq of ["index.html", "comum/proximo.js", ...JOGOS.map(j => j + "/ind
   writeFileSync(p, t.replace(/\baos Jogos do Dia/g, NOME.ao).replace(/\bdos Jogos do Dia/g, NOME.do).replace(/Jogos do Dia/g, NOME.nome));
 }
 troca("index.html", [["`recibo-jogos-do-dia-", "`recibo-" + NOME.arquivo + "-"], ["`jogos-do-dia-backup-", "`" + NOME.arquivo + "-backup-", 2]]);
+// Ajustes → Sobre: contato e política de privacidade (loja/sobre-telas.js)
+if (!/^[\w.-]+@[\w.-]+\.\w+$/.test(NOME.contato || "")) throw new Error("loja/nome.json: falta o e-mail de contato");
+{
+  const t = readFileSync(join(RAIZ, "loja/sobre-telas.js"), "utf8");
+  if (!t.includes('const CONTATO = "";') || !t.includes("O Jogos do Dia")) throw new Error("sobre-telas.js: não achei o contato ou o nome");
+  writeFileSync(join(SAIDA, "comum/sobre-telas.js"), t.replace('const CONTATO = "";', `const CONTATO = ${JSON.stringify(NOME.contato)};`).replace(/Jogos do Dia/g, NOME.nome));
+}
+troca("index.html", [['<script src="comum/login-telas.js"></script>', '<script src="comum/login-telas.js"></script>\n<script src="comum/sobre-telas.js"></script>']]);
 for (const [arq, de, para] of [
   ["capacitor.config.json", /("appName": ")[^"]*/, NOME.nome],
   ["ios/App/App/Info.plist", /(<key>CFBundleDisplayName<\/key>\s*<string>)[^<]*/, NOME.nome],
