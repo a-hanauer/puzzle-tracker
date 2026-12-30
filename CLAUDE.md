@@ -540,6 +540,10 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
   console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
 
+- **Vibração no app** (30/12/2026, pedido do dono: só ao toque, nunca ao tirar o dedo): `loja/vibracao.js` (posto em comum/tema.js pelo `monta.mjs`) vibra no
+  `pointerdown` de botão, link, tecla e tabuleiro; `jogosHaptico()` só vale com o dedo na tela (casas e dentes do arrasto). Sem vibração de resultado depois de soltar
+  (palavra certa, fim, doce na forminha). Onde a página rola, espera 60 ms e desiste se o dedo andou. Na web nada mudou.
+
 - **Xcode Cloud** (30/12/2026): `loja/app/ios/App/ci_scripts/ci_post_clone.sh` instala o Node, as dependências e monta a loja antes de compilar; o esquema `App` é
   compartilhado (sem ele o Xcode Cloud não acha o app). O fluxo compila o ramo da loja, nunca `main` (lá não há `loja/`). O número de build é do Xcode Cloud, não do projeto:
   o próximo se ajusta no App Store Connect, acima do último já enviado. Dependência remota nova do Swift: pôr o `Package.resolved` no git.

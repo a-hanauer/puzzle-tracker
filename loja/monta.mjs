@@ -129,12 +129,12 @@ troca("nuvem.js", [
 ]);
 
 // ---------- o que muda por ser app ----------
-// Vibração: a do sistema (plugin Haptics), em todo toque e também no meio do arrasto; sai o interruptor escondido por cima dos botões.
+// Vibração: a do sistema (plugin Haptics), ao encostar o dedo e no meio do arrasto, nunca ao soltar (loja/vibracao.js); sai o interruptor escondido por cima dos botões.
 troca("comum/tema.js", [
   ["if (navigator.vibrate) { try { navigator.vibrate(forte ? [14, 40, 14] : 8); } catch (e) {} }",
    'try { window.Capacitor.nativePromise("Haptics", "impact", { style: forte ? "MEDIUM" : "LIGHT" }).catch(function () {}); } catch (e) {}'],
-  ['if ((k && !k.disabled) || t.closest("[data-tabuleiro], #board")) haptico();',
-   'var b = t.closest("[data-haptico], button, a[href], [role=button], [role=switch]");\n      if ((k && !k.disabled) || (b && !b.disabled) || t.closest("[data-tabuleiro], #board")) haptico();'],
+  ["var haptico = function (forte) {\n", "var dedos = new Set();   // dedos na tela agora\n    var haptico = function (forte) {\n      if (!dedos.size) return;\n"],
+  [/    \/\/ Android: teclas e fim de cada toque[^]*?addEventListener\("touchend", naTecla, true\);\n/, () => readFileSync(join(RAIZ, "loja/vibracao.js"), "utf8")],
   ["    if (IOS) {\n", "    if (false) {\n"],
 ]);
 // Compartilhar: sem o endereço da web, que vai fechar. Quando o app tiver link na App Store, ele entra aqui.
