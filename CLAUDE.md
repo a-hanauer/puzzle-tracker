@@ -40,7 +40,7 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Login anônimo (sem cadastro, criado ao entrar no Ranking) + e-mail/senha opcional para outro aparelho.
   Regras em `firestore.rules` (cópia; publicar pela ferramenta do Firebase). **Cuidado**: a ferramenta do Firebase no Mac
   guarda o projeto ativo por pasta e o mesmo usuário tem o projeto **Nightrun** (`nightrun-3a57c`, pasta /tmp): publicar
-  sempre a partir de `~/Projetos/puzzle-tracker/firebase-regras` (criada em 29/12/2026, fora do git, com `.firebaserc` fixado no projeto certo; copiar
+  sempre a partir de `~/Projetos/Puzzles/puzzle-tracker/firebase-regras` (criada em 29/12/2026, fora do git, com `.firebaserc` fixado no projeto certo; copiar
   o `firestore.rules` para lá antes) com o projeto ativo conferido (`firebase_get_environment`) antes do deploy. `/var/tmp` não serve mais: a ferramenta
   diz que trocou o projeto e continua no Nightrun. No fim, devolver a pasta ativa que estava (o Bardo usa `~/Projetos/bardo-firebase`).
 - `nuvem.js` (módulo, SDK 10.14.1 do gstatic; só o painel carrega): copia para `users/{uid}/prog/{chave}` as chaves dos
@@ -543,7 +543,8 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
 - **Barra de abas do iOS** (30/12/2026, em prévia; só no app): `AbasPlugin` (CapacitorView.swift) põe um `UITabBar` por cima do painel, nos dois modos, com os
   mesmos ícones da barra da página (`monta.mjs` os tira de index.html e de `ICO`, em tema.js, para `Assets.xcassets/aba-*`). `loja/abas-nativas.js` manda aba, tema,
   modo e novidade do Ranking, esconde a barra da página (segue no lugar, invisível) e recebe o toque (`abaNativa` → `irPara`). Some nos jogos e com bandeja aberta.
-  Sem resposta do app, a barra da página continua à vista.
+  A barra da página já nasce escondida (classe `abas-nativas` no `<head>`); só volta se o app não responder. O tema escolhido em Ajustes vale para a janela do app
+  (relógio inclusive), e a faixa do relógio usa a cor de fundo real de cada página (`loja/cor-fundo.js` mantém a `theme-color`).
 
 ## Publicar
 

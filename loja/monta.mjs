@@ -171,6 +171,9 @@ troca("index.html", [
 
 // Barra de abas do iOS (30/12/2026): os ícones são os mesmos da barra da página, nos dois modos, tirados daqui para o projeto como SVG.
 cpSync(join(RAIZ, "loja/abas-nativas.js"), join(SAIDA, "comum/abas-nativas.js"));
+cpSync(join(RAIZ, "loja/cor-fundo.js"), join(SAIDA, "comum/cor-fundo.js"));
+for (const arq of ["index.html", ...JOGOS.map(j => j + "/index.html")])
+  troca(arq, [["</body>", `<script src="${arq === "index.html" ? "" : "../"}comum/cor-fundo.js"></script>\n</body>`]]);
 // a barra da página já nasce escondida: no fim do <body> seria tarde, e as duas apareceriam juntas ao voltar de um jogo
 troca("index.html", [
   ["</head>", `<style>html.abas-nativas #tabbar { visibility: hidden !important; pointer-events: none !important; }</style>

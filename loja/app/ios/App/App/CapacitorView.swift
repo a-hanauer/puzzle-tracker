@@ -91,11 +91,11 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
         }
     }
 
-    /// O que aparece atrás da página (faixa do relógio, elástico da rolagem) acompanha a página de agora:
-    /// no minimalista, o fundo do modo; no normal, a cor de cada jogo (meta theme-color).
+    /// O que aparece atrás da página (faixa do relógio, elástico da rolagem) tem a cor de fundo da página
+    /// de agora: a meta theme-color, que loja/cor-fundo.js mantém em dia (tema, Modo minimalista, sol e lua do Eclipse).
     private func pintaFundo() {
         guard let pagina else { return }
-        let cor = minimal == true ? Self.cor(0xF2F2F0, 0x000000) : pagina.themeColor ?? UIColor(named: "Fundo")
+        let cor = pagina.themeColor ?? UIColor(named: "Fundo")
         pagina.backgroundColor = cor
         pagina.scrollView.backgroundColor = cor
         pagina.underPageBackgroundColor = cor
@@ -118,7 +118,6 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             // o tema escolhido em Ajustes vale para a janela toda: barra, relógio e fundo atrás da página (também dentro dos jogos)
             view.window?.overrideUserInterfaceStyle = tema == "dark" ? .dark : tema == "light" ? .light : .unspecified
             veste(min)
-            pintaFundo()
             barra.items?[1].badgeValue = novo ? "" : nil
             let i = Self.abas.firstIndex { $0.0 == aba } ?? 0
             if barra.selectedItem?.tag != i { barra.selectedItem = barra.items?[i] }
