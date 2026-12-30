@@ -546,6 +546,7 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (`abaNativa` → `irPara`). Some nos jogos e com bandeja aberta. O iOS não aceita cinza nas abas não escolhidas, e a barra não encolhe ao rolar.
   A barra da página já nasce escondida (classe `abas-nativas` no `<head>`); só volta se o app não responder. O tema escolhido em Ajustes vale para a janela do app
   (relógio inclusive), e a faixa do relógio usa a cor de fundo real de cada página (`loja/cor-fundo.js` mantém a `theme-color`).
+  O efeito de borda do iOS 26 (faixa opaca + fio sob o relógio) fica desligado (`topEdgeEffect.isHidden`): a página vai até o alto da tela, sem faixa.
 
 ## Publicar
 

@@ -34,6 +34,8 @@ final class JogosViewController: CAPBridgeViewController {
         webView?.isOpaque = false
         webView?.backgroundColor = UIColor(named: "Fundo")
         webView?.scrollView.backgroundColor = UIColor(named: "Fundo")
+        // o iOS 26 cobre a página atrás do relógio com uma faixa opaca e um fio embaixo; sem ela, a página vai até o alto da tela, como na web
+        if #available(iOS 26.0, *) { webView?.scrollView.topEdgeEffect.isHidden = true }
         if let webView { abas.monta(em: view, webView: webView) }
     }
 }
