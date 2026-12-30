@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gerânio">
 <title>GERÂNIO — palavras com as letras da flor</title>
 <link rel="icon" type="image/png" href="icon.png?v=21">
-<script src="../comum/tema.js?v=298"></script>
+<script src="../comum/tema.js?v=299"></script>
 <script src="../comum/cabecalho.js?v=172"></script>
 <script src="../comum/dica.js?v=171"></script>
 <link rel="apple-touch-icon" href="icon.png?v=21">
@@ -130,6 +130,8 @@
   /* começo vivo: enquanto digita, quantas palavras do dia faltam com esse começo (1 ou 2 letras) e de que tamanhos */
   .vivo { position: absolute; top: 66px; left: 0; right: 0; z-index: 1; pointer-events: none; text-align: center; font-size: .86rem;
     color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; }
+  html:not([data-minimal]) .vivo { top: 55px; padding: 0; }   /* acima dos botões redondos de cima */
+  @media (max-height: 700px) { html:not([data-minimal]) .vivo { top: 53px; } }
   .vivo b { color: var(--ink); letter-spacing: .06em; margin-right: 4px; }
   .vivo small { font-size: .75em; }
   .flor .pgc { font-size: 13px; opacity: .8; }
@@ -298,7 +300,7 @@
     </ul>
     <p class="ajuda-full">O dia fica feito ao achar <b>todas as palavras do dia</b>. <span class="sem-min">Chegando a <b>Gerânio</b>, você bateu a meta de pontos; dá para seguir até achar todas.</span> Ao longo da semana a lista do dia cresce.</p>
     <div class="niveis ajuda-full" id="niveis"></div>
-    <p class="fonte">Lista de palavras: <a href="https://github.com/fserb/pt-br" target="_blank" rel="noopener">fserb/pt-br</a> (licença MIT).</p>
+    <p class="fonte">Lista de palavras: <a href="https://github.com/fserb/pt-br" target="_blank" rel="noopener">fserb/pt-br</a> (licença MIT), <a href="https://github.com/LibreOffice/dictionaries/tree/master/pt_BR" target="_blank" rel="noopener">VERO</a>, do LibreOffice (licenças LGPLv3 e MPL), e <a href="https://github.com/UnitexGramLab/unitex-lingua" target="_blank" rel="noopener">DELAS PB</a>, do Unitex (licença LGPLLR).</p>
   </div>
 </div>
 
@@ -504,7 +506,7 @@
     if (!ws.length) { el.innerHTML = `<b>${pre}…</b> nenhuma do dia falta com esse começo`; return; }
     const t = {}; ws.forEach(n => (t[n.length] = (t[n.length] || 0) + 1));
     el.innerHTML = `<b>${pre}…</b> ${ws.length} ${ws.length > 1 ? "faltam" : "falta"}: ` +
-      Object.keys(t).sort((a, b) => a - b).map(k => (t[k] > 1 ? `${k} <small>(×${t[k]})</small>` : k)).join(", ") + " letras";
+      Object.keys(t).sort((a, b) => a - b).map(k => (t[k] > 1 ? `${k} <small>(×${t[k]})</small>` : k)).join(", ") + (Object.keys(t).length > 5 ? "" : " letras");   // com muitos tamanhos, a palavra "letras" cortava os últimos
   }
   function fit() {
     const f = $("flor"), svg = $("florSvg");

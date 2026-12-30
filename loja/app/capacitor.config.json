@@ -1,0 +1,6 @@
+{
+  "appId": "com.ahanauer.cachola",
+  "appName": "Cachola",
+  "webDir": "../../dist-loja",
+  "ios": { "contentInset": "never", "scrollEnabled": true }
+}

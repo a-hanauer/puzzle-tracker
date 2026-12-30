@@ -40,7 +40,9 @@ O que muda nesse modo (já tratado no código, manter ao mexer):
   Login anônimo (sem cadastro, criado ao entrar no Ranking) + e-mail/senha opcional para outro aparelho.
   Regras em `firestore.rules` (cópia; publicar pela ferramenta do Firebase). **Cuidado**: a ferramenta do Firebase no Mac
   guarda o projeto ativo por pasta e o mesmo usuário tem o projeto **Nightrun** (`nightrun-3a57c`, pasta /tmp): publicar
-  sempre a partir de /var/tmp com o projeto ativo conferido (`firebase_get_environment`) antes do deploy.
+  sempre a partir de `~/Projetos/Cachola/app-web/firebase-regras` (criada em 29/12/2026, fora do git, com `.firebaserc` fixado no projeto certo; copiar
+  o `firestore.rules` para lá antes) com o projeto ativo conferido (`firebase_get_environment`) antes do deploy. `/var/tmp` não serve mais: a ferramenta
+  diz que trocou o projeto e continua no Nightrun. No fim, devolver a pasta ativa que estava (o Bardo usa `~/Projetos/bardo-firebase`).
 - `nuvem.js` (módulo, SDK 10.14.1 do gstatic; só o painel carrega): copia para `users/{uid}/prog/{chave}` as chaves dos
   jogos (os prefixos do backup, `BK_PREFIXOS`) e traz o que mudou em outro aparelho; se mudou dos dois lados, junta
   (partida terminada vale mais; Gerânio soma as achadas; o estado do painel soma histórico e resultados — `fundirPainel`).
@@ -504,6 +506,72 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   fundo herdado, degradê, imagem nem `color-mix`): uma lista de suspeitos, não um veredito.
 - `node proto/bump-v.mjs [--dry-run] [asset …]` — sobe o `?v=` dos assets comuns em todos os HTML e o
   `CACHE` do `sw.js` (passar `comum/tema.js`, por exemplo, para subir só aquele; sem argumento, sobe tudo).
+
+## Versão da App Store (pasta `loja/`, desde 29/12/2026)
+
+- Escolha do dono: na loja vão **só os 12 jogos da casa**; a web segue com os de fora. Começa pelo TestFlight.
+- `node loja/monta.mjs` monta `dist-loja/` (fora do git) a partir dos mesmos arquivos, com trocas de texto que conferem se acharam o trecho:
+  mexeu num trecho trocado, o script para com erro e a troca precisa ser refeita. Sem jogos de fora, sem adicionar pelo link, sem nomes de
+  jogos de terceiros; o que a pessoa já tinha salvo deles fica guardado, só não aparece (nem o tempo deles no ranking).
+- **Cobrança** (escolha do dono, 29/12/2026): desafio do dia dos 12 jogos grátis; uma **compra única** libera o arquivo de dias anteriores e os extras
+  (estatísticas detalhadas, temas, ícones). Só Brasil no começo. A web será fechada pelo dono depois do lançamento: os links de compartilhar
+  apontam para ela e o progresso de quem já joga só passa pelo backup.
+- Na loja o Mondrian se chama **Moldura** (escolha do dono, 29/12/2026; na web segue Mondrian). Pasta e chaves salvas iguais.
+- **App do iPhone** (`loja/app/`, Capacitor 9, 29/12/2026): pede Node 24+ e Xcode 27+. Uma vez: `cd loja/app && npm install`; a cada mudança: `npm run sync`
+  (monta `dist-loja/` e copia para o projeto) e `npm run abrir`. Id `com.ahanauer.cachola`, só iPhone, em pé. O app não carrega nada da internet, fora os dados
+  da nuvem: `monta.mjs` embute fontes e Firebase (e para se sobrar endereço do Google Fonts, gstatic ou da web), troca a vibração pela do sistema e tira o link da web
+  dos textos de compartilhar. `CapacitorView.swift` tem o roteador que abre `pasta/index.html` (o padrão do Capacitor abriria sempre o painel).
+  Preço: R$ 29,90, R$ 19,90 no lançamento. Idade: 18+ por enquanto.
+- **Nome e ícone: Cachola** (30/12/2026, escolha do dono; só na loja, a web segue "Jogos do Dia"). O nome depende da consulta de marca, por isso mora só em
+  `loja/nome.json` (com as formas "do …" e "ao …"): mudar lá e `npm run sync`; `monta.mjs` leva para as telas, `appName` e `Info.plist`, e para se sobrar o nome antigo.
+  O id do app (`com.ahanauer.cachola`, escolha do dono) não muda depois do primeiro envio à Apple, mesmo se o nome mudar. Chaves salvas e código de backup não levam o nome. Ícones: desenhos em `loja/icones/*.svg`; no projeto, `AppIcon` (claro, escuro, tingido) e `AppIconMinimal`,
+  que acompanha o Modo minimalista (`IconePlugin` em CapacitorView.swift, chamado pelo painel ao abrir; o iPhone mostra um aviso próprio a cada troca).
+- **Teste no iPhone simulado** (29/12/2026, iPhone 18 Pro): `--sab-lock` do painel não trava em 0 e relê com ResizeObserver (`border-box`), porque no app a área
+  segura chega depois da página; tela de abertura = `UILaunchScreen` com a cor `Fundo`. Ajustes aprovados com prévia: Gerânio normal, linha do começo vivo em 55 px (53 em tela baixa; em 59 encostava nos botões no iPhone) e
+  sem "letras" com mais de 5 tamanhos; Ponto Cruz, botões em Noto Sans negrito (`font: … inherit` com tamanho é inválido); Cofre, "Um número de cada por raio".
+  5PILA: "/N" do compartilhar e estatística seguem as tentativas do dia (10/8/6).
+- **Excluir conta** (29/12/2026, Ajustes → Conta na nuvem, `gSheetExcluir` / `nuvem.excluirConta`; exigência da Apple até para conta anônima): apaga
+  resultados nos grupos, passe, apelido, cópia do progresso e a conta; o progresso do aparelho fica. Com e-mail, pede a senha. Sair de um grupo
+  (`deixaGrupo`) também apaga os meus resultados, passa o grupo para outra pessoa se eu era quem editava, e o grupo some se eu era a única.
+  As regras novas (`firestore.rules`) estão no ar desde 29/12/2026. Por escolha do dono, a web não recebe isto agora: só a versão da loja. Testado nos emuladores do Firebase.
+- **Proteção de apelidos e grupos** (30/12/2026; diretriz 1.2 da Apple: filtro, denúncia, bloqueio, contato), só na loja: `loja/moderacao.js` envolve o `window.nuvem`
+  (`modera()`; vale também dentro dos jogos) e `loja/moderacao-telas.js` tem as bandejas (Denunciar e Bloquear no pé do perfil, escolha do dono); `monta.mjs` põe as chamadas. Filtro (`ofensivo`): palavra inteira ou trecho, com acento,
+  número no lugar de letra e letra repetida; nome ofensivo que venha da web aparece como "Participante"/"Grupo". Bloquear: some só para quem bloqueou (`jogosDoDia.bloqueados`); se quem bloqueia
+  criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
+  console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
+
+- **Vibração no app** (30/12/2026, pedido do dono: só ao toque, nunca ao tirar o dedo): `loja/vibracao.js` (posto em comum/tema.js pelo `monta.mjs`) vibra no
+  `pointerdown` de botão, link, tecla e tabuleiro; `jogosHaptico()` só vale com o dedo na tela (casas e dentes do arrasto). Sem vibração de resultado depois de soltar
+  (palavra certa, fim, doce na forminha). Onde a página rola, espera 60 ms e desiste se o dedo andou. Na web nada mudou.
+
+- **Xcode Cloud** (30/12/2026): `loja/app/ios/App/ci_scripts/ci_post_clone.sh` instala o Node, as dependências e monta a loja antes de compilar; o esquema `App` é
+  compartilhado (sem ele o Xcode Cloud não acha o app). O fluxo compila o ramo da loja, nunca `main` (lá não há `loja/`). O número de build é do Xcode Cloud, não do projeto:
+  o próximo se ajusta no App Store Connect, acima do último já enviado. Dependência remota nova do Swift: pôr o `Package.resolved` no git.
+
+- **Barra de abas do iOS** (30/12/2026, escolha do dono com prévia; só no app e **só no modo normal** — o minimalista segue com a barra plana da página):
+  `AbasPlugin` (CapacitorView.swift) põe um `UITabBar` por cima do painel, com os mesmos ícones da barra da página (`monta.mjs` os tira de index.html para
+  `Assets.xcassets/aba-*`). `loja/abas-nativas.js` manda aba, tema e novidade do Ranking, esconde a barra da página (segue no lugar, invisível) e recebe o toque
+  (`abaNativa` → `irPara`). Some nos jogos e com bandeja aberta. O iOS não aceita cinza nas abas não escolhidas, e a barra não encolhe ao rolar.
+  A barra da página já nasce escondida (classe `abas-nativas` no `<head>`); só volta se o app não responder. O tema escolhido em Ajustes vale para a janela do app
+  (relógio inclusive), e a faixa do relógio usa a cor de fundo real de cada página (`loja/cor-fundo.js` mantém a `theme-color`).
+  O efeito de borda do iOS 26 (faixa opaca + fio sob o relógio) fica desligado (`topEdgeEffect.isHidden`): a página vai até o alto da tela, sem faixa.
+
+- **Entrar com Apple e Google** (30/12/2026, pedido do dono; só na loja): `LoginPlugin.swift` pede a conta ao iPhone, sem biblioteca de fora (Apple pelo iOS; Google
+  pela janela de login do sistema, código + PKCE), e devolve a prova para `nuvem.entrarCom`; telas em `loja/login-telas.js` (Ajustes → Conta; "Já tenho conta" no Ranking).
+  O ID do Google (app iOS no Firebase, `.apps.googleusercontent.com`) mora em `loja/login.json`; vazio = sem o botão do Google. O G é sempre colorido, sobre branco (regra da marca), também no minimalista.
+  - **Nada se perde**: conta anônima é **ligada** (mesmo id: progresso e grupos iguais). Se aquele Apple/Google já tem conta, `trocaConta` entra nela e junta: dias e estatísticas
+    somam (`juntaStats`; Sanduba e 5PILA conferidos com o histórico, `loginContadores`), nas preferências vale a conta (`entrou` em jogosDoDia.nuvem) e ela assume o lugar da anônima
+    nos grupos (passe, `jogosDoDia.reentrar`). Entrar com e-mail faz o mesmo. Duas contas fixas não se juntam. Sair mantém o progresso no aparelho.
+    A conta anônima antiga fica no banco, sem uso (não é apagada).
+  - Quem espera a nuvem relê `ler()` antes de `gravar`: uma cópia velha já apagou um grupo recém-chegado.
+  - Excluir conta com Apple/Google: a pessoa entra de novo para confirmar; com a Apple, o acesso é cancelado (`accounts:revokeToken`), o que pede no Firebase o Services ID, o Team ID e a chave da Apple.
+  - Testado nos emuladores do Firebase com provas simuladas (firebase-tools 14, por causa do Java 21); o Swift só compila no Mac.
+
+- **Contato e privacidade no app** (30/12/2026, para o teste externo; diretrizes 1.2 e 5.1.1 da Apple): `loja/sobre-telas.js` põe Ajustes → Sobre
+  (e-mail público e política de privacidade numa bandeja). O e-mail mora em `loja/nome.json` (`contato`). Mudou o que o app guarda: atualizar a política ali e no
+  documento público, com a data nova.
+- **Teste externo no TestFlight**: o envio tem de ser "App Store Connect" (o "TestFlight Internal Only" nunca vai para gente de fora), e a primeira build de cada
+  versão passa pela revisão da Apple. Cada envio pede número de build novo (`CURRENT_PROJECT_VERSION`).
 
 ## Publicar
 

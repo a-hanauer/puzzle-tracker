@@ -1,0 +1,30 @@
+{
+  "name": "jogos-do-dia-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App de iPhone (Capacitor; nome em loja/nome.json) e o que a versão da loja embute (fontes, Firebase)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "web": "node ../monta.mjs",
+    "sync": "node ../monta.mjs && cap sync ios",
+    "abrir": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/share": "9.0.3",
+    "@fontsource-variable/doto": "6.0.0",
+    "@fontsource-variable/noto-sans": "6.0.1",
+    "@fontsource-variable/playfair-display": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/libre-caslon-text": "6.0.0",
+    "firebase": "10.14.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "esbuild": "0.28.2"
+  }
+}

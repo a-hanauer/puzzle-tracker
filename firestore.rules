@@ -12,11 +12,28 @@ service cloud.firestore {
     }
     function membro(cod) { return eu() && request.auth.uid in get(/databases/$(database)/documents/grupos/$(cod)).data.membros; }
 
+    // moderação (30/12/2026): suspensos/{uid} é criado à mão no console; a conta não cria grupo, não entra e não muda nomes (sair, pode)
+    function suspenso() { return exists(/databases/$(database)/documents/suspensos/$(request.auth.uid)); }
+
+    // denúncias: quem é do grupo grava a sua (uma por alvo); ninguém lê pelo app
+    match /denuncias/{id} {
+      allow create, update: if eu() && request.resource.data.keys().hasOnly(['cod', 'de', 'alvo', 'motivo', 'nome', 'grupo', 't'])
+        && request.resource.data.de == request.auth.uid
+        && request.resource.data.cod is string && request.resource.data.alvo is string && request.resource.data.alvo.size() <= 128
+        && id == request.resource.data.cod + '_' + request.auth.uid + '_' + request.resource.data.alvo
+        && request.resource.data.motivo in ['nome', 'outra-pessoa', 'ofensa', 'outro']
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 40
+        && request.resource.data.grupo is string && request.resource.data.grupo.size() <= 40
+        && request.resource.data.t is number
+        && membro(request.resource.data.cod);
+    }
+
     // perfil (apelido, grupos) e progresso (uma cópia de cada chave salva no aparelho)
     match /users/{uid} {
       allow read, write: if dono(uid);
       match /prog/{chave} {
-        allow read, write: if dono(uid) && (request.resource == null || request.resource.data.v.size() < 200000);
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid) && request.resource.data.v.size() < 200000;
       }
     }
 
@@ -24,18 +41,32 @@ service cloud.firestore {
     match /grupos/{cod} {
       allow get: if eu();
       allow create: if eu() && request.resource.data.dono == request.auth.uid
-        && request.resource.data.membros == [request.auth.uid] && cod.size() >= 6 && cod.size() <= 12;
-      // quem criou (dono): muda o nome e entra/sai/tira gente; os outros: só entram ou saem eles mesmos (e o próprio apelido)
+        && request.resource.data.membros == [request.auth.uid] && cod.size() >= 6 && cod.size() <= 12 && !suspenso();
+      // quem criou (dono): muda o nome, entra/sai/tira gente e bane (banidos: não voltam com o código); os outros: só entram ou saem eles mesmos (e o próprio apelido)
       allow update: if eu()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'nomes', 'nome'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'nomes', 'nome', 'banidos'])
         && request.resource.data.membros.size() <= 50
         && (resource.data.dono == request.auth.uid
-            ? (request.resource.data.nome is string && request.resource.data.nome.size() >= 1 && request.resource.data.nome.size() <= 40)
-            : (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['nome'])
+            ? (request.resource.data.get('banidos', []) is list && request.resource.data.get('banidos', []).size() <= 200
+               && (request.resource.data.nome == resource.data.nome || !suspenso())
+               && request.resource.data.nome is string && request.resource.data.nome.size() >= 1 && request.resource.data.nome.size() <= 40)
+            : (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['nome', 'banidos'])
                && request.resource.data.nomes.diff(resource.data.nomes).affectedKeys().hasOnly([request.auth.uid])
+               && (!(request.auth.uid in request.resource.data.membros)
+                   || (!(request.auth.uid in resource.data.get('banidos', [])) && !suspenso()))
                && (request.resource.data.membros.removeAll(resource.data.membros) == [request.auth.uid]
                    || resource.data.membros.removeAll(request.resource.data.membros) == [request.auth.uid]
                    || request.resource.data.membros == resource.data.membros)));
+
+      // quem criou sai e passa o grupo para outra pessoa que fica (29/12/2026)
+      allow update: if eu() && resource.data.dono == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'nomes', 'dono'])
+        && request.resource.data.nomes.diff(resource.data.nomes).affectedKeys().hasOnly([request.auth.uid])
+        && resource.data.membros.removeAll(request.resource.data.membros) == [request.auth.uid]
+        && resource.data.membros.hasAll(request.resource.data.membros)
+        && request.resource.data.dono in request.resource.data.membros;
+      // a última pessoa sai: o grupo some
+      allow delete: if eu() && resource.data.membros == [request.auth.uid];
 
       // troca de conta (30/11/2026): quem importou o backup num atalho novo (outra conta) mostra o passe da conta antiga e
       // assume o lugar dela — o id sai dos membros e do apelido (e do dono, se era ela) e entra o novo; nada mais muda
@@ -43,7 +74,7 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/grupos/$(cod)/trocas/$(request.auth.uid))
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'nomes', 'dono'])
         && request.resource.data.membros.size() <= 50
-        && trocaDe(cod) != request.auth.uid
+        && trocaDe(cod) != request.auth.uid && !(request.auth.uid in resource.data.get('banidos', [])) && !suspenso()
         && !request.resource.data.membros.hasAny([trocaDe(cod)])
         && request.resource.data.membros.hasAll([request.auth.uid])
         && request.resource.data.membros.removeAll([request.auth.uid]).hasOnly(resource.data.membros)
@@ -54,25 +85,26 @@ service cloud.firestore {
 
       // o passe de cada conta (ninguém lê; cada um grava o seu) e o pedido de troca (vale se o passe bate com o da conta antiga)
       match /chaves/{uid} {
+        allow delete: if dono(uid);
         allow create, update: if dono(uid) && request.resource.data.s is string
           && request.resource.data.s.size() >= 16 && request.resource.data.s.size() <= 64;
       }
       match /trocas/{novo} {
-        allow read: if dono(novo);
+        allow read, delete: if dono(novo);
         allow create, update: if dono(novo) && request.resource.data.de is string && request.resource.data.de != novo
           && request.resource.data.s == get(/databases/$(database)/documents/grupos/$(cod)/chaves/$(request.resource.data.de)).data.s;
       }
 
       // resultados do dia (um por pessoa, jogo e dia): só membros leem; cada um grava o seu
       match /res/{id} {
-        allow read: if membro(cod);
+        allow read: if (eu() && resource.data.uid == request.auth.uid) || membro(cod);   // o meu, mesmo depois de sair (para apagar)
         allow create, update: if membro(cod) && request.resource.data.uid == request.auth.uid
           && id == request.resource.data.dia + '_' + request.resource.data.jogo + '_' + request.auth.uid
           && request.resource.data.dia is string && request.resource.data.dia.size() == 10
           && request.resource.data.jogo is string && request.resource.data.jogo.size() <= 24
           && request.resource.data.valor is number && request.resource.data.valor >= 0 && request.resource.data.valor < 100000
           && request.resource.data.dica is bool;
-        allow delete: if membro(cod) && (resource.data.uid == request.auth.uid || resource.data.uid == trocaDe(cod));
+        allow delete: if (eu() && resource.data.uid == request.auth.uid) || (membro(cod) && resource.data.uid == trocaDe(cod));
       }
     }
   }
