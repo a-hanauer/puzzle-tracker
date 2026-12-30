@@ -552,6 +552,17 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   (relógio inclusive), e a faixa do relógio usa a cor de fundo real de cada página (`loja/cor-fundo.js` mantém a `theme-color`).
   O efeito de borda do iOS 26 (faixa opaca + fio sob o relógio) fica desligado (`topEdgeEffect.isHidden`): a página vai até o alto da tela, sem faixa.
 
+- **Entrar com Apple e Google** (30/12/2026, pedido do dono; só na loja): `LoginPlugin.swift` pede a conta ao iPhone, sem biblioteca de fora (Apple pelo iOS; Google
+  pela janela de login do sistema, código + PKCE), e devolve a prova para `nuvem.entrarCom`; telas em `loja/login-telas.js` (Ajustes → Conta; "Já tenho conta" no Ranking).
+  O ID do Google (app iOS no Firebase, `.apps.googleusercontent.com`) mora em `loja/login.json`; vazio = sem o botão do Google. O G é sempre colorido, sobre branco (regra da marca), também no minimalista.
+  - **Nada se perde**: conta anônima é **ligada** (mesmo id: progresso e grupos iguais). Se aquele Apple/Google já tem conta, `trocaConta` entra nela e junta: dias e estatísticas
+    somam (`juntaStats`; Sanduba e 5PILA conferidos com o histórico, `loginContadores`), nas preferências vale a conta (`entrou` em jogosDoDia.nuvem) e ela assume o lugar da anônima
+    nos grupos (passe, `jogosDoDia.reentrar`). Entrar com e-mail faz o mesmo. Duas contas fixas não se juntam. Sair mantém o progresso no aparelho.
+    A conta anônima antiga fica no banco, sem uso (não é apagada).
+  - Quem espera a nuvem relê `ler()` antes de `gravar`: uma cópia velha já apagou um grupo recém-chegado.
+  - Excluir conta com Apple/Google: a pessoa entra de novo para confirmar; com a Apple, o acesso é cancelado (`accounts:revokeToken`), o que pede no Firebase o Services ID, o Team ID e a chave da Apple.
+  - Testado nos emuladores do Firebase com provas simuladas (firebase-tools 14, por causa do Java 21); o Swift só compila no Mac.
+
 ## Publicar
 
 1. Subir a versão do cache em `sw.js` (`const CACHE = "jogos-do-dia-vN"`).
