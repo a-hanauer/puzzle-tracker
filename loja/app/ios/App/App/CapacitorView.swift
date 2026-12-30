@@ -108,7 +108,7 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
 
     @objc func estado(_ call: CAPPluginCall) {
         let aba = call.getString("aba", "jogos"), tema = call.getString("tema", "")
-        let novo = call.getBool("novo", false), ver = call.getBool("visivel", true)
+        let novo = call.getBool("novo", false), ver = call.getBool("visivel", true), seco = call.getBool("seco", false)
         DispatchQueue.main.async { [self] in
             guard let view = barra.superview else { return call.reject("sem barra") }
             // o tema escolhido em Ajustes vale para a janela toda: barra, relógio e fundo atrás da página (também dentro dos jogos)
@@ -116,7 +116,7 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             barra.items?[1].badgeValue = novo ? "" : nil
             let i = Self.abas.firstIndex { $0.0 == aba } ?? 0
             if barra.selectedItem?.tag != i { barra.selectedItem = barra.items?[i] }
-            mostra(ver && Self.ehPainel(pagina?.url), anima: true)
+            mostra(ver && Self.ehPainel(pagina?.url), anima: !seco)
             view.layoutIfNeeded()
             call.resolve(["altura": Double(view.bounds.maxY - barra.frame.minY)])
         }

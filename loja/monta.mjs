@@ -177,7 +177,20 @@ for (const arq of ["index.html", ...JOGOS.map(j => j + "/index.html")])
 // a barra da página já nasce escondida: no fim do <body> seria tarde, e as duas apareceriam juntas ao voltar de um jogo
 troca("index.html", [
   ["</head>", `<style>html.abas-nativas #tabbar { visibility: hidden !important; pointer-events: none !important; }</style>
-<script>if (window.Capacitor && Capacitor.nativePromise && !document.documentElement.hasAttribute("data-minimal")) document.documentElement.classList.add("abas-nativas");</script>\n</head>`],
+<script>if (window.Capacitor && Capacitor.nativePromise && !document.documentElement.hasAttribute("data-minimal")) document.documentElement.classList.add("abas-nativas");</script>
+<style>html.sem-margem body { visibility: hidden; }</style>
+<script>/* na abertura a frio o app desenha a página antes de saber a altura do relógio: só mostra com a margem de cima certa (no máximo 0,6 s) */
+if (window.Capacitor && Capacitor.nativePromise) (function (r) {
+  var p = document.createElement("div"), t0 = Date.now();
+  p.style.cssText = "position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)";
+  r.appendChild(p); r.classList.add("sem-margem");
+  function ve() {
+    if (!r.classList.contains("sem-margem")) return;
+    if (p.offsetHeight > 0 || Date.now() - t0 > 600) { r.classList.remove("sem-margem"); p.remove(); }
+  }
+  (function quadro() { ve(); if (r.classList.contains("sem-margem")) requestAnimationFrame(quadro); })();
+  setTimeout(ve, 650);
+})(document.documentElement);</script>\n</head>`],
   ["</body>", '<script src="comum/abas-nativas.js"></script>\n</body>'],
 ]);
 {

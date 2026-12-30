@@ -13,6 +13,7 @@
       aba: atual ? atual.dataset.aba : "jogos",
       novo: !!bar.querySelector(".novo"),
       tema: raiz.getAttribute("data-theme") || "",
+      seco: minimal,   // ligou o minimalista: a barra do iOS some na hora, sem aparecer junto com a plana
       visivel: !minimal && !document.querySelector(".sheet-bg:not([hidden]), .overlay.open")
     };
     var s = JSON.stringify(e);
