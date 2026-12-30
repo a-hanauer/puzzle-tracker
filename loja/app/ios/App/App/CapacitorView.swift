@@ -68,6 +68,7 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
     private let barra = UITabBar()
     private weak var pagina: WKWebView?
     private var endereco: NSKeyValueObservation?
+    private var corDaPagina: NSKeyValueObservation?
     private var minimal: Bool?
     private var visivel = false
 
@@ -84,8 +85,26 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             barra.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             barra.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
+        corDaPagina = webView.observe(\.themeColor, options: [.new]) { [weak self] _, _ in DispatchQueue.main.async { self?.pintaFundo() } }
         endereco = webView.observe(\.url, options: [.new]) { [weak self] web, _ in
             DispatchQueue.main.async { if !Self.ehPainel(web.url) { self?.mostra(false, anima: false) } }
+        }
+    }
+
+    /// O que aparece atrás da página (faixa do relógio, elástico da rolagem) acompanha a página de agora:
+    /// no minimalista, o fundo do modo; no normal, a cor de cada jogo (meta theme-color).
+    private func pintaFundo() {
+        guard let pagina else { return }
+        let cor = minimal == true ? Self.cor(0xF2F2F0, 0x000000) : pagina.themeColor ?? UIColor(named: "Fundo")
+        pagina.backgroundColor = cor
+        pagina.scrollView.backgroundColor = cor
+        pagina.underPageBackgroundColor = cor
+    }
+
+    private static func cor(_ claro: UInt32, _ escuro: UInt32) -> UIColor {
+        UIColor { t in
+            let c = t.userInterfaceStyle == .dark ? escuro : claro
+            return UIColor(red: CGFloat(c >> 16 & 255) / 255, green: CGFloat(c >> 8 & 255) / 255, blue: CGFloat(c & 255) / 255, alpha: 1)
         }
     }
 
@@ -99,6 +118,7 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             // o tema escolhido em Ajustes vale para a janela toda: barra, relógio e fundo atrás da página (também dentro dos jogos)
             view.window?.overrideUserInterfaceStyle = tema == "dark" ? .dark : tema == "light" ? .light : .unspecified
             veste(min)
+            pintaFundo()
             barra.items?[1].badgeValue = novo ? "" : nil
             let i = Self.abas.firstIndex { $0.0 == aba } ?? 0
             if barra.selectedItem?.tag != i { barra.selectedItem = barra.items?[i] }
@@ -113,19 +133,13 @@ final class AbasPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
         guard minimal != min else { return }
         minimal = min
         for (i, aba) in Self.abas.enumerated() { barra.items?[i].image = UIImage(named: "aba-\(aba.0)" + (min ? "-min" : "")) }
-        let cor = { (claro: UInt32, escuro: UInt32) in
-            UIColor { t in
-                let c = t.userInterfaceStyle == .dark ? escuro : claro
-                return UIColor(red: CGFloat(c >> 16 & 255) / 255, green: CGFloat(c >> 8 & 255) / 255, blue: CGFloat(c & 255) / 255, alpha: 1)
-            }
-        }
-        barra.tintColor = min ? cor(0xD71921, 0xFF2B2B) : .label
-        barra.unselectedItemTintColor = min ? cor(0x66665F, 0x9C9C96) : .secondaryLabel
+        barra.tintColor = min ? Self.cor(0xD71921, 0xFF2B2B) : .label
+        barra.unselectedItemTintColor = min ? Self.cor(0x66665F, 0x9C9C96) : .secondaryLabel
         let fonte: [NSAttributedString.Key: Any]? = min ? [.font: UIFont.monospacedSystemFont(ofSize: 10, weight: .medium)] : nil
         barra.items?.forEach { item in
             item.setTitleTextAttributes(fonte, for: .normal)
             item.setTitleTextAttributes(fonte, for: .selected)
-            item.badgeColor = cor(0xE2433F, 0xE2433F)
+            item.badgeColor = Self.cor(0xE2433F, 0xE2433F)
         }
     }
 

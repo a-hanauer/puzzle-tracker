@@ -171,7 +171,12 @@ troca("index.html", [
 
 // Barra de abas do iOS (30/12/2026): os ícones são os mesmos da barra da página, nos dois modos, tirados daqui para o projeto como SVG.
 cpSync(join(RAIZ, "loja/abas-nativas.js"), join(SAIDA, "comum/abas-nativas.js"));
-troca("index.html", [["</body>", '<script src="comum/abas-nativas.js"></script>\n</body>']]);
+// a barra da página já nasce escondida: no fim do <body> seria tarde, e as duas apareceriam juntas ao voltar de um jogo
+troca("index.html", [
+  ["</head>", `<style>html.abas-nativas #tabbar { visibility: hidden !important; pointer-events: none !important; }</style>
+<script>if (window.Capacitor && Capacitor.nativePromise) document.documentElement.classList.add("abas-nativas");</script>\n</head>`],
+  ["</body>", '<script src="comum/abas-nativas.js"></script>\n</body>'],
+]);
 {
   const painel = readFileSync(join(RAIZ, "index.html"), "utf8"), tema = readFileSync(join(RAIZ, "comum/tema.js"), "utf8");
   const PONTOS = { jogos: "grade", ranking: "trofeu", estatisticas: "barras", configuracoes: "ajustes" };
