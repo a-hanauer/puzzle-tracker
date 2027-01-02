@@ -13,7 +13,7 @@ const JOGOS = ["5pila", "almanaque", "brigadeiro", "cofre", "cordel", "cortado",
 const FORA = ["termo", "spotle", "betweenle", "word500", "foximax", "linkedin"];
 // ferramentas de geração não vão para o app
 const NAO = [/gerador.*\.mjs$/, /\.py$/, /\/temas.*\.mjs$/, /comum\/(acervo|banco|selecao)\.mjs$/, /almanaque\/banco\//, /\.cache/,
-  /geranio\/(comuns\.mjs|base\.json|uso\.json|verbetes\.json|bloqueadas\.txt|nomes-proprios\.txt|vocabulos-.*\.txt)$/, /cordel\/(alternativas|respostas)\.json$/];
+  /\/livre\.json$/, /geranio\/(comuns\.mjs|base\.json|uso\.json|verbetes\.json|bloqueadas\.txt|nomes-proprios\.txt|vocabulos-.*\.txt)$/, /cordel\/(alternativas|respostas)\.json$/];
 
 const APP = join(RAIZ, "loja/app"), MOD = join(APP, "node_modules");
 if (!existsSync(join(MOD, "firebase"))) throw new Error("falta instalar as dependências: cd loja/app && npm install");
@@ -41,6 +41,14 @@ troca("comum/catalogo.js", [
   ['desc: "Word500 em português"', 'desc: "Dedução por contagem"'],
 ]);
 troca("comum/proximo.js", [["...s.custom.map(c => ({ ...c, custom: true }))", ""]]);
+// Sem jogo livre (02/01/2027, pedido do dono: era para a fase de testes): sai o toque longo no nome e na data, a chave fica sempre desligada,
+// o "Como jogar" não fala dele e os desafios extras (livre.json) não vão no app. Só existe o desafio do dia. A web não muda.
+troca("comum/proximo.js", [
+  [/  \/\/ modo de teste escondido: toque longo na linha da data\n  \(function \(\) \{[^]*?\n  \}\)\(\);\n/, ""],
+  [/  const chave = \(\(\) => \{[^]*?\n  \}\)\(\);\n/, "  const chave = { on: () => false, set: () => {} };\n"],
+]);
+for (const j of ["cofre", "cortado", "eclipse", "mondrian", "novelo"])
+  troca(j + "/index.html", [[/ *<p class="ajuda-full">No <b>Jogo livre<\/b>[^\n]*<\/p>\n/, ""]]);
 troca("index.html", [
   [", ...state.custom.map(customGame)]", "]", 3],
   [/    <div class="set-label">Abrir jogos externos<\/div>\n    <div class="seg2"[\s\S]*?\n    <\/div>\n/, ""],
