@@ -540,6 +540,9 @@ Ferramentas de higiene do app (não vão para a página; são scripts de desenvo
   criou o grupo, a pessoa sai e não volta (`banidos`). Denúncia: coleção `denuncias` (ninguém lê pelo app; ver no console do Firebase). `suspensos/{uid}`, criado à mão no
   console, impede de criar grupo, entrar e mudar nomes. Testado nos emuladores; regras no ar desde 30/12/2026, com o aval do dono.
 
+- **Sem jogo livre no app** (02/01/2027, pedido do dono: era para a fase de testes): `monta.mjs` tira o toque longo no nome e na data, deixa a chave
+  sempre desligada (`chave` em comum/proximo.js), corta o parágrafo "No Jogo livre…" do "Como jogar" e não leva os `livre.json`. A web continua com ele.
+
 - **Vibração no app** (30/12/2026, pedido do dono: só ao toque, nunca ao tirar o dedo): `loja/vibracao.js` (posto em comum/tema.js pelo `monta.mjs`) vibra no
   `pointerdown` de botão, link, tecla e tabuleiro; `jogosHaptico()` só vale com o dedo na tela (casas e dentes do arrasto). Sem vibração de resultado depois de soltar
   (palavra certa, fim, doce na forminha). Onde a página rola, espera 60 ms e desiste se o dedo andou. Na web nada mudou.
